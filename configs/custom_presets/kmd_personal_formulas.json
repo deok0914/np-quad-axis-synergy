@@ -1,0 +1,89 @@
+{
+  "version": "4.6",
+  "presets": [
+    {
+      "preset_id": "kmd_sample_oryeong_astragalus",
+      "title_ko": "[맞춤예시] 오령산 가 황기12·단삼8 (신장-혈관내피 부종 가감방)",
+      "author": "KMD Open-Source Template",
+      "indication": "만성 부종 · 미세순환 정체 및 수분대사 불균형 맞춤 가감 예시",
+      "created_at": "2026-12-14T09:00:00Z",
+      "herbs": [
+        {
+          "herb_id": "H17",
+          "name_ko": "택사",
+          "grams": 10.0,
+          "processing": "raw"
+        },
+        {
+          "herb_id": "H18",
+          "name_ko": "저령",
+          "grams": 6.0,
+          "processing": "raw"
+        },
+        {
+          "herb_id": "H04",
+          "name_ko": "백출",
+          "grams": 6.0,
+          "processing": "raw"
+        },
+        {
+          "herb_id": "H16",
+          "name_ko": "복령",
+          "grams": 6.0,
+          "processing": "raw"
+        },
+        {
+          "herb_id": "H11",
+          "name_ko": "계지",
+          "grams": 4.0,
+          "processing": "raw"
+        },
+        {
+          "herb_id": "H09",
+          "name_ko": "황기",
+          "grams": 12.0,
+          "processing": "raw"
+        },
+        {
+          "herb_id": "H22",
+          "name_ko": "단삼",
+          "grams": 8.0,
+          "processing": "wine_fried"
+        }
+      ]
+    },
+    {
+      "preset_id": "kmd_sample_fermented_ginseng_compare",
+      "title_ko": "[맞춤예시] 인삼·백출·감초 사전발효 vs 생용 비교방 (장내 효소 결손 환자용)",
+      "author": "KMD Open-Source Template",
+      "indication": "장내 미생물 β-glucosidase 저하 비응답자(Non-responder) 대상 조건부 발효 설계 예시",
+      "created_at": "2026-12-14T09:00:00Z",
+      "herbs": [
+        {
+          "herb_id": "H03",
+          "name_ko": "인삼",
+          "grams": 8.0,
+          "processing": "fermented"
+        },
+        {
+          "herb_id": "H04",
+          "name_ko": "백출",
+          "grams": 8.0,
+          "processing": "raw"
+        },
+        {
+          "herb_id": "H16",
+          "name_ko": "복령",
+          "grams": 8.0,
+          "processing": "raw"
+        },
+        {
+          "herb_id": "H06",
+          "name_ko": "감초",
+          "grams": 4.0,
+          "processing": "wine_fried"
+        }
+      ]
+    }
+  ]
+}

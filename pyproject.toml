@@ -1,0 +1,32 @@
+[project]
+name = "np-dual-axis-synergy"
+version = "1.1.0"
+description = "Natural Product Dual-Axis (Systemic + Gut Microbiome) Synergy Analysis Pipeline & WebApp"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "rdkit>=2024.3.1",
+    "numpy>=1.26.0,<2.3.0",
+    "pandas>=2.1.0",
+    "scipy>=1.11.0",
+    "networkx>=3.2",
+    "matplotlib>=3.8.0",
+    "pyyaml>=6.0",
+    "requests>=2.31.0",
+    "duckdb>=1.0.0",
+    "anndata>=0.10.0",
+    "plotly>=5.20.0",
+    "pyvis>=0.3.2",
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+    "streamlit>=1.35.0",
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/np_synergy"]

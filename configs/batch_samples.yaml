@@ -1,0 +1,29 @@
+global:
+  random_seed: 42
+  biotransformer_jar: "external/biotransformer/biotransformer-3.0.0.jar"
+  chembl_cache_dir: "data/cache/chembl_cache"
+  herb2_targets_csv: "data/raw/curated_db/herb2_targets.csv"
+  tmmc2_targets_csv: "data/raw/curated_db/tmmc2_targets.csv"
+  masi_interactions_csv: "data/raw/curated_db/masi_v2_interactions.csv"
+  masi_mmi_csv: "data/raw/curated_db/masi_v2_mmi.csv"
+  gutmgene_l2_l3_csv: "data/raw/curated_db/gutmgene_v2_microbe_metabolite.csv"
+  gutmgene_l3_l4_csv: "data/raw/curated_db/gutmgene_v2_metabolite_gene.csv"
+  gutmgene_l2_l4_csv: "data/raw/curated_db/gutmgene_v2_microbe_gene.csv"
+  ncbi_names_dmp: "data/raw/taxonomy/names.dmp"
+  ncbi_nodes_dmp: "data/raw/taxonomy/nodes.dmp"
+  kegg_gmt: "data/raw/pathways/KEGG_2021_Human.gmt"
+  string_info_gz: "data/raw/ppi/9606.protein.info.v12.0.txt.gz"
+  string_links_gz: "data/raw/ppi/9606.protein.links.v12.0.txt.gz"
+
+params:
+  bt_type: "hgut"
+  bt_steps: 2
+  min_pchembl_exact: 6.0
+  similarity_threshold_pct: 70
+  ppi_min_score: 700
+  ppi_permutations: 2000
+  aucell_top_frac: 0.05
+  spatial_moran_perms: 500
+  spatial_block_bootstraps: 500
+
+herbs: {}

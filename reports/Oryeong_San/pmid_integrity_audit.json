@@ -1,0 +1,19 @@
+{
+  "audit_passed": true,
+  "n_cited_pmids": 2,
+  "verified_pmids": [
+    "25915608",
+    "33897381"
+  ],
+  "hallucinated_or_unverified_pmids": [],
+  "numerical_fidelity_checks": {
+    "stage5_s_AB": true,
+    "stage5_z": true,
+    "stage4_pcsi": true,
+    "stage6_beta_int": true,
+    "stage6_eob": true,
+    "stage7_moran_i": true,
+    "stage7_theta_syn": true
+  },
+  "all_numbers_exact": true
+}

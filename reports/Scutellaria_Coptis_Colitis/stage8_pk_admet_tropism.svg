@@ -1,0 +1,676 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" style="width:100%;height:auto;display:block;" viewBox="0 0 971.32 349.379182" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T14:18:53.710114</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs><style type="text/css">@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap');text { font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif !important; }</style>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 349.379182 
+L 971.32 349.379182 
+L 971.32 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 157.72 311.64208 
+L 552.363478 311.64208 
+L 552.363478 45.53008 
+L 157.72 45.53008 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 157.72 311.64208 
+L 157.72 45.53008 
+" clip-path="url(#pf57742527a)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m9c12c1c3fc" d="M 0 0 
+L 0 3.2 
+" style="stroke: #4b5563; stroke-width: 0.7"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="157.72" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="157.72" y="324.740517" transform="rotate(-0 157.72 324.740517)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 219.383043 311.64208 
+L 219.383043 45.53008 
+" clip-path="url(#pf57742527a)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="219.383043" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="219.383043" y="324.740517" transform="rotate(-0 219.383043 324.740517)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 281.046087 311.64208 
+L 281.046087 45.53008 
+" clip-path="url(#pf57742527a)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="281.046087" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="281.046087" y="324.740517" transform="rotate(-0 281.046087 324.740517)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 342.70913 311.64208 
+L 342.70913 45.53008 
+" clip-path="url(#pf57742527a)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="342.70913" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="342.70913" y="324.740517" transform="rotate(-0 342.70913 324.740517)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 404.372174 311.64208 
+L 404.372174 45.53008 
+" clip-path="url(#pf57742527a)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="404.372174" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="404.372174" y="324.740517" transform="rotate(-0 404.372174 324.740517)">0.8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 466.035217 311.64208 
+L 466.035217 45.53008 
+" clip-path="url(#pf57742527a)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="466.035217" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="466.035217" y="324.740517" transform="rotate(-0 466.035217 324.740517)">1.0</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 527.698261 311.64208 
+L 527.698261 45.53008 
+" clip-path="url(#pf57742527a)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="527.698261" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="527.698261" y="324.740517" transform="rotate(-0 527.698261 324.740517)">1.2</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-weight: 500; font-size: 8.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f242d" x="355.041739" y="337.2204" transform="rotate(-0 355.041739 337.2204)">Compartment-gated &amp; k=2 random-formula null-calibrated tropism [0 – 1]</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_15">
+      <defs>
+       <path id="ma24d828a44" d="M 0 0 
+L -3.2 0 
+" style="stroke: #111315; stroke-width: 0.7"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma24d828a44" x="157.72" y="286.58608" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-weight: 500; font-size: 8.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="151.02" y="290.045033" transform="rotate(-0 151.02 290.045033)">Kidney_Renal_Fluid (신장·수분전해질)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#ma24d828a44" x="157.72" y="243.38608" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-weight: 500; font-size: 8.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="151.02" y="246.845033" transform="rotate(-0 151.02 246.845033)">Brain_Neuro_Vagal (뇌신경·자율신경)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#ma24d828a44" x="157.72" y="200.18608" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-weight: 500; font-size: 8.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="151.02" y="203.645033" transform="rotate(-0 151.02 203.645033)">Colon_Mucosal_Barrier (대장·점막장벽)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#ma24d828a44" x="157.72" y="156.98608" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-weight: 500; font-size: 8.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="151.02" y="160.445033" transform="rotate(-0 151.02 160.445033)">Liver_Hepatobiliary (간·담즙대사)</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#ma24d828a44" x="157.72" y="113.78608" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-weight: 500; font-size: 8.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="151.02" y="117.272244" transform="rotate(-0 151.02 117.272244)">Vascular_Endothelium (심혈관·내피)</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#ma24d828a44" x="157.72" y="70.58608" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-weight: 500; font-size: 8.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="151.02" y="74.06465" transform="rotate(-0 151.02 74.06465)">Immune_Macrophage_Treg (면역·항염)</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <path d="M 286.410772 311.64208 
+L 286.410772 45.53008 
+" clip-path="url(#pf57742527a)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #94a3b8; stroke-width: 0.8"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 157.72 281.40208 
+L 225.148538 281.40208 
+L 225.148538 273.62608 
+L 157.72 273.62608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #5b7fa6"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 157.72 238.20208 
+L 197.03019 238.20208 
+L 197.03019 230.42608 
+L 157.72 230.42608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #5b7fa6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 157.72 195.00208 
+L 248.148853 195.00208 
+L 248.148853 187.22608 
+L 157.72 187.22608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #5b7fa6"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 157.72 151.80208 
+L 294.858609 151.80208 
+L 294.858609 144.02608 
+L 157.72 144.02608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #5b7fa6"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 157.72 108.60208 
+L 274.324815 108.60208 
+L 274.324815 100.82608 
+L 157.72 100.82608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #5b7fa6"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 157.72 65.40208 
+L 322.144505 65.40208 
+L 322.144505 57.62608 
+L 157.72 57.62608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #5b7fa6"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 157.72 290.04208 
+L 162.098076 290.04208 
+L 162.098076 282.26608 
+L 157.72 282.26608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f7a6e"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 157.72 246.84208 
+L 157.72 246.84208 
+L 157.72 239.06608 
+L 157.72 239.06608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f7a6e"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 157.72 203.64208 
+L 341.630027 203.64208 
+L 341.630027 195.86608 
+L 157.72 195.86608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f7a6e"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 157.72 160.44208 
+L 164.996239 160.44208 
+L 164.996239 152.66608 
+L 157.72 152.66608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f7a6e"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 157.72 117.24208 
+L 159.107418 117.24208 
+L 159.107418 109.46608 
+L 157.72 109.46608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f7a6e"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 157.72 74.04208 
+L 246.853929 74.04208 
+L 246.853929 66.26608 
+L 157.72 66.26608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f7a6e"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 157.72 299.54608 
+L 323.439429 299.54608 
+L 323.439429 290.90608 
+L 157.72 290.90608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f242d"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 157.72 256.34608 
+L 402.46062 256.34608 
+L 402.46062 247.70608 
+L 157.72 247.70608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f242d"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 157.72 213.14608 
+L 428.266603 213.14608 
+L 428.266603 204.50608 
+L 157.72 204.50608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f242d"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 157.72 169.94608 
+L 429.715685 169.94608 
+L 429.715685 161.30608 
+L 157.72 161.30608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f242d"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 157.72 126.74608 
+L 445.470592 126.74608 
+L 445.470592 118.10608 
+L 157.72 118.10608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f242d"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 157.72 83.54608 
+L 461.163837 83.54608 
+L 461.163837 74.90608 
+L 157.72 74.90608 
+z
+" clip-path="url(#pf57742527a)" style="fill: #1f242d"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 157.72 311.64208 
+L 157.72 45.53008 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.75; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 157.72 311.64208 
+L 552.363478 311.64208 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.75; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 600; font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="330.222364" y="297.414654" transform="rotate(-0 330.222364 297.414654)">0.537 (Z=+0.47)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 600; font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="409.243554" y="254.214654" transform="rotate(-0 409.243554 254.214654)">0.794 (Z=+2.07)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 600; font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="435.049538" y="211.014654" transform="rotate(-0 435.049538 211.014654)">0.877 (Z=+2.52)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 600; font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="436.49862" y="167.814654" transform="rotate(-0 436.49862 167.814654)">0.882 (Z=+2.40)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 600; font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="452.253527" y="124.614654" transform="rotate(-0 452.253527 124.614654)">0.933 (Z=+3.01)</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 600; font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="467.946772" y="81.414654" transform="rotate(-0 467.946772 81.414654)">0.984 (Z=+4.93)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="149.82713" y="19.277754" transform="rotate(-0 149.82713 19.277754)">a</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="157.72" y="19.264" transform="rotate(-0 157.72 19.264)">6-organ physiological tropism decomposition (구획 분리 · 영가설 보정 현대화 귀경)</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6b7280" x="157.72" y="34.306582" transform="rotate(-0 157.72 34.306582)">Couples PK/BBB bioavailability, gut compartment attenuation, and k=2-herb random-formula specificity Z</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_22">
+     <path d="M 426.435666 269.118721 
+L 433.435666 269.118721 
+L 440.435666 269.118721 
+" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #94a3b8; stroke-width: 0.8"/>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 7px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="446.035666" y="271.568721" transform="rotate(-0 446.035666 271.568721)">k=2 random-formula baseline</text>
+    </g>
+    <g id="patch_23">
+     <path d="M 426.435666 282.068721 
+L 440.435666 282.068721 
+L 440.435666 277.168721 
+L 426.435666 277.168721 
+z
+" style="fill: #5b7fa6"/>
+    </g>
+    <g id="text_25">
+     <text style="font-size: 7px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="446.035666" y="282.068721" transform="rotate(-0 446.035666 282.068721)">PK/BBB-coupled systemic share</text>
+    </g>
+    <g id="patch_24">
+     <path d="M 426.435666 292.859385 
+L 440.435666 292.859385 
+L 440.435666 287.959385 
+L 426.435666 287.959385 
+z
+" style="fill: #1f7a6e"/>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 7px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="446.035666" y="292.859385" transform="rotate(-0 446.035666 292.859385)">Compartment-gated gut share</text>
+    </g>
+    <g id="patch_25">
+     <path d="M 426.435666 303.650049 
+L 440.435666 303.650049 
+L 440.435666 298.750049 
+L 426.435666 298.750049 
+z
+" style="fill: #1f242d"/>
+    </g>
+    <g id="text_27">
+     <text style="font-size: 7px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="446.035666" y="303.650049" transform="rotate(-0 446.035666 303.650049)">Specificity-calibrated tropism</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_26">
+    <path d="M 657.170435 311.64208 
+L 961.24 311.64208 
+L 961.24 45.53008 
+L 657.170435 45.53008 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_8">
+     <g id="line2d_23">
+      <path d="M 657.170435 311.64208 
+L 657.170435 45.53008 
+" clip-path="url(#p26e63d161e)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="657.170435" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="657.170435" y="324.740517" transform="rotate(-0 657.170435 324.740517)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_25">
+      <path d="M 709.596222 311.64208 
+L 709.596222 45.53008 
+" clip-path="url(#p26e63d161e)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="709.596222" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="709.596222" y="324.740517" transform="rotate(-0 709.596222 324.740517)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_27">
+      <path d="M 762.022009 311.64208 
+L 762.022009 45.53008 
+" clip-path="url(#p26e63d161e)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="762.022009" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="762.022009" y="324.740517" transform="rotate(-0 762.022009 324.740517)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_29">
+      <path d="M 814.447796 311.64208 
+L 814.447796 45.53008 
+" clip-path="url(#p26e63d161e)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="814.447796" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="814.447796" y="324.740517" transform="rotate(-0 814.447796 324.740517)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_31">
+      <path d="M 866.873583 311.64208 
+L 866.873583 45.53008 
+" clip-path="url(#p26e63d161e)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="866.873583" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="866.873583" y="324.740517" transform="rotate(-0 866.873583 324.740517)">0.8</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_33">
+      <path d="M 919.29937 311.64208 
+L 919.29937 45.53008 
+" clip-path="url(#p26e63d161e)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m9c12c1c3fc" x="919.29937" y="311.64208" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_33">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="919.29937" y="324.740517" transform="rotate(-0 919.29937 324.740517)">1.0</text>
+     </g>
+    </g>
+    <g id="text_34">
+     <text style="font-weight: 500; font-size: 8.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f242d" x="809.205217" y="337.2204" transform="rotate(-0 809.205217 337.2204)">Normalized pharmacokinetic &amp; ADMET index [0 – 1]</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_7">
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#ma24d828a44" x="657.170435" y="287.232787" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_35">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #111315" transform="translate(576.831685 286.04888)">Clean ADMET safety</text>
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #111315" transform="translate(575.970435 294.81513)">(무경고 안전 성분비)</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#ma24d828a44" x="657.170435" y="214.801649" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_36">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #111315" transform="translate(566.391685 213.565243)">Supramolecular pairing</text>
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #111315" transform="translate(561.032935 222.436493)">(초분자·수소결합 공조립)</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#ma24d828a44" x="657.170435" y="142.370511" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_37">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #111315" transform="translate(563.646685 141.186605)">P-gp / CYP efflux shield</text>
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #111315" transform="translate(569.032935 149.952855)">(초회통과·수송체 보조)</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#ma24d828a44" x="657.170435" y="69.939373" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_38">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #111315" transform="translate(557.267935 68.776717)">Amphiphilic solubilization</text>
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #111315" transform="translate(550.220435 77.500467)">(양친매성 미셀·다당 가용화)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_27">
+    <path d="M 657.170435 311.64208 
+L 657.170435 45.53008 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.75; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 657.170435 311.64208 
+L 961.24 311.64208 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.75; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 657.170435 299.54608 
+L 844.330495 299.54608 
+L 844.330495 274.919493 
+L 657.170435 274.919493 
+z
+" clip-path="url(#p26e63d161e)" style="fill: #1f7a6e"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 657.170435 227.114942 
+L 906.192924 227.114942 
+L 906.192924 202.488355 
+L 657.170435 202.488355 
+z
+" clip-path="url(#p26e63d161e)" style="fill: #c84b31"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 657.170435 154.683805 
+L 906.192924 154.683805 
+L 906.192924 130.057218 
+L 657.170435 130.057218 
+z
+" clip-path="url(#p26e63d161e)" style="fill: #5b7fa6"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 657.170435 82.252667 
+L 908.814213 82.252667 
+L 908.814213 57.62608 
+L 657.170435 57.62608 
+z
+" clip-path="url(#p26e63d161e)" style="fill: #1f242d"/>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 600; font-size: 7.8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="850.883718" y="289.571263" transform="rotate(-0 850.883718 289.571263)">0.714</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 600; font-size: 7.8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="912.746147" y="217.140125" transform="rotate(-0 912.746147 217.140125)">0.950</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 600; font-size: 7.8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="912.746147" y="144.708988" transform="rotate(-0 912.746147 144.708988)">0.950</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 600; font-size: 7.8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="915.367436" y="72.27785" transform="rotate(-0 915.367436 72.27785)">0.960</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="651.089043" y="19.277754" transform="rotate(-0 651.089043 19.277754)">b</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="657.170435" y="19.264" transform="rotate(-0 657.170435 19.264)">Herb-herb PK bioenhancement &amp; ADMET safety</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6b7280" x="657.170435" y="34.306582" transform="rotate(-0 657.170435 34.306582)">Composite PK synergy index = 0.954 · BBB-penetrant candidates = 4</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf57742527a">
+   <rect x="157.72" y="45.53008" width="394.643478" height="266.112"/>
+  </clipPath>
+  <clipPath id="p26e63d161e">
+   <rect x="657.170435" y="45.53008" width="304.069565" height="266.112"/>
+  </clipPath>
+ </defs>
+</svg>

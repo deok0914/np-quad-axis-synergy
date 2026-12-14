@@ -1,0 +1,5 @@
+source_microbe,source_taxid,target_microbe,target_taxid,effect_sign,mechanism,confidence
+Bifidobacterium longum,216816,Faecalibacterium prausnitzii,853,1,acetate_to_butyrate_cross_feeding,0.88
+Bifidobacterium longum,216816,Roseburia intestinalis,166486,1,lactate_acetate_cross_feeding,0.84
+Akkermansia muciniphila,239935,Faecalibacterium prausnitzii,853,1,mucin_oligosaccharide_cross_feeding,0.82
+Faecalibacterium prausnitzii,853,Escherichia coli,562,-1,luminal_oxygen_depletion_colonization_resistance,0.8

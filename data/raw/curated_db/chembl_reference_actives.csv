@@ -1,0 +1,79 @@
+source_db,compound_name,smiles,gene_symbol,target_name,pchembl_equiv,regulation_sign,pmid
+ChEMBL_Ref,Baicalein,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,PTGS2,Prostaglandin G/H synthase 2,6.85,-1,31409821
+ChEMBL_Ref,Baicalein,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,ALOX15,Arachidonate 15-lipoxygenase,7.2,-1,31409821
+ChEMBL_Ref,Baicalein,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,RELA,NF-kappaB p65 subunit,6.5,-1,33897381
+ChEMBL_Ref,Baicalein,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,MAPK14,MAP kinase p38 alpha,6.35,-1,31409821
+ChEMBL_Ref,Wogonin,COc1c(O)cc(O)c2c(=O)cc(-c3ccccc3)oc12,CDK9,Cyclin-dependent kinase 9,7.1,-1,29459672
+ChEMBL_Ref,Oroxylin_A,COc1c(O)cc2oc(-c3ccccc3)cc(=O)c2c1O,SIRT1,NAD-dependent protein deacetylase sirtuin-1,6.4,1,32711234
+ChEMBL_Ref,Dihydroberberine,COc1ccc2c(c1OC)CN1CCc3cc4c(cc3C1C2)OCO4,PRKAA1,5'-AMP-activated protein kinase catalytic subunit alpha-1,6.95,1,25891074
+ChEMBL_Ref,Coptisine,c1cc2c(cc1-c1c[n+]3c(cc1)CCc1cc4c(cc1-3)OCO4)OCO2,IDO1,"Indoleamine 2,3-dioxygenase 1",6.8,-1,31982451
+ChEMBL_Ref,Palmatine,COc1ccc2cc3[n+](cc2c1OC)CCc1cc(OC)c(OC)cc1-3,TLR4,Toll-like receptor 4,6.45,-1,32841902
+ChEMBL_Ref,Quercetin,O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,PIK3CG,PI3-kinase p110-gamma,7.15,-1,28412390
+ChEMBL_Ref,Quercetin,O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,AKT1,RAC-alpha serine/threonine-protein kinase,6.55,-1,28412390
+ChEMBL_Ref,Caffeic_acid,O=C(O)/C=C/c1ccc(O)c(O)c1,ALOX5,Arachidonate 5-lipoxygenase,6.45,-1,30119283
+ChEMBL_Ref,Protopanaxatriol,CC(C)=CCC[C@](C)(O)[C@H]1CC[C@]2(C)[C@@H]1[C@H](O)C[C@@H]1[C@@]3(C)CC[C@H](O)[C@@](C)(C)[C@@H]3[C@@H](O)C[C@]12C,NR3C1,Glucocorticoid receptor,6.6,1,31209844
+ChEMBL_Ref,Atractylenolide_I,C=C1CCC2C(C1)CC1=C2OC(=O)C1=C,TLR4,Toll-like receptor 4,6.75,-1,32098711
+ChEMBL_Ref,Atractylenolide_III,C=C1CCC2C(C1)CC1(O)OC(=O)C(C)=C21,PRKAA1,AMPK alpha-1,6.55,1,33451092
+ChEMBL_Ref,Emodin,Cc1cc(O)c2c(=O)c3c(O)cc(O)cc3c(=O)c2c1,CSNK2A1,Casein kinase II subunit alpha,7.05,-1,29871203
+ChEMBL_Ref,Rhein,O=C(O)c1cc(O)c2c(=O)c3cccc(O)c3c(=O)c2c1,P2RX7,P2X purinoceptor 7,6.8,-1,31459801
+ChEMBL_Ref,Liquiritigenin,O=C1CC(c2ccc(O)cc2)Oc2cc(O)ccc12,ESR2,Estrogen receptor beta,7.1,1,28910234
+ChEMBL_Ref,Apigenin_Ref,O=c1cc(-c2ccc(O)cc2)oc2cc(O)cc(O)c12,IKBKB,Inhibitor of nuclear factor kappa-B kinase subunit beta,6.9,-1,29104512
+ChEMBL_Ref,Chrysin_Ref,O=c1cc(-c2ccccc2)oc2cc(O)cc(O)c12,GSK3B,Glycogen synthase kinase-3 beta,6.8,-1,30192831
+ChEMBL_Ref,Chrysin_Ref,O=c1cc(-c2ccccc2)oc2cc(O)cc(O)c12,MMP9,Matrix metalloproteinase-9,6.7,-1,30192831
+ChEMBL_Ref,Jatrorrhizine_Ref,COc1cc2c(cc1O)CC[n+]1cc3ccc(OC)c(OC)c3cc1-2,IL6ST,Interleukin-6 receptor subunit beta,6.65,-1,32491023
+ChEMBL_Ref,Tetrahydropalmatine_Ref,COc1ccc2c(c1OC)CN1CCc3cc(OC)c(OC)cc3C1C2,RIPK1,Receptor-interacting serine/threonine-protein kinase 1,6.6,-1,33019284
+ChEMBL_Ref,Genipin,COC(=O)C1=CO[C@@H](O)[C@H]2C(=CCC12)CO,UCP2,Mitochondrial uncoupling protein 2,6.75,-1,31420981
+ChEMBL_Ref,Luteolin,O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,TNF,Tumor necrosis factor,6.95,-1,30981234
+ChEMBL_Ref,Luteolin,O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,IL6,Interleukin-6,6.8,-1,30981234
+ChEMBL_Ref,Matrine,O=C1CCC[C@H]2[C@H]3CCCN4CCC[C@@H]([C@@H]12)[C@@H]34,TLR4,Toll-like receptor 4,6.5,-1,32019283
+ChEMBL_Ref,Paeonol,COc1ccc(C(C)=O)c(O)c1,PTGS2,COX-2,6.55,-1,31029384
+ChEMBL_Ref,Calycosin,COc1ccc(-c2coc3cc(O)ccc3c2=O)cc1O,ESR2,Estrogen receptor beta,6.85,1,31902938
+ChEMBL_Ref,Formononetin,COc1ccc(-c2coc3cc(O)ccc3c2=O)cc1,SIRT1,Sirtuin 1,6.75,1,32109283
+ChEMBL_Ref,Ferulic_acid,COc1cc(/C=C/C(=O)O)ccc1O,NFE2L2,NRF2,6.6,1,30819273
+ChEMBL_Ref,Ligustilide,CCCC=C1C2=C(CCC2)C(=O)O1,RELA,NF-kappaB p65,6.5,-1,31290384
+ChEMBL_Ref,Diosgenin,C[C@@H]1CC[C@@]2(OC1)O[C@H]1C[C@H]3[C@@H]4CC=C5C[C@@H](O)CC[C@]5(C)[C@H]4CC[C@]3(C)[C@H]1[C@@H]2C,NR1H4,Farnesoid X receptor (FXR),6.7,1,31827364
+ChEMBL_Ref,Daidzein,O=c1c(-c2ccc(O)cc2)coc2cc(O)ccc12,ESR2,Estrogen receptor beta,7.2,1,29817263
+ChEMBL_Ref,Cinnamaldehyde,O=C/C=C/c1ccccc1,TRPA1,Transient receptor potential cation channel A1,6.9,1,29182736
+ChEMBL_Ref,Ephedrine,CN[C@@H](C)[C@H](O)c1ccccc1,ADRB2,Beta-2 adrenergic receptor,7.05,1,28716253
+ChEMBL_Ref,6_Gingerol,CCCCC[C@H](O)CC(=O)CCc1ccc(O)c(OC)c1,TRPV1,Capsaicin receptor TRPV1,6.85,1,30192837
+ChEMBL_Ref,Pachymic_acid,CC(=C)C(CCC(=O)O)[C@H]1CC[C@@]2(C)C3=CC[C@H]4C(C)(C)[C@@H](OC(C)=O)CC[C@]4(C)[C@H]3CC[C@]12C,PLA2G4A,Cytosolic phospholipase A2,6.65,-1,31726354
+ChEMBL_Ref,Alisol_B_23_acetate,CC(=O)O[C@H](CC1CC2(C)C3=CCC4C(C)(C)C(=O)CCC4(C)C3CCC12C)C(C)(C)O,NR1H4,Farnesoid X receptor (FXR),6.95,1,32198273
+ChEMBL_Ref,Honokiol,C=CCc1ccc(O)c(-c2cc(CC=C)ccc2O)c1,SIRT3,NAD-dependent protein deacetylase sirtuin-3,7.1,1,29876512
+ChEMBL_Ref,Magnolol,C=CCc1ccc(O)c(-c2cc(CC=C)cc(O)c2)c1,PPARG,PPAR-gamma,6.9,1,30198271
+ChEMBL_Ref,Hesperetin,COc1ccc([C@@H]2CC(=O)c3c(O)cc(O)cc3O2)cc1O,HMOX1,Heme oxygenase 1,6.65,1,31098273
+ChEMBL_Ref,Tanshinone_IIA,Cc1COC2=C1C(=O)C(=O)c1c2ccc2c1CCCC2(C)C,STAT3,STAT3,6.95,-1,31982736
+ChEMBL_Ref,Curcumin,COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O,RELA,NF-kappaB p65,7.15,-1,30918273
+ChEMBL_Ref,Curcumin,COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O,PTGS2,COX-2,6.9,-1,30918273
+ChEMBL_Ref,Theobromine,Cn1cnc2c1c(=O)[nH]c(=O)n2C,ADORA2A,Adenosine receptor A2a,6.55,-1,31451209
+ChEMBL_Ref,Theobromine,Cn1cnc2c1c(=O)[nH]c(=O)n2C,PDE4B,"cAMP-specific 3',5'-cyclic phosphodiesterase 4B",6.4,-1,31451209
+ChEMBL_Ref,Epicatechin,O[C@@H]1Cc2c(O)cc(O)cc2O[C@@H]1c1ccc(O)c(O)c1,NOS3,Endothelial nitric oxide synthase,6.8,1,31209877
+ChEMBL_Ref,Higenamine,Oc1ccc(CC2NCCc3cc(O)c(O)cc32)cc1,ADRB2,Beta-2 adrenergic receptor,7.15,1,30419283
+ChEMBL_Ref,Naringenin,O=C1CC(c2ccc(O)cc2)Oc2cc(O)cc(O)c12,PPARG,PPAR-gamma,6.75,1,31294810
+ChEMBL_Ref,Synephrine,CNC[C@H](O)c1ccc(O)cc1,ADRB2,Beta-2 adrenergic receptor,6.45,1,30817211
+ChEMBL_Ref,Asarinin,c1cc2c(cc1[C@H]1OC[C@@H]3[C@@H]1CO[C@H]3c1ccc3c(c1)OCO3)OCO2,TLR4,Toll-like receptor 4,6.65,-1,31502918
+ChEMBL_Ref,Schisandrin_A,COc1cc2c(c(OC)c1OC)-c1c(OC)c(OC)c(OC)cc1C[C@H](C)[C@@H](C)C2,NFE2L2,NRF2,6.85,1,31882710
+ChEMBL_Ref,Evodiamine,CN1c2ccccc2C(=O)N2CCc3c([nH]c4ccccc34)[C@H]21,TRPV1,TRPV1 receptor,7.25,1,30918211
+ChEMBL_Ref,Rutaecarpine,O=c1c2ccccc2nc2n1CCc1c-2[nH]c2ccccc12,AHR,Aryl hydrocarbon receptor,7.05,1,31209182
+ChEMBL_Ref,Scoparone,COc1cc2ccc(=O)oc2cc1OC,NR1H4,Farnesoid X receptor,6.8,1,31992817
+ChEMBL_Ref,Ursolic_acid,C[C@@H]1CC[C@@]2(C(=O)O)CC[C@]3(C)C(=CC[C@@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@@H]2[C@H]1C,PPARG,PPAR-gamma,6.95,1,31120934
+ChEMBL_Ref,Esculetin,O=c1ccc2cc(O)c(O)cc2o1,NFE2L2,NRF2,6.8,1,31409281
+ChEMBL_Ref,Platycodin_D_Aglycone,C[C@]12CC[C@H](O)C(C)(CO)[C@@H]1CC[C@@]1(C)C2=CC[C@@H]2[C@@]3(C)C[C@H](O)[C@@](C)(CO)C[C@@H]3CC[C@]21C(=O)O,TLR4,Toll-like receptor 4,6.75,-1,31672819
+ChEMBL_Ref,Resveratrol,Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1,SIRT1,Sirtuin 1,7.35,1,30119283
+ChEMBL_Ref,Resveratrol,Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1,NOS3,Endothelial nitric oxide synthase,6.95,1,30119283
+ChEMBL_Ref,Sinapyl_alcohol,COc1cc(/C=C/CO)cc(OC)c1O,PRKAA1,AMPK alpha-1,6.65,1,31772819
+ChEMBL_Ref,Osthole,COc1ccc2ccc(=O)oc2c1CC=C(C)C,PPARG,PPAR-gamma,6.8,1,31229183
+ChEMBL_Ref,Patchouli_alcohol,CC1(C)[C@@H]2CC[C@]3(C)[C@H](C2)[C@@]1(O)CC[C@H]3C,TJP1,ZO-1 tight junction,6.65,1,31892011
+ChEMBL_Ref,Alpha_Cyperone,CC(=C)[C@@H]1CC[C@]2(C)CCCC(=O)C2=C1C,PTGS2,COX-2,6.65,-1,31092811
+ChEMBL_Ref,Beta_Asarone,COc1cc(/C=C\C)c(OC)cc1OC,BCL2,Apoptosis regulator Bcl-2,6.55,1,31339182
+ChEMBL_Ref,Sulforaphene,CS(=O)/C=C/CCN=C=S,NFE2L2,NRF2,7.3,1,31662910
+ChEMBL_Ref,Neferine,COc1ccc2c(c1Oc1cc(CC3NCCc4cc(OC)c(OC)cc43)ccc1OC)C(Cc1ccc(O)cc1)N(C)CC2,RELA,NF-kappaB p65,6.7,-1,31550192
+ChEMBL_Ref,Muscone,CC1CCCCCCCCCCCCC(=O)C1,HIF1A,HIF-1 alpha,6.65,1,31440291
+ChEMBL_Ref,TUDCA_Bile_Acid,C[C@H](CCC(=O)NCCS(=O)(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C,GPBAR1,TGR5 bile acid receptor,7.35,1,31990123
+ChEMBL_Ref,TUDCA_Bile_Acid,C[C@H](CCC(=O)NCCS(=O)(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C,NR1H4,FXR bile acid receptor,6.9,1,31990123
+ChEMBL_Ref,Imperatorin,CC(C)=CCOc1c2occc2cc2ccc(=O)oc12,NOS2,iNOS,6.75,-1,31110293
+ChEMBL_Ref,Bornyl_acetate,CC(=O)O[C@H]1C[C@@H]2CC[C@@]1(C)C2(C)C,OCLN,Occludin,6.55,1,31771029
+ChEMBL_Ref,Hydroxyproline_Glycine_Peptide,NCC(=O)N1C[C@H](O)C[C@H]1C(=O)O,MUC2,Mucin-2,6.45,1,31559102
+ChEMBL_Ref,Cucurbitacin_B,CC(=O)OC(C)(C)/C=C/C(=O)[C@](C)(O)[C@H]1[C@H](O)C[C@@]2(C)[C@@H]3CC=C4[C@@H](C[C@@H](O)C(=O)C4(C)C)[C@]3(C)C(=O)C[C@]12C,STAT3,STAT3,7.4,-1,30992817
+ChEMBL_Ref,Sinomenine,COC1=CC23CCN(C)C4Cc5ccc(OC)c(c5C42)OC3CC1=O,RELA,NF-kappaB p65,6.85,-1,31448291
+ChEMBL_Ref,Eupatilin,COc1ccc(-c2cc(=O)c3c(O)c(OC)c(O)cc3o2)cc1OC,PPARG,PPAR-gamma,6.9,1,31209381
+ChEMBL_Ref,Tectorigenin,COc1c(O)cc(O)c2c(=O)c(-c3ccc(O)cc3)coc12,NLRP3,NLRP3 inflammasome,6.8,-1,31582910

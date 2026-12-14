@@ -1,0 +1,14 @@
+compound_id,compound_name,smiles,herb_source,processing_method,effective_mg_g,is_blood_absorbed,is_marker,chembl_id,compound_class
+C11,Chlorogenic_acid,O=C(O[C@@H]1C[C@](O)(C(=O)O)C[C@@H](O)[C@H]1O)/C=C/c1ccc(O)c(O)c1,백출(6g),raw,7.0,False,True,CHEMBL284616,Phenolic_Ester
+C12,Prebiotic_Galactan_Unit,OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@H]1O,백출(6g),raw,30.0,False,False,CHEMBL1222250,Prebiotic_Saccharide_Unit
+C15,Atractylenolide_I,C=C1CCC2C(C1)CC1=C2OC(=O)C1=C,백출(6g),raw,11.0,True,True,CHEMBL490315,Sesquiterpene_Lactone
+C16,Atractylenolide_III,C=C1CCC2C(C1)CC1(O)OC(=O)C(C)=C21,백출(6g),raw,15.0,True,True,CHEMBL464112,Sesquiterpene_Lactone
+C11,Chlorogenic_acid,O=C(O[C@@H]1C[C@](O)(C(=O)O)C[C@@H](O)[C@H]1O)/C=C/c1ccc(O)c(O)c1,계지(4g),raw,4.0,False,True,CHEMBL284616,Phenolic_Ester
+C34,Ferulic_acid,COc1cc(/C=C/C(=O)O)ccc1O,계지(4g),raw,3.0,True,True,CHEMBL32749,Hydroxycinnamic_Acid
+C43,Cinnamaldehyde,O=C/C=C/c1ccccc1,계지(4g),raw,16.0,True,True,CHEMBL1213492,Phenylpropanoid
+C12,Prebiotic_Galactan_Unit,OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@H]1O,복령(6g),raw,62.0,False,False,CHEMBL1222250,Prebiotic_Saccharide_Unit
+C46,Pachymic_acid,CC(=C)C(CCC(=O)O)[C@H]1CC[C@@]2(C)C3=CC[C@H]4C(C)(C)[C@@H](OC(C)=O)CC[C@]4(C)[C@H]3CC[C@]12C,복령(6g),raw,15.0,True,True,CHEMBL459214,Lanostane_Triterpene
+C12,Prebiotic_Galactan_Unit,OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@H]1O,택사(9g),raw,30.0,False,False,CHEMBL1222250,Prebiotic_Saccharide_Unit
+C54,Alisol_B_23_acetate,CC(=O)O[C@H](CC1CC2(C)C3=CCC4C(C)(C)C(=O)CCC4(C)C3CCC12C)C(C)(C)O,택사(9g),raw,24.0,True,True,CHEMBL502190,Protostane_Triterpene
+C12,Prebiotic_Galactan_Unit,OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@H]1O,저령(6g),raw,56.0,False,False,CHEMBL1222250,Prebiotic_Saccharide_Unit
+C46,Pachymic_acid,CC(=C)C(CCC(=O)O)[C@H]1CC[C@@]2(C)C3=CC[C@H]4C(C)(C)[C@@H](OC(C)=O)CC[C@]4(C)[C@H]3CC[C@]12C,저령(6g),raw,8.0,True,True,CHEMBL459214,Lanostane_Triterpene

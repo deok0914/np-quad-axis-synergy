@@ -1,0 +1,1232 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" style="width:100%;height:auto;display:block;" viewBox="0 0 1074.23875 382.643182" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-10T20:30:22.352980</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs><style type="text/css">@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap');text { font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif !important; }</style>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 382.643182 
+L 1074.23875 382.643182 
+L 1074.23875 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 249.47875 344.90608 
+L 608.650744 344.90608 
+L 608.650744 45.53008 
+L 249.47875 45.53008 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 249.47875 344.90608 
+L 249.47875 45.53008 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mf0349e3433" d="M 0 0 
+L 0 3.2 
+" style="stroke: #4b5563; stroke-width: 0.7"/>
+      </defs>
+      <g>
+       <use xlink:href="#mf0349e3433" x="249.47875" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="249.47875" y="358.004517" transform="rotate(-0 249.47875 358.004517)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 311.943445 344.90608 
+L 311.943445 45.53008 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mf0349e3433" x="311.943445" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="311.943445" y="358.004517" transform="rotate(-0 311.943445 358.004517)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 374.408139 344.90608 
+L 374.408139 45.53008 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mf0349e3433" x="374.408139" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="374.408139" y="358.004517" transform="rotate(-0 374.408139 358.004517)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 436.872834 344.90608 
+L 436.872834 45.53008 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mf0349e3433" x="436.872834" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="436.872834" y="358.004517" transform="rotate(-0 436.872834 358.004517)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 499.337528 344.90608 
+L 499.337528 45.53008 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mf0349e3433" x="499.337528" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="499.337528" y="358.004517" transform="rotate(-0 499.337528 358.004517)">0.8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 561.802223 344.90608 
+L 561.802223 45.53008 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mf0349e3433" x="561.802223" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="561.802223" y="358.004517" transform="rotate(-0 561.802223 358.004517)">1.0</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-weight: 500; font-size: 8.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f242d" x="429.064747" y="370.4844" transform="rotate(-0 429.064747 370.4844)">Gene ratio (targeted pathway members / pathway size)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <defs>
+       <path id="mf6ce6c9936" d="M 0 0 
+L -3.2 0 
+" style="stroke: #111315; stroke-width: 0.7"/>
+      </defs>
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="331.29808" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="334.497299" transform="rotate(-0 242.77875 334.497299)">PI3K-Akt signaling pathway (hsa04151)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="304.08208" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="307.281299" transform="rotate(-0 242.77875 307.281299)">Bile secretion &amp; Xenobiotic nuclear receptors (hsa04976)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="276.86608" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="280.065299" transform="rotate(-0 242.77875 280.065299)">Tight junction &amp; Epithelial barrier (hsa04530)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="249.65008" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="252.849299" transform="rotate(-0 242.77875 252.849299)">TNF signaling pathway (hsa04668)</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="222.43408" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="225.633299" transform="rotate(-0 242.77875 225.633299)">Toll-like receptor signaling pathway (hsa04620)</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="195.21808" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="198.417299" transform="rotate(-0 242.77875 198.417299)">NF-kappa B signaling pathway (hsa04064)</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="168.00208" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="171.201299" transform="rotate(-0 242.77875 171.201299)">Insulin resistance &amp; MASLD Gut-Liver Axis (hsa04931)</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="140.78608" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="143.985299" transform="rotate(-0 242.77875 143.985299)">AMPK &amp; Metabolic-Barrier signaling pathway (hsa04152)</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="113.57008" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="116.769299" transform="rotate(-0 242.77875 116.769299)">Adipocytokine &amp; PPAR Metabolic Signaling (hsa04920)</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="86.35408" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="89.553299" transform="rotate(-0 242.77875 89.553299)">HIF-1 &amp; Oxidative Stress Response (hsa04066)</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="249.47875" y="59.13808" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-weight: 500; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.77875" y="62.337299" transform="rotate(-0 242.77875 62.337299)">Renal Aquaporin &amp; Gut-Kidney Fluid-Electrolyte Axis (hsa04962)</text>
+     </g>
+    </g>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 249.47875 331.29808 
+L 316.405209 331.29808 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 304.08208 
+L 419.837008 304.08208 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 276.86608 
+L 369.603163 276.86608 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 249.65008 
+L 405.640487 249.65008 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 222.43408 
+L 386.120269 222.43408 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 195.21808 
+L 405.640487 195.21808 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 168.00208 
+L 441.67781 168.00208 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 140.78608 
+L 427.949306 140.78608 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 113.57008 
+L 441.67781 113.57008 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 86.35408 
+L 450.258126 86.35408 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+    <path d="M 249.47875 59.13808 
+L 561.802223 59.13808 
+" clip-path="url(#pa43260a235)" style="fill: none; stroke: #dce2ea; stroke-width: 1.05"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 249.47875 344.90608 
+L 249.47875 45.53008 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.75; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 249.47875 344.90608 
+L 608.650744 344.90608 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.75; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="242.29531" y="19.277754" transform="rotate(-0 242.29531 19.277754)">a</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="249.47875" y="19.264" transform="rotate(-0 249.47875 19.264)">KEGG pathway over-representation &amp; gene ratio</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6b7280" x="249.47875" y="36.136102" transform="rotate(-0 249.47875 36.136102)">Benjamini-Hochberg FDR hypergeometric test across unified L4 targets</text>
+   </g>
+   <g id="PathCollection_1">
+    <path d="M 316.405209 336.683245 
+C 317.833371 336.683245 319.203232 336.11583 320.213095 335.105967 
+C 321.222958 334.096103 321.790373 332.726242 321.790373 331.29808 
+C 321.790373 329.869918 321.222958 328.500057 320.213095 327.490193 
+C 319.203232 326.48033 317.833371 325.912915 316.405209 325.912915 
+C 314.977046 325.912915 313.607185 326.48033 312.597322 327.490193 
+C 311.587459 328.500057 311.020044 329.869918 311.020044 331.29808 
+C 311.020044 332.726242 311.587459 334.096103 312.597322 335.105967 
+C 313.607185 336.11583 314.977046 336.683245 316.405209 336.683245 
+z
+" clip-path="url(#pa43260a235)" style="fill: #f2e7e1; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 419.837008 311.046274 
+C 421.683934 311.046274 423.455463 310.312483 424.761437 309.006509 
+C 426.067411 307.700535 426.801202 305.929006 426.801202 304.08208 
+C 426.801202 302.235154 426.067411 300.463625 424.761437 299.157651 
+C 423.455463 297.851677 421.683934 297.117886 419.837008 297.117886 
+C 417.990082 297.117886 416.218553 297.851677 414.912579 299.157651 
+C 413.606605 300.463625 412.872814 302.235154 412.872814 304.08208 
+C 412.872814 305.929006 413.606605 307.700535 414.912579 309.006509 
+C 416.218553 310.312483 417.990082 311.046274 419.837008 311.046274 
+z
+" clip-path="url(#pa43260a235)" style="fill: #cf6247; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 369.603163 283.346821 
+C 371.321875 283.346821 372.970425 282.663969 374.185738 281.448656 
+C 375.401052 280.233342 376.083903 278.584793 376.083903 276.86608 
+C 376.083903 275.147367 375.401052 273.498818 374.185738 272.283504 
+C 372.970425 271.068191 371.321875 270.385339 369.603163 270.385339 
+C 367.88445 270.385339 366.2359 271.068191 365.020587 272.283504 
+C 363.805274 273.498818 363.122422 275.147367 363.122422 276.86608 
+C 363.122422 278.584793 363.805274 280.233342 365.020587 281.448656 
+C 366.2359 282.663969 367.88445 283.346821 369.603163 283.346821 
+z
+" clip-path="url(#pa43260a235)" style="fill: #de957d; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 405.640487 257.066278 
+C 407.607285 257.066278 409.493794 256.284861 410.884531 254.894124 
+C 412.275268 253.503387 413.056685 251.616879 413.056685 249.65008 
+C 413.056685 247.683281 412.275268 245.796773 410.884531 244.406036 
+C 409.493794 243.015299 407.607285 242.233882 405.640487 242.233882 
+C 403.673688 242.233882 401.787179 243.015299 400.396442 244.406036 
+C 399.005705 245.796773 398.224288 247.683281 398.224288 249.65008 
+C 398.224288 251.616879 399.005705 253.503387 400.396442 254.894124 
+C 401.787179 256.284861 403.673688 257.066278 405.640487 257.066278 
+z
+" clip-path="url(#pa43260a235)" style="fill: #c84b31; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 386.120269 229.850278 
+C 388.087068 229.850278 389.973577 229.068861 391.364314 227.678124 
+C 392.75505 226.287387 393.536468 224.400879 393.536468 222.43408 
+C 393.536468 220.467281 392.75505 218.580773 391.364314 217.190036 
+C 389.973577 215.799299 388.087068 215.017882 386.120269 215.017882 
+C 384.153471 215.017882 382.266962 215.799299 380.876225 217.190036 
+C 379.485488 218.580773 378.704071 220.467281 378.704071 222.43408 
+C 378.704071 224.400879 379.485488 226.287387 380.876225 227.678124 
+C 382.266962 229.068861 384.153471 229.850278 386.120269 229.850278 
+z
+" clip-path="url(#pa43260a235)" style="fill: #ca5238; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 405.640487 202.634278 
+C 407.607285 202.634278 409.493794 201.852861 410.884531 200.462124 
+C 412.275268 199.071387 413.056685 197.184879 413.056685 195.21808 
+C 413.056685 193.251281 412.275268 191.364773 410.884531 189.974036 
+C 409.493794 188.583299 407.607285 187.801882 405.640487 187.801882 
+C 403.673688 187.801882 401.787179 188.583299 400.396442 189.974036 
+C 399.005705 191.364773 398.224288 193.251281 398.224288 195.21808 
+C 398.224288 197.184879 399.005705 199.071387 400.396442 200.462124 
+C 401.787179 201.852861 403.673688 202.634278 405.640487 202.634278 
+z
+" clip-path="url(#pa43260a235)" style="fill: #c84b31; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 441.67781 175.844274 
+C 443.757584 175.844274 445.752456 175.017971 447.223079 173.547348 
+C 448.693701 172.076726 449.520004 170.081854 449.520004 168.00208 
+C 449.520004 165.922306 448.693701 163.927434 447.223079 162.456812 
+C 445.752456 160.986189 443.757584 160.159886 441.67781 160.159886 
+C 439.598036 160.159886 437.603164 160.986189 436.132542 162.456812 
+C 434.66192 163.927434 433.835617 165.922306 433.835617 168.00208 
+C 433.835617 170.081854 434.66192 172.076726 436.132542 173.547348 
+C 437.603164 175.017971 439.598036 175.844274 441.67781 175.844274 
+z
+" clip-path="url(#pa43260a235)" style="fill: #842817; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 427.949306 148.628274 
+C 430.02908 148.628274 432.023952 147.801971 433.494574 146.331348 
+C 434.965197 144.860726 435.7915 142.865854 435.7915 140.78608 
+C 435.7915 138.706306 434.965197 136.711434 433.494574 135.240812 
+C 432.023952 133.770189 430.02908 132.943886 427.949306 132.943886 
+C 425.869532 132.943886 423.87466 133.770189 422.404038 135.240812 
+C 420.933415 136.711434 420.107112 138.706306 420.107112 140.78608 
+C 420.107112 142.865854 420.933415 144.860726 422.404038 146.331348 
+C 423.87466 147.801971 425.869532 148.628274 427.949306 148.628274 
+z
+" clip-path="url(#pa43260a235)" style="fill: #8b2b19; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 441.67781 121.412274 
+C 443.757584 121.412274 445.752456 120.585971 447.223079 119.115348 
+C 448.693701 117.644726 449.520004 115.649854 449.520004 113.57008 
+C 449.520004 111.490306 448.693701 109.495434 447.223079 108.024812 
+C 445.752456 106.554189 443.757584 105.727886 441.67781 105.727886 
+C 439.598036 105.727886 437.603164 106.554189 436.132542 108.024812 
+C 434.66192 109.495434 433.835617 111.490306 433.835617 113.57008 
+C 433.835617 115.649854 434.66192 117.644726 436.132542 119.115348 
+C 437.603164 120.585971 439.598036 121.412274 441.67781 121.412274 
+z
+" clip-path="url(#pa43260a235)" style="fill: #842817; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 450.258126 94.600291 
+C 452.445046 94.600291 454.542691 93.731418 456.089077 92.185032 
+C 457.635464 90.638645 458.504337 88.541001 458.504337 86.35408 
+C 458.504337 84.167159 457.635464 82.069515 456.089077 80.523128 
+C 454.542691 78.976742 452.445046 78.107869 450.258126 78.107869 
+C 448.071205 78.107869 445.97356 78.976742 444.427174 80.523128 
+C 442.880787 82.069515 442.011914 84.167159 442.011914 86.35408 
+C 442.011914 88.541001 442.880787 90.638645 444.427174 92.185032 
+C 445.97356 93.731418 448.071205 94.600291 450.258126 94.600291 
+z
+" clip-path="url(#pa43260a235)" style="fill: #7d2414; stroke: #1f242d; stroke-width: 0.75"/>
+    <path d="M 561.802223 68.492223 
+C 564.282971 68.492223 566.662448 67.506612 568.416601 65.752458 
+C 570.170755 63.998305 571.156367 61.618828 571.156367 59.13808 
+C 571.156367 56.657332 570.170755 54.277855 568.416601 52.523702 
+C 566.662448 50.769548 564.282971 49.783937 561.802223 49.783937 
+C 559.321475 49.783937 556.941998 50.769548 555.187845 52.523702 
+C 553.433691 54.277855 552.44808 56.657332 552.44808 59.13808 
+C 552.44808 61.618828 553.433691 63.998305 555.187845 65.752458 
+C 556.941998 67.506612 559.321475 68.492223 561.802223 68.492223 
+z
+" clip-path="url(#pa43260a235)" style="fill: #7d2414; stroke: #1f242d; stroke-width: 0.75"/>
+   </g>
+   <g id="legend_1">
+    <g id="text_22">
+     <text style="font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="563.70651" y="303.667748" transform="rotate(-0 563.70651 303.667748)">Hit count</text>
+    </g>
+    <g id="line2d_24">
+     <path d="M 556.191994 311.967768 
+L 563.391994 311.967768 
+L 570.591994 311.967768 
+" style="fill: none; stroke: #000000; stroke-opacity: 0; stroke-width: 1.5; stroke-linecap: square"/>
+     <defs>
+      <path id="m6668f7b45b" d="M 0 2.477176 
+C 0.656955 2.477176 1.287091 2.216165 1.751628 1.751628 
+C 2.216165 1.287091 2.477176 0.656955 2.477176 0 
+C 2.477176 -0.656955 2.216165 -1.287091 1.751628 -1.751628 
+C 1.287091 -2.216165 0.656955 -2.477176 0 -2.477176 
+C -0.656955 -2.477176 -1.287091 -2.216165 -1.751628 -1.751628 
+C -2.216165 -1.287091 -2.477176 -0.656955 -2.477176 0 
+C -2.477176 0.656955 -2.216165 1.287091 -1.751628 1.751628 
+C -1.287091 2.216165 -0.656955 2.477176 0 2.477176 
+z
+" style="stroke: #1f242d"/>
+     </defs>
+     <g>
+      <use xlink:href="#m6668f7b45b" x="563.391994" y="311.967768" style="fill: #d8dadf; stroke: #1f242d"/>
+     </g>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="576.351994" y="314.487768" transform="rotate(-0 576.351994 314.487768)">3 genes</text>
+    </g>
+    <g id="line2d_25">
+     <path d="M 556.191994 323.066736 
+L 563.391994 323.066736 
+L 570.591994 323.066736 
+" style="fill: none; stroke: #000000; stroke-opacity: 0; stroke-width: 1.5; stroke-linecap: square"/>
+     <defs>
+      <path id="m667e9556e8" d="M 0 3.203529 
+C 0.849586 3.203529 1.664489 2.865985 2.265237 2.265237 
+C 2.865985 1.664489 3.203529 0.849586 3.203529 0 
+C 3.203529 -0.849586 2.865985 -1.664489 2.265237 -2.265237 
+C 1.664489 -2.865985 0.849586 -3.203529 0 -3.203529 
+C -0.849586 -3.203529 -1.664489 -2.865985 -2.265237 -2.265237 
+C -2.865985 -1.664489 -3.203529 -0.849586 -3.203529 0 
+C -3.203529 0.849586 -2.865985 1.664489 -2.265237 2.265237 
+C -1.664489 2.865985 -0.849586 3.203529 0 3.203529 
+z
+" style="stroke: #1f242d"/>
+     </defs>
+     <g>
+      <use xlink:href="#m667e9556e8" x="563.391994" y="323.066736" style="fill: #d8dadf; stroke: #1f242d"/>
+     </g>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="576.351994" y="325.586736" transform="rotate(-0 576.351994 325.586736)">6 genes</text>
+    </g>
+    <g id="line2d_26">
+     <path d="M 556.191994 334.165705 
+L 563.391994 334.165705 
+L 570.591994 334.165705 
+" style="fill: none; stroke: #000000; stroke-opacity: 0; stroke-width: 1.5; stroke-linecap: square"/>
+     <defs>
+      <path id="m2d02761666" d="M 0 3.793257 
+C 1.005984 3.793257 1.9709 3.393576 2.682238 2.682238 
+C 3.393576 1.9709 3.793257 1.005984 3.793257 0 
+C 3.793257 -1.005984 3.393576 -1.9709 2.682238 -2.682238 
+C 1.9709 -3.393576 1.005984 -3.793257 0 -3.793257 
+C -1.005984 -3.793257 -1.9709 -3.393576 -2.682238 -2.682238 
+C -3.393576 -1.9709 -3.793257 -1.005984 -3.793257 0 
+C -3.793257 1.005984 -3.393576 1.9709 -2.682238 2.682238 
+C -1.9709 3.393576 -1.005984 3.793257 0 3.793257 
+z
+" style="stroke: #1f242d"/>
+     </defs>
+     <g>
+      <use xlink:href="#m2d02761666" x="563.391994" y="334.165705" style="fill: #d8dadf; stroke: #1f242d"/>
+     </g>
+    </g>
+    <g id="text_25">
+     <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="576.351994" y="336.685705" transform="rotate(-0 576.351994 336.685705)">9 genes</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 724.085282 344.90608 
+L 1064.15875 344.90608 
+L 1064.15875 45.53008 
+L 724.085282 45.53008 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_7">
+     <g id="line2d_27">
+      <path d="M 724.085282 344.90608 
+L 724.085282 45.53008 
+" clip-path="url(#p6630cf9fa3)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#mf0349e3433" x="724.085282" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="724.085282" y="358.004517" transform="rotate(-0 724.085282 358.004517)">0</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_29">
+      <path d="M 762.906454 344.90608 
+L 762.906454 45.53008 
+" clip-path="url(#p6630cf9fa3)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#mf0349e3433" x="762.906454" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="762.906454" y="358.004517" transform="rotate(-0 762.906454 358.004517)">2</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_31">
+      <path d="M 801.727626 344.90608 
+L 801.727626 45.53008 
+" clip-path="url(#p6630cf9fa3)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#mf0349e3433" x="801.727626" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="801.727626" y="358.004517" transform="rotate(-0 801.727626 358.004517)">4</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_33">
+      <path d="M 840.548798 344.90608 
+L 840.548798 45.53008 
+" clip-path="url(#p6630cf9fa3)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#mf0349e3433" x="840.548798" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="840.548798" y="358.004517" transform="rotate(-0 840.548798 358.004517)">6</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_35">
+      <path d="M 879.369971 344.90608 
+L 879.369971 45.53008 
+" clip-path="url(#p6630cf9fa3)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#mf0349e3433" x="879.369971" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="879.369971" y="358.004517" transform="rotate(-0 879.369971 358.004517)">8</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_37">
+      <path d="M 918.191143 344.90608 
+L 918.191143 45.53008 
+" clip-path="url(#p6630cf9fa3)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#mf0349e3433" x="918.191143" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="918.191143" y="358.004517" transform="rotate(-0 918.191143 358.004517)">10</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_39">
+      <path d="M 957.012315 344.90608 
+L 957.012315 45.53008 
+" clip-path="url(#p6630cf9fa3)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#mf0349e3433" x="957.012315" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="957.012315" y="358.004517" transform="rotate(-0 957.012315 358.004517)">12</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_41">
+      <path d="M 995.833487 344.90608 
+L 995.833487 45.53008 
+" clip-path="url(#p6630cf9fa3)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#mf0349e3433" x="995.833487" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_33">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="995.833487" y="358.004517" transform="rotate(-0 995.833487 358.004517)">14</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_43">
+      <path d="M 1034.654659 344.90608 
+L 1034.654659 45.53008 
+" clip-path="url(#p6630cf9fa3)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#mf0349e3433" x="1034.654659" y="344.90608" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_34">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="1034.654659" y="358.004517" transform="rotate(-0 1034.654659 358.004517)">16</text>
+     </g>
+    </g>
+    <g id="text_35">
+     <text style="font-weight: 500; font-size: 8.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f242d" x="894.122016" y="370.4844" transform="rotate(-0 894.122016 370.4844)">Decomposed host gene count by pharmacological wing</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_12">
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="325.562908" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_36">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="328.722136" transform="rotate(-0 717.385282 328.722136)">hsa04151</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="299.493942" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_37">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="302.653171" transform="rotate(-0 717.385282 302.653171)">hsa04976</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="273.424977" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_38">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="276.584205" transform="rotate(-0 717.385282 276.584205)">hsa04530</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="247.356011" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_39">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="250.51524" transform="rotate(-0 717.385282 250.51524)">hsa04668</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="221.287046" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_40">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="224.446274" transform="rotate(-0 717.385282 224.446274)">hsa04620</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_50">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="195.21808" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_41">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="198.377309" transform="rotate(-0 717.385282 198.377309)">hsa04064</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="169.149114" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_42">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="172.308343" transform="rotate(-0 717.385282 172.308343)">hsa04931</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_52">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="143.080149" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_43">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="146.239377" transform="rotate(-0 717.385282 146.239377)">hsa04152</text>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_53">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="117.011183" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_44">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="120.170412" transform="rotate(-0 717.385282 120.170412)">hsa04920</text>
+     </g>
+    </g>
+    <g id="ytick_21">
+     <g id="line2d_54">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="90.942218" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_45">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="94.101446" transform="rotate(-0 717.385282 94.101446)">hsa04066</text>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_55">
+      <g>
+       <use xlink:href="#mf6ce6c9936" x="724.085282" y="64.873252" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_46">
+      <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5563" x="717.385282" y="68.032481" transform="rotate(-0 717.385282 68.032481)">hsa04962</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 724.085282 331.29808 
+L 743.495868 331.29808 
+L 743.495868 319.827735 
+L 724.085282 319.827735 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 724.085282 305.229114 
+L 801.727626 305.229114 
+L 801.727626 293.75877 
+L 724.085282 293.75877 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 724.085282 279.160149 
+L 743.495868 279.160149 
+L 743.495868 267.689804 
+L 724.085282 267.689804 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 724.085282 253.091183 
+L 743.495868 253.091183 
+L 743.495868 241.620839 
+L 724.085282 241.620839 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 724.085282 227.022218 
+L 724.085282 227.022218 
+L 724.085282 215.551873 
+L 724.085282 215.551873 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 724.085282 200.953252 
+L 743.495868 200.953252 
+L 743.495868 189.482908 
+L 724.085282 189.482908 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 724.085282 174.884287 
+L 782.31704 174.884287 
+L 782.31704 163.413942 
+L 724.085282 163.413942 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 724.085282 148.815321 
+L 821.138212 148.815321 
+L 821.138212 137.344977 
+L 724.085282 137.344977 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 724.085282 122.746356 
+L 782.31704 122.746356 
+L 782.31704 111.276011 
+L 724.085282 111.276011 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 724.085282 96.67739 
+L 782.31704 96.67739 
+L 782.31704 85.207046 
+L 724.085282 85.207046 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 724.085282 70.608425 
+L 821.138212 70.608425 
+L 821.138212 59.13808 
+L 724.085282 59.13808 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 743.495868 331.29808 
+L 762.906454 331.29808 
+L 762.906454 319.827735 
+L 743.495868 319.827735 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 801.727626 305.229114 
+L 801.727626 305.229114 
+L 801.727626 293.75877 
+L 801.727626 293.75877 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 743.495868 279.160149 
+L 743.495868 279.160149 
+L 743.495868 267.689804 
+L 743.495868 267.689804 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 743.495868 253.091183 
+L 762.906454 253.091183 
+L 762.906454 241.620839 
+L 743.495868 241.620839 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 724.085282 227.022218 
+L 782.31704 227.022218 
+L 782.31704 215.551873 
+L 724.085282 215.551873 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 743.495868 200.953252 
+L 801.727626 200.953252 
+L 801.727626 189.482908 
+L 743.495868 189.482908 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 782.31704 174.884287 
+L 801.727626 174.884287 
+L 801.727626 163.413942 
+L 782.31704 163.413942 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 821.138212 148.815321 
+L 821.138212 148.815321 
+L 821.138212 137.344977 
+L 821.138212 137.344977 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 782.31704 122.746356 
+L 801.727626 122.746356 
+L 801.727626 111.276011 
+L 782.31704 111.276011 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 782.31704 96.67739 
+L 821.138212 96.67739 
+L 821.138212 85.207046 
+L 782.31704 85.207046 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 821.138212 70.608425 
+L 859.959384 70.608425 
+L 859.959384 59.13808 
+L 821.138212 59.13808 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 762.906454 331.29808 
+L 782.31704 331.29808 
+L 782.31704 319.827735 
+L 762.906454 319.827735 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 801.727626 305.229114 
+L 840.548798 305.229114 
+L 840.548798 293.75877 
+L 801.727626 293.75877 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 743.495868 279.160149 
+L 821.138212 279.160149 
+L 821.138212 267.689804 
+L 743.495868 267.689804 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 762.906454 253.091183 
+L 859.959384 253.091183 
+L 859.959384 241.620839 
+L 762.906454 241.620839 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 782.31704 227.022218 
+L 859.959384 227.022218 
+L 859.959384 215.551873 
+L 782.31704 215.551873 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 801.727626 200.953252 
+L 859.959384 200.953252 
+L 859.959384 189.482908 
+L 801.727626 189.482908 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 801.727626 174.884287 
+L 879.369971 174.884287 
+L 879.369971 163.413942 
+L 801.727626 163.413942 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 821.138212 148.815321 
+L 879.369971 148.815321 
+L 879.369971 137.344977 
+L 821.138212 137.344977 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 801.727626 122.746356 
+L 879.369971 122.746356 
+L 879.369971 111.276011 
+L 801.727626 111.276011 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 821.138212 96.67739 
+L 898.780557 96.67739 
+L 898.780557 85.207046 
+L 821.138212 85.207046 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 859.959384 70.608425 
+L 957.012315 70.608425 
+L 957.012315 59.13808 
+L 859.959384 59.13808 
+z
+" clip-path="url(#p6630cf9fa3)" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 724.085282 344.90608 
+L 724.085282 45.53008 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.75; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 724.085282 344.90608 
+L 1064.15875 344.90608 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.75; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_47">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="789.304851" y="327.841423" transform="rotate(-0 789.304851 327.841423)">PCSI 0.073</text>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="847.536609" y="301.772458" transform="rotate(-0 847.536609 301.772458)">PCSI 0.081</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="828.126023" y="275.703492" transform="rotate(-0 828.126023 275.703492)">PCSI 0.095</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="866.947195" y="249.634527" transform="rotate(-0 866.947195 249.634527)">PCSI 0.131</text>
+   </g>
+   <g id="text_51">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="866.947195" y="223.565561" transform="rotate(-0 866.947195 223.565561)">PCSI 0.174</text>
+   </g>
+   <g id="text_52">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="866.947195" y="197.496596" transform="rotate(-0 866.947195 197.496596)">PCSI 0.224</text>
+   </g>
+   <g id="text_53">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="886.357782" y="171.42763" transform="rotate(-0 886.357782 171.42763)">PCSI 0.242</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="886.357782" y="145.358665" transform="rotate(-0 886.357782 145.358665)">PCSI 0.250</text>
+   </g>
+   <g id="text_55">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="886.357782" y="119.289699" transform="rotate(-0 886.357782 119.289699)">PCSI 0.256</text>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="905.768368" y="93.220734" transform="rotate(-0 905.768368 93.220734)">PCSI 0.259</text>
+   </g>
+   <g id="text_57">
+    <text style="font-weight: 600; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f242d" x="964.000126" y="67.151768" transform="rotate(-0 964.000126 67.151768)">PCSI 0.559</text>
+   </g>
+   <g id="text_58">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="717.283813" y="19.277754" transform="rotate(-0 717.283813 19.277754)">b</text>
+   </g>
+   <g id="text_59">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="724.085282" y="19.264" transform="rotate(-0 724.085282 19.264)">Decomposed wing allocation &amp; cross-axis synergy (PCSI)</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6b7280" x="724.085282" y="36.136102" transform="rotate(-0 724.085282 36.136102)">Separates systemic-only, convergent hub, and gut-microbiome pathway hits</text>
+   </g>
+   <g id="legend_2">
+    <g id="patch_41">
+     <path d="M 983.592984 314.065291 
+L 998.192984 314.065291 
+L 998.192984 308.955291 
+L 983.592984 308.955291 
+z
+" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_61">
+     <text style="font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="1004.032984" y="314.065291" transform="rotate(-0 1004.032984 314.065291)">Systemic only</text>
+    </g>
+    <g id="patch_42">
+     <path d="M 983.592984 325.318412 
+L 998.192984 325.318412 
+L 998.192984 320.208412 
+L 983.592984 320.208412 
+z
+" style="fill: #c84b31; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_62">
+     <text style="font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="1004.032984" y="325.318412" transform="rotate(-0 1004.032984 325.318412)">Convergent hub</text>
+    </g>
+    <g id="patch_43">
+     <path d="M 983.592984 336.571533 
+L 998.192984 336.571533 
+L 998.192984 331.461533 
+L 983.592984 331.461533 
+z
+" style="fill: #1f7a6e; stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_63">
+     <text style="font-size: 7.3px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="1004.032984" y="336.571533" transform="rotate(-0 1004.032984 336.571533)">Gut-axis only</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_44">
+    <path d="M 618.172801 341.476877 
+L 630.361034 341.476877 
+L 630.361034 48.959283 
+L 618.172801 48.959283 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <image xlink:href="data:image/png;base64,
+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" id="imagea34a3a77ea" transform="scale(1 -1) translate(0 -292.32)" x="618.24" y="-48.96" width="12.24" height="292.32"/>
+   <g id="matplotlib.axis_5"/>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_23">
+     <g id="line2d_56">
+      <defs>
+       <path id="m61c48c477b" d="M 0 0 
+L 3.2 0 
+" style="stroke: #111315; stroke-width: 0.7"/>
+      </defs>
+      <g>
+       <use xlink:href="#m61c48c477b" x="630.361034" y="306.603089" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_64">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="637.061034" y="309.482386" transform="rotate(-0 637.061034 309.482386)">6</text>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="line2d_57">
+      <g>
+       <use xlink:href="#m61c48c477b" x="630.361034" y="255.074328" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_65">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="637.061034" y="257.953625" transform="rotate(-0 637.061034 257.953625)">8</text>
+     </g>
+    </g>
+    <g id="ytick_25">
+     <g id="line2d_58">
+      <g>
+       <use xlink:href="#m61c48c477b" x="630.361034" y="203.545567" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_66">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="637.061034" y="206.424864" transform="rotate(-0 637.061034 206.424864)">10</text>
+     </g>
+    </g>
+    <g id="ytick_26">
+     <g id="line2d_59">
+      <g>
+       <use xlink:href="#m61c48c477b" x="630.361034" y="152.016806" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_67">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="637.061034" y="154.896102" transform="rotate(-0 637.061034 154.896102)">12</text>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_60">
+      <g>
+       <use xlink:href="#m61c48c477b" x="630.361034" y="100.488044" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_68">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="637.061034" y="103.367341" transform="rotate(-0 637.061034 103.367341)">14</text>
+     </g>
+    </g>
+    <g id="ytick_28">
+     <g id="line2d_61">
+      <g>
+       <use xlink:href="#m61c48c477b" x="630.361034" y="48.959283" style="fill: #111315; stroke: #111315; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_69">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="637.061034" y="51.83858" transform="rotate(-0 637.061034 51.83858)">16</text>
+     </g>
+    </g>
+    <g id="text_70">
+     <text style="font-weight: 500; font-size: 7.8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f242d" x="655.230761" y="195.21808" transform="rotate(-90 655.230761 195.21808)">-log10(BH-FDR)</text>
+    </g>
+   </g>
+   <g id="LineCollection_2"/>
+   <g id="patch_45">
+    <path d="M 618.172801 341.476877 
+L 624.266918 341.476877 
+L 630.361034 341.476877 
+L 630.361034 48.959283 
+L 624.266918 48.959283 
+L 618.172801 48.959283 
+L 618.172801 341.476877 
+z
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa43260a235">
+   <rect x="249.47875" y="45.53008" width="359.171994" height="299.376"/>
+  </clipPath>
+  <clipPath id="p6630cf9fa3">
+   <rect x="724.085282" y="45.53008" width="340.073468" height="299.376"/>
+  </clipPath>
+ </defs>
+</svg>

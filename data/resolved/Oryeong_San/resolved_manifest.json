@@ -1,0 +1,51 @@
+{
+  "slug": "Oryeong_San",
+  "title_ko": "오령산 (五苓散)",
+  "indication": "수분·전해질 대사 및 신장-장 축 염증 조절",
+  "herbs": [
+    {
+      "herb_id": "H12",
+      "herb_slug": "atractylodis_macro_rhizoma",
+      "korean_name": "백출",
+      "english_name": "Atractylodis Macrocephalae Rhizoma",
+      "weight_ratio": 6.0,
+      "processing_method": "raw"
+    },
+    {
+      "herb_id": "H25",
+      "herb_slug": "cinnamomi_ramulus",
+      "korean_name": "계지",
+      "english_name": "Cinnamomi Ramulus",
+      "weight_ratio": 4.0,
+      "processing_method": "raw"
+    },
+    {
+      "herb_id": "H33",
+      "herb_slug": "poria_sclerotium",
+      "korean_name": "복령",
+      "english_name": "Poria Sclerotium",
+      "weight_ratio": 6.0,
+      "processing_method": "raw"
+    },
+    {
+      "herb_id": "H37",
+      "herb_slug": "alismatis_rhizoma",
+      "korean_name": "택사",
+      "english_name": "Alismatis Rhizoma",
+      "weight_ratio": 9.0,
+      "processing_method": "raw"
+    },
+    {
+      "herb_id": "H38",
+      "herb_slug": "polyporus_sclerotium",
+      "korean_name": "저령",
+      "english_name": "Polyporus",
+      "weight_ratio": 6.0,
+      "processing_method": "raw"
+    }
+  ],
+  "custom_compounds": [],
+  "n_input_records": 13,
+  "n_unique_compounds": 8,
+  "compounds_csv": "data\\resolved\\Oryeong_San\\compounds_input.csv"
+}

@@ -1,0 +1,163 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 680px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#8C6D46", "font": {"color": "#0f172a"}, "id": "L1:Chlorogenic_acid", "label": "Chlorogenic_acid", "shape": "dot", "size": 18, "title": "Chlorogenic_acid | Layer: L1_Unabsorbed_Compound"}, {"color": "#2F855A", "font": {"color": "#0f172a"}, "id": "L2:Bifidobacterium longum", "label": "Bifidobacterium longum", "shape": "dot", "size": 18, "title": "Bifidobacterium longum | Layer: L2_Gut_Microbe"}, {"color": "#2F855A", "font": {"color": "#0f172a"}, "id": "L2:Faecalibacterium prausnitzii", "label": "Faecalibacterium praus", "shape": "dot", "size": 18, "title": "Faecalibacterium prausnitzii | Layer: L2_Gut_Microbe"}, {"color": "#2F855A", "font": {"color": "#0f172a"}, "id": "L2:Roseburia intestinalis", "label": "Roseburia intestinalis", "shape": "dot", "size": 18, "title": "Roseburia intestinalis | Layer: L2_Gut_Microbe"}, {"color": "#2F855A", "font": {"color": "#0f172a"}, "id": "L2:Bifidobacterium adolescentis", "label": "Bifidobacterium adoles", "shape": "dot", "size": 18, "title": "Bifidobacterium adolescentis | Layer: L2_Gut_Microbe"}, {"color": "#8C6D46", "font": {"color": "#0f172a"}, "id": "L1:Prebiotic_Galactan_Unit", "label": "Prebiotic_Galactan_Uni", "shape": "dot", "size": 18, "title": "Prebiotic_Galactan_Unit | Layer: L1_Unabsorbed_Compound"}, {"color": "#2F855A", "font": {"color": "#0f172a"}, "id": "L2:Escherichia coli", "label": "Escherichia coli", "shape": "dot", "size": 18, "title": "Escherichia coli | Layer: L2_Gut_Microbe"}, {"color": "#2F855A", "font": {"color": "#0f172a"}, "id": "L2:Akkermansia muciniphila", "label": "Akkermansia muciniphil", "shape": "dot", "size": 18, "title": "Akkermansia muciniphila | Layer: L2_Gut_Microbe"}, {"color": "#359688", "font": {"color": "#0f172a"}, "id": "L3:Acetate", "label": "Acetate", "shape": "dot", "size": 18, "title": "Acetate | Layer: L3_Microbial_Metabolite"}, {"color": "#1F7A6E", "font": {"color": "#0f172a"}, "id": "L4:FFAR2", "label": "FFAR2", "shape": "dot", "size": 18, "title": "FFAR2 | Layer: L4_Gut_Only"}, {"color": "#359688", "font": {"color": "#0f172a"}, "id": "L3:Butyrate", "label": "Butyrate", "shape": "dot", "size": 18, "title": "Butyrate | Layer: L3_Microbial_Metabolite"}, {"color": "#1F7A6E", "font": {"color": "#0f172a"}, "id": "L4:TJP1", "label": "TJP1", "shape": "dot", "size": 18, "title": "TJP1 | Layer: L4_Gut_Only"}, {"color": "#1F7A6E", "font": {"color": "#0f172a"}, "id": "L4:CLDN1", "label": "CLDN1", "shape": "dot", "size": 18, "title": "CLDN1 | Layer: L4_Gut_Only"}, {"color": "#C84B31", "font": {"color": "#0f172a"}, "id": "L4:RELA", "label": "RELA", "shape": "dot", "size": 28, "title": "RELA | Layer: L4_Dual_Convergent"}, {"color": "#1F7A6E", "font": {"color": "#0f172a"}, "id": "L4:PPARG", "label": "PPARG", "shape": "dot", "size": 18, "title": "PPARG | Layer: L4_Gut_Only"}, {"color": "#359688", "font": {"color": "#0f172a"}, "id": "L3:LPS_Endotoxin", "label": "LPS_Endotoxin", "shape": "dot", "size": 18, "title": "LPS_Endotoxin | Layer: L3_Microbial_Metabolite"}, {"color": "#C84B31", "font": {"color": "#0f172a"}, "id": "L4:TLR4", "label": "TLR4", "shape": "dot", "size": 28, "title": "TLR4 | Layer: L4_Dual_Convergent"}, {"color": "#359688", "font": {"color": "#0f172a"}, "id": "L3:Propionate", "label": "Propionate", "shape": "dot", "size": 18, "title": "Propionate | Layer: L3_Microbial_Metabolite"}, {"color": "#359688", "font": {"color": "#0f172a"}, "id": "L3:Indole_3_propionic_acid", "label": "Indole_3_propionic_aci", "shape": "dot", "size": 18, "title": "Indole_3_propionic_acid | Layer: L3_Microbial_Metabolite"}, {"color": "#1F7A6E", "font": {"color": "#0f172a"}, "id": "L4:OCLN", "label": "OCLN", "shape": "dot", "size": 18, "title": "OCLN | Layer: L4_Gut_Only"}, {"color": "#5B7FA6", "font": {"color": "#0f172a"}, "id": "SYS_COMP:Cinnamaldehyde", "label": "Cinnamaldehyde", "shape": "dot", "size": 18, "title": "Cinnamaldehyde | Layer: L1_Systemic_Bioavailable"}, {"color": "#5B7FA6", "font": {"color": "#0f172a"}, "id": "SYS_COMP:Ferulic_acid", "label": "Ferulic_acid", "shape": "dot", "size": 18, "title": "Ferulic_acid | Layer: L1_Systemic_Bioavailable"}, {"color": "#5B7FA6", "font": {"color": "#0f172a"}, "id": "SYS_COMP:Atractylenolide_I", "label": "Atractylenolide_I", "shape": "dot", "size": 18, "title": "Atractylenolide_I | Layer: L1_Systemic_Bioavailable"}, {"color": "#5B7FA6", "font": {"color": "#0f172a"}, "id": "SYS_COMP:Alisol_B_23_acetate", "label": "Alisol_B_23_acetate", "shape": "dot", "size": 18, "title": "Alisol_B_23_acetate | Layer: L1_Systemic_Bioavailable"}, {"color": "#3C5488", "font": {"color": "#0f172a"}, "id": "L4:NR1H4", "label": "NR1H4", "shape": "dot", "size": 18, "title": "NR1H4 | Layer: L4_Systemic_Only"}, {"color": "#5B7FA6", "font": {"color": "#0f172a"}, "id": "SYS_COMP:Pachymic_acid", "label": "Pachymic_acid", "shape": "dot", "size": 18, "title": "Pachymic_acid | Layer: L1_Systemic_Bioavailable"}, {"color": "#3C5488", "font": {"color": "#0f172a"}, "id": "L4:AQP2", "label": "AQP2", "shape": "dot", "size": 18, "title": "AQP2 | Layer: L4_Systemic_Only"}, {"color": "#5B7FA6", "font": {"color": "#0f172a"}, "id": "SYS_COMP:Atractylenolide_III", "label": "Atractylenolide_III", "shape": "dot", "size": 18, "title": "Atractylenolide_III | Layer: L1_Systemic_Bioavailable"}, {"color": "#3C5488", "font": {"color": "#0f172a"}, "id": "L4:PRKAA1", "label": "PRKAA1", "shape": "dot", "size": 18, "title": "PRKAA1 | Layer: L4_Systemic_Only"}, {"color": "#3C5488", "font": {"color": "#0f172a"}, "id": "L4:PLA2G4A", "label": "PLA2G4A", "shape": "dot", "size": 18, "title": "PLA2G4A | Layer: L4_Systemic_Only"}, {"color": "#3C5488", "font": {"color": "#0f172a"}, "id": "L4:NOS3", "label": "NOS3", "shape": "dot", "size": 18, "title": "NOS3 | Layer: L4_Systemic_Only"}, {"color": "#5E6B8C", "font": {"color": "#0f172a"}, "id": "L5:hsa04962", "label": "Renal Aquaporin \u0026 Gut-", "shape": "dot", "size": 28, "title": "Renal Aquaporin \u0026 Gut-Kidney Fluid-Electrolyte Axis (hsa04962) | Layer: L5_KEGG_Pathway"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#2563eb", "from": "L1:Chlorogenic_acid", "title": "L1_to_L2_MASI", "to": "L2:Bifidobacterium longum", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L1:Chlorogenic_acid", "title": "L1_to_L2_MASI", "to": "L2:Bifidobacterium adolescentis", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Bifidobacterium longum", "title": "L2_to_L2_CrossFeeding", "to": "L2:Faecalibacterium prausnitzii", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Bifidobacterium longum", "title": "L2_to_L2_CrossFeeding", "to": "L2:Roseburia intestinalis", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Bifidobacterium longum", "title": "L2_to_L3_gutMGene", "to": "L3:Acetate", "width": 1.6}, {"arrows": "to", "color": "#ef4444", "from": "L2:Faecalibacterium prausnitzii", "title": "L2_to_L2_CrossFeeding", "to": "L2:Escherichia coli", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Faecalibacterium prausnitzii", "title": "L2_to_L3_gutMGene", "to": "L3:Butyrate", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Roseburia intestinalis", "title": "L2_to_L3_gutMGene", "to": "L3:Butyrate", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Bifidobacterium adolescentis", "title": "L2_to_L3_gutMGene", "to": "L3:Acetate", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L1:Prebiotic_Galactan_Unit", "title": "L1_to_L2_MASI", "to": "L2:Bifidobacterium longum", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L1:Prebiotic_Galactan_Unit", "title": "L1_to_L2_MASI", "to": "L2:Faecalibacterium prausnitzii", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L1:Prebiotic_Galactan_Unit", "title": "L1_to_L2_MASI", "to": "L2:Akkermansia muciniphila", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Escherichia coli", "title": "L2_to_L3_gutMGene", "to": "L3:LPS_Endotoxin", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Akkermansia muciniphila", "title": "L2_to_L2_CrossFeeding", "to": "L2:Faecalibacterium prausnitzii", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Akkermansia muciniphila", "title": "L2_to_L3_gutMGene", "to": "L3:Propionate", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Akkermansia muciniphila", "title": "L2_to_L3_gutMGene", "to": "L3:Indole_3_propionic_acid", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L2:Akkermansia muciniphila", "title": "L2_to_L4_Direct", "to": "L4:OCLN", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L3:Acetate", "title": "L3_to_L4_gutMGene", "to": "L4:FFAR2", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:FFAR2", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L3:Butyrate", "title": "L3_to_L4_gutMGene", "to": "L4:FFAR2", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L3:Butyrate", "title": "L3_to_L4_gutMGene", "to": "L4:TJP1", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L3:Butyrate", "title": "L3_to_L4_gutMGene", "to": "L4:CLDN1", "width": 1.6}, {"arrows": "to", "color": "#ef4444", "from": "L3:Butyrate", "title": "L3_to_L4_gutMGene", "to": "L4:RELA", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L3:Butyrate", "title": "L3_to_L4_gutMGene", "to": "L4:PPARG", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:TJP1", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:CLDN1", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:RELA", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:PPARG", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L3:LPS_Endotoxin", "title": "L3_to_L4_gutMGene", "to": "L4:TLR4", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:TLR4", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L3:Propionate", "title": "L3_to_L4_gutMGene", "to": "L4:FFAR2", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L3:Indole_3_propionic_acid", "title": "L3_to_L4_gutMGene", "to": "L4:TJP1", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:OCLN", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#ef4444", "from": "SYS_COMP:Cinnamaldehyde", "title": "Tier1B_Curated_NP_DB", "to": "L4:TLR4", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "SYS_COMP:Ferulic_acid", "title": "Tier1B_Curated_NP_DB", "to": "L4:NOS3", "width": 1.6}, {"arrows": "to", "color": "#ef4444", "from": "SYS_COMP:Ferulic_acid", "title": "Tier2_Tanimoto_Similarity", "to": "L4:RELA", "width": 1.6}, {"arrows": "to", "color": "#ef4444", "from": "SYS_COMP:Atractylenolide_I", "title": "Tier1A_ChEMBL_Quantitative", "to": "L4:TLR4", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "SYS_COMP:Alisol_B_23_acetate", "title": "Tier1A_ChEMBL_Quantitative", "to": "L4:NR1H4", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:NR1H4", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#ef4444", "from": "SYS_COMP:Pachymic_acid", "title": "Tier1B_Curated_NP_DB", "to": "L4:AQP2", "width": 1.6}, {"arrows": "to", "color": "#ef4444", "from": "SYS_COMP:Pachymic_acid", "title": "Tier1A_ChEMBL_Quantitative", "to": "L4:PLA2G4A", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:AQP2", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "SYS_COMP:Atractylenolide_III", "title": "Tier1A_ChEMBL_Quantitative", "to": "L4:PRKAA1", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:PRKAA1", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:PLA2G4A", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}, {"arrows": "to", "color": "#2563eb", "from": "L4:NOS3", "title": "L4_to_L5_KEGG", "to": "L5:hsa04962", "width": 1.6}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "barnesHut": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.25,
+            "damping": 0.09,
+            "gravitationalConstant": -3800,
+            "springConstant": 0.001,
+            "springLength": 135
+        },
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

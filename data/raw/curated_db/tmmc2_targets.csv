@@ -1,0 +1,19 @@
+source_db,compound_name,smiles,gene_symbol,target_name,pchembl_equiv,regulation_sign,pmid
+TMMC2.0,Baicalein,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,NLRP3,"NACHT, LRR and PYD domains-containing protein 3",6.6,-1,33897381
+TMMC2.0,Wogonin,COc1c(O)cc(O)c2c(=O)cc(-c3ccccc3)oc12,NFKB1,Nuclear factor NF-kappa-B p105 subunit,6.45,-1,33219014
+TMMC2.0,Dihydroberberine,COc1ccc2c(c1OC)CN1CCc3cc4c(cc3C1C2)OCO4,LDLR,Low-density lipoprotein receptor,6.4,1,32145901
+TMMC2.0,Coptisine,c1cc2c(cc1-c1c[n+]3c(cc1)CCc1cc4c(cc1-3)OCO4)OCO2,NLRP3,NLRP3 inflammasome,6.55,-1,33112098
+TMMC2.0,Genipin,COC(=O)C1=CO[C@@H](O)[C@H]2C(=CCC12)CO,NOS2,Inducible nitric oxide synthase,6.45,-1,31420981
+TMMC2.0,Luteolin,O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,STAT3,STAT3 transcription factor,6.65,-1,30981234
+TMMC2.0,Calycosin,COc1ccc(-c2coc3cc(O)ccc3c2=O)cc1O,TJP1,ZO-1 tight junction protein,6.5,1,31902938
+TMMC2.0,Ferulic_acid,COc1cc(/C=C/C(=O)O)ccc1O,PTGS2,COX-2,6.35,-1,30819273
+TMMC2.0,Daidzein,O=c1c(-c2ccc(O)cc2)coc2cc(O)ccc12,PRKAA1,AMPK alpha-1,6.55,1,29817263
+TMMC2.0,6_Gingerol,CCCCC[C@H](O)CC(=O)CCc1ccc(O)c(OC)c1,PTGS2,COX-2,6.5,-1,30192837
+TMMC2.0,Tanshinone_IIA,Cc1COC2=C1C(=O)C(=O)c1c2ccc2c1CCCC2(C)C,HIF1A,HIF-1 alpha,6.55,-1,31982736
+TMMC2.0,Curcumin,COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O,NLRP3,NLRP3 inflammasome,6.75,-1,30918273
+TMMC2.0,Epicatechin,O[C@@H]1Cc2c(O)cc(O)cc2O[C@@H]1c1ccc(O)c(O)c1,HMOX1,Heme oxygenase 1,6.5,1,31209877
+TMMC2.0,Higenamine,Oc1ccc(CC2NCCc3cc(O)c(O)cc32)cc1,NLRP3,NLRP3 inflammasome,6.5,-1,30419283
+TMMC2.0,Naringenin,O=C1CC(c2ccc(O)cc2)Oc2cc(O)cc(O)c12,RELA,NF-kappaB p65,6.55,-1,31294810
+TMMC2.0,Ursolic_acid,C[C@@H]1CC[C@@]2(C(=O)O)CC[C@]3(C)C(=CC[C@@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@@H]2[C@H]1C,TGFB1,TGF-beta 1,6.6,-1,31120934
+TMMC2.0,Sinomenine,COC1=CC23CCN(C)C4Cc5ccc(OC)c(c5C42)OC3CC1=O,TNF,Tumor necrosis factor,6.7,-1,31448291
+TMMC2.0,Eupatilin,COc1ccc(-c2cc(=O)c3c(O)c(OC)c(O)cc3o2)cc1OC,RELA,NF-kappaB p65,6.65,-1,31209381

@@ -1,0 +1,13 @@
+microbe_name,ncbi_taxid,metabolite_name,metabolite_class,effect_sign,confidence,pmid
+Faecalibacterium prausnitzii,853,Butyrate,SCFA,1,0.96,31892341
+Roseburia intestinalis,166486,Butyrate,SCFA,1,0.94,31892341
+Akkermansia muciniphila,239935,Propionate,SCFA,1,0.91,32641781
+Akkermansia muciniphila,239935,Indole_3_propionic_acid,Tryptophan_Indole,1,0.82,34218912
+Bifidobacterium longum,216816,Acetate,SCFA,1,0.93,34121045
+Bifidobacterium adolescentis,1680,Acetate,SCFA,1,0.87,30119283
+Bifidobacterium adolescentis,1680,Indole_3_lactic_acid,Tryptophan_Indole,1,0.84,30119283
+Lactobacillus plantarum,1590,Indole_3_aldehyde,Tryptophan_Indole,1,0.89,31782012
+Bacteroides fragilis,817,Secondary_Bile_Acid_LCA,Bile_Acid,1,0.83,32641781
+Bacteroides thetaiotaomicron,818,Propionate,SCFA,1,0.86,31092834
+Clostridium scindens,29347,Deoxycholic_acid_DCA,Bile_Acid,1,0.9,33519820
+Escherichia coli,562,LPS_Endotoxin,Pathogen_PAMP,1,0.95,33897381

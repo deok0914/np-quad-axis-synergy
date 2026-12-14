@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"/>
+<title>5-Stratum Alluvial Mechanism Diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; color: #111315; font-family: 'Inter', 'Noto Sans KR', -apple-system, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; border-bottom: 1px solid #ECEEF2; background: #FAFAF8; font-size: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; color: #4B5563; align-items: center; }
+  .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .btns { display: flex; gap: 6px; }
+  button { background: #FFFFFF; color: #1F242D; border: 1px solid #D1D5DB; border-radius: 5px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  button:hover { background: #F3F4F6; }
+  button.primary { background: #1F242D; color: #FFFFFF; border-color: #1F242D; }
+  .canvas-wrap { flex: 1; overflow: auto; padding: 6px 14px 10px; display: flex; align-items: center; justify-content: center; }
+  svg { width: 100%; max-width: 1380px; height: auto; max-height: 100%; display: block; }
+  .ribbon { fill: none; stroke-linecap: butt; opacity: 0.34; transition: opacity 0.16s; cursor: pointer; }
+  .ribbon.active { opacity: 0.86; }
+  .ribbon.dim { opacity: 0.06; }
+  .node-g { cursor: pointer; transition: opacity 0.16s; }
+  .node-g.dim { opacity: 0.22; }
+  .readout { padding: 7px 18px; border-top: 1px solid #ECEEF2; background: #FAFAF8; font-size: 12px; color: #4B5563; display: flex; justify-content: space-between; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+</style></head><body>
+<div class="bar">
+  <div class="legend">
+    <span><i class="sw" style="background:#1F242D;"></i>본초</span>
+    <span><i class="sw" style="background:#5B7FA6;"></i>전신 흡수 성분·표적</span>
+    <span><i class="sw" style="background:#8C6D46;"></i>비흡수 배당체·다당류</span>
+    <span><i class="sw" style="background:#1F7A6E;"></i>장내 균주·신호대사체</span>
+    <span><i class="sw" style="background:#C84B31;"></i>양익 수렴 허브(L4)</span>
+    <span><i class="sw" style="background:#5E6B8C;"></i>공표적 KEGG 경로(L5)</span>
+  </div>
+  <div class="btns">
+    <button onclick="highlightHubChains()">양익 수렴 허브 경로만 강조</button>
+    <button onclick="resetAll()">전체 초기화</button>
+    <button onclick="downloadSVG()">Vector SVG 저장</button>
+    <button class="primary" onclick="downloadPNG()">300 DPI PNG 저장</button>
+  </div>
+</div>
+<div class="canvas-wrap">
+  <svg id="alluvialSvg" viewBox="0 0 1360 650" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<div class="readout">
+  <span id="statusMsg">본초·성분·균주·표적 유전자·KEGG 경로 위에 마우스를 올리거나 클릭하면 전 구간 인과 사슬(Upstream &rarr; Downstream)이 추적됩니다.</span>
+  <span class="mono" style="color:#6B7280;">5-Stratum Causal Alluvial Architecture</span>
+</div>
+<script>
+const NODES = [{"id": "n0", "col": 0, "label": "계지", "color": "#1F242D", "x": 135.0, "y": 532.5, "h": 85.5, "val": 2.477, "is_hub": false}, {"id": "n1", "col": 1, "label": "Cinnamaldehyde", "color": "#5B7FA6", "x": 375.0, "y": 461.5, "h": 49.1, "val": 1.461, "is_hub": false}, {"id": "n2", "col": 2, "label": "전신 혈중 흡수 (Track A–C)", "color": "#3C5488", "x": 650.0, "y": 362.4, "h": 121.5, "val": 3.824, "is_hub": false}, {"id": "n3", "col": 3, "label": "TLR4", "color": "#C84B31", "x": 925.0, "y": 144.2, "h": 48.4, "val": 2.197, "is_hub": true}, {"id": "n4", "col": 3, "label": "TRPA1", "color": "#5B7FA6", "x": 925.0, "y": 576.2, "h": 15.9, "val": 0.724, "is_hub": false}, {"id": "n5", "col": 1, "label": "Ferulic_acid", "color": "#5B7FA6", "x": 375.0, "y": 583.9, "h": 34.1, "val": 1.015, "is_hub": false}, {"id": "n6", "col": 3, "label": "PTGS2", "color": "#5B7FA6", "x": 925.0, "y": 602.2, "h": 15.8, "val": 0.717, "is_hub": false}, {"id": "n7", "col": 0, "label": "백출", "color": "#1F242D", "x": 135.0, "y": 66.0, "h": 242.5, "val": 7.021, "is_hub": false}, {"id": "n8", "col": 1, "label": "Atractylenolide_I", "color": "#5B7FA6", "x": 375.0, "y": 524.6, "h": 45.3, "val": 1.347, "is_hub": false}, {"id": "n9", "col": 3, "label": "MYD88", "color": "#C84B31", "x": 925.0, "y": 202.7, "h": 15.9, "val": 0.724, "is_hub": true}, {"id": "n10", "col": 3, "label": "RELA", "color": "#C84B31", "x": 925.0, "y": 66.0, "h": 68.1, "val": 3.093, "is_hub": true}, {"id": "n11", "col": 1, "label": "Prebiotic_Galactan_Unit", "color": "#8C6D46", "x": 375.0, "y": 66.0, "h": 381.5, "val": 11.348, "is_hub": false}, {"id": "n12", "col": 0, "label": "복령", "color": "#1F242D", "x": 135.0, "y": 322.5, "h": 196.0, "val": 5.674, "is_hub": false}, {"id": "n13", "col": 2, "label": "Faecalibacterium p. → Butyrate", "color": "#1F7A6E", "x": 650.0, "y": 66.0, "h": 282.4, "val": 8.888, "is_hub": false}, {"id": "n14", "col": 3, "label": "FFAR2", "color": "#1F7A6E", "x": 925.0, "y": 228.8, "h": 58.1, "val": 2.64, "is_hub": false}, {"id": "n15", "col": 3, "label": "HDAC1", "color": "#1F7A6E", "x": 925.0, "y": 402.8, "h": 32.2, "val": 1.463, "is_hub": false}, {"id": "n16", "col": 3, "label": "FOXP3", "color": "#1F7A6E", "x": 925.0, "y": 445.1, "h": 23.1, "val": 1.051, "is_hub": false}, {"id": "n17", "col": 3, "label": "TJP1", "color": "#1F7A6E", "x": 925.0, "y": 358.9, "h": 33.7, "val": 1.533, "is_hub": false}, {"id": "n18", "col": 3, "label": "FFAR3", "color": "#1F7A6E", "x": 925.0, "y": 478.4, "h": 22.6, "val": 1.028, "is_hub": false}, {"id": "n19", "col": 3, "label": "IL10", "color": "#1F7A6E", "x": 925.0, "y": 511.1, "h": 22.6, "val": 1.028, "is_hub": false}, {"id": "n20", "col": 2, "label": "Bifidobacterium l. → Acetate", "color": "#1F7A6E", "x": 650.0, "y": 537.5, "h": 19.3, "val": 0.607, "is_hub": false}, {"id": "n21", "col": 3, "label": "PPARG", "color": "#1F7A6E", "x": 925.0, "y": 297.0, "h": 51.8, "val": 2.352, "is_hub": false}, {"id": "n22", "col": 3, "label": "CLDN1", "color": "#1F7A6E", "x": 925.0, "y": 543.9, "h": 22.1, "val": 1.006, "is_hub": false}, {"id": "n23", "col": 2, "label": "Akkermansia m. → Propionate", "color": "#1F7A6E", "x": 650.0, "y": 570.7, "h": 17.6, "val": 0.554, "is_hub": false}, {"id": "n24", "col": 2, "label": "Akkermansia m. → Indole_3_propionic_acid", "color": "#1F7A6E", "x": 650.0, "y": 602.3, "h": 15.7, "val": 0.493, "is_hub": false}, {"id": "n25", "col": 2, "label": "Roseburia i. → Butyrate", "color": "#1F7A6E", "x": 650.0, "y": 497.8, "h": 25.6, "val": 0.807, "is_hub": false}, {"id": "n26", "col": 4, "label": "Renal Aquaporin & Gut-Kidney Fluid-Electrolyte Axis", "color": "#5E6B8C", "x": 1095.0, "y": 66.0, "h": 222.6, "val": 6.035, "is_hub": false}, {"id": "n27", "col": 4, "label": "HIF-1 & Oxidative Stress Response", "color": "#5E6B8C", "x": 1095.0, "y": 489.4, "h": 34.4, "val": 0.934, "is_hub": false}, {"id": "n28", "col": 4, "label": "Adipocytokine & PPAR Metabolic Signaling", "color": "#5E6B8C", "x": 1095.0, "y": 537.9, "h": 34.0, "val": 0.922, "is_hub": false}, {"id": "n29", "col": 4, "label": "AMPK & Metabolic-Barrier signaling pathway", "color": "#5E6B8C", "x": 1095.0, "y": 376.2, "h": 49.8, "val": 1.35, "is_hub": false}, {"id": "n30", "col": 4, "label": "Insulin resistance & MASLD Gut-Liver Axis", "color": "#5E6B8C", "x": 1095.0, "y": 585.9, "h": 32.1, "val": 0.871, "is_hub": false}, {"id": "n31", "col": 4, "label": "NF-kappa B signaling pathway", "color": "#5E6B8C", "x": 1095.0, "y": 302.6, "h": 59.6, "val": 1.616, "is_hub": false}, {"id": "n32", "col": 4, "label": "Toll-like receptor signaling pathway", "color": "#5E6B8C", "x": 1095.0, "y": 440.0, "h": 35.4, "val": 0.96, "is_hub": false}];
+const LINKS = [{"id": "L0", "src": "n7", "tgt": "n11", "src_lbl": "백출", "tgt_lbl": "Prebiotic_Galactan_Unit", "x0": 143.0, "x1": 375.0, "y0": 164.0, "y1": 161.4, "thickness": 193.4, "col_u": "#1F242D", "col_v": "#8C6D46", "w": 5.674, "tag": "gut"}, {"id": "L1", "src": "n7", "tgt": "n8", "src_lbl": "백출", "tgt_lbl": "Atractylenolide_I", "x0": 143.0, "x1": 375.0, "y0": 285.2, "y1": 547.2, "thickness": 45.9, "col_u": "#1F242D", "col_v": "#5B7FA6", "w": 1.347, "tag": "sys"}, {"id": "L2", "src": "n12", "tgt": "n11", "src_lbl": "복령", "tgt_lbl": "Prebiotic_Galactan_Unit", "x0": 143.0, "x1": 375.0, "y0": 420.5, "y1": 352.1, "thickness": 193.4, "col_u": "#1F242D", "col_v": "#8C6D46", "w": 5.674, "tag": "gut"}, {"id": "L3", "src": "n0", "tgt": "n1", "src_lbl": "계지", "tgt_lbl": "Cinnamaldehyde", "x0": 143.0, "x1": 375.0, "y0": 557.7, "y1": 486.0, "thickness": 49.8, "col_u": "#1F242D", "col_v": "#5B7FA6", "w": 1.461, "tag": "sys"}, {"id": "L4", "src": "n0", "tgt": "n5", "src_lbl": "계지", "tgt_lbl": "Ferulic_acid", "x0": 143.0, "x1": 375.0, "y0": 600.5, "y1": 600.9, "thickness": 34.6, "col_u": "#1F242D", "col_v": "#5B7FA6", "w": 1.015, "tag": "sys"}, {"id": "L5", "src": "n11", "tgt": "n13", "src_lbl": "Prebiotic_Galactan_Unit", "tgt_lbl": "Faecalibacterium p. → Butyrate", "x0": 383.0, "x1": 650.0, "y0": 215.4, "y1": 207.2, "thickness": 290.6, "col_u": "#8C6D46", "col_v": "#1F7A6E", "w": 8.888, "tag": "gut"}, {"id": "L6", "src": "n11", "tgt": "n25", "src_lbl": "Prebiotic_Galactan_Unit", "tgt_lbl": "Roseburia i. → Butyrate", "x0": 383.0, "x1": 650.0, "y0": 378.3, "y1": 510.6, "thickness": 26.4, "col_u": "#8C6D46", "col_v": "#1F7A6E", "w": 0.807, "tag": "gut"}, {"id": "L7", "src": "n11", "tgt": "n20", "src_lbl": "Prebiotic_Galactan_Unit", "tgt_lbl": "Bifidobacterium l. → Acetate", "x0": 383.0, "x1": 650.0, "y0": 402.1, "y1": 547.1, "thickness": 19.8, "col_u": "#8C6D46", "col_v": "#1F7A6E", "w": 0.607, "tag": "gut"}, {"id": "L8", "src": "n11", "tgt": "n23", "src_lbl": "Prebiotic_Galactan_Unit", "tgt_lbl": "Akkermansia m. → Propionate", "x0": 383.0, "x1": 650.0, "y0": 421.6, "y1": 579.5, "thickness": 18.1, "col_u": "#8C6D46", "col_v": "#1F7A6E", "w": 0.554, "tag": "gut"}, {"id": "L9", "src": "n11", "tgt": "n24", "src_lbl": "Prebiotic_Galactan_Unit", "tgt_lbl": "Akkermansia m. → Indole_3_propionic_acid", "x0": 383.0, "x1": 650.0, "y0": 439.2, "y1": 610.2, "thickness": 16.1, "col_u": "#8C6D46", "col_v": "#1F7A6E", "w": 0.493, "tag": "gut"}, {"id": "L10", "src": "n1", "tgt": "n2", "src_lbl": "Cinnamaldehyde", "tgt_lbl": "전신 혈중 흡수 (Track A–C)", "x0": 383.0, "x1": 650.0, "y0": 486.0, "y1": 385.6, "thickness": 47.8, "col_u": "#5B7FA6", "col_v": "#3C5488", "w": 1.461, "tag": "sys"}, {"id": "L11", "src": "n8", "tgt": "n2", "src_lbl": "Atractylenolide_I", "tgt_lbl": "전신 혈중 흡수 (Track A–C)", "x0": 383.0, "x1": 650.0, "y0": 547.2, "y1": 430.2, "thickness": 44.0, "col_u": "#5B7FA6", "col_v": "#3C5488", "w": 1.347, "tag": "sys"}, {"id": "L12", "src": "n5", "tgt": "n2", "src_lbl": "Ferulic_acid", "tgt_lbl": "전신 혈중 흡수 (Track A–C)", "x0": 383.0, "x1": 650.0, "y0": 600.9, "y1": 467.7, "thickness": 33.2, "col_u": "#5B7FA6", "col_v": "#3C5488", "w": 1.015, "tag": "sys"}, {"id": "L13", "src": "n13", "tgt": "n10", "src_lbl": "Faecalibacterium p. → Butyrate", "tgt_lbl": "RELA", "x0": 658.0, "x1": 925.0, "y0": 75.3, "y1": 88.5, "thickness": 31.8, "col_u": "#1F7A6E", "col_v": "#C84B31", "w": 0.585, "tag": "hub"}, {"id": "L14", "src": "n13", "tgt": "n14", "src_lbl": "Faecalibacterium p. → Butyrate", "tgt_lbl": "FFAR2", "x0": 658.0, "x1": 925.0, "y0": 101.6, "y1": 240.6, "thickness": 28.9, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 1.073, "tag": "gut"}, {"id": "L15", "src": "n13", "tgt": "n21", "src_lbl": "Faecalibacterium p. → Butyrate", "tgt_lbl": "PPARG", "x0": 658.0, "x1": 925.0, "y0": 134.8, "y1": 322.9, "thickness": 42.0, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 1.016, "tag": "gut"}, {"id": "L16", "src": "n13", "tgt": "n17", "src_lbl": "Faecalibacterium p. → Butyrate", "tgt_lbl": "TJP1", "x0": 658.0, "x1": 925.0, "y0": 167.5, "y1": 370.4, "thickness": 27.9, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 1.039, "tag": "gut"}, {"id": "L17", "src": "n13", "tgt": "n15", "src_lbl": "Faecalibacterium p. → Butyrate", "tgt_lbl": "HDAC1", "x0": 658.0, "x1": 925.0, "y0": 200.9, "y1": 414.5, "thickness": 28.6, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 1.062, "tag": "gut"}, {"id": "L18", "src": "n13", "tgt": "n16", "src_lbl": "Faecalibacterium p. → Butyrate", "tgt_lbl": "FOXP3", "x0": 658.0, "x1": 925.0, "y0": 234.4, "y1": 456.7, "thickness": 28.3, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 1.051, "tag": "gut"}, {"id": "L19", "src": "n13", "tgt": "n18", "src_lbl": "Faecalibacterium p. → Butyrate", "tgt_lbl": "FFAR3", "x0": 658.0, "x1": 925.0, "y0": 267.4, "y1": 489.7, "thickness": 27.6, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 1.028, "tag": "gut"}, {"id": "L20", "src": "n13", "tgt": "n19", "src_lbl": "Faecalibacterium p. → Butyrate", "tgt_lbl": "IL10", "x0": 658.0, "x1": 925.0, "y0": 300.1, "y1": 522.5, "thickness": 27.6, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 1.028, "tag": "gut"}, {"id": "L21", "src": "n13", "tgt": "n22", "src_lbl": "Faecalibacterium p. → Butyrate", "tgt_lbl": "CLDN1", "x0": 658.0, "x1": 925.0, "y0": 332.4, "y1": 555.0, "thickness": 27.0, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 1.005, "tag": "gut"}, {"id": "L22", "src": "n2", "tgt": "n10", "src_lbl": "전신 혈중 흡수 (Track A–C)", "tgt_lbl": "RELA", "x0": 658.0, "x1": 925.0, "y0": 367.1, "y1": 122.6, "thickness": 16.3, "col_u": "#3C5488", "col_v": "#C84B31", "w": 0.299, "tag": "hub"}, {"id": "L23", "src": "n2", "tgt": "n3", "src_lbl": "전신 혈중 흡수 (Track A–C)", "tgt_lbl": "TLR4", "x0": 658.0, "x1": 925.0, "y0": 394.0, "y1": 168.4, "thickness": 46.3, "col_u": "#3C5488", "col_v": "#C84B31", "w": 1.395, "tag": "hub"}, {"id": "L24", "src": "n2", "tgt": "n9", "src_lbl": "전신 혈중 흡수 (Track A–C)", "tgt_lbl": "MYD88", "x0": 658.0, "x1": 925.0, "y0": 427.1, "y1": 210.7, "thickness": 18.9, "col_u": "#3C5488", "col_v": "#C84B31", "w": 0.689, "tag": "hub"}, {"id": "L25", "src": "n2", "tgt": "n4", "src_lbl": "전신 혈중 흡수 (Track A–C)", "tgt_lbl": "TRPA1", "x0": 658.0, "x1": 925.0, "y0": 449.6, "y1": 584.1, "thickness": 19.5, "col_u": "#3C5488", "col_v": "#5B7FA6", "w": 0.724, "tag": "sys"}, {"id": "L26", "src": "n2", "tgt": "n6", "src_lbl": "전신 혈중 흡수 (Track A–C)", "tgt_lbl": "PTGS2", "x0": 658.0, "x1": 925.0, "y0": 472.4, "y1": 610.1, "thickness": 19.3, "col_u": "#3C5488", "col_v": "#5B7FA6", "w": 0.717, "tag": "sys"}, {"id": "L27", "src": "n25", "tgt": "n14", "src_lbl": "Roseburia i. → Butyrate", "tgt_lbl": "FFAR2", "x0": 658.0, "x1": 925.0, "y0": 504.3, "y1": 256.9, "thickness": 10.9, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 0.406, "tag": "gut"}, {"id": "L28", "src": "n25", "tgt": "n15", "src_lbl": "Roseburia i. → Butyrate", "tgt_lbl": "HDAC1", "x0": 658.0, "x1": 925.0, "y0": 517.1, "y1": 430.6, "thickness": 10.8, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 0.401, "tag": "gut"}, {"id": "L29", "src": "n20", "tgt": "n14", "src_lbl": "Bifidobacterium l. → Acetate", "tgt_lbl": "FFAR2", "x0": 658.0, "x1": 925.0, "y0": 547.1, "y1": 268.0, "thickness": 16.3, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 0.607, "tag": "gut"}, {"id": "L30", "src": "n23", "tgt": "n14", "src_lbl": "Akkermansia m. → Propionate", "tgt_lbl": "FFAR2", "x0": 658.0, "x1": 925.0, "y0": 579.5, "y1": 280.8, "thickness": 14.9, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 0.554, "tag": "gut"}, {"id": "L31", "src": "n24", "tgt": "n17", "src_lbl": "Akkermansia m. → Indole_3_propionic_acid", "tgt_lbl": "TJP1", "x0": 658.0, "x1": 925.0, "y0": 610.2, "y1": 387.2, "thickness": 13.3, "col_u": "#1F7A6E", "col_v": "#1F7A6E", "w": 0.493, "tag": "gut"}, {"id": "L32", "src": "n10", "tgt": "n26", "src_lbl": "RELA", "tgt_lbl": "Renal Aquaporin & Gut-Kidney Fluid-Electrolyte Axis", "x0": 933.0, "x1": 1095.0, "y0": 77.1, "y1": 84.6, "thickness": 29.6, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 1.006, "tag": "hub"}, {"id": "L33", "src": "n10", "tgt": "n31", "src_lbl": "RELA", "tgt_lbl": "NF-kappa B signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 92.6, "y1": 310.1, "thickness": 11.9, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.404, "tag": "hub"}, {"id": "L34", "src": "n10", "tgt": "n32", "src_lbl": "RELA", "tgt_lbl": "Toll-like receptor signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 100.6, "y1": 445.9, "thickness": 9.4, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.32, "tag": "hub"}, {"id": "L35", "src": "n10", "tgt": "n27", "src_lbl": "RELA", "tgt_lbl": "HIF-1 & Oxidative Stress Response", "x0": 933.0, "x1": 1095.0, "y0": 109.2, "y1": 498.0, "thickness": 13.8, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.467, "tag": "hub"}, {"id": "L36", "src": "n10", "tgt": "n28", "src_lbl": "RELA", "tgt_lbl": "Adipocytokine & PPAR Metabolic Signaling", "x0": 933.0, "x1": 1095.0, "y0": 119.4, "y1": 546.4, "thickness": 13.6, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.461, "tag": "hub"}, {"id": "L37", "src": "n10", "tgt": "n30", "src_lbl": "RELA", "tgt_lbl": "Insulin resistance & MASLD Gut-Liver Axis", "x0": 933.0, "x1": 1095.0, "y0": 129.3, "y1": 593.9, "thickness": 12.8, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.436, "tag": "hub"}, {"id": "L38", "src": "n3", "tgt": "n26", "src_lbl": "TLR4", "tgt_lbl": "Renal Aquaporin & Gut-Kidney Fluid-Electrolyte Axis", "x0": 933.0, "x1": 1095.0, "y0": 155.3, "y1": 121.7, "thickness": 29.6, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 1.006, "tag": "hub"}, {"id": "L39", "src": "n3", "tgt": "n31", "src_lbl": "TLR4", "tgt_lbl": "NF-kappa B signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 170.8, "y1": 325.0, "thickness": 11.9, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.404, "tag": "hub"}, {"id": "L40", "src": "n3", "tgt": "n32", "src_lbl": "TLR4", "tgt_lbl": "Toll-like receptor signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 178.8, "y1": 457.7, "thickness": 9.4, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.32, "tag": "hub"}, {"id": "L41", "src": "n3", "tgt": "n27", "src_lbl": "TLR4", "tgt_lbl": "HIF-1 & Oxidative Stress Response", "x0": 933.0, "x1": 1095.0, "y0": 187.5, "y1": 515.3, "thickness": 13.8, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.467, "tag": "hub"}, {"id": "L42", "src": "n9", "tgt": "n31", "src_lbl": "MYD88", "tgt_lbl": "NF-kappa B signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 207.2, "y1": 339.9, "thickness": 11.9, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.404, "tag": "hub"}, {"id": "L43", "src": "n9", "tgt": "n32", "src_lbl": "MYD88", "tgt_lbl": "Toll-like receptor signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 215.1, "y1": 469.5, "thickness": 9.4, "col_u": "#C84B31", "col_v": "#5E6B8C", "w": 0.32, "tag": "hub"}, {"id": "L44", "src": "n14", "tgt": "n26", "src_lbl": "FFAR2", "tgt_lbl": "Renal Aquaporin & Gut-Kidney Fluid-Electrolyte Axis", "x0": 933.0, "x1": 1095.0, "y0": 248.9, "y1": 158.8, "thickness": 38.6, "col_u": "#1F7A6E", "col_v": "#5E6B8C", "w": 1.006, "tag": "kegg"}, {"id": "L45", "src": "n14", "tgt": "n29", "src_lbl": "FFAR2", "tgt_lbl": "AMPK & Metabolic-Barrier signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 277.9, "y1": 384.5, "thickness": 17.3, "col_u": "#1F7A6E", "col_v": "#5E6B8C", "w": 0.45, "tag": "kegg"}, {"id": "L46", "src": "n21", "tgt": "n26", "src_lbl": "PPARG", "tgt_lbl": "Renal Aquaporin & Gut-Kidney Fluid-Electrolyte Axis", "x0": 933.0, "x1": 1095.0, "y0": 308.1, "y1": 195.9, "thickness": 29.6, "col_u": "#1F7A6E", "col_v": "#5E6B8C", "w": 1.006, "tag": "kegg"}, {"id": "L47", "src": "n21", "tgt": "n29", "src_lbl": "PPARG", "tgt_lbl": "AMPK & Metabolic-Barrier signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 324.1, "y1": 401.1, "thickness": 13.3, "col_u": "#1F7A6E", "col_v": "#5E6B8C", "w": 0.45, "tag": "kegg"}, {"id": "L48", "src": "n21", "tgt": "n28", "src_lbl": "PPARG", "tgt_lbl": "Adipocytokine & PPAR Metabolic Signaling", "x0": 933.0, "x1": 1095.0, "y0": 334.1, "y1": 563.4, "thickness": 13.6, "col_u": "#1F7A6E", "col_v": "#5E6B8C", "w": 0.461, "tag": "kegg"}, {"id": "L49", "src": "n21", "tgt": "n30", "src_lbl": "PPARG", "tgt_lbl": "Insulin resistance & MASLD Gut-Liver Axis", "x0": 933.0, "x1": 1095.0, "y0": 344.0, "y1": 610.0, "thickness": 12.8, "col_u": "#1F7A6E", "col_v": "#5E6B8C", "w": 0.436, "tag": "kegg"}, {"id": "L50", "src": "n17", "tgt": "n26", "src_lbl": "TJP1", "tgt_lbl": "Renal Aquaporin & Gut-Kidney Fluid-Electrolyte Axis", "x0": 933.0, "x1": 1095.0, "y0": 375.8, "y1": 233.0, "thickness": 35.4, "col_u": "#1F7A6E", "col_v": "#5E6B8C", "w": 1.006, "tag": "kegg"}, {"id": "L51", "src": "n18", "tgt": "n29", "src_lbl": "FFAR3", "tgt_lbl": "AMPK & Metabolic-Barrier signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 489.7, "y1": 417.7, "thickness": 19.6, "col_u": "#1F7A6E", "col_v": "#5E6B8C", "w": 0.45, "tag": "kegg"}, {"id": "L52", "src": "n22", "tgt": "n26", "src_lbl": "CLDN1", "tgt_lbl": "Renal Aquaporin & Gut-Kidney Fluid-Electrolyte Axis", "x0": 933.0, "x1": 1095.0, "y0": 555.0, "y1": 270.1, "thickness": 29.6, "col_u": "#1F7A6E", "col_v": "#5E6B8C", "w": 1.006, "tag": "kegg"}, {"id": "L53", "src": "n6", "tgt": "n31", "src_lbl": "PTGS2", "tgt_lbl": "NF-kappa B signaling pathway", "x0": 933.0, "x1": 1095.0, "y0": 610.1, "y1": 354.8, "thickness": 15.3, "col_u": "#5B7FA6", "col_v": "#5E6B8C", "w": 0.404, "tag": "kegg"}];
+const COL_HEADERS = [
+  { x: 139, code: '01 · MATERIA MEDICA', ko: '구성 본초' },
+  { x: 379, code: '02 · PHYTOCHEMICALS', ko: '흡수 · 비흡수 성분' },
+  { x: 654, code: '03 · DUAL ROUTE', ko: '혈중축 · 미생물 대사체' },
+  { x: 929, code: '04 · HOST TARGETS', ko: '숙주 표적 · 수렴허브' },
+  { x: 1099, code: '05 · KEGG PATHWAYS', ko: '공표적 신호전달 경로' }
+];
+
+const svg = document.getElementById('alluvialSvg');
+const NS = 'http://www.w3.org/2000/svg';
+let pinnedNode = null;
+
+function el(tag, attrs = {}) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+
+function renderDiagram() {
+  svg.innerHTML = '';
+  const defs = el('defs');
+  LINKS.forEach(L => {
+    const grad = el('linearGradient', { id: 'g_' + L.id, gradientUnits: 'userSpaceOnUse', x1: L.x0, y1: L.y0, x2: L.x1, y2: L.y1 });
+    grad.appendChild(el('stop', { offset: '0%', 'stop-color': L.col_u }));
+    grad.appendChild(el('stop', { offset: '100%', 'stop-color': L.col_v }));
+    defs.appendChild(grad);
+  });
+  svg.appendChild(defs);
+
+  // Column Headers & subtle vertical guide lines
+  COL_HEADERS.forEach(h => {
+    svg.appendChild(el('line', { x1: h.x, y1: 48, x2: h.x, y2: 632, stroke: '#F1F3F6', 'stroke-width': '1' }));
+    const t1 = el('text', { x: h.x, y: 20, fill: '#6B7280', 'font-size': '9.5', 'font-family': 'JetBrains Mono, monospace', 'font-weight': '600', 'text-anchor': h.x > 1000 ? 'start' : (h.x < 200 ? 'end' : 'middle') });
+    t1.textContent = h.code;
+    const t2 = el('text', { x: h.x, y: 36, fill: '#111315', 'font-size': '12', 'font-weight': '700', 'text-anchor': h.x > 1000 ? 'start' : (h.x < 200 ? 'end' : 'middle') });
+    t2.textContent = h.ko;
+    svg.appendChild(t1);
+    svg.appendChild(t2);
+  });
+
+  // Cubic Bezier Ribbons
+  const linkGroup = el('g');
+  LINKS.forEach(L => {
+    const xm = (L.x0 + L.x1) * 0.5;
+    const d = `M ${L.x0},${L.y0} C ${xm},${L.y0} ${xm},${L.y1} ${L.x1},${L.y1}`;
+    const p = el('path', {
+      id: L.id,
+      class: 'ribbon',
+      d: d,
+      stroke: `url(#g_${L.id})`,
+      'stroke-width': L.thickness
+    });
+    p.addEventListener('mouseenter', () => { if (!pinnedNode) spotlightLink(L); });
+    p.addEventListener('mouseleave', () => { if (!pinnedNode) resetAll(); });
+    linkGroup.appendChild(p);
+  });
+  svg.appendChild(linkGroup);
+
+  // Stratum Nodes & Clean Unclipped Labels
+  const nodeGroup = el('g');
+  NODES.forEach(N => {
+    const g = el('g', { class: 'node-g', id: N.id });
+    const rect = el('rect', {
+      x: N.x, y: N.y, width: 8, height: N.h, rx: 2.5,
+      fill: N.color
+    });
+    g.appendChild(rect);
+    if (N.is_hub) {
+      g.appendChild(el('rect', {
+        x: N.x - 2, y: N.y - 1.5, width: 12, height: N.h + 3, rx: 3.5,
+        fill: 'none', stroke: '#C84B31', 'stroke-width': '1.1', 'stroke-opacity': '0.6'
+      }));
+    }
+
+    const isLeftLabel = (N.col === 0);
+    const isRightLabel = (N.col === 4);
+    const tx = isLeftLabel ? (N.x - 8) : (N.x + 15);
+    const anchor = isLeftLabel ? 'end' : 'start';
+    const ty = N.y + N.h / 2 + 4;
+
+    const lbl = el('text', {
+      x: tx, y: ty,
+      fill: N.is_hub ? '#C84B31' : '#111315',
+      'font-size': (N.col === 3) ? '11.5' : '11',
+      'font-family': (N.col === 3) ? 'JetBrains Mono, Inter, sans-serif' : 'Inter, Noto Sans KR, sans-serif',
+      'font-weight': (N.is_hub || N.col === 0) ? '700' : '500',
+      'text-anchor': anchor
+    });
+    lbl.textContent = N.label;
+    if (!isLeftLabel && !isRightLabel) {
+      lbl.setAttribute('paint-order', 'stroke');
+      lbl.setAttribute('stroke', '#FFFFFF');
+      lbl.setAttribute('stroke-width', '3.2');
+      lbl.setAttribute('stroke-linejoin', 'round');
+    }
+    g.appendChild(lbl);
+
+    g.addEventListener('mouseenter', () => { if (!pinnedNode) spotlightNode(N.id); });
+    g.addEventListener('mouseleave', () => { if (!pinnedNode) resetAll(); });
+    g.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      if (pinnedNode === N.id) { pinnedNode = null; resetAll(); }
+      else { pinnedNode = N.id; spotlightNode(N.id); }
+    });
+    nodeGroup.appendChild(g);
+  });
+  svg.appendChild(nodeGroup);
+}
+
+function traceCausalChain(seedIds) {
+  const activeNodes = new Set(seedIds);
+  const activeLinks = new Set();
+  // Upstream BFS
+  let frontier = [...seedIds];
+  while (frontier.length) {
+    const cur = frontier.pop();
+    LINKS.forEach(L => {
+      if (L.tgt === cur && !activeLinks.has(L.id)) {
+        activeLinks.add(L.id);
+        if (!activeNodes.has(L.src)) { activeNodes.add(L.src); frontier.push(L.src); }
+      }
+    });
+  }
+  // Downstream BFS
+  frontier = [...seedIds];
+  while (frontier.length) {
+    const cur = frontier.pop();
+    LINKS.forEach(L => {
+      if (L.src === cur && !activeLinks.has(L.id)) {
+        activeLinks.add(L.id);
+        if (!activeNodes.has(L.tgt)) { activeNodes.add(L.tgt); frontier.push(L.tgt); }
+      }
+    });
+  }
+  return { activeNodes, activeLinks };
+}
+
+function applySpotlight(activeNodes, activeLinks, msg) {
+  NODES.forEach(N => {
+    const dom = document.getElementById(N.id);
+    dom.classList.toggle('dim', !activeNodes.has(N.id));
+  });
+  LINKS.forEach(L => {
+    const dom = document.getElementById(L.id);
+    const on = activeLinks.has(L.id);
+    dom.classList.toggle('active', on);
+    dom.classList.toggle('dim', !on);
+  });
+  document.getElementById('statusMsg').textContent = msg;
+}
+
+function spotlightNode(nid) {
+  const node = NODES.find(x => x.id === nid);
+  const { activeNodes, activeLinks } = traceCausalChain([nid]);
+  applySpotlight(activeNodes, activeLinks, `[인과 사슬 추적] ${node.label} — 연결된 다층 노드 ${activeNodes.size}개 · 기전 리본 ${activeLinks.size}개 (클릭 시 고정/해제)`);
+}
+
+function spotlightLink(L) {
+  const u = traceCausalChain([L.src]);
+  const v = traceCausalChain([L.tgt]);
+  const nodes = new Set([L.src, L.tgt]);
+  const links = new Set([L.id]);
+  LINKS.forEach(x => {
+    if ((u.activeLinks.has(x.id) && x.tgt === L.src) || (v.activeLinks.has(x.id) && x.src === L.tgt)) {
+      links.add(x.id); nodes.add(x.src); nodes.add(x.tgt);
+    }
+  });
+  applySpotlight(nodes, links, `[리본 흐름] ${L.src_lbl} → ${L.tgt_lbl} (정량 가중치 = ${L.w})`);
+}
+
+function highlightHubChains() {
+  pinnedNode = '__HUBS__';
+  const hubIds = NODES.filter(n => n.is_hub).map(n => n.id);
+  if (!hubIds.length) return;
+  const { activeNodes, activeLinks } = traceCausalChain(hubIds);
+  applySpotlight(activeNodes, activeLinks, `[양익 수렴 허브 전 구간 강조] 수렴 허브 유전자 ${hubIds.length}종으로 모이는 전신+장내 양익 인과 경로`);
+}
+
+function resetAll() {
+  pinnedNode = null;
+  document.querySelectorAll('.node-g').forEach(x => x.classList.remove('dim'));
+  document.querySelectorAll('.ribbon').forEach(x => x.classList.remove('dim', 'active'));
+  document.getElementById('statusMsg').textContent = '본초·성분·균주·표적 유전자·KEGG 경로 위에 마우스를 올리거나 클릭하면 전 구간 인과 사슬(Upstream → Downstream)이 추적됩니다.';
+}
+
+document.body.addEventListener('click', () => { if (pinnedNode) resetAll(); });
+
+function downloadSVG() {
+  const serializer = new XMLSerializer();
+  const src = serializer.serializeToString(svg);
+  const blob = new Blob([src], { type: 'image/svg+xml;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'quad_axis_alluvial_mechanism.svg';
+  a.click();
+}
+
+function downloadPNG() {
+  const serializer = new XMLSerializer();
+  const src = serializer.serializeToString(svg);
+  const img = new Image();
+  const svgBlob = new Blob([src], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+  img.onload = function() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1360 * 2.5;
+    canvas.height = 650 * 2.5;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'quad_axis_alluvial_300dpi.png';
+    a.click();
+  };
+  img.src = url;
+}
+
+renderDiagram();
+</script></body></html>

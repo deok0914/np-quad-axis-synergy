@@ -1,0 +1,28 @@
+name: np_dual_axis_synergy
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - openjdk=17
+  - snakemake-minimal>=8.10
+  - graphviz
+  - rdkit>=2024.03
+  - numpy>=1.26,<2.0
+  - pandas>=2.1
+  - scipy>=1.11
+  - networkx>=3.2
+  - matplotlib>=3.8
+  - pyyaml>=6.0
+  - requests>=2.31
+  - duckdb>=1.0
+  - scanpy>=1.10
+  - anndata>=0.10
+  - squidpy>=1.5
+  - pip
+  - pip:
+      - gseapy>=1.1
+      - py4cytoscape>=1.9
+      - pyvis>=0.3
+      - streamlit>=1.35
+      - plotly>=5.20

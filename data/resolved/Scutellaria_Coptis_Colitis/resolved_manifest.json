@@ -1,0 +1,27 @@
+{
+  "slug": "Scutellaria_Coptis_Colitis",
+  "title_ko": "황금-황련 약대 (사심탕 핵심약대)",
+  "indication": "궤양성 대장염 및 점막장벽 염증 (Ulcerative Colitis)",
+  "herbs": [
+    {
+      "herb_id": "H01",
+      "herb_slug": "scutellariae_radix",
+      "korean_name": "황금",
+      "english_name": "Scutellariae Radix",
+      "weight_ratio": 6.0,
+      "processing_method": "raw"
+    },
+    {
+      "herb_id": "H02",
+      "herb_slug": "coptidis_rhizoma",
+      "korean_name": "황련",
+      "english_name": "Coptidis Rhizoma",
+      "weight_ratio": 6.0,
+      "processing_method": "raw"
+    }
+  ],
+  "custom_compounds": [],
+  "n_input_records": 11,
+  "n_unique_compounds": 11,
+  "compounds_csv": "data\\resolved\\Scutellaria_Coptis_Colitis\\compounds_input.csv"
+}

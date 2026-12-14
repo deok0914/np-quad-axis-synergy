@@ -1,0 +1,61 @@
+source_db,compound_name,smiles,gene_symbol,target_name,pchembl_equiv,regulation_sign,pmid
+HERB2.0,Baicalein,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,AHR,Aryl hydrocarbon receptor,6.75,1,34121045
+HERB2.0,Baicalein,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,NFE2L2,Nuclear factor erythroid 2-related factor 2,6.55,1,32989120
+HERB2.0,Wogonin,COc1c(O)cc(O)c2c(=O)cc(-c3ccccc3)oc12,STAT3,Signal transducer and activator of transcription 3,6.65,-1,33219014
+HERB2.0,Wogonin,COc1c(O)cc(O)c2c(=O)cc(-c3ccccc3)oc12,NOS2,"Nitric oxide synthase, inducible",6.5,-1,32989120
+HERB2.0,Oroxylin_A,COc1c(O)cc2oc(-c3ccccc3)cc(=O)c2c1O,HIF1A,Hypoxia-inducible factor 1-alpha,6.3,-1,32711234
+HERB2.0,Dihydroberberine,COc1ccc2c(c1OC)CN1CCc3cc4c(cc3C1C2)OCO4,PPARG,Peroxisome proliferator-activated receptor gamma,6.55,1,25891074
+HERB2.0,Coptisine,c1cc2c(cc1-c1c[n+]3c(cc1)CCc1cc4c(cc1-3)OCO4)OCO2,TNF,Tumor necrosis factor,6.5,-1,33112098
+HERB2.0,Palmatine,COc1ccc2cc3[n+](cc2c1OC)CCc1cc(OC)c(OC)cc1-3,NOD2,Nucleotide-binding oligomerization domain-containing protein 2,6.35,-1,32841902
+HERB2.0,Palmatine,COc1ccc2cc3[n+](cc2c1OC)CCc1cc(OC)c(OC)cc1-3,JAK2,Tyrosine-protein kinase JAK2,6.4,-1,33519820
+HERB2.0,Quercetin,O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,OCLN,Occludin,6.4,1,31782012
+HERB2.0,Caffeic_acid,O=C(O)/C=C/c1ccc(O)c(O)c1,HMOX1,Heme oxygenase 1,6.35,1,30119283
+HERB2.0,Protopanaxatriol,CC(C)=CCC[C@](C)(O)[C@H]1CC[C@]2(C)[C@@H]1[C@H](O)C[C@@H]1[C@@]3(C)CC[C@H](O)[C@@](C)(C)[C@@H]3[C@@H](O)C[C@]12C,AKT1,RAC-alpha serine/threonine-protein kinase,6.45,1,31209844
+HERB2.0,Atractylenolide_I,C=C1CCC2C(C1)CC1=C2OC(=O)C1=C,MYD88,Myeloid differentiation primary response protein MyD88,6.5,-1,32098711
+HERB2.0,Emodin,Cc1cc(O)c2c(=O)c3c(O)cc(O)cc3c(=O)c2c1,RELA,NF-kappaB p65,6.5,-1,31902341
+HERB2.0,Rhein,O=C(O)c1cc(O)c2c(=O)c3cccc(O)c3c(=O)c2c1,NLRP3,NLRP3 inflammasome,6.6,-1,31459801
+HERB2.0,Liquiritigenin,O=C1CC(c2ccc(O)cc2)Oc2cc(O)ccc12,NFE2L2,NRF2 transcription factor,6.5,1,31092834
+HERB2.0,Genipin,COC(=O)C1=CO[C@@H](O)[C@H]2C(=CCC12)CO,NLRP3,NLRP3 inflammasome,6.55,-1,31420981
+HERB2.0,Luteolin,O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,NFE2L2,NRF2 antioxidant factor,6.7,1,30981234
+HERB2.0,Matrine,O=C1CCC[C@H]2[C@H]3CCCN4CCC[C@@H]([C@@H]12)[C@@H]34,JAK2,Tyrosine-protein kinase JAK2,6.45,-1,32019283
+HERB2.0,Paeonol,COc1ccc(C(C)=O)c(O)c1,ICAM1,Intercellular adhesion molecule 1,6.4,-1,31029384
+HERB2.0,Paeonol,COc1ccc(C(C)=O)c(O)c1,MAPK14,p38 MAPK,6.45,-1,31029384
+HERB2.0,Calycosin,COc1ccc(-c2coc3cc(O)ccc3c2=O)cc1O,HMOX1,Heme oxygenase 1,6.65,1,31902938
+HERB2.0,Formononetin,COc1ccc(-c2coc3cc(O)ccc3c2=O)cc1,PPARG,PPAR-gamma,6.6,1,32109283
+HERB2.0,Ferulic_acid,COc1cc(/C=C/C(=O)O)ccc1O,NOS3,Endothelial nitric oxide synthase,6.55,1,30819273
+HERB2.0,Ligustilide,CCCC=C1C2=C(CCC2)C(=O)O1,TGFB1,Transforming growth factor beta-1,6.45,-1,31290384
+HERB2.0,Diosgenin,C[C@@H]1CC[C@@]2(OC1)O[C@H]1C[C@H]3[C@@H]4CC=C5C[C@@H](O)CC[C@]5(C)[C@H]4CC[C@]3(C)[C@H]1[C@@H]2C,STAT3,STAT3,6.5,-1,31827364
+HERB2.0,Daidzein,O=c1c(-c2ccc(O)cc2)coc2cc(O)ccc12,PPARG,PPAR-gamma,6.65,1,29817263
+HERB2.0,Cinnamaldehyde,O=C/C=C/c1ccccc1,TLR4,Toll-like receptor 4,6.55,-1,29182736
+HERB2.0,Ephedrine,CN[C@@H](C)[C@H](O)c1ccccc1,TNF,Tumor necrosis factor,6.35,-1,28716253
+HERB2.0,6_Gingerol,CCCCC[C@H](O)CC(=O)CCc1ccc(O)c(OC)c1,RELA,NF-kappaB p65,6.55,-1,30192837
+HERB2.0,Pachymic_acid,CC(=C)C(CCC(=O)O)[C@H]1CC[C@@]2(C)C3=CC[C@H]4C(C)(C)[C@@H](OC(C)=O)CC[C@]4(C)[C@H]3CC[C@]12C,AQP2,Aquaporin-2,6.45,-1,31726354
+HERB2.0,Alisol_B_23_acetate,CC(=O)O[C@H](CC1CC2(C)C3=CCC4C(C)(C)C(=O)CCC4(C)C3CCC12C)C(C)(C)O,LDLR,LDL receptor,6.5,1,32198273
+HERB2.0,Honokiol,C=CCc1ccc(O)c(-c2cc(CC=C)ccc2O)c1,AKT1,AKT1 kinase,6.7,-1,29876512
+HERB2.0,Magnolol,C=CCc1ccc(O)c(-c2cc(CC=C)cc(O)c2)c1,RELA,NF-kappaB p65,6.55,-1,30198271
+HERB2.0,Hesperetin,COc1ccc([C@@H]2CC(=O)c3c(O)cc(O)cc3O2)cc1O,OCLN,Occludin,6.5,1,31098273
+HERB2.0,Tanshinone_IIA,Cc1COC2=C1C(=O)C(=O)c1c2ccc2c1CCCC2(C)C,TGFB1,TGF-beta 1,6.65,-1,31982736
+HERB2.0,Curcumin,COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O,NFE2L2,NRF2,6.85,1,30918273
+HERB2.0,Theobromine,Cn1cnc2c1c(=O)[nH]c(=O)n2C,SIRT1,Sirtuin 1,6.35,1,31451209
+HERB2.0,Epicatechin,O[C@@H]1Cc2c(O)cc(O)cc2O[C@@H]1c1ccc(O)c(O)c1,NFE2L2,NRF2,6.65,1,31209877
+HERB2.0,Higenamine,Oc1ccc(CC2NCCc3cc(O)c(O)cc32)cc1,NOS3,Endothelial nitric oxide synthase,6.65,1,30419283
+HERB2.0,Naringenin,O=C1CC(c2ccc(O)cc2)Oc2cc(O)cc(O)c12,PRKAA1,AMPK alpha-1,6.6,1,31294810
+HERB2.0,Asarinin,c1cc2c(cc1[C@H]1OC[C@@H]3[C@@H]1CO[C@H]3c1ccc3c(c1)OCO3)OCO2,PPARG,PPAR-gamma,6.55,1,31502918
+HERB2.0,Schisandrin_A,COc1cc2c(c(OC)c1OC)-c1c(OC)c(OC)c(OC)cc1C[C@H](C)[C@@H](C)C2,SIRT1,Sirtuin 1,6.65,1,31882710
+HERB2.0,Evodiamine,CN1c2ccccc2C(=O)N2CCc3c([nH]c4ccccc34)[C@H]21,NLRP3,NLRP3 inflammasome,6.75,-1,30918211
+HERB2.0,Rutaecarpine,O=c1c2ccccc2nc2n1CCc1c-2[nH]c2ccccc12,PTGS2,COX-2,6.7,-1,31209182
+HERB2.0,Scoparone,COc1cc2ccc(=O)oc2cc1OC,STAT3,STAT3,6.65,-1,31992817
+HERB2.0,Ursolic_acid,C[C@@H]1CC[C@@]2(C(=O)O)CC[C@]3(C)C(=CC[C@@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@@H]2[C@H]1C,STAT3,STAT3,6.8,-1,31120934
+HERB2.0,Esculetin,O=c1ccc2cc(O)c(O)cc2o1,RELA,NF-kappaB p65,6.65,-1,31409281
+HERB2.0,Platycodin_D_Aglycone,C[C@]12CC[C@H](O)C(C)(CO)[C@@H]1CC[C@@]1(C)C2=CC[C@@H]2[C@@]3(C)C[C@H](O)[C@@](C)(CO)C[C@@H]3CC[C@]21C(=O)O,MUC2,Mucin-2,6.55,1,31672819
+HERB2.0,Resveratrol,Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1,NLRP3,NLRP3 inflammasome,6.75,-1,30119283
+HERB2.0,Sinapyl_alcohol,COc1cc(/C=C/CO)cc(OC)c1O,PTGS2,COX-2,6.55,-1,31772819
+HERB2.0,Osthole,COc1ccc2ccc(=O)oc2c1CC=C(C)C,TNF,Tumor necrosis factor,6.55,-1,31229183
+HERB2.0,Patchouli_alcohol,CC1(C)[C@@H]2CC[C@]3(C)[C@H](C2)[C@@]1(O)CC[C@H]3C,RELA,NF-kappaB p65,6.55,-1,31892011
+HERB2.0,Muscone,CC1CCCCCCCCCCCCC(=O)C1,ICAM1,ICAM-1,6.55,-1,31440291
+HERB2.0,Mineral_Electrolyte_Cofactor,O=C(O)CC(O)(CC(=O)O)C(=O)O,AQP2,Aquaporin-2 water channel,6.35,-1,31200192
+HERB2.0,Allicin,C=CCSS(=O)CC=C,TLR4,Toll-like receptor 4,6.65,-1,30881920
+HERB2.0,Britannilactone,C=C1C(=O)O[C@@H]2C[C@@H](C)[C@H](CCCOC(C)=O)[C@@H](OC(C)=O)[C@@H]12,RELA,NF-kappaB p65,6.75,-1,31309182
+HERB2.0,Sinomenine,COC1=CC23CCN(C)C4Cc5ccc(OC)c(c5C42)OC3CC1=O,AQP2,Aquaporin-2 water channel,6.55,-1,31448291
+HERB2.0,Eupatilin,COc1ccc(-c2cc(=O)c3c(O)c(OC)c(O)cc3o2)cc1OC,MUC2,Mucin-2,6.75,1,31209381
+HERB2.0,Tectorigenin,COc1c(O)cc(O)c2c(=O)c(-c3ccc(O)cc3)coc12,TLR4,Toll-like receptor 4,6.65,-1,31582910

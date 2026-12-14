@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"/>
+<title>Official KEGG Pathway Color-Overlay Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; scrollbar-width: thin; }
+  body { font-family: 'Inter', 'Noto Sans KR', -apple-system, sans-serif; margin: 0; padding: 16px; background: #FAFAF8; color: #111315; font-size: 13px; }
+  .layout { display: grid; grid-template-columns: 390px 1fr; gap: 16px; height: calc(100vh - 32px); min-height: 640px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; height: auto; } }
+  .left { overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 8px; }
+  .pw-card { background: #FFFFFF; border: 1px solid #E2E4E8; border-radius: 8px; padding: 12px 14px; cursor: pointer; transition: border-color 0.14s, background 0.14s; }
+  .pw-card:hover { border-color: #94A3B8; }
+  .pw-card.active { border-color: #1F242D; border-left: 3px solid #C84B31; background: #FFFFFF; }
+  .pw-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .pw-title { font-weight: 600; font-size: 13px; color: #111315; line-height: 1.35; }
+  .mono-id { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; font-weight: 500; }
+  .pcsi-pill { font-family: 'JetBrains Mono', monospace; background: #F3F4F6; color: #1F242D; border: 1px solid #D5D9E0; font-weight: 600; font-size: 11px; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+  .pw-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; margin: 5px 0 7px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { font-size: 11px; padding: 2px 7px; border-radius: 4px; border: 1px solid transparent; line-height: 1.35; }
+  .chip b { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .chip.hub { background: #FCEEEB; color: #8E2B17; border-color: #F3C7BD; }
+  .chip.sys { background: #EBF0F6; color: #283B63; border-color: #C7D4E6; }
+  .chip.gut { background: #E7F3F0; color: #14594F; border-color: #BCE0D8; }
+  .pw-foot { margin-top: 8px; padding-top: 7px; border-top: 1px solid #F1F2F4; }
+  .ext-link { font-size: 11.5px; font-weight: 600; color: #3C5488; text-decoration: none; }
+  .ext-link:hover { text-decoration: underline; }
+  .right { background: #FFFFFF; border: 1px solid #E2E4E8; border-radius: 8px; padding: 16px 18px; overflow: auto; display: flex; flex-direction: column; }
+  .right-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #ECEEF2; margin-bottom: 10px; }
+  .btn-open { font-size: 12px; font-weight: 600; color: #FFFFFF; background: #1F242D; padding: 6px 12px; border-radius: 6px; text-decoration: none; white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #4B5563; margin-bottom: 12px; }
+  .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .img-wrap { flex: 1; display: flex; align-items: flex-start; justify-content: center; overflow: auto; background: #FCFCFB; border: 1px solid #ECEEF2; border-radius: 6px; padding: 10px; }
+</style></head><body>
+<div class="layout">
+  <div class="left">
+        <article class="pw-card active" onclick="selectPathway(this, 'hsa04066', 'HIF-1 &amp; Oxidative Stress Response', 'https://rest.kegg.jp/get/hsa04066/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04066/NFKB1%09%23C84B31,white/NOS2%09%23C84B31,white/RELA%09%23C84B31,white/STAT3%09%23C84B31,white/TLR4%09%23C84B31,white/HIF1A%09%233C5488,white/HMOX1%09%233C5488,white/NFE2L2%09%233C5488,white/SIRT1%09%233C5488,white/IL6%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">HIF-1 &amp; Oxidative Stress Response <span class="mono-id">hsa04066</span></div>
+            <span class="pcsi-pill">PCSI 0.4716</span>
+          </div>
+          <div class="pw-meta">BH-FDR 2.86e-20 &middot; 전신 9 &middot; 장내 6 &middot; 수렴허브 5</div>
+          <div class="chips"><span class='chip hub'><b>NFKB1</b> · 수렴</span><span class='chip hub'><b>NOS2</b> · 수렴</span><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>STAT3</b> · 수렴</span><span class='chip hub'><b>TLR4</b> · 수렴</span><span class='chip sys'><b>HIF1A</b> · 전신</span><span class='chip sys'><b>HMOX1</b> · 전신</span><span class='chip sys'><b>NFE2L2</b> · 전신</span><span class='chip sys'><b>SIRT1</b> · 전신</span><span class='chip gut'><b>IL6</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04066/NFKB1%09%23C84B31,white/NOS2%09%23C84B31,white/RELA%09%23C84B31,white/STAT3%09%23C84B31,white/TLR4%09%23C84B31,white/HIF1A%09%233C5488,white/HMOX1%09%233C5488,white/NFE2L2%09%233C5488,white/SIRT1%09%233C5488,white/IL6%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04350', 'TGF-beta &amp; Anti-Fibrotic Tissue Remodeling', 'https://rest.kegg.jp/get/hsa04350/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04350/RELA%09%23C84B31,white/STAT3%09%23C84B31,white/TNF%09%23C84B31,white/HIF1A%09%233C5488,white/MMP9%09%233C5488,white/FOXP3%09%231F7A6E,white/IL10%09%231F7A6E,white/IL6%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">TGF-beta &amp; Anti-Fibrotic Tissue Remodeling <span class="mono-id">hsa04350</span></div>
+            <span class="pcsi-pill">PCSI 0.4550</span>
+          </div>
+          <div class="pw-meta">BH-FDR 1.16e-16 &middot; 전신 5 &middot; 장내 6 &middot; 수렴허브 3</div>
+          <div class="chips"><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>STAT3</b> · 수렴</span><span class='chip hub'><b>TNF</b> · 수렴</span><span class='chip sys'><b>HIF1A</b> · 전신</span><span class='chip sys'><b>MMP9</b> · 전신</span><span class='chip gut'><b>FOXP3</b> · 장내</span><span class='chip gut'><b>IL10</b> · 장내</span><span class='chip gut'><b>IL6</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04350/RELA%09%23C84B31,white/STAT3%09%23C84B31,white/TNF%09%23C84B31,white/HIF1A%09%233C5488,white/MMP9%09%233C5488,white/FOXP3%09%231F7A6E,white/IL10%09%231F7A6E,white/IL6%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04668', 'TNF signaling pathway', 'https://rest.kegg.jp/get/hsa04668/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04668/NFKB1%09%23C84B31,white/NOS2%09%23C84B31,white/RELA%09%23C84B31,white/TNF%09%23C84B31,white/MAPK14%09%233C5488,white/MMP9%09%233C5488,white/PTGS2%09%233C5488,white/IL1B%09%231F7A6E,white/IL6%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">TNF signaling pathway <span class="mono-id">hsa04668</span></div>
+            <span class="pcsi-pill">PCSI 0.4160</span>
+          </div>
+          <div class="pw-meta">BH-FDR 7.85e-18 &middot; 전신 7 &middot; 장내 6 &middot; 수렴허브 4</div>
+          <div class="chips"><span class='chip hub'><b>NFKB1</b> · 수렴</span><span class='chip hub'><b>NOS2</b> · 수렴</span><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>TNF</b> · 수렴</span><span class='chip sys'><b>MAPK14</b> · 전신</span><span class='chip sys'><b>MMP9</b> · 전신</span><span class='chip sys'><b>PTGS2</b> · 전신</span><span class='chip gut'><b>IL1B</b> · 장내</span><span class='chip gut'><b>IL6</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04668/NFKB1%09%23C84B31,white/NOS2%09%23C84B31,white/RELA%09%23C84B31,white/TNF%09%23C84B31,white/MAPK14%09%233C5488,white/MMP9%09%233C5488,white/PTGS2%09%233C5488,white/IL1B%09%231F7A6E,white/IL6%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04621', 'NOD-like receptor signaling pathway', 'https://rest.kegg.jp/get/hsa04621/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04621/NFKB1%09%23C84B31,white/NLRP3%09%23C84B31,white/RELA%09%23C84B31,white/TNF%09%23C84B31,white/MAPK14%09%233C5488,white/NOD2%09%233C5488,white/IL1B%09%231F7A6E,white/IL6%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">NOD-like receptor signaling pathway <span class="mono-id">hsa04621</span></div>
+            <span class="pcsi-pill">PCSI 0.4125</span>
+          </div>
+          <div class="pw-meta">BH-FDR 7.81e-16 &middot; 전신 6 &middot; 장내 6 &middot; 수렴허브 4</div>
+          <div class="chips"><span class='chip hub'><b>NFKB1</b> · 수렴</span><span class='chip hub'><b>NLRP3</b> · 수렴</span><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>TNF</b> · 수렴</span><span class='chip sys'><b>MAPK14</b> · 전신</span><span class='chip sys'><b>NOD2</b> · 전신</span><span class='chip gut'><b>IL1B</b> · 장내</span><span class='chip gut'><b>IL6</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04621/NFKB1%09%23C84B31,white/NLRP3%09%23C84B31,white/RELA%09%23C84B31,white/TNF%09%23C84B31,white/MAPK14%09%233C5488,white/NOD2%09%233C5488,white/IL1B%09%231F7A6E,white/IL6%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04931', 'Insulin resistance &amp; MASLD Gut-Liver Axis', 'https://rest.kegg.jp/get/hsa04931/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04931/PPARG%09%23C84B31,white/RELA%09%23C84B31,white/STAT3%09%23C84B31,white/TNF%09%23C84B31,white/GSK3B%09%233C5488,white/PRKAA1%09%233C5488,white/SIRT1%09%233C5488,white/IL6%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">Insulin resistance &amp; MASLD Gut-Liver Axis <span class="mono-id">hsa04931</span></div>
+            <span class="pcsi-pill">PCSI 0.4059</span>
+          </div>
+          <div class="pw-meta">BH-FDR 5.37e-16 &middot; 전신 7 &middot; 장내 5 &middot; 수렴허브 4</div>
+          <div class="chips"><span class='chip hub'><b>PPARG</b> · 수렴</span><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>STAT3</b> · 수렴</span><span class='chip hub'><b>TNF</b> · 수렴</span><span class='chip sys'><b>GSK3B</b> · 전신</span><span class='chip sys'><b>PRKAA1</b> · 전신</span><span class='chip sys'><b>SIRT1</b> · 전신</span><span class='chip gut'><b>IL6</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04931/PPARG%09%23C84B31,white/RELA%09%23C84B31,white/STAT3%09%23C84B31,white/TNF%09%23C84B31,white/GSK3B%09%233C5488,white/PRKAA1%09%233C5488,white/SIRT1%09%233C5488,white/IL6%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04920', 'Adipocytokine &amp; PPAR Metabolic Signaling', 'https://rest.kegg.jp/get/hsa04920/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04920/NFKB1%09%23C84B31,white/PPARG%09%23C84B31,white/RELA%09%23C84B31,white/STAT3%09%23C84B31,white/TNF%09%23C84B31,white/LDLR%09%233C5488,white/PRKAA1%09%233C5488,white')">
+          <div class="pw-head">
+            <div class="pw-title">Adipocytokine &amp; PPAR Metabolic Signaling <span class="mono-id">hsa04920</span></div>
+            <span class="pcsi-pill">PCSI 0.4036</span>
+          </div>
+          <div class="pw-meta">BH-FDR 9.20e-14 &middot; 전신 7 &middot; 장내 5 &middot; 수렴허브 5</div>
+          <div class="chips"><span class='chip hub'><b>NFKB1</b> · 수렴</span><span class='chip hub'><b>PPARG</b> · 수렴</span><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>STAT3</b> · 수렴</span><span class='chip hub'><b>TNF</b> · 수렴</span><span class='chip sys'><b>LDLR</b> · 전신</span><span class='chip sys'><b>PRKAA1</b> · 전신</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04920/NFKB1%09%23C84B31,white/PPARG%09%23C84B31,white/RELA%09%23C84B31,white/STAT3%09%23C84B31,white/TNF%09%23C84B31,white/LDLR%09%233C5488,white/PRKAA1%09%233C5488,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04962', 'Renal Aquaporin &amp; Gut-Kidney Fluid-Electrolyte Axis', 'https://rest.kegg.jp/get/hsa04962/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04962/PPARG%09%23C84B31,white/RELA%09%23C84B31,white/TLR4%09%23C84B31,white/PRKAA1%09%233C5488,white/CLDN1%09%231F7A6E,white/FFAR2%09%231F7A6E,white/OCLN%09%231F7A6E,white/TJP1%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">Renal Aquaporin &amp; Gut-Kidney Fluid-Electrolyte Axis <span class="mono-id">hsa04962</span></div>
+            <span class="pcsi-pill">PCSI 0.3952</span>
+          </div>
+          <div class="pw-meta">BH-FDR 2.59e-16 &middot; 전신 4 &middot; 장내 7 &middot; 수렴허브 3</div>
+          <div class="chips"><span class='chip hub'><b>PPARG</b> · 수렴</span><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>TLR4</b> · 수렴</span><span class='chip sys'><b>PRKAA1</b> · 전신</span><span class='chip gut'><b>CLDN1</b> · 장내</span><span class='chip gut'><b>FFAR2</b> · 장내</span><span class='chip gut'><b>OCLN</b> · 장내</span><span class='chip gut'><b>TJP1</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04962/PPARG%09%23C84B31,white/RELA%09%23C84B31,white/TLR4%09%23C84B31,white/PRKAA1%09%233C5488,white/CLDN1%09%231F7A6E,white/FFAR2%09%231F7A6E,white/OCLN%09%231F7A6E,white/TJP1%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04210', 'Apoptosis &amp; Necroptosis Mucosal Turnover', 'https://rest.kegg.jp/get/hsa04210/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04210/NFKB1%09%23C84B31,white/NLRP3%09%23C84B31,white/RELA%09%23C84B31,white/TNF%09%23C84B31,white/MAPK14%09%233C5488,white/IL1B%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">Apoptosis &amp; Necroptosis Mucosal Turnover <span class="mono-id">hsa04210</span></div>
+            <span class="pcsi-pill">PCSI 0.3912</span>
+          </div>
+          <div class="pw-meta">BH-FDR 1.03e-11 &middot; 전신 5 &middot; 장내 5 &middot; 수렴허브 4</div>
+          <div class="chips"><span class='chip hub'><b>NFKB1</b> · 수렴</span><span class='chip hub'><b>NLRP3</b> · 수렴</span><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>TNF</b> · 수렴</span><span class='chip sys'><b>MAPK14</b> · 전신</span><span class='chip gut'><b>IL1B</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04210/NFKB1%09%23C84B31,white/NLRP3%09%23C84B31,white/RELA%09%23C84B31,white/TNF%09%23C84B31,white/MAPK14%09%233C5488,white/IL1B%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04064', 'NF-kappa B signaling pathway', 'https://rest.kegg.jp/get/hsa04064/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04064/NFKB1%09%23C84B31,white/RELA%09%23C84B31,white/TLR4%09%23C84B31,white/TNF%09%23C84B31,white/PTGS2%09%233C5488,white/IL1B%09%231F7A6E,white/MYD88%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">NF-kappa B signaling pathway <span class="mono-id">hsa04064</span></div>
+            <span class="pcsi-pill">PCSI 0.3365</span>
+          </div>
+          <div class="pw-meta">BH-FDR 1.67e-13 &middot; 전신 5 &middot; 장내 6 &middot; 수렴허브 4</div>
+          <div class="chips"><span class='chip hub'><b>NFKB1</b> · 수렴</span><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>TLR4</b> · 수렴</span><span class='chip hub'><b>TNF</b> · 수렴</span><span class='chip sys'><b>PTGS2</b> · 전신</span><span class='chip gut'><b>IL1B</b> · 장내</span><span class='chip gut'><b>MYD88</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04064/NFKB1%09%23C84B31,white/RELA%09%23C84B31,white/TLR4%09%23C84B31,white/TNF%09%23C84B31,white/PTGS2%09%233C5488,white/IL1B%09%231F7A6E,white/MYD88%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04620', 'Toll-like receptor signaling pathway', 'https://rest.kegg.jp/get/hsa04620/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04620/NFKB1%09%23C84B31,white/RELA%09%23C84B31,white/TLR4%09%23C84B31,white/TNF%09%23C84B31,white/MAPK14%09%233C5488,white/IL1B%09%231F7A6E,white/IL6%09%231F7A6E,white/MYD88%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">Toll-like receptor signaling pathway <span class="mono-id">hsa04620</span></div>
+            <span class="pcsi-pill">PCSI 0.3102</span>
+          </div>
+          <div class="pw-meta">BH-FDR 2.96e-15 &middot; 전신 5 &middot; 장내 7 &middot; 수렴허브 4</div>
+          <div class="chips"><span class='chip hub'><b>NFKB1</b> · 수렴</span><span class='chip hub'><b>RELA</b> · 수렴</span><span class='chip hub'><b>TLR4</b> · 수렴</span><span class='chip hub'><b>TNF</b> · 수렴</span><span class='chip sys'><b>MAPK14</b> · 전신</span><span class='chip gut'><b>IL1B</b> · 장내</span><span class='chip gut'><b>IL6</b> · 장내</span><span class='chip gut'><b>MYD88</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04620/NFKB1%09%23C84B31,white/RELA%09%23C84B31,white/TLR4%09%23C84B31,white/TNF%09%23C84B31,white/MAPK14%09%233C5488,white/IL1B%09%231F7A6E,white/IL6%09%231F7A6E,white/MYD88%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04152', 'AMPK &amp; Metabolic-Barrier signaling pathway', 'https://rest.kegg.jp/get/hsa04152/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04152/PPARG%09%23C84B31,white/HMOX1%09%233C5488,white/LDLR%09%233C5488,white/NFE2L2%09%233C5488,white/PRKAA1%09%233C5488,white/SIRT1%09%233C5488,white/FFAR2%09%231F7A6E,white/FFAR3%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">AMPK &amp; Metabolic-Barrier signaling pathway <span class="mono-id">hsa04152</span></div>
+            <span class="pcsi-pill">PCSI 0.2968</span>
+          </div>
+          <div class="pw-meta">BH-FDR 7.81e-16 &middot; 전신 6 &middot; 장내 3 &middot; 수렴허브 1</div>
+          <div class="chips"><span class='chip hub'><b>PPARG</b> · 수렴</span><span class='chip sys'><b>HMOX1</b> · 전신</span><span class='chip sys'><b>LDLR</b> · 전신</span><span class='chip sys'><b>NFE2L2</b> · 전신</span><span class='chip sys'><b>PRKAA1</b> · 전신</span><span class='chip sys'><b>SIRT1</b> · 전신</span><span class='chip gut'><b>FFAR2</b> · 장내</span><span class='chip gut'><b>FFAR3</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04152/PPARG%09%23C84B31,white/HMOX1%09%233C5488,white/LDLR%09%233C5488,white/NFE2L2%09%233C5488,white/PRKAA1%09%233C5488,white/SIRT1%09%233C5488,white/FFAR2%09%231F7A6E,white/FFAR3%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        
+        <article class="pw-card" onclick="selectPathway(this, 'hsa04659', 'Th17 / Treg cell differentiation', 'https://rest.kegg.jp/get/hsa04659/image', 'https://www.kegg.jp/kegg-bin/show_pathway?hsa04659/AHR%09%23C84B31,white/STAT3%09%23C84B31,white/JAK2%09%233C5488,white/FOXP3%09%231F7A6E,white/HDAC1%09%231F7A6E,white/IL10%09%231F7A6E,white/IL1B%09%231F7A6E,white/IL6%09%231F7A6E,white')">
+          <div class="pw-head">
+            <div class="pw-title">Th17 / Treg cell differentiation <span class="mono-id">hsa04659</span></div>
+            <span class="pcsi-pill">PCSI 0.2643</span>
+          </div>
+          <div class="pw-meta">BH-FDR 7.81e-16 &middot; 전신 3 &middot; 장내 7 &middot; 수렴허브 2</div>
+          <div class="chips"><span class='chip hub'><b>AHR</b> · 수렴</span><span class='chip hub'><b>STAT3</b> · 수렴</span><span class='chip sys'><b>JAK2</b> · 전신</span><span class='chip gut'><b>FOXP3</b> · 장내</span><span class='chip gut'><b>HDAC1</b> · 장내</span><span class='chip gut'><b>IL10</b> · 장내</span><span class='chip gut'><b>IL1B</b> · 장내</span><span class='chip gut'><b>IL6</b> · 장내</span></div>
+          <div class="pw-foot">
+            <a href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04659/AHR%09%23C84B31,white/STAT3%09%23C84B31,white/JAK2%09%233C5488,white/FOXP3%09%231F7A6E,white/HDAC1%09%231F7A6E,white/IL10%09%231F7A6E,white/IL1B%09%231F7A6E,white/IL6%09%231F7A6E,white" target="_blank" rel="noopener" class="ext-link" onclick="event.stopPropagation();">공식 KEGG 서버 컬러 오버레이 열기 &nearr;</a>
+          </div>
+        </article>
+        </div>
+  <div class="right">
+    <div class="right-top">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;">KEGG Reference Signaling Map</div>
+        <h3 id="mapTitle" style="margin:2px 0 0;font-size:15px;font-weight:700;">HIF-1 &amp; Oxidative Stress Response (hsa04066)</h3>
+      </div>
+      <a id="extColorLink" class="btn-open" target="_blank" rel="noopener" href="https://www.kegg.jp/kegg-bin/show_pathway?hsa04066">공식 KEGG 다중색상 맵 새창 &nearr;</a>
+    </div>
+    <div class="legend">
+      <span><i class="swatch" style="background:#C84B31;"></i>양익 수렴 허브 (전신+장내 동시 조절)</span>
+      <span><i class="swatch" style="background:#3C5488;"></i>전신 혈중 흡수 성분 단독 표적</span>
+      <span><i class="swatch" style="background:#1F7A6E;"></i>장내 미생물 대사체 단독 표적</span>
+    </div>
+    <div class="img-wrap">
+      <img id="keggMapImg" src="https://rest.kegg.jp/get/hsa04066/image" alt="Official KEGG Pathway Diagram" style="max-width:100%;height:auto;"/>
+    </div>
+  </div>
+</div>
+<script>
+function selectPathway(el, pid, name, imgUrl, colorUrl) {
+  document.querySelectorAll('.pw-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('mapTitle').textContent = name + ' (' + pid + ')';
+  document.getElementById('keggMapImg').src = imgUrl;
+  document.getElementById('extColorLink').href = colorUrl;
+}
+</script></body></html>

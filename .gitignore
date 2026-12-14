@@ -1,0 +1,36 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets & Environment Variables (NEVER COMMIT KEYS)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Transient Runtime Outputs & Caches (Auto-regenerated on first launch)
+jobs/
+runs/
+logs/
+audits/
+dist_macos/
+data/cache/
+data/resolved/*.sqlite*
+data/resolved/*.duckdb*
+data/resolved/*/
+!data/resolved/Oryeong_San/
+!data/resolved/Scutellaria_Coptis_Colitis/
+reports/*
+!reports/Oryeong_San/
+!reports/Scutellaria_Coptis_Colitis/
+dist_macos/*.zip
+ALL_PIPELINE_MODULES_BUNDLE.md
+
+# OS Metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1413 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" style="width:100%;height:auto;display:block;" viewBox="0 0 547.39375 424.797068" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-14T18:36:09.046427</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs><style type="text/css">@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap');text { font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif !important; }</style>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 424.797068 
+L 547.39375 424.797068 
+L 547.39375 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.27375 340.092114 
+L 70.137121 340.092114 
+L 70.137121 45.17349 
+L 46.27375 45.17349 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 46.27375 46.156552 
+L 70.137121 46.156552 
+L 70.137121 60.574796 
+L 46.27375 60.574796 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 46.27375 62.54092 
+L 70.137121 62.54092 
+L 70.137121 76.959164 
+L 46.27375 76.959164 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 46.27375 78.925288 
+L 70.137121 78.925288 
+L 70.137121 93.343532 
+L 46.27375 93.343532 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 46.27375 95.309656 
+L 70.137121 95.309656 
+L 70.137121 109.7279 
+L 46.27375 109.7279 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 46.27375 111.694024 
+L 70.137121 111.694024 
+L 70.137121 126.112268 
+L 46.27375 126.112268 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 46.27375 128.078392 
+L 70.137121 128.078392 
+L 70.137121 142.496636 
+L 46.27375 142.496636 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 46.27375 144.46276 
+L 70.137121 144.46276 
+L 70.137121 158.881004 
+L 46.27375 158.881004 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 46.27375 160.847128 
+L 70.137121 160.847128 
+L 70.137121 175.265372 
+L 46.27375 175.265372 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 46.27375 177.231496 
+L 70.137121 177.231496 
+L 70.137121 191.64974 
+L 46.27375 191.64974 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #c84b31; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 46.27375 193.615864 
+L 70.137121 193.615864 
+L 70.137121 208.034108 
+L 46.27375 208.034108 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 46.27375 210.000232 
+L 70.137121 210.000232 
+L 70.137121 224.418476 
+L 46.27375 224.418476 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 46.27375 226.3846 
+L 70.137121 226.3846 
+L 70.137121 240.802844 
+L 46.27375 240.802844 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 46.27375 242.768968 
+L 70.137121 242.768968 
+L 70.137121 257.187212 
+L 46.27375 257.187212 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 46.27375 259.153336 
+L 70.137121 259.153336 
+L 70.137121 273.57158 
+L 46.27375 273.57158 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 46.27375 275.537704 
+L 70.137121 275.537704 
+L 70.137121 289.955948 
+L 46.27375 289.955948 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 46.27375 291.922072 
+L 70.137121 291.922072 
+L 70.137121 306.340316 
+L 46.27375 306.340316 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 46.27375 308.30644 
+L 70.137121 308.30644 
+L 70.137121 322.724684 
+L 46.27375 322.724684 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 46.27375 324.690808 
+L 70.137121 324.690808 
+L 70.137121 339.109052 
+L 46.27375 339.109052 
+z
+" clip-path="url(#pabaa6b942e)" style="fill: #5b7fa6; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="58.205436" y="349.590649" transform="rotate(-0 58.205436 349.590649)">Wing</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="56.564893" transform="rotate(-0 42.77375 56.564893)">NLRP3</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="72.949261" transform="rotate(-0 42.77375 72.949261)">PPARG</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="89.333629" transform="rotate(-0 42.77375 89.333629)">RELA</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="105.717997" transform="rotate(-0 42.77375 105.717997)">NFKB1</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="122.102365" transform="rotate(-0 42.77375 122.102365)">TNF</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="138.486733" transform="rotate(-0 42.77375 138.486733)">NOS2</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="154.871101" transform="rotate(-0 42.77375 154.871101)">TLR4</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="171.255469" transform="rotate(-0 42.77375 171.255469)">STAT3</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="187.639837" transform="rotate(-0 42.77375 187.639837)">AHR</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_11"/>
+     <g id="text_11">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="204.024205" transform="rotate(-0 42.77375 204.024205)">ALOX15</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_12"/>
+     <g id="text_12">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="220.408573" transform="rotate(-0 42.77375 220.408573)">PTGS2</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_13"/>
+     <g id="text_13">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="236.792941" transform="rotate(-0 42.77375 236.792941)">NFE2L2</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_14"/>
+     <g id="text_14">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="253.177309" transform="rotate(-0 42.77375 253.177309)">CDK9</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_15"/>
+     <g id="text_15">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="269.561677" transform="rotate(-0 42.77375 269.561677)">SIRT1</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_16"/>
+     <g id="text_16">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="285.946045" transform="rotate(-0 42.77375 285.946045)">HIF1A</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_17"/>
+     <g id="text_17">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="302.330413" transform="rotate(-0 42.77375 302.330413)">MAPK14</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_18"/>
+     <g id="text_18">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="318.714781" transform="rotate(-0 42.77375 318.714781)">JAK2</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_19"/>
+     <g id="text_19">
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="42.77375" y="335.099149" transform="rotate(-0 42.77375 335.099149)">NOD2</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="55.284424" transform="rotate(-0 58.205436 55.284424)">HUB</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="71.668792" transform="rotate(-0 58.205436 71.668792)">HUB</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="88.05316" transform="rotate(-0 58.205436 88.05316)">HUB</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="104.437528" transform="rotate(-0 58.205436 104.437528)">HUB</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="120.821896" transform="rotate(-0 58.205436 120.821896)">HUB</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="137.206264" transform="rotate(-0 58.205436 137.206264)">HUB</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="153.590632" transform="rotate(-0 58.205436 153.590632)">HUB</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="169.975" transform="rotate(-0 58.205436 169.975)">HUB</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="186.359368" transform="rotate(-0 58.205436 186.359368)">HUB</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="202.743736" transform="rotate(-0 58.205436 202.743736)">SYS</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="219.128104" transform="rotate(-0 58.205436 219.128104)">SYS</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="235.512472" transform="rotate(-0 58.205436 235.512472)">SYS</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="251.89684" transform="rotate(-0 58.205436 251.89684)">SYS</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="268.281208" transform="rotate(-0 58.205436 268.281208)">SYS</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="284.665576" transform="rotate(-0 58.205436 284.665576)">SYS</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="301.049944" transform="rotate(-0 58.205436 301.049944)">SYS</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="317.434312" transform="rotate(-0 58.205436 317.434312)">SYS</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="58.205436" y="333.81868" transform="rotate(-0 58.205436 333.81868)">SYS</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_21">
+    <path d="M 79.580198 340.092114 
+L 394.917604 340.092114 
+L 394.917604 45.17349 
+L 79.580198 45.17349 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pd2b1d495ef)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAABSEAAATNCAYAAACzepHHAAAlVklEQVR4nO3avYpdZRSA4UzYSCCJwYjR2ATB0sLGVFZWWlnZiKUINhZWFl6AIKSwUG/Axk5SaCNqESzUYCMI6oh/o4k/Icn8z8kc4dyBg+/ZYZ/nuYD9LVa3X9baK5c+mB8Dcm+8/LQtwxI88cyr9gxL8MWHl+wZluC1dz6yZ1iC55563J4hdrx+AAAAAABYbSIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgNTQfh4AAADg7ra+8c/YI8DkuYQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAIDUMJ/P2xcAAAA4Ev9rsBx7BzOrhphLSAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBq2J/daV8AAADgSPyvwXJ8s/67VUPMJSQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKSG2eywfQEAAIAj8b8Gy/HAuVNWDTGXkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBq2dnbbFwAAADgS/2uwHC89e9GqIeYSEgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJAa7sxm7QsAAAAcif81WI433/vMqiHmEhIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFLDzuZW+wIAAABH4n8NluPX6zesGmIuIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAIDXs3N5sXwAAAOBI/K/Bcrz9+gtWDTGXkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBrOnn+wfQFYuLW9bxMATMa1G9tjjwAr4fTZ+8YeAVbCJ1d/HHsEmDyXkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAIDU8OiF8+0LwMLHX67bBACTcfnKt2OPACthPp+PPQKshMufXh17BJg8l5AAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJAaTtwztC8ACxt/3bIJACZjc3t37BFgJRzs7Y09AqyErZv+16DmEhIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFLD7v6sfQFYuP/MKZsAYDLW1tbGHgEA/jcvPv+MbULMJSQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKSG21u77QvAwpWN720CgMn47pfrY48AK+HGtT/HHgFWwlvvvj/2CDB5LiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAqeH0yRPtC8DC+g8/2QQAAP/JndnMxmAJzj9ywZ4h5hISAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSw983t9oXgIW97R2bAGAybt/aHHsEWAkH+wdjjwAr4aGHz409AkyeS0gAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEgNx4+vtS8AC4eHhzYBAABwF/pj4/rYI8DkuYQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAIDU8PXnX7UvAAsnz9xrEwBMxrWffxt7BFgJB3t7Y48AK+HJi4+NPQJMnktIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAQEqEBAAAAABSIiQAAAAAkBIhAQAAAICUCAkAAAAApERIAAAAACAlQgIAAAAAKRESAAAAAEiJkAAAAABASoQEAAAAAFIiJAAAAACQEiEBAAAAgJQICQAAAACkREgAAAAAICVCAgAAAAApERIAAAAASImQAAAAAEBKhAQAAAAAUiIkAAAAAJASIQEAAACAlAgJAAAAAKRESAAAAAAgJUICAAAAACkREgAAAABIiZAAAAAAwLHSvyXimx2GMqwOAAAAAElFTkSuQmCC" id="image33632e0e59" transform="scale(1 -1) translate(0 -294.96)" x="79.68" y="-45.117068" width="315.12" height="294.96"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_2">
+     <g id="line2d_20"/>
+     <g id="text_38">
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(96.483901 349.590649)">P_sys</text>
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(87.606362 357.398559)">(Systemic)</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_21"/>
+     <g id="text_39">
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(148.443065 349.590649)">P_gut</text>
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(140.514159 357.398559)">(Gut-Axis)</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_22"/>
+     <g id="text_40">
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(205.290706 349.590649)">SCI</text>
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(189.538362 357.090649)">(Coherence)</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_23"/>
+     <g id="text_41">
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(250.599479 349.590649)">H_conv</text>
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(243.510808 357.090649)">(Harmonic)</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_24"/>
+     <g id="text_42">
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(304.058644 349.590649)">P_joint</text>
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(296.399269 357.398559)">(Noisy-OR)</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_25"/>
+     <g id="text_43">
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(357.89105 349.590649)">C_deg</text>
+      <text style="font-weight: 600; font-size: 7.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; fill: #4b5563" transform="translate(352.334019 357.398559)">(STRING)</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_26">
+      <path d="M 79.580198 340.092114 
+L 79.580198 45.17349 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_27"/>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_28">
+      <path d="M 132.136433 340.092114 
+L 132.136433 45.17349 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_29"/>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_30">
+      <path d="M 184.692667 340.092114 
+L 184.692667 45.17349 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_31"/>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_32">
+      <path d="M 237.248901 340.092114 
+L 237.248901 45.17349 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_33"/>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_34">
+      <path d="M 289.805136 340.092114 
+L 289.805136 45.17349 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_35"/>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_36">
+      <path d="M 342.36137 340.092114 
+L 342.36137 45.17349 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_37"/>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_38">
+      <path d="M 394.917604 340.092114 
+L 394.917604 45.17349 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_39"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_19">
+     <g id="line2d_40"/>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_41"/>
+    </g>
+    <g id="ytick_21">
+     <g id="line2d_42"/>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_43"/>
+    </g>
+    <g id="ytick_23">
+     <g id="line2d_44"/>
+    </g>
+    <g id="ytick_24">
+     <g id="line2d_45"/>
+    </g>
+    <g id="ytick_25">
+     <g id="line2d_46"/>
+    </g>
+    <g id="ytick_26">
+     <g id="line2d_47"/>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_48"/>
+    </g>
+    <g id="ytick_28">
+     <g id="line2d_49"/>
+    </g>
+    <g id="ytick_29">
+     <g id="line2d_50"/>
+    </g>
+    <g id="ytick_30">
+     <g id="line2d_51"/>
+    </g>
+    <g id="ytick_31">
+     <g id="line2d_52"/>
+    </g>
+    <g id="ytick_32">
+     <g id="line2d_53"/>
+    </g>
+    <g id="ytick_33">
+     <g id="line2d_54"/>
+    </g>
+    <g id="ytick_34">
+     <g id="line2d_55"/>
+    </g>
+    <g id="ytick_35">
+     <g id="line2d_56"/>
+    </g>
+    <g id="ytick_36">
+     <g id="line2d_57"/>
+    </g>
+    <g id="ytick_37">
+     <g id="line2d_58">
+      <path d="M 79.580198 45.17349 
+L 394.917604 45.17349 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_59"/>
+    </g>
+    <g id="ytick_38">
+     <g id="line2d_60">
+      <path d="M 79.580198 61.557858 
+L 394.917604 61.557858 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_61"/>
+    </g>
+    <g id="ytick_39">
+     <g id="line2d_62">
+      <path d="M 79.580198 77.942226 
+L 394.917604 77.942226 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_63"/>
+    </g>
+    <g id="ytick_40">
+     <g id="line2d_64">
+      <path d="M 79.580198 94.326594 
+L 394.917604 94.326594 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_65"/>
+    </g>
+    <g id="ytick_41">
+     <g id="line2d_66">
+      <path d="M 79.580198 110.710962 
+L 394.917604 110.710962 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_67"/>
+    </g>
+    <g id="ytick_42">
+     <g id="line2d_68">
+      <path d="M 79.580198 127.09533 
+L 394.917604 127.09533 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_69"/>
+    </g>
+    <g id="ytick_43">
+     <g id="line2d_70">
+      <path d="M 79.580198 143.479698 
+L 394.917604 143.479698 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_71"/>
+    </g>
+    <g id="ytick_44">
+     <g id="line2d_72">
+      <path d="M 79.580198 159.864066 
+L 394.917604 159.864066 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_73"/>
+    </g>
+    <g id="ytick_45">
+     <g id="line2d_74">
+      <path d="M 79.580198 176.248434 
+L 394.917604 176.248434 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_75"/>
+    </g>
+    <g id="ytick_46">
+     <g id="line2d_76">
+      <path d="M 79.580198 192.632802 
+L 394.917604 192.632802 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_77"/>
+    </g>
+    <g id="ytick_47">
+     <g id="line2d_78">
+      <path d="M 79.580198 209.01717 
+L 394.917604 209.01717 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_79"/>
+    </g>
+    <g id="ytick_48">
+     <g id="line2d_80">
+      <path d="M 79.580198 225.401538 
+L 394.917604 225.401538 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_81"/>
+    </g>
+    <g id="ytick_49">
+     <g id="line2d_82">
+      <path d="M 79.580198 241.785906 
+L 394.917604 241.785906 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_83"/>
+    </g>
+    <g id="ytick_50">
+     <g id="line2d_84">
+      <path d="M 79.580198 258.170274 
+L 394.917604 258.170274 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_85"/>
+    </g>
+    <g id="ytick_51">
+     <g id="line2d_86">
+      <path d="M 79.580198 274.554642 
+L 394.917604 274.554642 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_87"/>
+    </g>
+    <g id="ytick_52">
+     <g id="line2d_88">
+      <path d="M 79.580198 290.93901 
+L 394.917604 290.93901 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_89"/>
+    </g>
+    <g id="ytick_53">
+     <g id="line2d_90">
+      <path d="M 79.580198 307.323378 
+L 394.917604 307.323378 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_91"/>
+    </g>
+    <g id="ytick_54">
+     <g id="line2d_92">
+      <path d="M 79.580198 323.707746 
+L 394.917604 323.707746 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_93"/>
+    </g>
+    <g id="ytick_55">
+     <g id="line2d_94">
+      <path d="M 79.580198 340.092114 
+L 394.917604 340.092114 
+" clip-path="url(#pd2b1d495ef)" style="fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_95"/>
+    </g>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="55.524268" transform="rotate(-0 105.858315 55.524268)">0.93</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="158.41455" y="55.524268" transform="rotate(-0 158.41455 55.524268)">0.87</text>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="55.524268" transform="rotate(-0 210.970784 55.524268)">1.00</text>
+   </g>
+   <g id="text_47">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="263.527019" y="55.524268" transform="rotate(-0 263.527019 55.524268)">0.90</text>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="55.524268" transform="rotate(-0 316.083253 55.524268)">0.99</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="368.639487" y="55.524268" transform="rotate(-0 368.639487 55.524268)">0.57</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="71.908636" transform="rotate(-0 105.858315 71.908636)">0.70</text>
+   </g>
+   <g id="text_51">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="158.41455" y="71.908636" transform="rotate(-0 158.41455 71.908636)">0.88</text>
+   </g>
+   <g id="text_52">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="71.908636" transform="rotate(-0 210.970784 71.908636)">1.00</text>
+   </g>
+   <g id="text_53">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="263.527019" y="71.908636" transform="rotate(-0 263.527019 71.908636)">0.78</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="71.908636" transform="rotate(-0 316.083253 71.908636)">0.96</text>
+   </g>
+   <g id="text_55">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="368.639487" y="71.908636" transform="rotate(-0 368.639487 71.908636)">0.81</text>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="88.293004" transform="rotate(-0 105.858315 88.293004)">0.70</text>
+   </g>
+   <g id="text_57">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="158.41455" y="88.293004" transform="rotate(-0 158.41455 88.293004)">0.87</text>
+   </g>
+   <g id="text_58">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="88.293004" transform="rotate(-0 210.970784 88.293004)">1.00</text>
+   </g>
+   <g id="text_59">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="263.527019" y="88.293004" transform="rotate(-0 263.527019 88.293004)">0.78</text>
+   </g>
+   <g id="text_60">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="88.293004" transform="rotate(-0 316.083253 88.293004)">0.96</text>
+   </g>
+   <g id="text_61">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="368.639487" y="88.293004" transform="rotate(-0 368.639487 88.293004)">0.70</text>
+   </g>
+   <g id="text_62">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="105.858315" y="104.677372" transform="rotate(-0 105.858315 104.677372)">0.64</text>
+   </g>
+   <g id="text_63">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="158.41455" y="104.677372" transform="rotate(-0 158.41455 104.677372)">0.83</text>
+   </g>
+   <g id="text_64">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="104.677372" transform="rotate(-0 210.970784 104.677372)">1.00</text>
+   </g>
+   <g id="text_65">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="263.527019" y="104.677372" transform="rotate(-0 263.527019 104.677372)">0.72</text>
+   </g>
+   <g id="text_66">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="104.677372" transform="rotate(-0 316.083253 104.677372)">0.94</text>
+   </g>
+   <g id="text_67">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="368.639487" y="104.677372" transform="rotate(-0 368.639487 104.677372)">0.81</text>
+   </g>
+   <g id="text_68">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="121.06174" transform="rotate(-0 105.858315 121.06174)">0.69</text>
+   </g>
+   <g id="text_69">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="158.41455" y="121.06174" transform="rotate(-0 158.41455 121.06174)">0.76</text>
+   </g>
+   <g id="text_70">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="121.06174" transform="rotate(-0 210.970784 121.06174)">1.00</text>
+   </g>
+   <g id="text_71">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="263.527019" y="121.06174" transform="rotate(-0 263.527019 121.06174)">0.72</text>
+   </g>
+   <g id="text_72">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="121.06174" transform="rotate(-0 316.083253 121.06174)">0.92</text>
+   </g>
+   <g id="text_73">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="368.639487" y="121.06174" transform="rotate(-0 368.639487 121.06174)">0.92</text>
+   </g>
+   <g id="text_74">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="105.858315" y="137.446108" transform="rotate(-0 105.858315 137.446108)">0.64</text>
+   </g>
+   <g id="text_75">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="158.41455" y="137.446108" transform="rotate(-0 158.41455 137.446108)">0.54</text>
+   </g>
+   <g id="text_76">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="137.446108" transform="rotate(-0 210.970784 137.446108)">1.00</text>
+   </g>
+   <g id="text_77">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="263.527019" y="137.446108" transform="rotate(-0 263.527019 137.446108)">0.58</text>
+   </g>
+   <g id="text_78">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="137.446108" transform="rotate(-0 316.083253 137.446108)">0.83</text>
+   </g>
+   <g id="text_79">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="368.639487" y="137.446108" transform="rotate(-0 368.639487 137.446108)">0.46</text>
+   </g>
+   <g id="text_80">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="105.858315" y="153.830476" transform="rotate(-0 105.858315 153.830476)">0.61</text>
+   </g>
+   <g id="text_81">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="158.41455" y="153.830476" transform="rotate(-0 158.41455 153.830476)">0.57</text>
+   </g>
+   <g id="text_82">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="153.830476" transform="rotate(-0 210.970784 153.830476)">1.00</text>
+   </g>
+   <g id="text_83">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="263.527019" y="153.830476" transform="rotate(-0 263.527019 153.830476)">0.59</text>
+   </g>
+   <g id="text_84">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="153.830476" transform="rotate(-0 316.083253 153.830476)">0.83</text>
+   </g>
+   <g id="text_85">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="368.639487" y="153.830476" transform="rotate(-0 368.639487 153.830476)">0.86</text>
+   </g>
+   <g id="text_86">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="105.858315" y="170.214844" transform="rotate(-0 105.858315 170.214844)">0.64</text>
+   </g>
+   <g id="text_87">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="158.41455" y="170.214844" transform="rotate(-0 158.41455 170.214844)">0.47</text>
+   </g>
+   <g id="text_88">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="170.214844" transform="rotate(-0 210.970784 170.214844)">1.00</text>
+   </g>
+   <g id="text_89">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="263.527019" y="170.214844" transform="rotate(-0 263.527019 170.214844)">0.54</text>
+   </g>
+   <g id="text_90">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="170.214844" transform="rotate(-0 316.083253 170.214844)">0.81</text>
+   </g>
+   <g id="text_91">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="368.639487" y="170.214844" transform="rotate(-0 368.639487 170.214844)">0.78</text>
+   </g>
+   <g id="text_92">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="186.599212" transform="rotate(-0 105.858315 186.599212)">0.78</text>
+   </g>
+   <g id="text_93">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="158.41455" y="186.599212" transform="rotate(-0 158.41455 186.599212)">0.13</text>
+   </g>
+   <g id="text_94">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="186.599212" transform="rotate(-0 210.970784 186.599212)">1.00</text>
+   </g>
+   <g id="text_95">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="263.527019" y="186.599212" transform="rotate(-0 263.527019 186.599212)">0.22</text>
+   </g>
+   <g id="text_96">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="186.599212" transform="rotate(-0 316.083253 186.599212)">0.80</text>
+   </g>
+   <g id="text_97">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="368.639487" y="186.599212" transform="rotate(-0 368.639487 186.599212)">0.49</text>
+   </g>
+   <g id="text_98">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="202.98358" transform="rotate(-0 105.858315 202.98358)">0.87</text>
+   </g>
+   <g id="text_99">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="158.41455" y="202.98358" transform="rotate(-0 158.41455 202.98358)">0.00</text>
+   </g>
+   <g id="text_100">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="202.98358" transform="rotate(-0 210.970784 202.98358)">1.00</text>
+   </g>
+   <g id="text_101">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="263.527019" y="202.98358" transform="rotate(-0 263.527019 202.98358)">0.00</text>
+   </g>
+   <g id="text_102">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="202.98358" transform="rotate(-0 316.083253 202.98358)">0.87</text>
+   </g>
+   <g id="text_103">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="368.639487" y="202.98358" transform="rotate(-0 368.639487 202.98358)">0.19</text>
+   </g>
+   <g id="text_104">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="219.367948" transform="rotate(-0 105.858315 219.367948)">0.82</text>
+   </g>
+   <g id="text_105">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="158.41455" y="219.367948" transform="rotate(-0 158.41455 219.367948)">0.00</text>
+   </g>
+   <g id="text_106">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="219.367948" transform="rotate(-0 210.970784 219.367948)">1.00</text>
+   </g>
+   <g id="text_107">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="263.527019" y="219.367948" transform="rotate(-0 263.527019 219.367948)">0.00</text>
+   </g>
+   <g id="text_108">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="219.367948" transform="rotate(-0 316.083253 219.367948)">0.82</text>
+   </g>
+   <g id="text_109">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="368.639487" y="219.367948" transform="rotate(-0 368.639487 219.367948)">0.76</text>
+   </g>
+   <g id="text_110">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="235.752316" transform="rotate(-0 105.858315 235.752316)">0.78</text>
+   </g>
+   <g id="text_111">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="158.41455" y="235.752316" transform="rotate(-0 158.41455 235.752316)">0.00</text>
+   </g>
+   <g id="text_112">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="235.752316" transform="rotate(-0 210.970784 235.752316)">1.00</text>
+   </g>
+   <g id="text_113">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="263.527019" y="235.752316" transform="rotate(-0 263.527019 235.752316)">0.00</text>
+   </g>
+   <g id="text_114">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="235.752316" transform="rotate(-0 316.083253 235.752316)">0.78</text>
+   </g>
+   <g id="text_115">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="368.639487" y="235.752316" transform="rotate(-0 368.639487 235.752316)">0.65</text>
+   </g>
+   <g id="text_116">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="252.136684" transform="rotate(-0 105.858315 252.136684)">0.76</text>
+   </g>
+   <g id="text_117">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="158.41455" y="252.136684" transform="rotate(-0 158.41455 252.136684)">0.00</text>
+   </g>
+   <g id="text_118">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="252.136684" transform="rotate(-0 210.970784 252.136684)">1.00</text>
+   </g>
+   <g id="text_119">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="263.527019" y="252.136684" transform="rotate(-0 263.527019 252.136684)">0.00</text>
+   </g>
+   <g id="text_120">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="252.136684" transform="rotate(-0 316.083253 252.136684)">0.76</text>
+   </g>
+   <g id="text_121">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="368.639487" y="252.136684" transform="rotate(-0 368.639487 252.136684)">0.11</text>
+   </g>
+   <g id="text_122">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="268.521052" transform="rotate(-0 105.858315 268.521052)">0.72</text>
+   </g>
+   <g id="text_123">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="158.41455" y="268.521052" transform="rotate(-0 158.41455 268.521052)">0.00</text>
+   </g>
+   <g id="text_124">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="268.521052" transform="rotate(-0 210.970784 268.521052)">1.00</text>
+   </g>
+   <g id="text_125">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="263.527019" y="268.521052" transform="rotate(-0 263.527019 268.521052)">0.00</text>
+   </g>
+   <g id="text_126">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="268.521052" transform="rotate(-0 316.083253 268.521052)">0.72</text>
+   </g>
+   <g id="text_127">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="368.639487" y="268.521052" transform="rotate(-0 368.639487 268.521052)">0.59</text>
+   </g>
+   <g id="text_128">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="284.90542" transform="rotate(-0 105.858315 284.90542)">0.70</text>
+   </g>
+   <g id="text_129">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="158.41455" y="284.90542" transform="rotate(-0 158.41455 284.90542)">0.00</text>
+   </g>
+   <g id="text_130">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="284.90542" transform="rotate(-0 210.970784 284.90542)">1.00</text>
+   </g>
+   <g id="text_131">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="263.527019" y="284.90542" transform="rotate(-0 263.527019 284.90542)">0.00</text>
+   </g>
+   <g id="text_132">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="284.90542" transform="rotate(-0 316.083253 284.90542)">0.70</text>
+   </g>
+   <g id="text_133">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="368.639487" y="284.90542" transform="rotate(-0 368.639487 284.90542)">0.68</text>
+   </g>
+   <g id="text_134">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="301.289788" transform="rotate(-0 105.858315 301.289788)">0.68</text>
+   </g>
+   <g id="text_135">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="158.41455" y="301.289788" transform="rotate(-0 158.41455 301.289788)">0.00</text>
+   </g>
+   <g id="text_136">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="301.289788" transform="rotate(-0 210.970784 301.289788)">1.00</text>
+   </g>
+   <g id="text_137">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="263.527019" y="301.289788" transform="rotate(-0 263.527019 301.289788)">0.00</text>
+   </g>
+   <g id="text_138">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="301.289788" transform="rotate(-0 316.083253 301.289788)">0.68</text>
+   </g>
+   <g id="text_139">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="368.639487" y="301.289788" transform="rotate(-0 368.639487 301.289788)">0.51</text>
+   </g>
+   <g id="text_140">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="317.674156" transform="rotate(-0 105.858315 317.674156)">0.68</text>
+   </g>
+   <g id="text_141">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="158.41455" y="317.674156" transform="rotate(-0 158.41455 317.674156)">0.00</text>
+   </g>
+   <g id="text_142">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="317.674156" transform="rotate(-0 210.970784 317.674156)">1.00</text>
+   </g>
+   <g id="text_143">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="263.527019" y="317.674156" transform="rotate(-0 263.527019 317.674156)">0.00</text>
+   </g>
+   <g id="text_144">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="317.674156" transform="rotate(-0 316.083253 317.674156)">0.68</text>
+   </g>
+   <g id="text_145">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="368.639487" y="317.674156" transform="rotate(-0 368.639487 317.674156)">0.49</text>
+   </g>
+   <g id="text_146">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="105.858315" y="334.058524" transform="rotate(-0 105.858315 334.058524)">0.68</text>
+   </g>
+   <g id="text_147">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="158.41455" y="334.058524" transform="rotate(-0 158.41455 334.058524)">0.00</text>
+   </g>
+   <g id="text_148">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="210.970784" y="334.058524" transform="rotate(-0 210.970784 334.058524)">1.00</text>
+   </g>
+   <g id="text_149">
+    <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #94a3b8" x="263.527019" y="334.058524" transform="rotate(-0 263.527019 334.058524)">0.00</text>
+   </g>
+   <g id="text_150">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="316.083253" y="334.058524" transform="rotate(-0 316.083253 334.058524)">0.68</text>
+   </g>
+   <g id="text_151">
+    <text style="font-weight: 600; font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111315" x="368.639487" y="334.058524" transform="rotate(-0 368.639487 334.058524)">0.35</text>
+   </g>
+   <g id="text_152">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #111315" x="41.739709" y="19.277754" transform="rotate(-0 41.739709 19.277754)">a</text>
+   </g>
+   <g id="text_153">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111315" x="79.580198" y="19.264" transform="rotate(-0 79.580198 19.264)">Multi-evidence target &amp; interactome profile</text>
+   </g>
+   <g id="text_154">
+    <text style="font-size: 7.9px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6b7280" x="79.580198" y="35.890946" transform="rotate(-0 79.580198 35.890946)">ComplexHeatmap decomposition across systemic, gut-microbiome, and PPI axes</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_22">
+    <path d="M 404.360681 340.092114 
+L 537.31375 340.092114 
+L 537.31375 45.17349 
+L 404.360681 45.17349 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_15">
+     <g id="line2d_96">
+      <path d="M 404.360681 340.092114 
+L 404.360681 45.17349 
+" clip-path="url(#pc3b2f8fa10)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_97">
+      <defs>
+       <path id="me5d74f50fc" d="M 0 0 
+L 0 3.2 
+" style="stroke: #4b5563; stroke-width: 0.7"/>
+      </defs>
+      <g>
+       <use xlink:href="#me5d74f50fc" x="404.360681" y="340.092114" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_155">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="404.360681" y="353.190551" transform="rotate(-0 404.360681 353.190551)">0.00</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_98">
+      <path d="M 431.165736 340.092114 
+L 431.165736 45.17349 
+" clip-path="url(#pc3b2f8fa10)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_99">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="431.165736" y="340.092114" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_156">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="431.165736" y="353.190551" transform="rotate(-0 431.165736 353.190551)">0.25</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_100">
+      <path d="M 457.97079 340.092114 
+L 457.97079 45.17349 
+" clip-path="url(#pc3b2f8fa10)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_101">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="457.97079" y="340.092114" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_157">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="457.97079" y="353.190551" transform="rotate(-0 457.97079 353.190551)">0.50</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_102">
+      <path d="M 484.775844 340.092114 
+L 484.775844 45.17349 
+" clip-path="url(#pc3b2f8fa10)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_103">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="484.775844" y="340.092114" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_158">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="484.775844" y="353.190551" transform="rotate(-0 484.775844 353.190551)">0.75</text>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_104">
+      <path d="M 511.580898 340.092114 
+L 511.580898 45.17349 
+" clip-path="url(#pc3b2f8fa10)" style="fill: none; stroke: #eceef2; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_105">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="511.580898" y="340.092114" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_159">
+      <text style="font-size: 8px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="511.580898" y="353.190551" transform="rotate(-0 511.580898 353.190551)">1.00</text>
+     </g>
+    </g>
+    <g id="text_160">
+     <text style="font-weight: 500; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f242d" x="470.837216" y="364.87063" transform="rotate(-0 470.837216 364.87063)">Joint activity</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6"/>
+   <g id="patch_23">
+    <path d="M 404.360681 49.105738 
+L 510.58375 49.105738 
+L 510.58375 57.62561 
+L 404.360681 57.62561 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #c84b31; opacity: 0.88"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 404.360681 65.490106 
+L 507.710248 65.490106 
+L 507.710248 74.009978 
+L 404.360681 74.009978 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #c84b31; opacity: 0.88"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 404.360681 81.874474 
+L 507.485086 81.874474 
+L 507.485086 90.394346 
+L 404.360681 90.394346 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #c84b31; opacity: 0.88"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 404.360681 98.258842 
+L 505.072631 98.258842 
+L 505.072631 106.778714 
+L 404.360681 106.778714 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #c84b31; opacity: 0.88"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 404.360681 114.64321 
+L 503.378551 114.64321 
+L 503.378551 123.163082 
+L 404.360681 123.163082 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #c84b31; opacity: 0.88"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 404.360681 131.027578 
+L 493.600068 131.027578 
+L 493.600068 139.54745 
+L 404.360681 139.54745 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #c84b31; opacity: 0.88"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 404.360681 147.411946 
+L 493.578624 147.411946 
+L 493.578624 155.931818 
+L 404.360681 155.931818 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #c84b31; opacity: 0.88"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 404.360681 163.796314 
+L 490.919562 163.796314 
+L 490.919562 172.316186 
+L 404.360681 172.316186 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #c84b31; opacity: 0.88"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 404.360681 180.180682 
+L 490.533569 180.180682 
+L 490.533569 188.700554 
+L 404.360681 188.700554 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #c84b31; opacity: 0.88"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 404.360681 196.56505 
+L 498.038985 196.56505 
+L 498.038985 205.084922 
+L 404.360681 205.084922 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #5b7fa6; opacity: 0.88"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 404.360681 212.949418 
+L 492.54931 212.949418 
+L 492.54931 221.46929 
+L 404.360681 221.46929 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #5b7fa6; opacity: 0.88"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 404.360681 229.333786 
+L 487.488515 229.333786 
+L 487.488515 237.853658 
+L 404.360681 237.853658 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #5b7fa6; opacity: 0.88"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 404.360681 245.718154 
+L 485.912378 245.718154 
+L 485.912378 254.238026 
+L 404.360681 254.238026 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #5b7fa6; opacity: 0.88"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 404.360681 262.102522 
+L 481.291187 262.102522 
+L 481.291187 270.622394 
+L 404.360681 270.622394 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #5b7fa6; opacity: 0.88"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 404.360681 278.48689 
+L 479.468443 278.48689 
+L 479.468443 287.006762 
+L 404.360681 287.006762 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #5b7fa6; opacity: 0.88"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 404.360681 294.871258 
+L 477.538479 294.871258 
+L 477.538479 303.39113 
+L 404.360681 303.39113 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #5b7fa6; opacity: 0.88"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 404.360681 311.255626 
+L 477.055988 311.255626 
+L 477.055988 319.775498 
+L 404.360681 319.775498 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #5b7fa6; opacity: 0.88"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 404.360681 327.639994 
+L 477.055988 327.639994 
+L 477.055988 336.159866 
+L 404.360681 336.159866 
+z
+" clip-path="url(#pc3b2f8fa10)" style="fill: #5b7fa6; opacity: 0.88"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 404.360681 340.092114 
+L 537.31375 340.092114 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.75; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_161">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="513.800356" y="55.494287" transform="rotate(-0 513.800356 55.494287)">0.99</text>
+   </g>
+   <g id="text_162">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="510.926855" y="71.878655" transform="rotate(-0 510.926855 71.878655)">0.96</text>
+   </g>
+   <g id="text_163">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="510.701692" y="88.263023" transform="rotate(-0 510.701692 88.263023)">0.96</text>
+   </g>
+   <g id="text_164">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="508.289237" y="104.647391" transform="rotate(-0 508.289237 104.647391)">0.94</text>
+   </g>
+   <g id="text_165">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="506.595158" y="121.031759" transform="rotate(-0 506.595158 121.031759)">0.92</text>
+   </g>
+   <g id="text_166">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="496.816674" y="137.416127" transform="rotate(-0 496.816674 137.416127)">0.83</text>
+   </g>
+   <g id="text_167">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="496.79523" y="153.800495" transform="rotate(-0 496.79523 153.800495)">0.83</text>
+   </g>
+   <g id="text_168">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="494.136169" y="170.184863" transform="rotate(-0 494.136169 170.184863)">0.81</text>
+   </g>
+   <g id="text_169">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="493.750176" y="186.569231" transform="rotate(-0 493.750176 186.569231)">0.80</text>
+   </g>
+   <g id="text_170">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="501.255591" y="202.953599" transform="rotate(-0 501.255591 202.953599)">0.87</text>
+   </g>
+   <g id="text_171">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="495.765916" y="219.337967" transform="rotate(-0 495.765916 219.337967)">0.82</text>
+   </g>
+   <g id="text_172">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="490.705122" y="235.722335" transform="rotate(-0 490.705122 235.722335)">0.78</text>
+   </g>
+   <g id="text_173">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="489.128985" y="252.106703" transform="rotate(-0 489.128985 252.106703)">0.76</text>
+   </g>
+   <g id="text_174">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="484.507793" y="268.491071" transform="rotate(-0 484.507793 268.491071)">0.72</text>
+   </g>
+   <g id="text_175">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="482.68505" y="284.875439" transform="rotate(-0 482.68505 284.875439)">0.70</text>
+   </g>
+   <g id="text_176">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="480.755086" y="301.259807" transform="rotate(-0 480.755086 301.259807)">0.68</text>
+   </g>
+   <g id="text_177">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="480.272595" y="317.644175" transform="rotate(-0 480.272595 317.644175)">0.68</text>
+   </g>
+   <g id="text_178">
+    <text style="font-size: 7.1px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4b5563" x="480.272595" y="334.028543" transform="rotate(-0 480.272595 334.028543)">0.68</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_42">
+    <path d="M 82.807126 388.90149 
+L 500.780374 388.90149 
+L 500.780374 377.902194 
+L 82.807126 377.902194 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAABs4AAAAtCAYAAAAOep6rAAACnklEQVR4nO3bwW7DIAwAULb//95Nu5QdfMZVXbAS9b1rBHYgoVEtf/38/s1RMJej1tOVAj0ZWJlzrpMvq0yZD0nWcXP61fnm5o2ZR/Kfjeuxd9Iz6/F6xDPrUblUS2R7/sUb69/P1XzFdXz5wrP5+vYzu+dsvizH1bjOWFm8zljZuM5YWbwjsbJxjbEypT0r3Fc1VjauM1YWrzNWNq4zVhbP8/H+Gp5YxyN5lM7aE3lc5bdn9/tSy/GxO48j58fu3+KLnHFHvvFmyzOQxTrz/XSV77jd3ybNZ23hzH+Mi5xx+Y215VGPVbjWGSuJdyZWlsbePPL/Qivn6R2ej3Hz5+MOe5ZN+Ynv9N59mZvPj2oeJ/bsex0NAAAAAAAAPofCGQAAAAAAACicAQAAAAAAQNBxBgAAAAAAAApnAAAAAAAAEHScAQAAAAAAgMIZAAAAAAAABB1nAAAAAAAAoHAGAAAAAAAAQccZAAAAAAAAKJwBAAAAAABA0HEGAAAAAAAACmcAAAAAAAAQdJwBAAAAAACAwhkAAAAAAAAEHWcAAAAAAACgcAYAAAAAAABBxxkAAAAAAAAonAEAAAAAAEDQcQYAAAAAAAAKZwAAAAAAABB0nAEAAAAAAIDCGQAAAAAAAAQdZwAAAAAAAKBwBgAAAAAAAEHHGQAAAAAAACicAQAAAAAAQNBxBgAAAAAAAApnAAAAAAAAEHScAQAAAAAAgMIZAAAAAAAABB1nAAAAAAAAoHAGAAAAAAAAQccZAAAAAAAAKJwBAAAAAABA0HEGAAAAAAAACmcAAAAAAAAQdJwBAAAAAACAwhkAAAAAAAAEHWcAAAAAAACgcAYAAAAAAABBxxkAAAAAAAAonAEAAAAAAEDQcQYAAAAAAMBgjH9Ysw9NL++sywAAAABJRU5ErkJggg==" id="imageec3b3ce88b" transform="scale(1 -1) translate(0 -10.8)" x="82.8" y="-377.76" width="418.08" height="10.8"/>
+   <g id="matplotlib.axis_7">
+    <g id="xtick_20">
+     <g id="line2d_106">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="82.807126" y="388.90149" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_179">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="82.807126" y="401.360084" transform="rotate(-0 82.807126 401.360084)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_21">
+     <g id="line2d_107">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="166.401776" y="388.90149" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_180">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="166.401776" y="401.360084" transform="rotate(-0 166.401776 401.360084)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_22">
+     <g id="line2d_108">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="249.996425" y="388.90149" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_181">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="249.996425" y="401.360084" transform="rotate(-0 249.996425 401.360084)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_23">
+     <g id="line2d_109">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="333.591075" y="388.90149" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_182">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="333.591075" y="401.360084" transform="rotate(-0 333.591075 401.360084)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_24">
+     <g id="line2d_110">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="417.185724" y="388.90149" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_183">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="417.185724" y="401.360084" transform="rotate(-0 417.185724 401.360084)">0.8</text>
+     </g>
+    </g>
+    <g id="xtick_25">
+     <g id="line2d_111">
+      <g>
+       <use xlink:href="#me5d74f50fc" x="500.780374" y="388.90149" style="fill: #4b5563; stroke: #4b5563; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_184">
+      <text style="font-size: 7.2px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5563" x="500.780374" y="401.360084" transform="rotate(-0 500.780374 401.360084)">1.0</text>
+     </g>
+    </g>
+    <g id="text_185">
+     <text style="font-weight: 500; font-size: 7.6px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'AppleGothic', 'NanumGothic', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f242d" x="291.79375" y="412.880006" transform="rotate(-0 291.79375 412.880006)">Normalized evidence / centrality score [0 – 1]</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_8"/>
+   <g id="LineCollection_1"/>
+   <g id="patch_43">
+    <path d="M 82.807126 388.90149 
+L 82.807126 383.401842 
+L 82.807126 377.902194 
+L 500.780374 377.902194 
+L 500.780374 383.401842 
+L 500.780374 388.90149 
+L 82.807126 388.90149 
+z
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pabaa6b942e">
+   <rect x="46.27375" y="45.17349" width="23.863371" height="294.918624"/>
+  </clipPath>
+  <clipPath id="pd2b1d495ef">
+   <rect x="79.580198" y="45.17349" width="315.337406" height="294.918624"/>
+  </clipPath>
+  <clipPath id="pc3b2f8fa10">
+   <rect x="404.360681" y="45.17349" width="132.953069" height="294.918624"/>
+  </clipPath>
+ </defs>
+</svg>
