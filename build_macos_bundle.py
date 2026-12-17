@@ -113,6 +113,8 @@ CORE_PY_FILES = [
     "formula_lineage_atlas.py",
     "np_knowledgebase_catalog.py",
     "external_db_federation.py",
+    "parenteral_extraction_engine.py",
+    "nature_radar_2026_engine.py",
     "np_duckdb_resolver.py",
     "herbal_gut_metabolism_pipeline.py",
     "target_mapping_tiered_pipeline.py",
@@ -175,7 +177,7 @@ def build_mac_bundle(root: Path) -> Path:
         lp.write_bytes(lcontent.replace("\r\n", "\n").encode("utf-8"))
 
     zip_path = dist_dir / "np_dual_axis_synergy_mac_complete.zip"
-    exclude_top = {".venv", "__pycache__", ".pytest_cache", "dist_macos", ".git", "jobs", "runs", "data", "reports", "logs", "lib"}
+    exclude_top = {".venv", "__pycache__", ".pytest_cache", "dist_macos", ".git", "jobs", "runs", "data", "reports", "logs", "lib", "monthly-2026-12-16"}
 
     prefix = "np_dual_axis_synergy_mac"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:

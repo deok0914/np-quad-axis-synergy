@@ -248,6 +248,28 @@ def run_stage5_pipeline(
             "topology_interpretation": topology_regime,
         })
 
+    if not summary_rows:
+        # Graceful guard when an ultra-selective extraction or single-compound screen has targets in only one wing
+        null_sabs = np.zeros(cfg.n_permutations, dtype=np.float64)
+        null_records["Single_Wing_Dominant"] = null_sabs
+        summary_rows.append({
+            "comparison_mode": "Single_Wing_Dominant",
+            "n_lcc_nodes": n_lcc,
+            "n_targets_A_sys": len(set_a_full),
+            "n_targets_B_gut": len(set_b_full),
+            "n_shared_targets": len(shared_ab),
+            "s_AB_observed": 0.0,
+            "d_AB": 0.0,
+            "d_AA": 0.0,
+            "d_BB": 0.0,
+            "null_mean_s_AB": 0.0,
+            "null_sd_s_AB": 0.01,
+            "z_score": 0.0,
+            "p_empirical_left": 0.5,
+            "p_two_sided_z": 1.0,
+            "topology_interpretation": "Single_Wing_Selective_Extract (No Cross-Wing Partition)",
+        })
+
     sum_df = pd.DataFrame(summary_rows)
     sum_csv = out_dir / cfg.out_summary_csv.name
     null_csv = out_dir / cfg.out_null_csv.name

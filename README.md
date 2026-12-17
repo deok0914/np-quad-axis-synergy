@@ -1,4 +1,4 @@
-# NP Quad-Axis v4.6 — Dual-Border Natural Product & Korean Medicine Systems Multi-Omics Workstation
+# NP Quad-Axis v4.8 — Dual-Border Natural Product, Parenteral Pharmacopuncture & Korean Medicine Systems Multi-Omics Workstation
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-1F7A6E.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3C5488.svg)](pyproject.toml)
@@ -11,7 +11,7 @@
 
 ---
 
-## 주요 기능 (v4.6 Highlights)
+## 주요 기능 (v4.8 Highlights)
 
 1. **원전 실측 용량 기반 359처방 · 150본초 통합 DuckDB 약전 & 반응형 처방 계보 지도 (`Stage 0`)**
    * 상한·금궤 상용 용량 273방(`1兩 = 2g`)과 동의수세보원 사상처방 전체, 《약징》 본편·속편 주치·방치 원문 수록.
@@ -23,7 +23,12 @@
    * 내장 `RDKit SMIRKS` 장내 효소 탈당화·환원 분기, `MASI v2.0 + gutMGene v2.0` 부호 일관성(`SCI`), `KEGG PCSI`, `Full vs Disjoint` `STRING` 위상 분리도, 4분할 완전 비순환 `Visium NNLS` 공간 블록 부트스트랩($\theta_{\text{syn}}$), `k`-본초 무작위 처방 영가설 특이도($Z_{\text{spec}}$ — 40% 다당류 공유에 의한 대장염 쏠림 편향 완전 교정), `Standard vs --strict` 이중 감사 및 한의학/생명과학 분리형 2-트랙 튜토리얼 자동 생성.
 4. **NVIDIA BioNeMo 3D 결합 포켓 뷰어 & Stage 11 반합성 유도화 스튜디오 (`#tab-bionemo`)**
    * 공식 `NVIDIA-BioNeMo/bionemo-agent-toolkit` 핵심 NIM 스킬 8종 + 하이브리드 브리지 스킬(`.agents/skills/`) 내장.
-   * 로컬 6-Thread `RDKit ETKDGv3 + MMFF94` 3D 활성 포켓 비공유 접촉(수소결합·$\pi$-스태킹 `Å`) 회전 뷰어 + `NVIDIA_API_KEY` 입력 시 실시간 `Boltz-2` 공접힘(`mmCIF` + $\widehat{\text{pIC}}_{50}$) 및 `MolMIM` 유도화 자동 전환.
+   * 로컬 6-Thread `RDKit ETKDGv3 + MMFF94` 3D 활성 포켓 비공유 접촉(수소결합·$\pi$-스태킹 `Å`, `MRGPRX2` `PDB: 7S8N` 포함) 회전 뷰어 + `NVIDIA_API_KEY` 입력 시 실시간 `Boltz-2` 공접힘(`mmCIF` + $\widehat{\text{pIC}}_{50}$) 및 `MolMIM` 유도화 자동 전환.
+5. **비경구 주사제 · 약침 10종 다중용매 추출 열역학 및 안전성 스튜디오 (`MODE 05` + `parenteral_extraction_engine.py`)**
+   * 경구 탕제와 100% 독립된 단수·복수 본초 주사제·약침 설계: 수증기 증류($100^\circ\text{C}$), 수침법(`80% EtOH`), `10 kDa` 한외여과, 에탄올 `5–99%` 연속 구배, 초임계 $\text{CO}_2$, `n-부탄올`, 천연 공융용매(`NaDES`), 포접 공용매(`HP-β-CD`) 등 10종 추출계 3D Hansen 용해도 구(`FastSolv/BigSolDB 2.0` 보정) 및 4종 비경구 경로(경혈·근막 약침, IM/SC, 정맥 IV, 관절강) 전 단계(Stage 0–11) 연산.
+   * 혈중 원형 배당체 직투여 + 혈장 `CES1/2` 가수분해(`Wing A`), 국소 신경면역 데포·담즙 장간순환(`Wing B`), 인간 비만세포 `MRGPRX2` 가성 알레르기 및 `e-Hemolytic-Saponin` 적혈구 용혈 예측 안전 등급(`Grade A–C`) 자동 판정.
+6. **Nature Radar 2026 (517편) 4-층위 비합산 보정 감사 & 멀티티어 확장 엔진 (`#tab-nature-radar` + `nature_radar_2026_engine.py`)**
+   * 2026년 Nature 포트폴리오 38종 선별 517편 DOI 색인 연동 및 코호트별 자동 매칭: `NaFM` 골격·곁사슬 이중 분해, 화학공간 SVD 복원오차(`OOD`), `Runs N' Poses` 공접힘 암기 구간 분리, `PML-DTI` 역불확실성 가중치, `DrEval` 주변평균 기준선 검증, `CytoSignal/Celcomen` 접촉·확산 공간 분해, `pAGE` 6대 홀마크 근접도, Stage 11 효력-PK 탈동조화 감사 및 `DrugPlayGround` 4-층위 비합산 성적표 제공.
 
 ---
 

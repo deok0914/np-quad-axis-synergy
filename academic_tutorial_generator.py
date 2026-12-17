@@ -50,6 +50,19 @@ METABOLITE_ENCYCLOPEDIA: Dict[str, str] = {
     "Secondary_Bile_Acid_LCA": "미생물 7α-탈수산화 효소로 전환된 2차 담즙산 리토콜산(LCA). TGR5(GPBAR1) 수용체 고친화 리간드로 작용해 대식세포 NLRP3 인플라마좀을 cAMP-PKA 인산화로 억제합니다.",
     "Deoxycholic_acid_DCA": "Clostridium scindens 등이 1차 담즙산에서 전환하는 데옥시콜산(DCA). 생리적 농도에서 FXR(NR1H4)/TGR5 축을 조율하여 간-장 담즙산 항상성과 조건부 병원균 증식 억제를 매개합니다.",
     "LPS_Endotoxin": "그람음성 조건부 병원균(Escherichia coli 등) 외막 내독소(Lipopolysaccharide). 처방 성분이 유해균 증식을 억제(-)하면 내강 LPS 부하가 감소하여 TLR4–MYD88–NF-κB 염증 폭주가 상류에서 차단됩니다.",
+    # Parenteral Wing-B Local Interstitial Neuro-Immune & Biliary Mediators
+    "CGRP_SubstanceP_Desensitization": "경혈·근막 C-섬유 통각수용체(TRPV1/TRPA1) 국소 탈감작 매개 신호. 휘발성 정유·바닐로이드 성분이 주사 부위 구심성 신경 말단을 기능적 불응기로 유도하여 신경원성 염증(CGRP/Substance P 방출)과 중추 통증 감작을 차단합니다.",
+    "Adenosine_ATP_Ectonucleotidase_Burst": "약침·주사 물리화학적 자극 및 모노테르펜 배당체(Paeoniflorin 등)에 의해 간질액 내 분비·전환되는 국소 아데노신(Adenosine → ADORA2A/A1) 진통·항염 매개 신호입니다.",
+    "Local_eNOS_Microcirculation_NO": "주사 부위 미세혈관 내피세포 및 전신 혈관상에서 eNOS(NOS3) 활성화로 생성되는 산화질소(NO) 미세순환 관류 증진 및 ICAM-1 백혈구 유착 억제 신호입니다.",
+    "ProResolving_Lipid_SPM_Shift": "조직 상주 대식세포에서 COX-2/PGE2 급성 염증성 에이코사노이드를 억제하고 전문 염증종결 지질매개체(SPM) 국면으로 전환하는 국소 조직 회복 신호입니다.",
+    "M2_Polarization_IL10_Cytokine_Brake": "간질액 내 고농도 페놀성·플라보노이드 성분이 조직 대식세포의 NF-κB/NLRP3 인플라마좀을 억제하고 항염증 M2 표현형(IL-10 분비)을 유도하는 국소 면역 브레이크입니다.",
+    "Endothelial_NRF2_HMOX1_Shield": "미세혈관 주위 산화스트레스 환경에서 NRF2–HO-1(HMOX1) 경로를 가동해 혈관내피 손상과 모세혈관 누출을 방어하는 산화환원 보호막입니다.",
+    "ECM_Metalloproteinase_Brake": "근막·활막 기질 섬유아세포의 과잉 MMP-9 및 병적 섬유화(TGF-β1)를 진정시키는 세포외기질 보호 신호입니다.",
+    "Alpha7_nAChR_AntiInflammatory_Tone": "알칼로이드 성분이 자율신경-면역 반사(미주·콜린성 α7-nAChR 경로)를 통해 대식세포 TNF/IL-6 폭주를 억제하는 신경면역 조절 신호입니다.",
+    "AMPK_Metabolic_Immunoregulation": "림프·간질 미세환경 내 면역세포의 AMPK 활성화로 과잉 해당작용성 염증을 진정시키고 FOXP3 조절T세포 안정성을 돕는 대사면역 신호입니다.",
+    "Treg_IL10_Tissue_Repair_Signal": "사포닌·테르펜 성분이 국소 림프·간질 니치에서 STAT3 과활성을 낮추고 IL-10 매개 조직 수복을 유도하는 신호입니다.",
+    "Prostanoid_Fluid_Clearance_Signal": "세뇨관 주위 간질에서 PLA2G4A 염증성 프로스타노이드를 억제하여 부종·체액 저류를 완화하는 신호입니다.",
+    "Enterohepatic_BileAcid_Pool": "정맥·근육 투여된 분자량 330 Da 이상 극성 성분(배당체·알칼로이드)이 간 OATP1B1/MRP2 수송체를 통해 담즙으로 배설된 뒤 장간순환하며 FXR(NR1H4)/TGR5(GPBAR1) 핵·막수용체를 조율하는 제2축 신호입니다.",
 }
 
 # Stage 0 shared-proxy compound disclosure clusters (from full_architecture_stages0_10_audit.json)
@@ -133,6 +146,14 @@ def _infer_specific_classical_context(
     t = title_ko
     hnames = [h["herb_name"] for h in herbs_sorted]
     hset = set(hnames)
+
+    if "[주사제·약침" in t:
+        return (
+            f"비경구 주사제 · 약침(藥鍼) 추출 제형 맞춤 설계 — {', '.join(hnames) or title_ko}",
+            "주사제·약침 투여는 위산과 소장·대장 미생물 발효를 거치는 상한금궤·사상의학 경구 탕제와 약물전달 경로 자체가 다릅니다. "
+            "경구 복용 시 장벽(TPSA)에서 차단되던 수용성 배당체가 추출 용매에 포획되면 혈중·간질액으로 원형 그대로 직투입되며, 반대로 다당류·전분·광물은 80% 에탄올 수침이나 10 kDa 한외여과·수증기 증류 과정에서 제거되어야 안전합니다. "
+            f"본 코호트는 선택된 단일/복합 본초({', '.join(hnames)})에 특정 추출 공정과 주사 경로를 결합했을 때 실제 0.22 μm 제균여과를 통과하는 성분만 분리하여 혈중 순환축(Wing A)과 국소 경혈·신경면역 및 담즙 장간순환축(Wing B), 그리고 비만세포(MRGPRX2)·적혈구 용혈 안전성을 통합 검증합니다(1순위 귀경: {top_organ}, 1순위 역전 병증: {top_disease}).",
+        )
 
     if len(herbs_sorted) == 1:
         h0 = herbs_sorted[0]
@@ -1494,6 +1515,69 @@ Menche Interactome Separation s_AB = &lt;d_AB&gt; - 0.5 * (&lt;d_AA&gt; + &lt;d_
 """
 
 
+def _build_parenteral_tutorial_section_html(
+    mf: Dict[str, Any],
+    std: Dict[str, Any],
+    ca: Dict[str, Any],
+    track: str = "kmd",
+) -> str:
+    """Renders a dedicated Parenteral Multi-Solvent Extraction & AI Safety Tutorial Card instead of an oral lineage map."""
+    ext_aud = mf.get("extraction_audit_summary") or {}
+    psafe = (std.get("stage8_pk_admet") or {}).get("parenteral_safety_summary") or {}
+    s1_df = ca["s1_df"]
+    retained_rows = []
+    excluded_rows = []
+    if not s1_df.empty:
+        for _, r in s1_df.iterrows():
+            cn = html.escape(str(r.get("compound_name", "")))
+            hs = html.escape(str(r.get("herb_source", "")))
+            yp = float(r.get("total_parenteral_yield_pct", 0.0)) if "total_parenteral_yield_pct" in r else 0.0
+            ra = float(r.get("hsp_ra_distance", 0.0)) if "hsp_ra_distance" in r else 0.0
+            f_st = html.escape(str(r.get("filter_status", r.get("compound_tier", ""))))
+            if not str(r.get("compound_tier", "")).startswith("Excluded"):
+                retained_rows.append(
+                    f"<tr><td><code>{cn}</code></td><td>{hs}</td><td><code>{yp:.1f}%</code></td><td><code>{ra:.2f}</code></td><td><code>{r['MW']} / {r['TPSA']} / {r['WLOGP']}</code></td><td>제균주사액 통과 (활성)</td></tr>"
+                )
+            else:
+                excluded_rows.append(
+                    f"<tr><td><code>{cn}</code></td><td>{hs}</td><td><code>{yp:.1f}%</code></td><td><code>{ra:.2f}</code></td><td><code>{r['MW']} / {r['TPSA']} / {r['WLOGP']}</code></td><td>{f_st}</td></tr>"
+                )
+    tbl_rows = "".join((retained_rows[:10] + excluded_rows[:6])) or "<tr><td colspan='6'>성분 레코드 없음</td></tr>"
+    hsp_str = ", ".join(str(x) for x in ext_aud.get("hsp_solvent", []))
+
+    if track == "kmd":
+        return f"""
+  <h2>2.2 비경구 주사제 · 약침 추출 공정에 따른 유효성분 선별 및 비경구 안전성 해독</h2>
+  <div class="callout">
+    <b>왜 주사제·약침에서는 상한금궤·사상 경구 처방 계보 대신 ‘본초 × 추출 용매 × 주사 경로’가 약효를 결정하는가?</b>
+    <ul>
+      <li><b>선택된 추출 공정</b>: <b>{html.escape(str(ext_aud.get('extraction_label_ko', '-')))}</b> (용매 3D Hansen 파라미터 <code>[{hsp_str}]</code>) &rarr; 원약재 전체 성분 레코드 <code>{ext_aud.get('n_raw_constituent_rows', 0)}</code>건 중 <b><code>{ext_aud.get('n_retained_sterile_injectable', 0)}</code>건이 0.22 &mu;m 제균 주사액에 포획</b>되고, 불용성 다당류·비휘발성·침전 성분 <code>{ext_aud.get('n_filtered_excluded', 0)}</code>건이 물리화학적으로 배제되었습니다(총 질량 회수율 <code>{ext_aud.get('overall_mass_recovery_pct', 0)}%</code>).</li>
+      <li><b>투여 경로 및 생체이용률</b>: <b>{html.escape(str(ext_aud.get('route_label_ko', '-')))}</b> (혈중 순환 생체이용률 <code>F_sys = {int(round(float(ext_aud.get('f_sys', 0.85))*100))}%</code>, 국소 경혈·간질 데포 계수 <code>f_depot = {ext_aud.get('f_depot', 1.0)}</code>, 담즙 장간순환 계수 <code>f_biliary = {ext_aud.get('f_biliary', 0.22)}</code>).</li>
+      <li><b>비경구 약침·주사 3대 안전성 감사</b>: 비만세포 비-IgE 아나필락시스양 반응(<code>MRGPRX2</code> 최대 위험도 <code>{psafe.get('max_mrgprx2_anaphylactoid_risk', 0)}</code>, 주의 성분: <code>{html.escape(str(psafe.get('max_mrgprx2_compound', '-')))}</code>) &middot; 사포닌 적혈구 용혈 위험도(최대 <code>{psafe.get('max_saponin_hemolysis_risk', 0)}</code>, 주의 성분: <code>{html.escape(str(psafe.get('max_hemolysis_compound', '-')))}</code>) &middot; 주사용수 재용해 안정도 <code>{psafe.get('wfi_reconstitution_stability', 1.0)}</code> &rarr; <b>{html.escape(str(psafe.get('parenteral_verdict', '-')))}</b>.</li>
+    </ul>
+  </div>
+  <table class="clean-tbl">
+    <thead><tr><th>성분명</th><th>기원 본초</th><th>최종 주사액 회수율</th><th>용매 HSP 거리(R_a)</th><th>MW / TPSA / WLOGP</th><th>제균 여과·분획 판정</th></tr></thead>
+    <tbody>{tbl_rows}</tbody>
+  </table>
+"""
+    return f"""
+  <h2>1.1 Parenteral Multi-Solvent Solvation Thermodynamics (FastSolv/HSP) &amp; Predictive Safety Gate</h2>
+  <div class="callout">
+    <b>Chemoinformatics Extraction &amp; Biopharmaceutics Telemetry</b>
+    <ul>
+      <li><b>Solvent System &amp; 3D Hansen Sphere</b>: <code>{html.escape(str(ext_aud.get('extraction_label_ko', '-')))}</code> (<code>[delta_D, delta_P, delta_H] = [{hsp_str}] MPa^0.5</code>) coupled with <code>{html.escape(str(ext_aud.get('vehicle_label_ko', '-')))}</code> retained <b>{ext_aud.get('n_retained_sterile_injectable', 0)} / {ext_aud.get('n_raw_constituent_rows', 0)}</b> records (mass yield <code>{ext_aud.get('overall_mass_recovery_pct', 0)}%</code>).</li>
+      <li><b>GI Bypass &amp; Parenteral Dual-Wing</b>: First-pass intestinal <code>TPSA</code> gating and microbial <code>gusA/GH1</code> deglycosylation are bypassed; retained hydrophilic glycosides enter intravascular Wing A intact (<code>F_sys = {ext_aud.get('f_sys', 0.85)}</code>, partial plasma <code>CES1/2</code> esterase cleavage only), while Wing B models local interstitial neuro-immune depot signaling (<code>f_depot = {ext_aud.get('f_depot', 1.0)}</code>) and hepatic <code>OATP1B1/MRP2</code> biliary excretion (<code>f_biliary = {ext_aud.get('f_biliary', 0.22)}</code> for <code>MW &ge; 330 Da</code>).</li>
+      <li><b>Predictive Parenteral Toxicology (2025–2026 QSAR)</b>: Human mast-cell <code>MRGPRX2</code> max agonist score = <code>{psafe.get('max_mrgprx2_anaphylactoid_risk', 0)}</code> (<code>{html.escape(str(psafe.get('max_mrgprx2_compound', '-')))}</code>) | <code>e-Hemolytic-Saponin</code> max RBC lysis risk = <code>{psafe.get('max_saponin_hemolysis_risk', 0)}</code> (<code>{html.escape(str(psafe.get('max_hemolysis_compound', '-')))}</code>) | Verdict: <b>{html.escape(str(psafe.get('parenteral_verdict', '-')))}</b>.</li>
+    </ul>
+  </div>
+  <table class="clean-tbl">
+    <thead><tr><th>Compound</th><th>Herb Source</th><th>Sterile Yield (%)</th><th>HSP Distance (R_a)</th><th>MW / TPSA / WLOGP</th><th>Filtration &amp; Phase Status</th></tr></thead>
+    <tbody>{tbl_rows}</tbody>
+  </table>
+"""
+
+
 def _wrap_standalone_doc(title: str, body_html: str) -> str:
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -1545,7 +1629,10 @@ def generate_academic_tutorial_report(
     db_path = project_root / "data/resolved/np_knowledgebase.duckdb"
     lineage_kmd_html = ""
     lineage_bio_html = ""
-    if db_path.is_file():
+    if mf.get("administration_route") == "injectable":
+        lineage_kmd_html = _build_parenteral_tutorial_section_html(mf, std, ca, track="kmd")
+        lineage_bio_html = _build_parenteral_tutorial_section_html(mf, std, ca, track="bio")
+    elif db_path.is_file():
         try:
             lineage_kmd_html = render_tutorial_lineage_section_html(db_path, slug, track="kmd")
             lineage_bio_html = render_tutorial_lineage_section_html(db_path, slug, track="bio")

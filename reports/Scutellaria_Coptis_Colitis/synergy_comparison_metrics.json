@@ -3,6 +3,7 @@
     "slug": "Scutellaria_Coptis_Colitis",
     "title_ko": "황금-황련 약대 (사심탕 핵심약대)",
     "indication": "궤양성 대장염 및 점막장벽 염증 (Ulcerative Colitis)",
+    "administration_route": "oral",
     "herbs": [
       {
         "herb_id": "H01",
@@ -24,11 +25,11 @@
     "custom_compounds": [],
     "n_input_records": 11,
     "n_unique_compounds": 11,
-    "compounds_csv": "data\\resolved\\Scutellaria_Coptis_Colitis\\compounds_input.csv"
+    "compounds_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\data\\resolved\\Scutellaria_Coptis_Colitis\\compounds_input.csv"
   },
   "standard": {
     "mode": "standard",
-    "run_dir": "runs\\Scutellaria_Coptis_Colitis\\standard",
+    "run_dir": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard",
     "stage1": {
       "engine_mode": "RDKit_SMIRKS_GutEnzyme_Fallback",
       "n_raw_inputs": 11,
@@ -43,7 +44,7 @@
         "Tier2_Gut_Metabolite_Active": 1,
         "Tier2_Parent_Bioavailable": 1
       },
-      "output_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage1_metabolism\\herbal_candidates_tiered.csv"
+      "output_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage1_metabolism\\herbal_candidates_tiered.csv"
     },
     "stage2": {
       "strict_mode": false,
@@ -55,8 +56,8 @@
         "Tier1A_ChEMBL_Quantitative": 10,
         "Tier2_Tanimoto_Similarity": 7
       },
-      "compound_targets_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage2_targets\\systemic_compound_targets.csv",
-      "gene_scores_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage2_targets\\systemic_gene_scores.csv"
+      "compound_targets_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage2_targets\\systemic_compound_targets.csv",
+      "gene_scores_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage2_targets\\systemic_gene_scores.csv"
     },
     "stage3": {
       "strict_mode": false,
@@ -68,8 +69,8 @@
       "n_genus_fallback_paths": 26,
       "n_gut_regulated_genes": 22,
       "mean_sign_coherence_index": 1.0,
-      "graphml_path": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage3_gut_axis\\gut_axis_multilayer.graphml",
-      "gut_genes_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage3_gut_axis\\gut_gene_scores.csv"
+      "graphml_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage3_gut_axis\\gut_axis_multilayer.graphml",
+      "gut_genes_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage3_gut_axis\\gut_gene_scores.csv"
     },
     "stage4": {
       "n_total_l4_genes": 38,
@@ -92,14 +93,14 @@
       "n_enriched_dual_pathways": 17,
       "top_synergy_pathway": "HIF-1 & Oxidative Stress Response",
       "top_pcsi_score": 0.4716,
-      "graphml_path": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage4_synergy\\unified_dual_axis_network.graphml"
+      "graphml_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage4_synergy\\unified_dual_axis_network.graphml"
     },
     "stage4_vis": {
-      "png_path": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage4_synergy\\dual_wing_network.png",
-      "html_path": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage4_synergy\\dual_wing_interactive.html",
+      "png_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage4_synergy\\dual_wing_network.png",
+      "html_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage4_synergy\\dual_wing_interactive.html",
       "cytoscape_status": "skipped"
     },
-    "stage4_subnetwork_html": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage4_synergy\\top_pathway_subnetwork.html",
+    "stage4_subnetwork_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage4_synergy\\top_pathway_subnetwork.html",
     "stage5": {
       "n_lcc_proteins": 484,
       "n_degree_bins": 19,
@@ -151,8 +152,8 @@
           "topology_interpretation": "Overlapping_Synergistic_Neighborhood (s_AB < 0)"
         }
       ],
-      "summary_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage5_ppi\\ppi_separation_summary.csv",
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage5_ppi\\ppi_separation_null_plot.png"
+      "summary_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage5_ppi\\ppi_separation_summary.csv",
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage5_ppi\\ppi_separation_null_plot.png"
     },
     "stage6_scoring": {
       "n_cells_or_samples": 560,
@@ -160,8 +161,8 @@
       "n_genes_measured": 237,
       "n_sys_up_matched": 7,
       "n_gut_up_matched": 11,
-      "cell_scores_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_cell_scores.csv",
-      "pseudobulk_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_pseudobulk_scores.csv"
+      "cell_scores_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_cell_scores.csv",
+      "pseudobulk_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_pseudobulk_scores.csv"
     },
     "stage6_factorial": {
       "primary_metric": "DUAL_Synergy_Response",
@@ -221,9 +222,9 @@
           "synergy_verdict": "Significant_SuperAdditive_Synergy"
         }
       ],
-      "stats_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_2x2_synergy_stats.csv",
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_2x2_interaction.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_2x2_interaction.svg"
+      "stats_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_2x2_synergy_stats.csv",
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_2x2_interaction.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage6_transcriptomics\\transcriptomic_2x2_interaction.svg"
     },
     "stage7_visium": {
       "n_spots": 224,
@@ -233,10 +234,10 @@
       "interface_synergy_mean": 0.7977,
       "distal_synergy_mean": -0.2176,
       "interface_enrichment_delta": 1.0153,
-      "spots_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_spot_synergy_scores.csv",
-      "gradient_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_boundary_hop_gradient.csv",
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_spatial_gradient.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_spatial_gradient.svg"
+      "spots_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_spot_synergy_scores.csv",
+      "gradient_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_boundary_hop_gradient.csv",
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_spatial_gradient.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_spatial_gradient.svg"
     },
     "stage7_deconv": {
       "noncircular_marker_audit": {
@@ -260,18 +261,20 @@
       "theta_syn_z": 2.524,
       "theta_syn_p_boot": 0.01198,
       "verdict": "Significant_Composition_Independent_Spatial_Synergy",
-      "deconv_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_deconv_residual_synergy.csv",
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_deconv_block_bootstrap.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_deconv_block_bootstrap.svg"
+      "deconv_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_deconv_residual_synergy.csv",
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_deconv_block_bootstrap.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage7_spatial\\visium_deconv_block_bootstrap.svg"
     },
     "stage8_pk_admet": {
       "calibration_mode": "compartment_gated_pk_coupled_k2_random_formula_null_v1",
+      "administration_route": "oral",
       "n_active_herbs_k": 2,
       "pk_synergy_composite": 0.954,
       "micellar_solubilization_index": 0.96,
       "pgp_cyp_shielding_index": 0.95,
       "supramolecular_coassembly_index": 0.95,
       "clean_admet_fraction": 0.7143,
+      "parenteral_safety_summary": null,
       "n_bbb_penetrant_candidates": 4,
       "top_organ_tropism": "Immune_Macrophage_Treg (면역·항염)",
       "top_organ_score": 0.9801,
@@ -386,9 +389,9 @@
           "key_genes": "PPARG;PRKAA1;TJP1;OCLN;CLDN1;HMOX1"
         }
       ],
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage8_pk_admet_organ\\stage8_pk_admet_tropism.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage8_pk_admet_organ\\stage8_pk_admet_tropism.svg",
-      "admet_csv": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage8_pk_admet_organ\\stage8_admet_safety_table.csv"
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage8_pk_admet_organ\\stage8_pk_admet_tropism.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage8_pk_admet_organ\\stage8_pk_admet_tropism.svg",
+      "admet_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage8_pk_admet_organ\\stage8_admet_safety_table.csv"
     },
     "stage9_koremap": {
       "calibration_mode": "compartment_gated_trpv1_fixed_k2_random_formula_null_v1",
@@ -545,27 +548,27 @@
           "fdr_bh": 0.44814
         }
       ],
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.svg",
-      "csv_path": "runs\\Scutellaria_Coptis_Colitis\\standard\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.csv"
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.svg",
+      "csv_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\standard\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.csv"
     },
     "pub_figures": {
       "ppi_source": "STRING v12.0 (Cached)",
       "ppi_edges": 385,
-      "string_ppi_png": "reports\\Scutellaria_Coptis_Colitis\\string_ppi_publication.png",
-      "string_ppi_svg": "reports\\Scutellaria_Coptis_Colitis\\string_ppi_publication.svg",
-      "kegg_publication_png": "reports\\Scutellaria_Coptis_Colitis\\kegg_enrichment_publication.png",
-      "kegg_publication_svg": "reports\\Scutellaria_Coptis_Colitis\\kegg_enrichment_publication.svg",
-      "kegg_official_map_html": "reports\\Scutellaria_Coptis_Colitis\\kegg_official_map_viewer.html",
-      "sankey_html": "reports\\Scutellaria_Coptis_Colitis\\sankey_mechanism_flow.html",
-      "heatmap_png": "reports\\Scutellaria_Coptis_Colitis\\dual_axis_heatmap_matrix.png",
-      "heatmap_svg": "reports\\Scutellaria_Coptis_Colitis\\dual_axis_heatmap_matrix.svg",
-      "cytoscape_studio_html": "reports\\Scutellaria_Coptis_Colitis\\cytoscape_web_studio.html"
+      "string_ppi_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\string_ppi_publication.png",
+      "string_ppi_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\string_ppi_publication.svg",
+      "kegg_publication_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\kegg_enrichment_publication.png",
+      "kegg_publication_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\kegg_enrichment_publication.svg",
+      "kegg_official_map_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\kegg_official_map_viewer.html",
+      "sankey_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\sankey_mechanism_flow.html",
+      "heatmap_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\dual_axis_heatmap_matrix.png",
+      "heatmap_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\dual_axis_heatmap_matrix.svg",
+      "cytoscape_studio_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\cytoscape_web_studio.html"
     }
   },
   "strict": {
     "mode": "strict",
-    "run_dir": "runs\\Scutellaria_Coptis_Colitis\\strict",
+    "run_dir": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict",
     "stage1": {
       "engine_mode": "RDKit_SMIRKS_GutEnzyme_Fallback",
       "n_raw_inputs": 11,
@@ -580,7 +583,7 @@
         "Tier2_Gut_Metabolite_Active": 1,
         "Tier2_Parent_Bioavailable": 1
       },
-      "output_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage1_metabolism\\herbal_candidates_tiered.csv"
+      "output_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage1_metabolism\\herbal_candidates_tiered.csv"
     },
     "stage2": {
       "strict_mode": true,
@@ -591,8 +594,8 @@
         "Tier1B_Curated_NP_DB": 14,
         "Tier1A_ChEMBL_Quantitative": 10
       },
-      "compound_targets_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage2_targets\\systemic_compound_targets.csv",
-      "gene_scores_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage2_targets\\systemic_gene_scores.csv"
+      "compound_targets_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage2_targets\\systemic_compound_targets.csv",
+      "gene_scores_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage2_targets\\systemic_gene_scores.csv"
     },
     "stage3": {
       "strict_mode": true,
@@ -604,8 +607,8 @@
       "n_genus_fallback_paths": 0,
       "n_gut_regulated_genes": 21,
       "mean_sign_coherence_index": 1.0,
-      "graphml_path": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage3_gut_axis\\gut_axis_multilayer.graphml",
-      "gut_genes_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage3_gut_axis\\gut_gene_scores.csv"
+      "graphml_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage3_gut_axis\\gut_axis_multilayer.graphml",
+      "gut_genes_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage3_gut_axis\\gut_gene_scores.csv"
     },
     "stage4": {
       "n_total_l4_genes": 36,
@@ -627,14 +630,14 @@
       "n_enriched_dual_pathways": 17,
       "top_synergy_pathway": "HIF-1 & Oxidative Stress Response",
       "top_pcsi_score": 0.4653,
-      "graphml_path": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage4_synergy\\unified_dual_axis_network.graphml"
+      "graphml_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage4_synergy\\unified_dual_axis_network.graphml"
     },
     "stage4_vis": {
-      "png_path": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage4_synergy\\dual_wing_network.png",
-      "html_path": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage4_synergy\\dual_wing_interactive.html",
+      "png_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage4_synergy\\dual_wing_network.png",
+      "html_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage4_synergy\\dual_wing_interactive.html",
       "cytoscape_status": "skipped"
     },
-    "stage4_subnetwork_html": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage4_synergy\\top_pathway_subnetwork.html",
+    "stage4_subnetwork_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage4_synergy\\top_pathway_subnetwork.html",
     "stage5": {
       "n_lcc_proteins": 484,
       "n_degree_bins": 19,
@@ -685,8 +688,8 @@
           "topology_interpretation": "Overlapping_Synergistic_Neighborhood (s_AB < 0)"
         }
       ],
-      "summary_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage5_ppi\\ppi_separation_summary.csv",
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage5_ppi\\ppi_separation_null_plot.png"
+      "summary_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage5_ppi\\ppi_separation_summary.csv",
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage5_ppi\\ppi_separation_null_plot.png"
     },
     "stage6_scoring": {
       "n_cells_or_samples": 560,
@@ -694,8 +697,8 @@
       "n_genes_measured": 237,
       "n_sys_up_matched": 7,
       "n_gut_up_matched": 10,
-      "cell_scores_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_cell_scores.csv",
-      "pseudobulk_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_pseudobulk_scores.csv"
+      "cell_scores_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_cell_scores.csv",
+      "pseudobulk_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_pseudobulk_scores.csv"
     },
     "stage6_factorial": {
       "primary_metric": "DUAL_Synergy_Response",
@@ -755,9 +758,9 @@
           "synergy_verdict": "Significant_SuperAdditive_Synergy"
         }
       ],
-      "stats_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_2x2_synergy_stats.csv",
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_2x2_interaction.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_2x2_interaction.svg"
+      "stats_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_2x2_synergy_stats.csv",
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_2x2_interaction.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage6_transcriptomics\\transcriptomic_2x2_interaction.svg"
     },
     "stage7_visium": {
       "n_spots": 224,
@@ -767,10 +770,10 @@
       "interface_synergy_mean": 0.8022,
       "distal_synergy_mean": -0.2188,
       "interface_enrichment_delta": 1.021,
-      "spots_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_spot_synergy_scores.csv",
-      "gradient_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_boundary_hop_gradient.csv",
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_spatial_gradient.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_spatial_gradient.svg"
+      "spots_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_spot_synergy_scores.csv",
+      "gradient_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_boundary_hop_gradient.csv",
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_spatial_gradient.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_spatial_gradient.svg"
     },
     "stage7_deconv": {
       "noncircular_marker_audit": {
@@ -794,18 +797,20 @@
       "theta_syn_z": 2.893,
       "theta_syn_p_boot": 0.00798,
       "verdict": "Significant_Composition_Independent_Spatial_Synergy",
-      "deconv_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_deconv_residual_synergy.csv",
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_deconv_block_bootstrap.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_deconv_block_bootstrap.svg"
+      "deconv_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_deconv_residual_synergy.csv",
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_deconv_block_bootstrap.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage7_spatial\\visium_deconv_block_bootstrap.svg"
     },
     "stage8_pk_admet": {
       "calibration_mode": "compartment_gated_pk_coupled_k2_random_formula_null_v1",
+      "administration_route": "oral",
       "n_active_herbs_k": 2,
       "pk_synergy_composite": 0.954,
       "micellar_solubilization_index": 0.96,
       "pgp_cyp_shielding_index": 0.95,
       "supramolecular_coassembly_index": 0.95,
       "clean_admet_fraction": 0.7143,
+      "parenteral_safety_summary": null,
       "n_bbb_penetrant_candidates": 4,
       "top_organ_tropism": "Immune_Macrophage_Treg (면역·항염)",
       "top_organ_score": 0.9783,
@@ -920,9 +925,9 @@
           "key_genes": "PPARG;PRKAA1;TJP1;OCLN;CLDN1;HMOX1"
         }
       ],
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage8_pk_admet_organ\\stage8_pk_admet_tropism.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage8_pk_admet_organ\\stage8_pk_admet_tropism.svg",
-      "admet_csv": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage8_pk_admet_organ\\stage8_admet_safety_table.csv"
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage8_pk_admet_organ\\stage8_pk_admet_tropism.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage8_pk_admet_organ\\stage8_pk_admet_tropism.svg",
+      "admet_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage8_pk_admet_organ\\stage8_admet_safety_table.csv"
     },
     "stage9_koremap": {
       "calibration_mode": "compartment_gated_trpv1_fixed_k2_random_formula_null_v1",
@@ -1079,16 +1084,16 @@
           "fdr_bh": 0.38175
         }
       ],
-      "plot_png": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.png",
-      "plot_svg": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.svg",
-      "csv_path": "runs\\Scutellaria_Coptis_Colitis\\strict\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.csv"
+      "plot_png": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.png",
+      "plot_svg": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.svg",
+      "csv_path": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\runs\\Scutellaria_Coptis_Colitis\\strict\\stage9_koremap_reversal\\stage9_koremap_disease_reversal.csv"
     }
   },
-  "report_html": "reports\\Scutellaria_Coptis_Colitis\\synergy_report.html",
-  "report_md": "reports\\Scutellaria_Coptis_Colitis\\synergy_report.md",
-  "interactive_network_html": "reports\\Scutellaria_Coptis_Colitis\\dual_wing_interactive.html",
-  "subnetwork_html": "reports\\Scutellaria_Coptis_Colitis\\top_pathway_subnetwork.html",
-  "academic_tutorial_html": "reports\\Scutellaria_Coptis_Colitis\\academic_tutorial_report.html",
-  "tutorial_kmd_html": "reports\\Scutellaria_Coptis_Colitis\\tutorial_kmd_traditional.html",
-  "tutorial_bioscience_html": "reports\\Scutellaria_Coptis_Colitis\\tutorial_bioscience_omics.html"
+  "report_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\synergy_report.html",
+  "report_md": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\synergy_report.md",
+  "interactive_network_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\dual_wing_interactive.html",
+  "subnetwork_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\top_pathway_subnetwork.html",
+  "academic_tutorial_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\academic_tutorial_report.html",
+  "tutorial_kmd_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\tutorial_kmd_traditional.html",
+  "tutorial_bioscience_html": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\reports\\Scutellaria_Coptis_Colitis\\tutorial_bioscience_omics.html"
 }

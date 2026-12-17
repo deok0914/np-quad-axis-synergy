@@ -45,6 +45,8 @@ class TargetMappingConfig:
             "Tier1_Marker_Bioavailable",
             "Tier2_Gut_Metabolite_Active",
             "Tier2_Parent_Bioavailable",
+            "Tier1_Parenteral_Direct_Systemic",
+            "Tier2_Plasma_Esterase_Metabolite",
         }
     )
     use_chembl_api: bool = False
@@ -70,6 +72,7 @@ class TargetMappingConfig:
     strict_mode: bool = False
     use_bionemo_3d: bool = False
     bionemo_top_k: int = 8
+    administration_route: str = "oral"
 
 
 def _calc_ecfp4(smiles: str) -> Any:
@@ -168,6 +171,24 @@ def run_stage2_pipeline(
     herb2_df = _prepare_curated_df(cfg.herb2_csv)
     tmmc2_df = _prepare_curated_df(cfg.tmmc2_csv)
 
+    if str(cfg.administration_route).strip().lower() in ("injectable", "parenteral"):
+        from parenteral_extraction_engine import PARENTERAL_INTACT_CURATED_TARGETS
+
+        p_cols = ["source_db", "compound_name", "smiles", "gene_symbol", "target_name", "pchembl_equiv", "regulation_sign", "pmid"]
+        p_raw = pd.DataFrame(PARENTERAL_INTACT_CURATED_TARGETS, columns=p_cols)
+        iks, ik14s, ssmis = [], [], []
+        for smi in p_raw["smiles"].astype(str):
+            st = standardize_smiles(smi)
+            iks.append(str(st["inchikey"]) if st else "")
+            ik14s.append(str(st["inchikey_14"]) if st else "")
+            ssmis.append(str(st["std_smiles"]) if st else smi)
+        p_raw["inchikey"] = iks
+        p_raw["inchikey_14"] = ik14s
+        p_raw["std_smiles"] = ssmis
+        chembl_ref = pd.concat([chembl_ref, p_raw[p_raw["source_db"] == "ChEMBL_Ref"]], ignore_index=True)
+        herb2_df = pd.concat([herb2_df, p_raw[p_raw["source_db"] == "HERB2.0"]], ignore_index=True)
+        tmmc2_df = pd.concat([tmmc2_df, p_raw[p_raw["source_db"] == "TMMC2.0"]], ignore_index=True)
+
     # Precompute reference fingerprints & target promiscuity counts for Tier2 similarity prediction
     ref_fps: List[Tuple[str, str, Any, pd.DataFrame]] = []
     target_ligand_degree: Dict[str, int] = {}
@@ -197,8 +218,10 @@ def run_stage2_pipeline(
 
     tier_weight_mult = {
         "Tier1_Empirical_Blood": 1.00,
+        "Tier1_Parenteral_Direct_Systemic": 1.00,
         "Tier1_Marker_Bioavailable": 0.94,
         "Tier2_Gut_Metabolite_Active": 0.90,
+        "Tier2_Plasma_Esterase_Metabolite": 0.90,
         "Tier2_Parent_Bioavailable": 0.86,
     }
 

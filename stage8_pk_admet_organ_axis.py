@@ -73,10 +73,17 @@ def run_stage8_pk_admet_organ(
     out_dir: Path,
     project_root: Optional[Path] = None,
     strict_mode: Optional[bool] = None,
+    administration_route: str = "oral",
+    parenteral_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     root_dir = (project_root or Path(__file__).resolve().parent).resolve()
     is_strict = (stage4_dir.resolve().parent.name == "strict") if strict_mode is None else bool(strict_mode)
+    is_injectable = str(administration_route or "oral").strip().lower() in ("injectable", "parenteral")
+    pcfg: Optional[Dict[str, Any]] = None
+    if is_injectable:
+        from parenteral_extraction_engine import evaluate_parenteral_compound_safety, normalize_parenteral_config
+        pcfg = normalize_parenteral_config(parenteral_config)
 
     s1_df = pd.read_csv(stage1_csv)
     l4_df = pd.read_csv(stage4_dir / "l4_gene_synergy_table.csv")
@@ -120,7 +127,7 @@ def run_stage8_pk_admet_organ(
             if (pains or brenk_matches >= 2 or herg_flag)
             else ("Clean_Optimal" if brenk_matches == 0 else "Acceptable_Natural_Motif")
         )
-        admet_rows.append({
+        rec_item: Dict[str, Any] = {
             "compound_name": cname,
             "compound_tier": r["compound_tier"],
             "MW": mw,
@@ -132,7 +139,25 @@ def run_stage8_pk_admet_organ(
             "hERG_Risk_Flag": herg_flag,
             "BBB_Penetrant_Likely": cns_mpo_like,
             "Safety_Classification": safety_tier,
-        })
+        }
+        if is_injectable and pcfg is not None:
+            is_retained = not str(r["compound_tier"]).startswith("Excluded")
+            psafe = evaluate_parenteral_compound_safety(
+                smiles=smi,
+                compound_name=cname,
+                compound_class=str(r.get("glycoside_class", "")),
+                effective_mg=float(r.get("effective_mg_g", 1.0)) if is_retained else 0.0,
+                pcfg=pcfg,
+            )
+            rec_item["Extraction_Yield_Pct"] = float(r.get("total_parenteral_yield_pct", 100.0 if is_retained else 0.0))
+            rec_item["MRGPRX2_Anaphylactoid_Risk"] = psafe["mrgprx2_anaphylactoid_risk"] if is_retained else 0.0
+            rec_item["Saponin_Hemolysis_Risk"] = psafe["saponin_hemolysis_risk"] if is_retained else 0.0
+            rec_item["Predicted_pHC50"] = psafe["predicted_phc50"]
+            rec_item["WFI_Precipitation_Risk"] = psafe["wfi_precipitation_risk"] if is_retained else 0.0
+            rec_item["Safety_Classification"] = (
+                psafe["parenteral_safety_class"] if is_retained else "Filtered_Out_by_Extraction (추출·여과 배제)"
+            )
+        admet_rows.append(rec_item)
 
     admet_df = pd.DataFrame(admet_rows)
     admet_csv = out_dir / "stage8_admet_safety_table.csv"
@@ -160,6 +185,19 @@ def run_stage8_pk_admet_organ(
     gene_sys = {str(r["gene_symbol"]): float(r["p_sys"]) for _, r in l4_df.iterrows()}
     gene_gut = {str(r["gene_symbol"]): float(r["p_gut"]) for _, r in l4_df.iterrows()}
     pk_factors = compute_pk_organ_factors(s1_df, admet_df, pk_synergy_composite, efflux_shield_idx, supramolecular_idx)
+    if is_injectable and pcfg is not None:
+        # Parenteral delivery bypasses GI lumen and directly perfuses vascular, immune, neuromuscular/CNS (if BBB+), renal & hepatic beds
+        active_admet = admet_df[~admet_df["compound_tier"].astype(str).str.startswith("Excluded")]
+        f_bbb_inj = float(active_admet["BBB_Penetrant_Likely"].astype(bool).mean()) if not active_admet.empty else 0.0
+        f_sys_val = float(pcfg["f_sys"])
+        pk_factors = {
+            "Colon_Mucosal_Barrier (대장·점막장벽)": round(0.74 + 0.35 * float(pcfg["f_biliary"]), 4),
+            "Immune_Macrophage_Treg (면역·항염)": round(0.96 + 0.16 * f_sys_val + 0.08 * float(pcfg["f_depot"]), 4),
+            "Liver_Hepatobiliary (간·담즙대사)": round(0.92 + 0.16 * f_sys_val + 0.12 * float(pcfg["f_biliary"]), 4),
+            "Kidney_Renal_Fluid (신장·수분전해질)": round(0.92 + 0.18 * f_sys_val, 4),
+            "Vascular_Endothelium (심혈관·내피)": round(0.96 + 0.22 * f_sys_val, 4),
+            "Brain_Neuro_Vagal (뇌신경·자율신경)": round(0.76 + 0.56 * f_bbb_inj + 0.10 * float(pcfg["f_depot"]), 4),
+        }
     comp_eval = score_stage8_compartments(gene_sys, gene_gut, ORGAN_GENE_ATLAS, pk_factors)
 
     tropism_rows: List[Dict[str, Any]] = []
@@ -243,13 +281,66 @@ def run_stage8_pk_admet_organ(
     )
 
     style_axis(ax1, grid_axis="x")
-    clean_frac = float((admet_df["Safety_Classification"] != "Caution_Monitor (구조경고/지용성)").mean()) if not admet_df.empty else 1.0
-    pk_items = [
-        ("Clean ADMET safety\n(무경고 안전 성분비)", round(clean_frac, 3), NPG["gut"]),
-        ("Supramolecular pairing\n(초분자·수소결합 공조립)", supramolecular_idx, NPG["hub"]),
-        ("P-gp / CYP efflux shield\n(초회통과·수송체 보조)", efflux_shield_idx, NPG["sys_mid"]),
-        ("Amphiphilic solubilization\n(양친매성 미셀·다당 가용화)", solubilization_idx, NPG["charcoal"]),
-    ]
+    parenteral_safety_summary: Optional[Dict[str, Any]] = None
+    if is_injectable and pcfg is not None:
+        act_admet = admet_df[~admet_df["compound_tier"].astype(str).str.startswith("Excluded")].copy()
+        if act_admet.empty:
+            act_admet = admet_df.copy()
+        max_mrg = float(act_admet["MRGPRX2_Anaphylactoid_Risk"].max()) if "MRGPRX2_Anaphylactoid_Risk" in act_admet else 0.0
+        max_mrg_comp = (
+            str(act_admet.loc[act_admet["MRGPRX2_Anaphylactoid_Risk"].idxmax(), "compound_name"])
+            if (not act_admet.empty and "MRGPRX2_Anaphylactoid_Risk" in act_admet and max_mrg > 0)
+            else "-"
+        )
+        max_hem = float(act_admet["Saponin_Hemolysis_Risk"].max()) if "Saponin_Hemolysis_Risk" in act_admet else 0.0
+        max_hem_comp = (
+            str(act_admet.loc[act_admet["Saponin_Hemolysis_Risk"].idxmax(), "compound_name"])
+            if (not act_admet.empty and "Saponin_Hemolysis_Risk" in act_admet and max_hem > 0)
+            else "-"
+        )
+        mean_precip = float(act_admet["WFI_Precipitation_Risk"].mean()) if "WFI_Precipitation_Risk" in act_admet else 0.0
+        clean_frac = float(
+            (~act_admet["Safety_Classification"].astype(str).str.startswith("Parenteral_High_Caution")).mean()
+        ) if not act_admet.empty else 1.0
+        mrg_safety_idx = round(max(0.02, 1.0 - max_mrg), 3)
+        hemo_safety_idx = round(max(0.02, 1.0 - max_hem), 3)
+        wfi_stability_idx = round(max(0.02, 1.0 - mean_precip), 3)
+        parenteral_verdict = (
+            "Grade A · 주사·약침 적격 (Clean Parenteral Profile)"
+            if min(mrg_safety_idx, hemo_safety_idx, wfi_stability_idx) >= 0.72
+            else (
+                "Grade B · 경혈·근육 약침 적격 / 정맥(IV) 완속 주의"
+                if min(mrg_safety_idx, hemo_safety_idx) >= 0.48
+                else "Grade C · 고위험 (사포닌 용혈/MRGPRX2 탈과립 정제·Stage 11 유도화 권고)"
+            )
+        )
+        parenteral_safety_summary = {
+            "extraction_label_ko": pcfg["extraction_label_ko"],
+            "route_label_ko": pcfg["route_label_ko"],
+            "vehicle_label_ko": pcfg["vehicle_label_ko"],
+            "max_mrgprx2_anaphylactoid_risk": round(max_mrg, 3),
+            "max_mrgprx2_compound": max_mrg_comp,
+            "max_saponin_hemolysis_risk": round(max_hem, 3),
+            "max_hemolysis_compound": max_hem_comp,
+            "wfi_reconstitution_stability": wfi_stability_idx,
+            "mrgprx2_safety_index": mrg_safety_idx,
+            "non_hemolytic_safety_index": hemo_safety_idx,
+            "parenteral_verdict": parenteral_verdict,
+        }
+        pk_items = [
+            ("MRGPRX2 non-allergy\n(비만세포 비탈과립 안전도)", mrg_safety_idx, NPG["gut"]),
+            ("Non-hemolytic RBC safety\n(무용혈 적혈구 막 안전도)", hemo_safety_idx, NPG["sys_mid"]),
+            ("0.22μm WFI stability\n(주사용수 재용해 무침전)", wfi_stability_idx, NPG["hub"]),
+            ("Parenteral clean ratio\n(추출분획 안전 성분비)", round(clean_frac, 3), NPG["charcoal"]),
+        ]
+    else:
+        clean_frac = float((admet_df["Safety_Classification"] != "Caution_Monitor (구조경고/지용성)").mean()) if not admet_df.empty else 1.0
+        pk_items = [
+            ("Clean ADMET safety\n(무경고 안전 성분비)", round(clean_frac, 3), NPG["gut"]),
+            ("Supramolecular pairing\n(초분자·수소결합 공조립)", supramolecular_idx, NPG["hub"]),
+            ("P-gp / CYP efflux shield\n(초회통과·수송체 보조)", efflux_shield_idx, NPG["sys_mid"]),
+            ("Amphiphilic solubilization\n(양친매성 미셀·다당 가용화)", solubilization_idx, NPG["charcoal"]),
+        ]
     y_pk = np.arange(len(pk_items))
     pk_vals = [x[1] for x in pk_items]
     pk_cols = [x[2] for x in pk_items]
@@ -259,12 +350,19 @@ def run_stage8_pk_admet_organ(
     ax1.set_yticks(y_pk)
     ax1.set_yticklabels([x[0] for x in pk_items], fontsize=8.0, fontweight="medium")
     ax1.set_xlim(0, 1.16)
-    ax1.set_xlabel("Normalized pharmacokinetic & ADMET index [0 – 1]")
-    add_panel_header(
-        ax1, "b", "Herb-herb PK bioenhancement & ADMET safety",
-        f"Composite PK synergy index = {pk_synergy_composite:.3f} · BBB-penetrant candidates = {int(admet_df['BBB_Penetrant_Likely'].sum()) if not admet_df.empty else 0}",
-        y_offset=1.09,
-    )
+    ax1.set_xlabel("Normalized pharmacokinetic & safety index [0 – 1]")
+    if is_injectable and parenteral_safety_summary is not None:
+        add_panel_header(
+            ax1, "b", "Parenteral AI safety & reconstitution audit (주사·약침 안전성)",
+            f"MRGPRX2 max={parenteral_safety_summary['max_mrgprx2_anaphylactoid_risk']:.2f} · Hemolysis max={parenteral_safety_summary['max_saponin_hemolysis_risk']:.2f}",
+            y_offset=1.09,
+        )
+    else:
+        add_panel_header(
+            ax1, "b", "Herb-herb PK bioenhancement & ADMET safety",
+            f"Composite PK synergy index = {pk_synergy_composite:.3f} · BBB-penetrant candidates = {int(admet_df['BBB_Penetrant_Likely'].sum()) if not admet_df.empty else 0}",
+            y_offset=1.09,
+        )
 
     plot_png = out_dir / "stage8_pk_admet_tropism.png"
     _, plot_svg = save_nature_figure(fig, plot_png)
@@ -272,12 +370,14 @@ def run_stage8_pk_admet_organ(
 
     summary = {
         "calibration_mode": f"compartment_gated_pk_coupled_k{k_herbs}_random_formula_null_v1",
+        "administration_route": "injectable" if is_injectable else "oral",
         "n_active_herbs_k": k_herbs,
         "pk_synergy_composite": pk_synergy_composite,
         "micellar_solubilization_index": solubilization_idx,
         "pgp_cyp_shielding_index": efflux_shield_idx,
         "supramolecular_coassembly_index": supramolecular_idx,
         "clean_admet_fraction": round(clean_frac, 4),
+        "parenteral_safety_summary": parenteral_safety_summary,
         "n_bbb_penetrant_candidates": int(admet_df["BBB_Penetrant_Likely"].sum()) if not admet_df.empty else 0,
         "top_organ_tropism": str(trop_df.iloc[0]["organ_system"]) if not trop_df.empty else "",
         "top_organ_score": float(trop_df.iloc[0]["tropism_score"]) if not trop_df.empty else 0.0,

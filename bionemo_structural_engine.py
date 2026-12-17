@@ -251,6 +251,23 @@ HUMAN_HUB_TARGET_CATALOG: Dict[str, Dict[str, Any]] = {
             ("LYS29", "ADaM Allosteric Interface", (-2.9, -3.3, -1.8)),
         ],
     },
+    "MRGPRX2": {
+        "gene": "MRGPRX2",
+        "protein_name": "Human Mast-Cell Pseudo-Allergy GPCR (MRGPRX2 Anaphylactoid Sensor)",
+        "uniprot": "Q96LB1",
+        "pdb_ref": "7S8N",
+        "pocket_name": "Negatively Charged Glu164/Asp184 & Hydrophobic Trp243 Pseudo-Allergen Subpocket",
+        "sequence": (
+            "MDPTTPAWGTESTTVNGNDQALLLLCGKETLIPVFLILFIALVGLVGNGFVLWLLGFRMRRNAFSVYVLSLAGADFLFLCFQIINCLVYLSNFFCSISINFPSFFTTVMTCAYLAGLSMLSTVSTERCLSVLWPIWYRCRRPRHLSAVVCVLLWALSLLLSILEGKFCGFLFSDGDSGWCQTFDFITAAWLIFLFMVLCGSSLALLVRILCGSRGLPLTRLYLTILLTVLVFLLCGLPFGIQWFLILWIWKDSDVLFCHIHPVSVVLSSLNSSANPIIYFFVGSFRKQWRLQQPILKLALQRALQDIAEVDHSEGCFRQGTPEMSRSSLV"[:190]
+        ),
+        "key_residues": [
+            ("GLU164", "Acidic Cationic-Alkaloid Salt-Bridge", (-3.7, 2.8, 1.5)),
+            ("ASP184", "Pseudo-Allergen Negatively Charged Anchor", (3.5, 2.6, -1.4)),
+            ("PHE170", "Amphiphilic Aromatic Subpocket 1", (-1.9, -3.4, 2.1)),
+            ("TRP243", "Toggle-Switch π-Stacking Floor", (2.8, -3.1, -1.8)),
+            ("TYR279", "TM7 Degranulation Trigger Gate", (0.7, 3.8, 2.0)),
+        ],
+    },
 }
 
 GUT_ENZYME_CATALOG: Dict[str, Dict[str, Any]] = {
@@ -740,6 +757,7 @@ def predict_target_ligand_3d_complex(
                 },
                 "structure_format": "mmcif",
                 "structure_text": cif_txt or rd3d["sdf_block"],
+                "nature2026_cofolding_guardrail": _build_cofolding_guardrail(ligand_smiles, compound_name, t_sym),
             }
             _cache_put(cache_key, "boltz2-nim", t_sym, rd3d["inchikey14"], out["execution_mode"], out)
             return out
@@ -791,8 +809,31 @@ def predict_target_ligand_3d_complex(
         },
         "structure_format": "sdf",
         "structure_text": rd3d["sdf_block"],
+        "nature2026_cofolding_guardrail": _build_cofolding_guardrail(ligand_smiles, compound_name, t_sym),
     }
     return out_local
+
+
+def _build_cofolding_guardrail(smiles: str, compound_name: str, target_symbol: str) -> Dict[str, Any]:
+    """Attaches Runs N' Poses (2026.05 NSMB) & Boltz-2 Benchmark (2026.08/2026.10 npj Drug Discov) calibration guardrails."""
+    try:
+        from nature_radar_2026_engine import evaluate_molecule_nature2026_profile
+
+        prof = evaluate_molecule_nature2026_profile(smiles=smiles, compound_name=compound_name)
+        is_gpcr = target_symbol in {"MRGPRX2", "ADORA2A", "GPBAR1", "FFAR2"}
+        return {
+            "memorization_regime": prof.get("memorization_regime"),
+            "memorization_regime_ko": prof.get("memorization_regime_ko"),
+            "nafm_scaffold_similarity": prof.get("nafm_scaffold_similarity"),
+            "ood_reconstruction_error": prof.get("ood_reconstruction_error"),
+            "boltz2_calibration_note_ko": (
+                "GPCR 공폴딩 주의 (2026.08 npj Drug Discov, 10.1038/s44386-026-00066-1): 골격은 정합되나 리간드 자세 편차와 G-단백질 경로 편향(GPCR-MAPS)은 별도 검증 필요"
+                if is_gpcr
+                else "Boltz-2 친화도 보정 (2026.10 npj Drug Discov, 10.1038/s44386-026-00086-x): 후보 간 상대 순위 비교에 유효하며 예측 log IC50 동적 범위 압축으로 절대 유효농도로 직결 금지"
+            ),
+        }
+    except Exception:
+        return {}
 
 
 def run_stage3_gut_enzyme_check(

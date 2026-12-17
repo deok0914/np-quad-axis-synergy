@@ -860,6 +860,12 @@ def init_and_seed_duckdb(project_root: Path, force_reseed: bool = False) -> Path
     _write_ncbi_taxonomy_dumps(project_root / "data/raw/taxonomy")
     _write_string_ppi_reference(project_root / "data/raw/ppi")
     _write_demo_omics_datasets(project_root / "data/raw/omics")
+    try:
+        from nature_radar_2026_engine import sync_nature_radar_to_duckdb
+
+        sync_nature_radar_to_duckdb(db_path, project_root)
+    except Exception:
+        pass
     return db_path
 
 
@@ -911,16 +917,24 @@ def resolve_prescription(
     herb_weights: Optional[Dict[str, float]] = None,
     herb_processings: Optional[Dict[str, str]] = None,
     custom_compounds: Optional[List[Dict[str, Any]]] = None,
+    administration_route: str = "oral",
+    parenteral_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     db_path = project_root / "data/resolved/np_knowledgebase.duckdb"
     if not db_path.is_file():
         init_and_seed_duckdb(project_root)
 
+    route_mode = "injectable" if str(administration_route or "oral").strip().lower() in ("injectable", "parenteral") else "oral"
     herb_weights = herb_weights or {}
     herb_processings = herb_processings or {}
     custom_compounds = custom_compounds or []
     if herb_weights and not herb_queries:
         herb_queries = list(herb_weights.keys())
+
+    if route_mode == "injectable" and not herb_queries and not custom_compounds:
+        raise ValueError(
+            "주사제·약침(비경구) 모드에서는 상한금궤·사상 경구 탕제 처방 대신 단일 또는 복수 약재(또는 외부 천연물 성분)를 직접 선택해야 합니다."
+        )
 
     rows: List[Dict[str, Any]] = []
     matched_herbs_records: List[Dict[str, Any]] = []
@@ -1104,22 +1118,112 @@ def resolve_prescription(
         if matched_herbs_records:
             title_ko += f" + {cname}"
 
+    # Parenteral / Injectable Multi-Solvent Extraction & Reconstitution Thermodynamics Branch
+    pcfg: Optional[Dict[str, Any]] = None
+    extraction_audit_summary: Optional[Dict[str, Any]] = None
+    if route_mode == "injectable":
+        from parenteral_extraction_engine import (
+            compute_compound_extraction_profile,
+            normalize_parenteral_config,
+        )
+
+        pcfg = normalize_parenteral_config(parenteral_config)
+        m_tag = pcfg["extraction_method"]
+        if m_tag == "ethanol_gradient":
+            m_tag = f"etoh{int(round(pcfg['ethanol_pct']))}"
+        r_tag = pcfg["parenteral_subtype"].split("_")[0]
+        if not out_slug:
+            base_h = (
+                "_".join(str(h["herb_slug"]) for h in matched_herbs_records[:3])
+                if matched_herbs_records
+                else "custom_np"
+            )
+            slug = f"Inj_{m_tag}_{r_tag}_{base_h}"
+        if matched_herbs_records:
+            parts_ko = [f"{h['korean_name']}({float(h['weight_ratio']):.0f}g)" for h in matched_herbs_records]
+            herb_str = " + ".join(parts_ko)
+        else:
+            herb_str = "사용자 지정 천연물"
+        title_ko = f"[주사제·약침 | {pcfg['extraction_short_ko']} · {pcfg['route_short_ko']}] {herb_str}"
+        indication = (
+            f"비경구 주사제·약침 다중용매 추출({pcfg['extraction_label_ko']}) 및 "
+            f"{pcfg['route_short_ko']} 전신혈중-국소신경면역 양익 시너지·안전성 분석"
+        )
+
+        n_retained = 0
+        n_filtered = 0
+        raw_mass_sum = 0.0
+        ext_mass_sum = 0.0
+        for row in rows:
+            raw_mg = float(row.get("effective_mg_g", 0.0))
+            prof = compute_compound_extraction_profile(
+                smiles=str(row.get("smiles", "")),
+                compound_name=str(row.get("compound_name", "")),
+                compound_class=str(row.get("compound_class", "")),
+                raw_mg_in_herb=raw_mg,
+                pcfg=pcfg,
+            )
+            raw_mass_sum += raw_mg
+            ext_mass_sum += float(prof["extracted_mg"])
+            if prof["filter_status"] == "Retained_Sterile_Injectable":
+                n_retained += 1
+            else:
+                n_filtered += 1
+
+            row["administration_route"] = "injectable"
+            row["raw_herb_mg_g"] = round(raw_mg, 3)
+            row["extraction_yield_pct"] = round(float(prof["eta_extract"]) * 100.0, 2)
+            row["vehicle_retention_pct"] = round(float(prof["eta_vehicle"]) * 100.0, 2)
+            row["total_parenteral_yield_pct"] = round(float(prof["eta_total"]) * 100.0, 2)
+            row["hsp_ra_distance"] = prof["hsp_ra_distance"]
+            row["steam_volatility_idx"] = prof["steam_volatility_idx"]
+            row["filter_status"] = prof["filter_status"]
+            row["effective_mg_g"] = round(float(prof["extracted_mg"]) * float(pcfg["f_sys"]), 4)
+            # In parenteral injection, retained non-glycan solutes bypass intestinal TPSA barrier directly into plasma/interstitium
+            row["is_blood_absorbed"] = bool(
+                prof["filter_status"] == "Retained_Sterile_Injectable" and not prof["is_glycan"]
+            )
+
+        from parenteral_extraction_engine import _solvent_hsp_for_config
+        extraction_audit_summary = {
+            "extraction_method": pcfg["extraction_method"],
+            "extraction_label_ko": pcfg["extraction_label_ko"],
+            "ethanol_pct": pcfg["ethanol_pct"],
+            "parenteral_subtype": pcfg["parenteral_subtype"],
+            "route_label_ko": pcfg["route_label_ko"],
+            "vehicle": pcfg["vehicle"],
+            "vehicle_label_ko": pcfg["vehicle_label_ko"],
+            "injection_volume_ml": pcfg["injection_volume_ml"],
+            "f_sys": pcfg["f_sys"],
+            "f_depot": pcfg["f_depot"],
+            "f_biliary": pcfg["f_biliary"],
+            "hsp_solvent": list(_solvent_hsp_for_config(pcfg)),
+            "n_raw_constituent_rows": len(rows),
+            "n_retained_sterile_injectable": n_retained,
+            "n_filtered_excluded": n_filtered,
+            "overall_mass_recovery_pct": round((ext_mass_sum / max(raw_mass_sum, 1e-6)) * 100.0, 2),
+        }
+
     out_dir = project_root / "data/resolved" / slug
     out_dir.mkdir(parents=True, exist_ok=True)
     comp_df = pd.DataFrame(rows)
     comp_csv = out_dir / "compounds_input.csv"
     comp_df.to_csv(comp_csv, index=False)
 
-    manifest = {
+    manifest: Dict[str, Any] = {
         "slug": slug,
         "title_ko": title_ko,
         "indication": indication,
+        "administration_route": route_mode,
         "herbs": matched_herbs_records,
         "custom_compounds": custom_compounds,
         "n_input_records": len(comp_df),
         "n_unique_compounds": int(comp_df["compound_name"].nunique()) if not comp_df.empty else 0,
         "compounds_csv": str(comp_csv),
     }
+    if route_mode == "injectable" and pcfg is not None:
+        manifest["parenteral_config"] = pcfg
+        manifest["extraction_audit_summary"] = extraction_audit_summary
     (out_dir / "resolved_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )

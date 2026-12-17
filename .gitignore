@@ -31,6 +31,9 @@ reports/*
 dist_macos/*.zip
 ALL_PIPELINE_MODULES_BUNDLE.md
 
+# Private Literature Review PDFs (Public DOI metadata index lives in configs/)
+monthly-2026-12-16/
+
 # OS Metadata
 .DS_Store
 Thumbs.db

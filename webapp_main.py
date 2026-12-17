@@ -53,6 +53,20 @@ from external_db_federation import (
 from formula_lineage_atlas import build_formula_atlas_graph, compare_formula_pair
 from np_duckdb_resolver import init_and_seed_duckdb, list_catalog
 from np_knowledgebase_catalog import lookup_compound_live
+from parenteral_extraction_engine import (
+    EXTRACTION_METHODS_CATALOG,
+    INJECTION_VEHICLES_CATALOG,
+    PARENTERAL_ROUTES_CATALOG,
+    _solvent_hsp_for_config,
+    compute_compound_extraction_profile,
+    evaluate_parenteral_compound_safety,
+    normalize_parenteral_config,
+)
+from nature_radar_2026_engine import (
+    get_hardware_tier_roadmap_spec,
+    parse_monthly_nature_radar_pdfs,
+    run_nature_radar_2026_audit,
+)
 from shanghan_jingui_yakjing_catalog import YAKJING_NAME_ALIASES, YAKJING_SUMMARY_DB, get_book_formula_metadata_map
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -81,6 +95,7 @@ def _list_completed_reports() -> List[Dict[str, Any]]:
                     "slug": sub.name,
                     "title_ko": mf.get("title_ko", sub.name),
                     "indication": mf.get("indication", ""),
+                    "administration_route": mf.get("administration_route", "oral"),
                     "has_manuscript": (sub / "manuscript_draft.md").is_file(),
                     "has_pub_figs": (sub / "cytoscape_web_studio.html").is_file(),
                     "has_svg": (sub / "kegg_enrichment_publication.svg").is_file(),
@@ -112,6 +127,9 @@ def api_catalog() -> JSONResponse:
     cat["dropin_ingested"] = ingest_external_dropin_tables(PROJECT_ROOT)
     cat["yakjing_summary"] = YAKJING_SUMMARY_DB
     cat["yakjing_aliases"] = YAKJING_NAME_ALIASES
+    cat["parenteral_extraction_methods"] = list(EXTRACTION_METHODS_CATALOG.values())
+    cat["parenteral_routes"] = list(PARENTERAL_ROUTES_CATALOG.values())
+    cat["injection_vehicles"] = list(INJECTION_VEHICLES_CATALOG.values())
     book_map = get_book_formula_metadata_map()
     cat["book_dosages"] = {
         k: {"book_dosage_raw": v["book_dosage_raw"], "family_group": v["family_group"], "hanja_name": v["hanja_name"]}
@@ -164,6 +182,61 @@ def api_federation_lotus(q: str = Query(..., min_length=3), limit: int = Query(1
 @app.get("/api/cytoscape/status")
 def api_cytoscape_status() -> JSONResponse:
     return JSONResponse(get_cytoscape_status())
+
+
+@app.get("/api/nature-radar/overview")
+def api_nature_radar_overview() -> JSONResponse:
+    corpus = parse_monthly_nature_radar_pdfs(PROJECT_ROOT)
+    roadmap = get_hardware_tier_roadmap_spec(PROJECT_ROOT)
+    return JSONResponse({
+        "ok": True,
+        "source_mode": corpus["source_mode"],
+        "total_screened_2026": corpus["total_screened_2026"],
+        "total_studies": corpus["total_studies"],
+        "core_studies": corpus["core_studies"],
+        "extended_index_studies": corpus["extended_index_studies"],
+        "tier_counts": corpus["tier_counts"],
+        "top_journals": corpus["top_journals"],
+        "months_summary": corpus["months_summary"],
+        "hardware_roadmap": roadmap["tiers"],
+    })
+
+
+@app.get("/api/nature-radar/search")
+def api_nature_radar_search(
+    q: str = Query(""),
+    month: str = Query("ALL"),
+    tier: str = Query("ALL"),
+    section: str = Query("ALL"),
+    limit: int = Query(60, ge=5, le=520),
+) -> JSONResponse:
+    corpus = parse_monthly_nature_radar_pdfs(PROJECT_ROOT)
+    ql = q.strip().lower()
+    items = []
+    for e in corpus["entries"]:
+        if month != "ALL" and e["month"] != month:
+            continue
+        if tier != "ALL" and e["compute_tier"] != tier:
+            continue
+        if section != "ALL" and e["section"] != section:
+            continue
+        if ql:
+            hay = f"{e['title_ko']} {e['title_en']} {e['journal']} {e['doi']} {e['summary_ko']} {e['drugtarget_note_ko']}".lower()
+            if ql not in hay:
+                continue
+        items.append(e)
+        if len(items) >= limit:
+            break
+    return JSONResponse({"ok": True, "count": len(items), "items": items})
+
+
+@app.get("/api/nature-radar/audit/{slug}")
+def api_nature_radar_audit(slug: str) -> JSONResponse:
+    try:
+        res = run_nature_radar_2026_audit(PROJECT_ROOT, slug=slug)
+        return JSONResponse(res)
+    except Exception as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
 
 
 @app.get("/api/bionemo/status")
@@ -361,6 +434,140 @@ def serve_report_file(slug: str, filename: str) -> FileResponse:
     raise HTTPException(status_code=404, detail=f"File {safe_name} not found for {slug}")
 
 
+@app.post("/api/parenteral/preview")
+async def api_parenteral_preview(
+    cart_json: str = Form("[]"),
+    custom_compounds_json: str = Form("[]"),
+    extraction_method: str = Form("water_alcohol_precip"),
+    ethanol_pct: float = Form(70.0),
+    parenteral_subtype: str = Form("acupoint_pharmacopuncture"),
+    vehicle: str = Form("saline_wfi"),
+    injection_volume_ml: float = Form(1.0),
+) -> JSONResponse:
+    """Computes real-time FastSolv/3D-Hansen multi-solvent extraction yield & parenteral safety preview."""
+    import duckdb
+
+    try:
+        pcfg = normalize_parenteral_config({
+            "extraction_method": extraction_method,
+            "ethanol_pct": ethanol_pct,
+            "parenteral_subtype": parenteral_subtype,
+            "vehicle": vehicle,
+            "injection_volume_ml": injection_volume_ml,
+        })
+        cart_items = json.loads(cart_json) if cart_json.strip() else []
+        custom_comps = json.loads(custom_compounds_json) if custom_compounds_json.strip() else []
+
+        records: List[Dict[str, Any]] = []
+        con = duckdb.connect(str(DB_PATH), read_only=True)
+        try:
+            for item in cart_items:
+                hs = str(item.get("herb_slug", "")).strip()
+                grams = max(0.5, float(item.get("grams", 6.0)))
+                g_fac = grams / 6.0
+                if not hs:
+                    continue
+                df = con.execute(
+                    """
+                    SELECT h.korean_name, c.compound_name, c.smiles, c.compound_class,
+                           hc.base_content_mg_g * hc.raw_multiplier * ? AS raw_mg
+                    FROM herbs h
+                    JOIN herb_compounds hc ON h.herb_id = hc.herb_id
+                    JOIN compounds c ON hc.compound_id = c.compound_id
+                    WHERE h.herb_slug = ? OR h.korean_name = ?
+                    """,
+                    [g_fac, hs, hs],
+                ).df()
+                for _, r in df.iterrows():
+                    records.append({
+                        "herb_ko": f"{r['korean_name']}({grams:.0f}g)",
+                        "compound_name": str(r["compound_name"]),
+                        "smiles": str(r["smiles"]),
+                        "compound_class": str(r["compound_class"]),
+                        "raw_mg": float(r["raw_mg"]),
+                    })
+        finally:
+            con.close()
+
+        for cc in custom_comps:
+            if str(cc.get("smiles", "")).strip():
+                records.append({
+                    "herb_ko": str(cc.get("herb_source") or "Custom/LOTUS"),
+                    "compound_name": str(cc.get("compound_name") or "Custom_NP"),
+                    "smiles": str(cc["smiles"]).strip(),
+                    "compound_class": "Custom_or_PubChem_Compound",
+                    "raw_mg": float(cc.get("effective_mg_g", 12.0)),
+                })
+
+        preview_rows: List[Dict[str, Any]] = []
+        n_retained = 0
+        max_mrg = 0.0
+        max_mrg_c = "-"
+        max_hem = 0.0
+        max_hem_c = "-"
+        raw_sum = 0.0
+        ext_sum = 0.0
+        for rec in records:
+            prof = compute_compound_extraction_profile(
+                smiles=rec["smiles"],
+                compound_name=rec["compound_name"],
+                compound_class=rec["compound_class"],
+                raw_mg_in_herb=rec["raw_mg"],
+                pcfg=pcfg,
+            )
+            retained = prof["filter_status"] == "Retained_Sterile_Injectable" and not prof["is_glycan"]
+            eff_mg = float(prof["extracted_mg"]) * float(pcfg["f_sys"])
+            psafe = evaluate_parenteral_compound_safety(
+                smiles=rec["smiles"],
+                compound_name=rec["compound_name"],
+                compound_class=rec["compound_class"],
+                effective_mg=eff_mg if retained else 0.0,
+                pcfg=pcfg,
+            )
+            raw_sum += rec["raw_mg"]
+            ext_sum += float(prof["extracted_mg"])
+            if retained:
+                n_retained += 1
+                if psafe["mrgprx2_anaphylactoid_risk"] > max_mrg:
+                    max_mrg = psafe["mrgprx2_anaphylactoid_risk"]
+                    max_mrg_c = rec["compound_name"]
+                if psafe["saponin_hemolysis_risk"] > max_hem:
+                    max_hem = psafe["saponin_hemolysis_risk"]
+                    max_hem_c = rec["compound_name"]
+            preview_rows.append({
+                "herb_ko": rec["herb_ko"],
+                "compound_name": rec["compound_name"],
+                "compound_class": rec["compound_class"],
+                "extract_pct": round(float(prof["eta_extract"]) * 100.0, 1),
+                "vehicle_pct": round(float(prof["eta_vehicle"]) * 100.0, 1),
+                "total_pct": round(float(prof["eta_total"]) * 100.0, 1),
+                "hsp_ra": prof["hsp_ra_distance"],
+                "retained": retained,
+                "filter_status": prof["filter_status"],
+                "mrgprx2_risk": psafe["mrgprx2_anaphylactoid_risk"] if retained else 0.0,
+                "hemolysis_risk": psafe["saponin_hemolysis_risk"] if retained else 0.0,
+                "safety_class": psafe["parenteral_safety_class"] if retained else "추출·여과 배제",
+            })
+
+        preview_rows.sort(key=lambda x: (not x["retained"], -x["total_pct"]))
+        return JSONResponse({
+            "ok": True,
+            "parenteral_config": pcfg,
+            "hsp_solvent": list(_solvent_hsp_for_config(pcfg)),
+            "n_total_records": len(preview_rows),
+            "n_retained": n_retained,
+            "n_excluded": len(preview_rows) - n_retained,
+            "mass_recovery_pct": round((ext_sum / max(raw_sum, 1e-6)) * 100.0, 1) if raw_sum > 0 else 0.0,
+            "max_mrgprx2_risk": round(max_mrg, 3),
+            "max_mrgprx2_compound": max_mrg_c,
+            "max_hemolysis_risk": round(max_hem, 3),
+            "max_hemolysis_compound": max_hem_c,
+            "rows": preview_rows[:24],
+        })
+    except Exception as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
+
+
 @app.post("/api/jobs/submit")
 async def api_submit_job(
     mode: str = Form("formula"),
@@ -373,6 +580,11 @@ async def api_submit_job(
     processing: str = Form("default"),
     custom_slug: str = Form(""),
     n_ppi_perms: int = Form(800),
+    extraction_method: str = Form("water_alcohol_precip"),
+    ethanol_pct: float = Form(70.0),
+    parenteral_subtype: str = Form("acupoint_pharmacopuncture"),
+    vehicle: str = Form("saline_wfi"),
+    injection_volume_ml: float = Form(1.0),
     scrna_file: Optional[UploadFile] = File(None),
     visium_file: Optional[UploadFile] = File(None),
 ) -> JSONResponse:
@@ -400,6 +612,8 @@ async def api_submit_job(
 
     resolved_formula: Optional[str] = None
     proc_override: Optional[str] = processing if processing != "default" else None
+    administration_route = "oral"
+    parenteral_config: Optional[Dict[str, Any]] = None
 
     if mode == "single_herb":
         herb_queries = [single_herb_slug]
@@ -413,6 +627,22 @@ async def api_submit_job(
             herb_queries.append(hs)
             herb_weights[hs] = float(item.get("grams", 6.0))
             herb_processings[hs] = str(item.get("processing", "raw"))
+    elif mode == "injectable":
+        administration_route = "injectable"
+        resolved_formula = None
+        cart_items = json.loads(cart_json) if cart_json.strip() else []
+        for item in cart_items:
+            hs = str(item["herb_slug"])
+            herb_queries.append(hs)
+            herb_weights[hs] = float(item.get("grams", 6.0))
+            herb_processings[hs] = "raw"
+        parenteral_config = normalize_parenteral_config({
+            "extraction_method": extraction_method,
+            "ethanol_pct": ethanol_pct,
+            "parenteral_subtype": parenteral_subtype,
+            "vehicle": vehicle,
+            "injection_volume_ml": injection_volume_ml,
+        })
     elif mode == "federation_only":
         resolved_formula = None
     else:
@@ -420,6 +650,8 @@ async def api_submit_job(
 
     spec = {
         "job_id": job_id,
+        "administration_route": administration_route,
+        "parenteral_config": parenteral_config,
         "formula_slug": resolved_formula,
         "herbs": herb_queries,
         "herb_weights": herb_weights,
@@ -982,7 +1214,7 @@ try {
       <div class="flex items-center gap-2">
         <span class="ms-icon text-[#2DD4BF]" aria-hidden="true">biotech</span>
         <span class="font-display font-bold text-white text-[15px] tracking-tight">NP QUAD-AXIS</span>
-        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v4.5</span>
+        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v4.8</span>
       </div>
       <div class="text-[11.5px] text-[#8A92A0] mt-1">10-Stage Translational Systems Pharmacology</div>
     </div>
@@ -993,7 +1225,7 @@ try {
         <span class="ms-icon" aria-hidden="true">explore</span><span>상한·사상 처방 지도 &amp; 가감 비교</span>
       </button>
       <button type="button" class="nav-item" id="btn-tab-builder" onclick="switchTab('tab-builder')">
-        <span class="ms-icon" aria-hidden="true">science</span><span>처방 · 단일약재 · 9대 DB 설계</span>
+        <span class="ms-icon" aria-hidden="true">science</span><span>처방 · 약재 · 주사제(약침) 설계</span>
       </button>
 
       <div class="nav-group-label">02 / Multi-Axis Networks</div>
@@ -1019,6 +1251,9 @@ try {
       </button>
       <button type="button" class="nav-item" id="btn-tab-bionemo" onclick="switchTab('tab-bionemo'); ensureBionemoStudioReady();">
         <span class="ms-icon" aria-hidden="true">deployed_code</span><span>BioNeMo 3D 포켓 &amp; Stage 11 유도화</span>
+      </button>
+      <button type="button" class="nav-item" id="btn-tab-nature-radar" onclick="switchTab('tab-nature-radar'); ensureNatureRadarLoaded();">
+        <span class="ms-icon" aria-hidden="true">fact_check</span><span>Nature Radar 2026 보정 · 근거 감사</span>
       </button>
 
       <div class="nav-group-label">04 / Tutorial &amp; Manuscript</div>
@@ -1068,6 +1303,9 @@ try {
         </button>
         <button type="button" class="btn-ghost" onclick="pushCurrentToCytoscapeDesktop()">
           <span class="ms-icon" aria-hidden="true">open_in_new</span><span>Cytoscape v3.10.3 전송</span>
+        </button>
+        <button type="button" class="btn-ghost" onclick="switchTab('tab-builder'); setBuilderMode('injectable', true);">
+          <span class="ms-icon" aria-hidden="true">vaccines</span><span>주사제 · 약침 추출 설계</span>
         </button>
         <button type="button" class="btn-obsidian" onclick="switchTab('tab-builder')">
           <span class="ms-icon" aria-hidden="true">add</span><span>새 처방 · 약재 · 9대 DB 실행</span>
@@ -1181,24 +1419,27 @@ try {
             <div class="surface-card">
               <div class="card-header">
                 <div>
-                  <h1 id="heading-builder" tabindex="-1" class="card-title panel-focus-heading">처방 · 단일 본초 · 가감방 용량(g) · 9대 천연물 DB 페더레이션 설계</h1>
-                  <div class="text-[12px] text-muted mt-0.5">용량(g) 및 포제 변경 시 몰 노출량(Molar Exposure) 기반 Hill 수용체 점유율 방정식이 Stage 2–9 전 과정에 자동 반영됩니다.</div>
+                  <h1 id="heading-builder" tabindex="-1" class="card-title panel-focus-heading">경구 처방 · 단일/자율 본초 · 주사제(약침 다중용매 추출) · 9대 천연물 DB 통합 설계</h1>
+                  <div class="text-[12px] text-muted mt-0.5">경구 복용(상한·사상·단일·자율 가감)뿐 아니라 비경구 주사제·약침(단일/복수 본초 × 수증기 증류·수침법·에탄올 농도별·초임계 CO₂ 등)의 추출 열역학 및 안전성·오믹스를 통합 연산합니다.</div>
                 </div>
               </div>
               <div class="card-body space-y-4">
                 <!-- Accessible Single-Row Tablist (`tabs` guide) -->
                 <div class="mode-tablist" role="tablist" aria-label="처방 및 천연물 입력 모드" id="builderModeTablist">
                   <button type="button" role="tab" class="mode-tab" id="pill-formula" aria-selected="true" tabindex="0" onclick="setBuilderMode('formula')">
-                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 01</div><div>상한금궤·사상·표준 처방 (359종)</div>
+                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 01 · 경구</div><div>상한금궤·사상·표준 처방 (359종)</div>
                   </button>
                   <button type="button" role="tab" class="mode-tab" id="pill-single_herb" aria-selected="false" tabindex="-1" onclick="setBuilderMode('single_herb')">
-                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 02</div><div>단일 본초 단독 (150종)</div>
+                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 02 · 경구</div><div>단일 본초 단독 (150종)</div>
                   </button>
                   <button type="button" role="tab" class="mode-tab" id="pill-custom_cart" aria-selected="false" tabindex="-1" onclick="setBuilderMode('custom_cart')">
-                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 03</div><div>자율 배합 · 가감방(g)</div>
+                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 03 · 경구</div><div>자율 배합 · 가감방(g)</div>
                   </button>
                   <button type="button" role="tab" class="mode-tab" id="pill-federation_only" aria-selected="false" tabindex="-1" onclick="setBuilderMode('federation_only')">
-                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 04</div><div>LOTUS · 9대 DB 실시간</div>
+                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 04 · 경구</div><div>LOTUS · 9대 DB 실시간</div>
+                  </button>
+                  <button type="button" role="tab" class="mode-tab" id="pill-injectable" aria-selected="false" tabindex="-1" onclick="setBuilderMode('injectable')">
+                    <div class="font-mono-num text-[10.5px] text-gut font-bold">MODE 05 · 비경구</div><div>주사제 · 약침 (본초 × 추출법)</div>
                   </button>
                 </div>
 
@@ -1334,6 +1575,117 @@ try {
                   </div>
                 </div>
 
+                <!-- MODE 05: PARENTERAL / INJECTABLE & PHARMACOPUNCTURE EXTRACTION STUDIO -->
+                <div id="box-injectable" role="tabpanel" aria-labelledby="pill-injectable" hidden="until-found">
+                  <div class="space-y-3.5 pt-1">
+                    <div class="audit-banner p-3 rounded-md text-[12px] leading-relaxed">
+                      <b>주사제 · 약침(비경구) 전용 다중용매 추출 열역학 &amp; AI 안전성 엔진</b>: 주사제에서는 상한금궤·사상의학 경구 탕제 처방을 사용하지 않고, <b>단일 또는 복수 원약재(g)</b>와 <b>추출 용매·공정</b>을 직접 지정합니다. FastSolv/BigSolDB 3D Hansen 용해도 구(<code>&delta;<sub>D</sub>, &delta;<sub>P</sub>, &delta;<sub>H</sub></code>)·수증기 증류 공비 휘발도·0.22 &mu;m 제균여과 재용해율 및 비만세포(<code>MRGPRX2</code>)·적혈구 용혈(<code>e-Hemolytic-Saponin</code>) 모델이 Stage 1–11 전 과정에 자동 반영됩니다.
+                    </div>
+
+                    <!-- Quick Representative Single/Multi-Herb Pharmacopuncture Presets (No Shanghan/Sasang Formulas) -->
+                    <div class="space-y-1.5">
+                      <div class="text-[11.5px] font-semibold text-muted">빠른 예시 적재 (단일·복합 본초 × 대표 추출 방식 비교용)</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        <button type="button" class="preset-chip" onclick="applyInjPreset('distill_neuro')">계지+백작약 (수증기 증류 약침)</button>
+                        <button type="button" class="preset-chip" onclick="applyInjPreset('water_etoh_antiinf')">황금+황련+황백+치자 (수침법 80% EtOH 정제)</button>
+                        <button type="button" class="preset-chip" onclick="applyInjPreset('scco2_vascular')">단삼+천궁+강황 (초임계 CO₂+EtOH)</button>
+                        <button type="button" class="preset-chip" onclick="applyInjPreset('single_angelica_etoh70')">당귀 단독 (70% 에탄올 추출)</button>
+                        <button type="button" class="preset-chip" onclick="applyInjPreset('saponin_buoh_iv')">인삼+황기 (n-부탄올 사포닌 · IV 용혈 감사)</button>
+                      </div>
+                    </div>
+
+                    <!-- Step 1: Single or Multi-Herb Selection for Injectable -->
+                    <fieldset class="subtle-box p-3.5 m-0 space-y-2.5">
+                      <legend class="text-[12.5px] font-bold text-ink px-1">1. 주사·약침 원료 본초 선택 (단일 1미 또는 복합 복수 선택 · 원료 g수 지정)</legend>
+                      <search class="flex gap-2">
+                        <label for="injCatFilter" class="sr-only">주사 원료 본초군 필터</label>
+                        <select id="injCatFilter" onchange="renderInjHerbGrid()" class="ui-input px-2.5 py-1.5 text-[12.5px]">
+                          <option value="ALL">전체 본초군 (150종)</option>
+                          <option value="청열약(항염)">청열약(항염)</option>
+                          <option value="보익약(면역·대사)">보익약(면역·대사)</option>
+                          <option value="해표·화해약">해표·화해약</option>
+                          <option value="위장·이습·사하약">위장·이습·사하약</option>
+                          <option value="활혈·대사·신경">활혈·대사·신경</option>
+                        </select>
+                        <label for="injHerbSearch" class="sr-only">주사 원료 본초명 검색</label>
+                        <input type="search" id="injHerbSearch" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="단일·복합 원료 본초 검색 (예: 당귀, 단삼, 황련, 계지, 홍화, 인삼, 시호...)" oninput="renderInjHerbGrid()" class="ui-input flex-1 px-3 py-1.5 text-[12.5px]"/>
+                      </search>
+                      <div id="injHerbCatalogGrid" class="surface-card grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[205px] overflow-y-auto p-2"></div>
+                      <div class="flex items-center justify-between pt-1">
+                        <span class="text-[12px] font-semibold text-ink">투입 원료 본초 목록 (<span id="injHerbCountBadge" class="font-mono-num text-gut">0</span>종 선택됨)</span>
+                        <button type="button" class="btn-ghost px-2 py-0.5 text-[11px]" onclick="INJ_CART=[]; renderInjCart(); refreshParenteralPreview();">목록 비우기</button>
+                      </div>
+                      <div id="injCartContainer" class="space-y-1.5"></div>
+                    </fieldset>
+
+                    <!-- Step 2: Multi-Solvent Extraction Method, Ethanol %, Parenteral Sub-Route & Sterile Vehicle -->
+                    <fieldset class="subtle-box p-3.5 m-0 space-y-3">
+                      <legend class="text-[12.5px] font-bold text-ink px-1">2. 추출 방식(증류 · 에탄올 농도별 · 특수용매) 및 비경구 투여 경로 설정</legend>
+                      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-7">
+                          <label for="injExtractMethod" class="block text-[12px] font-semibold text-ink mb-1">추출 공정 및 용매 시스템</label>
+                          <select id="injExtractMethod" name="extraction_method" onchange="onInjExtractMethodChange()" class="ui-input w-full px-2.5 py-1.5 text-[12.5px] font-semibold">
+                            <option value="water_alcohol_precip" selected>수추출 알코올 침전법 (수침법: 열수 → 80% EtOH 다당류 침전 정제)</option>
+                            <option value="steam_distillation">수증기 증류 추출 (증류 약침 · 100°C 휘발성 정유·테르펜 전용)</option>
+                            <option value="water_ultrafiltered">열수 추출 + 10 kDa 한외여과 (수용성 배당체·유기산 제균여과)</option>
+                            <option value="ethanol_gradient">에탄올 농도별 맞춤 추출 (5% ~ 99% EtOH 연속 열역학 조절)</option>
+                            <option value="supercritical_co2">초임계 CO₂ 추출 (SC-CO₂ · 40°C 무잔류용매 지용성 정유·락톤)</option>
+                            <option value="supercritical_co2_etoh">초임계 CO₂ + 10% 에탄올 공용매 (그린 저온 정유+플라본 동시추출)</option>
+                            <option value="ethyl_acetate">아세트산에틸 선택 분획 (중극성 아글리콘·페놀산 선택 농축)</option>
+                            <option value="n_butanol">n-부탄올 분획 (진세노사이드·작약·이리도이드 양친매성 배당체 농축)</option>
+                            <option value="nades_choline_lactic">천연 공융용매 추출 (NaDES: 염화콜린-젖산 1:2 그린 수소결합 용매)</option>
+                            <option value="pg_peg_micellar">주사용 공용매·포접 가용화 추출 (HP-β-CD / Poloxamer 난용성 가용화)</option>
+                          </select>
+                        </div>
+                        <div class="sm:col-span-5">
+                          <label for="injSubRoute" class="block text-[12px] font-semibold text-ink mb-1">주사 · 약침 투여 부위 (경로)</label>
+                          <select id="injSubRoute" name="parenteral_subtype" onchange="refreshParenteralPreview()" class="ui-input w-full px-2.5 py-1.5 text-[12.5px] font-semibold">
+                            <option value="acupoint_pharmacopuncture" selected>경혈·근막 약침 (F_sys=84% · 국소 신경면역 데포 최대)</option>
+                            <option value="intramuscular_sc">근육·피하 주사 IM/SC (F_sys=88% · 서방 혈중 흡수)</option>
+                            <option value="intravenous">정맥 주사 IV (F_sys=100% · 용혈·MRGPRX2 최고 엄격 기준)</option>
+                            <option value="intra_articular_local">관절강·국소 병소 주사 (F_sys=62% · 활막·병소 집중)</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <!-- Conditional Continuous Ethanol Concentration Control (5..99%) -->
+                      <div id="injEthanolSliderBox" class="surface-card p-3 space-y-2" hidden>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <label for="injEthanolPct" class="text-[12px] font-semibold text-ink">
+                            에탄올 추출 부피 농도 (<span id="injEthanolPctLabel" class="font-mono-num text-gut font-bold">70%</span> v/v EtOH)
+                          </label>
+                          <div class="flex gap-1">
+                            <button type="button" class="btn-ghost px-2 py-0.5 text-[11px]" onclick="setInjEthanolPct(30)">30% (배당체·알칼로이드)</button>
+                            <button type="button" class="btn-ghost px-2 py-0.5 text-[11px]" onclick="setInjEthanolPct(50)">50% (균형)</button>
+                            <button type="button" class="btn-ghost px-2 py-0.5 text-[11px]" onclick="setInjEthanolPct(70)">70% (사포닌·플라본 표준)</button>
+                            <button type="button" class="btn-ghost px-2 py-0.5 text-[11px]" onclick="setInjEthanolPct(95)">95% (고지용성·무다당)</button>
+                          </div>
+                        </div>
+                        <input type="range" id="injEthanolPct" min="5" max="99" step="5" value="70" oninput="document.getElementById('injEthanolPctLabel').textContent=this.value+'%'; refreshParenteralPreview();" class="w-full accent-[#0F766E]"/>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-8">
+                          <label for="injVehicle" class="block text-[12px] font-semibold text-ink mb-1">최종 주사 재용해 부형액 &amp; 0.22 &mu;m 제균여과 매질</label>
+                          <select id="injVehicle" name="vehicle" onchange="refreshParenteralPreview()" class="ui-input w-full px-2.5 py-1.5 text-[12.5px]">
+                            <option value="saline_wfi" selected>멸균 등장 생리식염수 / 주사용수 (0.9% NaCl WFI · 무계면활성제)</option>
+                            <option value="cosolvent_micellar">주사용 포접·공용매 가용화액 (HP-β-CD / Poloxamer-188 등삼투 가용화)</option>
+                          </select>
+                        </div>
+                        <div class="sm:col-span-4">
+                          <label for="injVolumeMl" class="block text-[12px] font-semibold text-ink mb-1">1회 주사 투여량 (mL)</label>
+                          <input type="number" id="injVolumeMl" value="1.0" min="0.1" max="50" step="0.5" onchange="refreshParenteralPreview()" class="ui-input w-full px-2.5 py-1.5 text-[12.5px] font-mono-num"/>
+                        </div>
+                      </div>
+                    </fieldset>
+
+                    <!-- Live FastSolv/HSP Extraction Yield & MRGPRX2/Hemolysis Safety Preview -->
+                    <div id="injLivePreviewBox" class="surface-card p-3.5 text-[12px] space-y-2" aria-live="polite">
+                      <div class="text-muted">원료 본초와 추출 방식을 선택하면 실시간 추출 분획 수율 및 비경구 안전성 예측이 표시됩니다.</div>
+                    </div>
+                  </div>
+                </div>
+
                 <!-- UNIVERSAL ADDON: LIVE 9-DB FEDERATION (LOTUS + KNAPSACK + PUBCHEM/CHEMBL) -->
                 <div class="subtle-box p-3.5 space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
@@ -1423,6 +1775,7 @@ try {
             <div id="activeReportIndication" class="text-[12.5px] text-muted"></div>
           </div>
           <div id="kpiStrip" class="grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x border-hairline"></div>
+          <div id="parenteralOverviewBanner" class="px-6 py-3.5 border-t border-hairline audit-banner text-[12.5px] leading-relaxed" hidden></div>
         </div>
 
         <div class="surface-card mb-6">
@@ -1703,6 +2056,7 @@ try {
                 <label for="s11ObjectiveSelect" class="text-[12px] font-semibold text-ink">의약화학 최적화 목표</label>
                 <select id="s11ObjectiveSelect" name="objective" class="ui-input px-2.5 py-1.5 text-[12.5px]">
                   <option value="oral_bioavailability_qed" selected>경구 생체이용률 &amp; QED 극대화 (TPSA 절감 · UGT 회피)</option>
+                  <option value="parenteral_solubility_safety">주사제·약침 수용해도 향상 &amp; 비만세포(MRGPRX2) 안전성 최적화</option>
                   <option value="bbb_cns_penetration">뇌혈관장벽 (BBB CNS-MPO · TPSA &lt; 90 Å²) 투과 최적화</option>
                   <option value="potency_lipophilicity">소수성 결합 포켓 친화도 (LogP · 코어 보존) 최적화</option>
                 </select>
@@ -1795,6 +2149,142 @@ try {
         </div>
       </section>
 
+      <!-- PANEL 11: NATURE RADAR 2026 (01~12) CALIBRATION, EPISTEMIC AUDIT & HARDWARE TIERS -->
+      <section class="panel" id="tab-nature-radar" aria-labelledby="heading-nature-radar">
+        <div class="surface-card mb-6">
+          <div class="card-header">
+            <div>
+              <div class="font-mono-num text-[11px] uppercase tracking-wider text-muted">Nature Portfolio 2026.01–12 · 29,018 Screened &rarr; 517 Curated Studies</div>
+              <h1 id="heading-nature-radar" tabindex="-1" class="card-title panel-focus-heading text-[18px]">Nature Radar 2026 4-층위 비합산 보정 감사 &amp; 컴퓨팅 티어 아키텍처 (<span id="nrActiveSlugLabel" class="font-mono-num text-gut">—</span>)</h1>
+            </div>
+            <button type="button" class="btn-obsidian text-[12px]" onclick="loadNatureRadarAudit(CURRENT_SLUG)">
+              <span class="ms-icon" aria-hidden="true">refresh</span><span>현재 코호트 2026 기준 재감사</span>
+            </button>
+          </div>
+          <div class="card-body space-y-5">
+            <!-- 4-Layer DrugPlayGround Non-Collapsed Scorecard -->
+            <div>
+              <div class="text-[12.5px] font-bold text-ink mb-2">1. DrugPlayGround (2026.12) 4-층위 비합산 분리 성적표 — 결합·경로편향·조직노출·임상기능 단일점수 합산 금지</div>
+              <div id="nrScorecardGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
+            </div>
+
+            <!-- DrEval Baseline & CytoSignal/Celcomen Spatial Disentanglement -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div id="nrDrevalBox" class="subtle-box p-4 space-y-1.5"></div>
+              <div id="nrSpatialBox" class="subtle-box p-4 space-y-1.5"></div>
+            </div>
+
+            <!-- NaFM Scaffold/Sidechain + Chemical Space OOD + Runs N' Poses & pAGE 6-Hallmark Tables -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 surface-card">
+                <div class="card-header">
+                  <h2 id="caption-nr-nafm" class="card-title text-[13.5px]">2. NaFM 골격·곁사슬 분해 &amp; 화학공간 복원오차(OOD) · Runs N&rsquo; Poses 암기 구간</h2>
+                </div>
+                <div tabindex="0" role="region" aria-labelledby="caption-nr-nafm" class="table-wrapper" style="max-block-size: 320px;">
+                  <table class="data-table" id="nrNafmTable">
+                    <thead>
+                      <tr>
+                        <th scope="col">성분명</th>
+                        <th scope="col">NaFM 골격</th>
+                        <th scope="col">곁사슬</th>
+                        <th scope="col">복원오차(OOD)</th>
+                        <th scope="col">PML 가중치</th>
+                        <th scope="col">Runs N&rsquo; Poses 판정</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 surface-card">
+                <div class="card-header">
+                  <h2 id="caption-nr-page" class="card-title text-[13.5px]">3. pAGE 2026 6대 노화·철사멸·대사 홀마크 부호 일관성 &amp; 숙주 CYP 경고</h2>
+                </div>
+                <div tabindex="0" role="region" aria-labelledby="caption-nr-page" class="table-wrapper" style="max-block-size: 220px;">
+                  <table class="data-table" id="nrPageTable">
+                    <thead>
+                      <tr>
+                        <th scope="col">2026 홀마크 축</th>
+                        <th scope="col">매칭 표적</th>
+                        <th scope="col">방향일치</th>
+                        <th scope="col">pAGE 점수</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div id="nrCypKineticsBox" class="p-3 border-t border-hairline text-[11.5px] space-y-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware Compute Tier Matrix (PC vs Mac vs Mac + 4x DGX Spark) -->
+        <div class="surface-card mb-6">
+          <div class="card-header">
+            <h2 class="card-title">4. 컴퓨팅 자원 티어별 실행·확장 아키텍처 (현재 PC vs Mac 단독 vs Mac + DGX Spark 4대 클러스터)</h2>
+          </div>
+          <div class="card-body">
+            <div id="nrHardwareTierGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- Interactive 517-Study Nature Radar 2026 Searchable Corpus Table -->
+        <div class="surface-card">
+          <div class="card-header flex-wrap gap-3">
+            <div>
+              <h2 id="caption-nr-corpus" class="card-title">5. Nature Radar 2026 전수 문헌 탐색기 (517편: 핵심 연구 271편 + 모델·방법 색인 246건)</h2>
+              <div class="text-[11.5px] text-muted">월별·컴퓨팅 티어별·키워드 필터링 및 원문 DOI 즉시 연결 (현재 코호트 자동 매칭 문헌 우선 확인 가능)</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="nrMonthFilter" class="sr-only">출판 월 선택</label>
+              <select id="nrMonthFilter" onchange="filterNatureRadarCorpus()" class="ui-input px-2.5 py-1.5 text-[12px]">
+                <option value="MATCHED">현재 코호트 연관 문헌 우선</option>
+                <option value="ALL">2026년 전체 (01~12월 · 517편)</option>
+                <option value="2026-01">2026-01 (유전 변이에서 실제 반응까지)</option>
+                <option value="2026-02">2026-02 (소수의 세포와 사람의 차이)</option>
+                <option value="2026-03">2026-03 (순서와 상태가 다르다면 · Evo 2)</option>
+                <option value="2026-04">2026-04 (천연물의 구조가 알려주지 않는 것 · NaFM)</option>
+                <option value="2026-05">2026-05 (점수가 높은 모델은 무엇을 기억했나 · DrEval)</option>
+                <option value="2026-06">2026-06 (표적 도달량과 작용 시간 · CytoSignal/pAGE)</option>
+                <option value="2026-07">2026-07 (분자 결합에서 사람의 기능까지 · FLOWR.ROOT)</option>
+                <option value="2026-08">2026-08 (조직과 세포의 맥락 · VirTues/Boltz)</option>
+                <option value="2026-09">2026-09 (가상세포와 실측값 · ProteinTalks)</option>
+                <option value="2026-10">2026-10 (눈에 보이는 변화와 기전 · DINOv2/Boltz-2)</option>
+                <option value="2026-11">2026-11 (쉬운 기준을 이겨야 하는 이유 · L2G/GPCR-MAPS)</option>
+                <option value="2026-12">2026-12 (섭취한 것과 측정한 것 · ICEBERG/PhysDock)</option>
+              </select>
+              <label for="nrTierFilter" class="sr-only">컴퓨팅 실행 티어 선택</label>
+              <select id="nrTierFilter" onchange="filterNatureRadarCorpus()" class="ui-input px-2.5 py-1.5 text-[12px]">
+                <option value="ALL">모든 실행 티어</option>
+                <option value="Tier0_PC_CPU_Ready">현재 PC 즉시 실행 (CPU/RDKit/SciPy)</option>
+                <option value="Tier1_Mac_AppleSilicon_MPS_MLX">Mac 단독 (Apple Silicon MPS/MLX)</option>
+                <option value="Tier2_Mac_Plus_4xDGX_Spark_Cluster">Mac + DGX Spark 4대 클러스터 (512GB GB10)</option>
+                <option value="WetLab_Clinical_Evidence">Wet-Lab · 임상 RCT 실측 근거</option>
+              </select>
+              <label for="nrSearchInput" class="sr-only">문헌 키워드 검색</label>
+              <input id="nrSearchInput" type="search" placeholder="모델명·표적·질환·DOI 검색..." oninput="filterNatureRadarCorpus()" class="ui-input px-3 py-1.5 text-[12px] w-52"/>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="caption-nr-corpus" class="table-wrapper" style="max-block-size: 480px;">
+            <table class="data-table" id="nrCorpusTable">
+              <thead>
+                <tr>
+                  <th scope="col">ID · 월</th>
+                  <th scope="col">저널 · 구분</th>
+                  <th scope="col">연구 제목 (국문 · 영문)</th>
+                  <th scope="col">컴퓨팅 실행 티어</th>
+                  <th scope="col">DrugTarget 활용 가설 &amp; 해석 한계 가드레일</th>
+                  <th scope="col">원문 DOI</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 </div>
@@ -1855,9 +2345,10 @@ let CATALOG = { formulas: [], herbs: [], formula_compositions: {}, external_db_r
 let CURRENT_SLUG = "";
 let BUILDER_MODE = "formula";
 let CART = [];
+let INJ_CART = [];
 let CUSTOM_COMPOUNDS = [];
 
-const BUILDER_MODES = ['formula', 'single_herb', 'custom_cart', 'federation_only'];
+const BUILDER_MODES = ['formula', 'single_herb', 'custom_cart', 'federation_only', 'injectable'];
 
 /* Mandatory Safari light-dismiss fallback for `<dialog closedby="any">` */
 function initLightDismissDialogs() {
@@ -1970,6 +2461,11 @@ function setBuilderMode(mode, focusTab = false) {
     if (panel) {
       if (isSelected) {
         panel.removeAttribute('hidden');
+        if (m === 'injectable') {
+          renderInjHerbGrid();
+          renderInjCart();
+          refreshParenteralPreview();
+        }
       } else {
         panel.setAttribute('hidden', 'until-found');
       }
@@ -2023,6 +2519,17 @@ async function initPortal() {
     ];
   }
   renderCart();
+
+  if (INJ_CART.length === 0) {
+    INJ_CART = [
+      { herb_slug: 'scutellariae_radix', korean_name: '황금', grams: 6 },
+      { herb_slug: 'coptidis_rhizoma', korean_name: '황련', grams: 6 },
+      { herb_slug: 'phellodendri_cortex', korean_name: '황백', grams: 6 },
+      { herb_slug: 'gardeniae_fructus', korean_name: '치자', grams: 6 }
+    ];
+  }
+  renderInjHerbGrid();
+  renderInjCart();
 
   const rSel = document.getElementById('reportSelect');
   if (CATALOG.completed_reports.length > 0) {
@@ -2220,9 +2727,195 @@ function renderCustomCompounds() {
   document.getElementById('customCompList').innerHTML = CUSTOM_COMPOUNDS.map((c, i) =>
     `<div class="surface-card px-2.5 py-1.5 flex items-center justify-between gap-2">
       <span class="truncate"><b class="font-mono-num">${c.compound_name}</b> <span class="text-muted">(${c.lotus_id || c.chembl_id || c.herb_source})</span></span>
-      <button type="button" onclick="CUSTOM_COMPOUNDS.splice(${i},1);renderCustomCompounds();" class="text-hub bg-transparent border-none cursor-pointer font-semibold">제거</button>
+      <button type="button" onclick="CUSTOM_COMPOUNDS.splice(${i},1);renderCustomCompounds();if(BUILDER_MODE==='injectable')refreshParenteralPreview();" class="text-hub bg-transparent border-none cursor-pointer font-semibold">제거</button>
     </div>`
   ).join('');
+  if (BUILDER_MODE === 'injectable') refreshParenteralPreview();
+}
+
+/* ============================================================================
+ * Mode 05: Parenteral / Injectable Multi-Solvent Extraction Builder & Live Preview
+ * ============================================================================ */
+function renderInjHerbGrid() {
+  const grid = document.getElementById('injHerbCatalogGrid');
+  if (!grid || !CATALOG.herbs) return;
+  const cat = document.getElementById('injCatFilter')?.value || 'ALL';
+  const q = (document.getElementById('injHerbSearch')?.value || '').trim().toLowerCase();
+  const list = CATALOG.herbs.filter(h =>
+    (cat === 'ALL' || h.family === cat) &&
+    (!q || h.korean_name.toLowerCase().includes(q) || h.english_name.toLowerCase().includes(q) || h.latin_name.toLowerCase().includes(q))
+  );
+  grid.innerHTML = list.map(h => `
+    <div class="subtle-box p-2 flex items-center justify-between gap-1">
+      <div class="min-w-0 truncate">
+        <div class="font-semibold text-[12px] truncate">${escHtml(h.korean_name)}</div>
+        <div class="text-[10px] text-muted truncate">${escHtml(h.latin_name)}</div>
+      </div>
+      <button type="button" class="btn-ghost px-2 py-1 text-[11px]" onclick="addToInjCart('${escHtml(h.herb_slug)}', '${escHtml(h.korean_name)}')">+선택</button>
+    </div>
+  `).join('');
+}
+
+function addToInjCart(slug, kname) {
+  const ex = INJ_CART.find(x => x.herb_slug === slug);
+  if (ex) ex.grams += 4;
+  else INJ_CART.push({ herb_slug: slug, korean_name: kname, grams: 6 });
+  renderInjCart();
+  refreshParenteralPreview();
+}
+
+function renderInjCart() {
+  const box = document.getElementById('injCartContainer');
+  const badge = document.getElementById('injHerbCountBadge');
+  if (badge) badge.textContent = String(INJ_CART.length);
+  if (!box) return;
+  if (INJ_CART.length === 0) {
+    box.innerHTML = `<div class="surface-card p-2.5 text-[12px] text-muted">위 본초 목록에서 주사제·약침 추출에 사용할 단일(1미) 또는 복수 약재를 '+선택'해 주세요.</div>`;
+    return;
+  }
+  box.innerHTML = INJ_CART.map((item, i) => `
+    <div class="surface-card grid grid-cols-12 gap-2 items-center p-2 text-[12.5px]">
+      <div class="col-span-7 font-semibold truncate">${escHtml(item.korean_name)} <span class="font-mono-num text-[11px] text-muted">${escHtml(item.herb_slug)}</span></div>
+      <div class="col-span-4 flex items-center gap-1">
+        <input type="number" aria-label="${escHtml(item.korean_name)} 원료 그램 수" value="${item.grams}" min="1" max="100" class="ui-input w-20 px-2 py-1 font-mono-num" onchange="INJ_CART[${i}].grams=Math.max(1,Number(this.value)||6); refreshParenteralPreview();"/>
+        <span class="text-[11.5px] text-muted">g 원료</span>
+      </div>
+      <div class="col-span-1 text-right">
+        <button type="button" aria-label="${escHtml(item.korean_name)} 제거" onclick="INJ_CART.splice(${i},1); renderInjCart(); refreshParenteralPreview();" class="text-hub font-bold bg-transparent border-none cursor-pointer">&times;</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function onInjExtractMethodChange() {
+  const m = document.getElementById('injExtractMethod')?.value || 'water_alcohol_precip';
+  const sBox = document.getElementById('injEthanolSliderBox');
+  if (sBox) {
+    if (m === 'ethanol_gradient') sBox.removeAttribute('hidden');
+    else sBox.setAttribute('hidden', '');
+  }
+  refreshParenteralPreview();
+}
+
+function setInjEthanolPct(pct) {
+  const el = document.getElementById('injEthanolPct');
+  const lbl = document.getElementById('injEthanolPctLabel');
+  if (el) el.value = String(pct);
+  if (lbl) lbl.textContent = pct + '%';
+  refreshParenteralPreview();
+}
+
+function applyInjPreset(code) {
+  if (code === 'distill_neuro') {
+    INJ_CART = [
+      { herb_slug: 'cinnamomi_ramulus', korean_name: '계지', grams: 8 },
+      { herb_slug: 'paeoniae_radix', korean_name: '백작약', grams: 8 }
+    ];
+    document.getElementById('injExtractMethod').value = 'steam_distillation';
+    document.getElementById('injSubRoute').value = 'acupoint_pharmacopuncture';
+    document.getElementById('injVehicle').value = 'saline_wfi';
+  } else if (code === 'water_etoh_antiinf') {
+    INJ_CART = [
+      { herb_slug: 'scutellariae_radix', korean_name: '황금', grams: 6 },
+      { herb_slug: 'coptidis_rhizoma', korean_name: '황련', grams: 6 },
+      { herb_slug: 'phellodendri_cortex', korean_name: '황백', grams: 6 },
+      { herb_slug: 'gardeniae_fructus', korean_name: '치자', grams: 6 }
+    ];
+    document.getElementById('injExtractMethod').value = 'water_alcohol_precip';
+    document.getElementById('injSubRoute').value = 'acupoint_pharmacopuncture';
+    document.getElementById('injVehicle').value = 'saline_wfi';
+  } else if (code === 'scco2_vascular') {
+    INJ_CART = [
+      { herb_slug: 'salviae_miltiorrhizae_radix', korean_name: '단삼', grams: 10 },
+      { herb_slug: 'cnidii_rhizoma', korean_name: '천궁', grams: 8 },
+      { herb_slug: 'curcumae_longae_rhizoma', korean_name: '강황', grams: 6 }
+    ];
+    document.getElementById('injExtractMethod').value = 'supercritical_co2_etoh';
+    document.getElementById('injSubRoute').value = 'intramuscular_sc';
+    document.getElementById('injVehicle').value = 'cosolvent_micellar';
+  } else if (code === 'single_angelica_etoh70') {
+    INJ_CART = [
+      { herb_slug: 'angelicae_gigas_radix', korean_name: '당귀', grams: 12 }
+    ];
+    document.getElementById('injExtractMethod').value = 'ethanol_gradient';
+    setInjEthanolPct(70);
+    document.getElementById('injSubRoute').value = 'acupoint_pharmacopuncture';
+    document.getElementById('injVehicle').value = 'saline_wfi';
+  } else if (code === 'saponin_buoh_iv') {
+    INJ_CART = [
+      { herb_slug: 'ginseng_radix', korean_name: '인삼', grams: 10 },
+      { herb_slug: 'astragali_radix', korean_name: '황기', grams: 10 }
+    ];
+    document.getElementById('injExtractMethod').value = 'n_butanol';
+    document.getElementById('injSubRoute').value = 'intravenous';
+    document.getElementById('injVehicle').value = 'saline_wfi';
+  }
+  renderInjCart();
+  onInjExtractMethodChange();
+}
+
+let _INJ_PREVIEW_TIMER = null;
+function refreshParenteralPreview() {
+  clearTimeout(_INJ_PREVIEW_TIMER);
+  _INJ_PREVIEW_TIMER = setTimeout(_execParenteralPreview, 120);
+}
+
+async function _execParenteralPreview() {
+  const box = document.getElementById('injLivePreviewBox');
+  if (!box) return;
+  if (INJ_CART.length === 0 && CUSTOM_COMPOUNDS.length === 0) {
+    box.innerHTML = `<div class="text-muted">원료 본초를 1종 이상 선택하면 추출 용매별 유효성분 포획률과 안전성이 즉시 시뮬레이션됩니다.</div>`;
+    return;
+  }
+  const fd = new FormData();
+  fd.append('cart_json', JSON.stringify(INJ_CART));
+  fd.append('custom_compounds_json', JSON.stringify(CUSTOM_COMPOUNDS));
+  fd.append('extraction_method', document.getElementById('injExtractMethod').value);
+  fd.append('ethanol_pct', document.getElementById('injEthanolPct').value);
+  fd.append('parenteral_subtype', document.getElementById('injSubRoute').value);
+  fd.append('vehicle', document.getElementById('injVehicle').value);
+  fd.append('injection_volume_ml', document.getElementById('injVolumeMl').value);
+
+  try {
+    const res = await fetch('/api/parenteral/preview', { method: 'POST', body: fd });
+    const js = await res.json();
+    if (!js.ok) {
+      box.innerHTML = `<div class="text-hub">${escHtml(js.error || '미리보기 계산 오류')}</div>`;
+      return;
+    }
+    const hsp = (js.hsp_solvent || []).join(', ');
+    const mrgColor = js.max_mrgprx2_risk >= 0.50 ? 'text-hub font-bold' : 'text-gut font-semibold';
+    const hemColor = js.max_hemolysis_risk >= 0.50 ? 'text-hub font-bold' : 'text-gut font-semibold';
+    const rowsHtml = (js.rows || []).slice(0, 12).map(r => `
+      <tr>
+        <td class="font-mono-num font-semibold">${escHtml(r.compound_name)}</td>
+        <td class="text-[11px] text-muted">${escHtml(r.herb_ko)}</td>
+        <td class="font-mono-num ${r.retained ? 'text-gut font-bold' : 'text-muted'}">${r.total_pct.toFixed(1)}%</td>
+        <td class="font-mono-num">${r.hsp_ra}</td>
+        <td class="font-mono-num">${r.retained ? r.mrgprx2_risk.toFixed(2) : '—'}</td>
+        <td class="font-mono-num">${r.retained ? r.hemolysis_risk.toFixed(2) : '—'}</td>
+        <td class="text-[11px]">${escHtml(r.retained ? r.safety_class.split('(')[0] : r.filter_status)}</td>
+      </tr>
+    `).join('');
+    box.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2">
+        <div class="font-semibold text-ink">실시간 다중용매 추출 열역학 &amp; 제균주사액(0.22 &mu;m) 통과 예측</div>
+        <span class="font-mono-num text-[11px] text-muted">HSP [&delta;D, &delta;P, &delta;H] = [${escHtml(hsp)}] MPa&frac12;</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5 text-[11.5px]">
+        <div class="subtle-box p-2"><div class="text-muted">제균여과 통과 성분</div><div class="font-mono-num font-bold text-[14px] text-ink">${js.n_retained} / ${js.n_total_records} 레코드</div></div>
+        <div class="subtle-box p-2"><div class="text-muted">총 질량 추출 회수율</div><div class="font-mono-num font-bold text-[14px] text-ink">${js.mass_recovery_pct}%</div></div>
+        <div class="subtle-box p-2"><div class="text-muted">MRGPRX2 비만세포 위험</div><div class="font-mono-num text-[13px] ${mrgColor}">${js.max_mrgprx2_risk} (${escHtml(js.max_mrgprx2_compound)})</div></div>
+        <div class="subtle-box p-2"><div class="text-muted">사포닌 적혈구 용혈 위험</div><div class="font-mono-num text-[13px] ${hemColor}">${js.max_hemolysis_risk} (${escHtml(js.max_hemolysis_compound)})</div></div>
+      </div>
+      <div class="table-wrapper" style="max-block-size:185px;">
+        <table class="data-table text-[11.5px]">
+          <thead><tr><th>성분명</th><th>본초</th><th>주사액 회수율</th><th>HSP R_a</th><th>MRGPRX2</th><th>용혈</th><th>분획·안전 판정</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+  } catch (_) {}
 }
 
 async function submitBuilderJob() {
@@ -2241,6 +2934,17 @@ async function submitBuilderJob() {
       return;
     }
     fd.append('cart_json', JSON.stringify(CART));
+  } else if (BUILDER_MODE === 'injectable') {
+    if (INJ_CART.length === 0 && CUSTOM_COMPOUNDS.length === 0) {
+      showNoticeDialog('주사제·약침 원료 본초 확인', '주사제·약침 모드에서는 단일 또는 복수 원료 본초(또는 외부 DB 성분)를 최소 1종 이상 선택해 주세요.', 'error');
+      return;
+    }
+    fd.append('cart_json', JSON.stringify(INJ_CART));
+    fd.append('extraction_method', document.getElementById('injExtractMethod').value);
+    fd.append('ethanol_pct', document.getElementById('injEthanolPct').value);
+    fd.append('parenteral_subtype', document.getElementById('injSubRoute').value);
+    fd.append('vehicle', document.getElementById('injVehicle').value);
+    fd.append('injection_volume_ml', document.getElementById('injVolumeMl').value);
   } else if (BUILDER_MODE === 'federation_only') {
     if (CUSTOM_COMPOUNDS.length === 0) {
       showNoticeDialog('외부 DB 성분 적재 필요', 'LOTUS 식물 학명 조회 또는 PubChem 성분 검색으로 최소 1종 이상의 천연물 구조를 먼저 적재해 주세요.', 'error');
@@ -2349,15 +3053,47 @@ async function loadReportData(slug) {
     </div>
   `;
 
+  const isInjReport = (d.manifest.administration_route === 'injectable');
+  const pBanner = document.getElementById('parenteralOverviewBanner');
+  if (pBanner) {
+    if (isInjReport) {
+      const exAud = d.manifest.extraction_audit_summary || {};
+      const psSum = s8.parenteral_safety_summary || {};
+      const hspTxt = (exAud.hsp_solvent || []).join(', ');
+      pBanner.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><b>비경구 주사제 · 약침 추출 열역학 &amp; AI 안전성 감사</b> — <b>${escHtml(exAud.extraction_label_ko || '')}</b> <span class="font-mono-num text-[11.5px]">(HSP [${escHtml(hspTxt)}])</span> &middot; <b>${escHtml(exAud.route_label_ko || '')}</b> <span class="font-mono-num">(F_sys=${Math.round((exAud.f_sys || 0.85)*100)}%)</span></div>
+          <span class="font-mono-num font-bold">${escHtml(psSum.parenteral_verdict || '')}</span>
+        </div>
+        <div class="mt-1 text-[12px]">
+          제균여과(0.22 &mu;m) 통과 성분: <b class="font-mono-num">${exAud.n_retained_sterile_injectable ?? 0} / ${exAud.n_raw_constituent_rows ?? 0}</b> (회수율 <span class="font-mono-num">${exAud.overall_mass_recovery_pct ?? 0}%</span>) &nbsp;|&nbsp;
+          MRGPRX2 비만세포 아나필락시스양 최대 위험도: <b class="font-mono-num">${psSum.max_mrgprx2_anaphylactoid_risk ?? 0}</b> (${escHtml(psSum.max_mrgprx2_compound || '-')}) &nbsp;|&nbsp;
+          사포닌 적혈구 용혈 최대 위험도: <b class="font-mono-num">${psSum.max_saponin_hemolysis_risk ?? 0}</b> (${escHtml(psSum.max_hemolysis_compound || '-')}) &nbsp;|&nbsp;
+          주사용수 무침전 안정도: <b class="font-mono-num">${psSum.wfi_reconstitution_stability ?? 1.0}</b>
+        </div>
+      `;
+      pBanner.removeAttribute('hidden');
+    } else {
+      pBanner.setAttribute('hidden', '');
+      pBanner.innerHTML = '';
+    }
+  }
+
+  const s3RowLabel = isInjReport ? "Stage 3 국소 신경면역·담즙 제2축 조절 유전자" : "Stage 3 장내 미생물 축 조절 유전자";
+  const s8RowLabel = isInjReport ? "Stage 8 최상위 장기 귀경 & 주사 안전성 판정" : "Stage 8 최상위 장기 귀경 & PK 상수작용";
+  const s8NoteText = isInjReport && s8.parenteral_safety_summary
+    ? s8.parenteral_safety_summary.parenteral_verdict
+    : `무경고 ADMET 비율 ${((s8.clean_admet_fraction || 1)*100).toFixed(0)}%`;
+
   const cmpRows = [
     ["Stage 2 전신 표적 유전자 (용량-점유율 반영)", std.stage2.n_systemic_genes, str.stage2.n_systemic_genes, "Strict: Tier2 구조 유사도 예측 배제"],
-    ["Stage 3 장내 미생물 축 조절 유전자", std.stage3.n_gut_regulated_genes, str.stage3.n_gut_regulated_genes, `부호일관성 SCI = ${std.stage3.mean_sign_coherence_index.toFixed(3)}`],
+    [s3RowLabel, std.stage3.n_gut_regulated_genes, str.stage3.n_gut_regulated_genes, `부호일관성 SCI = ${std.stage3.mean_sign_coherence_index.toFixed(3)}`],
     ["Stage 4 양익 직접 수렴 허브 (L4)", std.stage4.n_convergent_dual_genes, str.stage4.n_convergent_dual_genes, std.stage4.convergent_genes.slice(0,9).join(", ") || "-"],
     ["Stage 4 최상위 KEGG 경로 (PCSI)", `${std.stage4.top_synergy_pathway} (${std.stage4.top_pcsi_score.toFixed(4)})`, `${str.stage4.top_synergy_pathway} (${str.stage4.top_pcsi_score.toFixed(4)})`, "BH-FDR < 0.05 양익 공표적"],
     ["Stage 5 STRING v12.0 Menche s_AB", `${s5.s_AB_observed.toFixed(4)} (Z=${s5.z_score.toFixed(2)})`, `${s5_str.s_AB_observed.toFixed(4)} (Z=${s5_str.z_score.toFixed(2)})`, s5.topology_interpretation],
     ["Stage 6 Pseudobulk 2x2 Bliss EoB", `+${s6.excess_over_bliss.toFixed(4)} [${s6.eob_ci95_low.toFixed(3)}, ${s6.eob_ci95_high.toFixed(3)}]`, `+${s6_str.excess_over_bliss.toFixed(4)} [${s6_str.eob_ci95_low.toFixed(3)}, ${s6_str.eob_ci95_high.toFixed(3)}]`, s6.synergy_verdict],
     ["Stage 7 비순환 NNLS 공간 블록 부트스트랩", `+${s7d.theta_syn_covariate_adjusted.toFixed(4)} (p=${s7d.theta_syn_p_boot.toFixed(4)})`, `+${s7d_str.theta_syn_covariate_adjusted.toFixed(4)} (p=${s7d_str.theta_syn_p_boot.toFixed(4)})`, s7d.verdict],
-    ["Stage 8 최상위 장기 귀경 & PK 상수작용", s8.top_organ_tropism ? `${s8.top_organ_tropism} (${s8.top_organ_score.toFixed(3)})` : "-", s8.pk_synergy_composite !== undefined ? `PK Composite = ${s8.pk_synergy_composite.toFixed(3)}` : "-", `무경고 ADMET 비율 ${((s8.clean_admet_fraction || 1)*100).toFixed(0)}%`],
+    [s8RowLabel, s8.top_organ_tropism ? `${s8.top_organ_tropism} (${s8.top_organ_score.toFixed(3)})` : "-", isInjReport && s8.parenteral_safety_summary ? `MRGPRX2=${s8.parenteral_safety_summary.max_mrgprx2_anaphylactoid_risk} · 용혈=${s8.parenteral_safety_summary.max_saponin_hemolysis_risk}` : (s8.pk_synergy_composite !== undefined ? `PK Composite = ${s8.pk_synergy_composite.toFixed(3)}` : "-"), s8NoteText],
     ["Stage 9 KORE-Map 최상위 역전 적응증", s9.top_repositioned_indication || "-", s9.top_reversal_trs !== undefined ? `TRS = +${s9.top_reversal_trs.toFixed(4)} (FDR=${s9.top_reversal_fdr})` : "-", `유의 역전 질환군 ${s9.n_significant_indications_fdr05 || 0}개`]
   ];
   document.querySelector('#auditCompareTbl tbody').innerHTML = cmpRows.map(r =>
@@ -2380,8 +3116,16 @@ async function loadReportData(slug) {
     `<tr><th scope="row" class="font-mono-num font-bold">${r.gene_symbol}</th><td data-label="P_gut" class="font-mono-num">${Number(r.gut_prob).toFixed(3)}</td><td data-label="순 부호" class="font-mono-num">${Number(r.gut_signed_score).toFixed(3)}</td><td data-label="SCI" class="font-mono-num font-semibold">${Number(r.sign_coherence_index).toFixed(3)}</td><td data-label="경로수" class="font-mono-num">${r.n_paths}</td><td data-label="핵심 균주" class="text-[11.5px]">${r.top_microbes}</td><td data-label="신호 대사체" class="text-[11.5px]">${r.top_metabolites}</td></tr>`
   ).join('');
 
+  const s8Head = document.querySelector('#s8Table thead tr');
+  if (s8Head) {
+    s8Head.innerHTML = isInjReport
+      ? `<th scope="col">성분명</th><th scope="col">수율%</th><th scope="col">MRGPRX2</th><th scope="col">용혈위험</th><th scope="col">hERG</th><th scope="col">BBB</th><th scope="col">비경구 안전 판정</th>`
+      : `<th scope="col">성분명</th><th scope="col">MW</th><th scope="col">WLOGP</th><th scope="col">Brenk</th><th scope="col">hERG</th><th scope="col">BBB</th><th scope="col">판정</th>`;
+  }
   document.querySelector('#s8Table tbody').innerHTML = (d.tables.stage8_admet || []).map(r =>
-    `<tr><th scope="row" class="font-mono-num font-semibold">${r.compound_name}</th><td data-label="MW" class="font-mono-num">${r.MW}</td><td data-label="WLOGP" class="font-mono-num">${r.WLOGP}</td><td data-label="Brenk" class="font-mono-num">${r.Brenk_Alerts}</td><td data-label="hERG" class="font-mono-num">${r.hERG_Risk_Flag}</td><td data-label="BBB" class="font-mono-num">${r.BBB_Penetrant_Likely}</td><td data-label="판정" class="text-[11.5px]">${r.Safety_Classification}</td></tr>`
+    isInjReport
+      ? `<tr><th scope="row" class="font-mono-num font-semibold">${r.compound_name}</th><td data-label="수율%" class="font-mono-num">${r.Extraction_Yield_Pct !== undefined ? Number(r.Extraction_Yield_Pct).toFixed(1)+'%' : '-'}</td><td data-label="MRGPRX2" class="font-mono-num">${r.MRGPRX2_Anaphylactoid_Risk !== undefined ? Number(r.MRGPRX2_Anaphylactoid_Risk).toFixed(2) : '-'}</td><td data-label="용혈위험" class="font-mono-num">${r.Saponin_Hemolysis_Risk !== undefined ? Number(r.Saponin_Hemolysis_Risk).toFixed(2) : '-'}</td><td data-label="hERG" class="font-mono-num">${r.hERG_Risk_Flag}</td><td data-label="BBB" class="font-mono-num">${r.BBB_Penetrant_Likely}</td><td data-label="판정" class="text-[11.5px]">${r.Safety_Classification}</td></tr>`
+      : `<tr><th scope="row" class="font-mono-num font-semibold">${r.compound_name}</th><td data-label="MW" class="font-mono-num">${r.MW}</td><td data-label="WLOGP" class="font-mono-num">${r.WLOGP}</td><td data-label="Brenk" class="font-mono-num">${r.Brenk_Alerts}</td><td data-label="hERG" class="font-mono-num">${r.hERG_Risk_Flag}</td><td data-label="BBB" class="font-mono-num">${r.BBB_Penetrant_Likely}</td><td data-label="판정" class="text-[11.5px]">${r.Safety_Classification}</td></tr>`
   ).join('');
 
   document.querySelector('#s9Table tbody').innerHTML = (d.tables.stage9_koremap || []).map(r =>
@@ -2428,6 +3172,9 @@ async function loadReportData(slug) {
     ? `✓ PMID & Numerical Integrity Audit PASSED — Verified PMIDs: [${(aud.verified_pmids || []).join(', ')}] · Unverified PMIDs: 0 · Pipeline Metric Match: 100%`
     : `Manuscript Audit Pending`;
   document.getElementById('manuscriptBox').textContent = d.manuscript_md_text || "";
+  if (NATURE_RADAR_OVERVIEW || document.getElementById('tab-nature-radar')?.classList.contains('active')) {
+    loadNatureRadarAudit(slug);
+  }
 }
 
 /* ============================================================================
@@ -3591,6 +4338,173 @@ async function importKmdPresetFile(inputEl) {
   KMD_PRESETS_CACHE = js.presets || [];
   renderKmdPresetList();
   showNoticeDialog('프리셋 가져오기 완료', `${js.imported_count}개의 맞춤 처방 프리셋을 성공적으로 불러왔습니다.`, 'check_circle');
+}
+
+/* ============================================================================
+ * Nature Radar 2026 (517 Studies) Calibration, Epistemic Audit & Hardware Tiers
+ * ============================================================================ */
+let NATURE_RADAR_OVERVIEW = null;
+let NATURE_RADAR_MATCHED = [];
+
+async function ensureNatureRadarLoaded() {
+  if (!NATURE_RADAR_OVERVIEW) {
+    try {
+      const res = await fetch('/api/nature-radar/overview');
+      const js = await res.json();
+      if (js.ok) {
+        NATURE_RADAR_OVERVIEW = js;
+        renderNatureRadarHardwareTiers(js.hardware_roadmap || []);
+      }
+    } catch (_) {}
+  }
+  if (CURRENT_SLUG) {
+    await loadNatureRadarAudit(CURRENT_SLUG);
+  }
+}
+
+function renderNatureRadarHardwareTiers(tiers) {
+  const grid = document.getElementById('nrHardwareTierGrid');
+  if (!grid) return;
+  grid.innerHTML = tiers.map(t => {
+    const items = (t.implemented_now || t.unlockable_workloads || t.node_topology || []);
+    return `
+      <div class="subtle-box p-4 flex flex-col justify-between space-y-3">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[13px] text-ink">${escHtml(t.name_ko)}</span>
+            <span class="font-mono-num text-[11px] px-2 py-0.5 rounded surface-card text-gut font-semibold">${t.study_count ?? 0}편</span>
+          </div>
+          <div class="font-mono-num text-[11px] text-muted">${escHtml(t.hardware || '')}</div>
+          <ul class="m-0 pl-4 space-y-1 text-[11.8px] text-ink leading-relaxed">
+            ${items.map(li => `<li>${escHtml(li)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="pt-2 border-t border-hairline text-[11px] text-hub">
+          <b>기술적 한계선:</b> ${escHtml(t.hard_ceiling || '')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function loadNatureRadarAudit(slug) {
+  if (!slug) return;
+  const lbl = document.getElementById('nrActiveSlugLabel');
+  if (lbl) lbl.textContent = slug;
+  try {
+    const res = await fetch(`/api/nature-radar/audit/${encodeURIComponent(slug)}`);
+    const js = await res.json();
+    if (!js.ok) return;
+    NATURE_RADAR_MATCHED = js.matched_2026_studies || [];
+
+    const scGrid = document.getElementById('nrScorecardGrid');
+    if (scGrid) {
+      scGrid.innerHTML = (js.four_layer_scorecard || []).map(s => `
+        <div class="subtle-box p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[12px] font-bold text-ink">${escHtml(s.layer_ko)}</span>
+            <span class="font-mono-num text-[15px] font-bold text-gut">${Number(s.score).toFixed(3)}</span>
+          </div>
+          <div class="text-[11.5px] font-semibold text-sys">${escHtml(s.measured_vs_modeled_ko)}</div>
+          <div class="text-[11px] text-muted leading-snug">${escHtml(s.caveat_ko)}</div>
+        </div>
+      `).join('');
+    }
+
+    const drBox = document.getElementById('nrDrevalBox');
+    const dr = js.dreval_calibration || {};
+    if (drBox) {
+      drBox.innerHTML = dr.available
+        ? `<div class="text-[12.5px] font-bold text-ink">DrEval 단순 주변평균(Marginal Null) 기준선 검증 <span class="font-mono-num text-[11px] text-muted">(DOI: ${escHtml(dr.reference_doi)})</span></div>
+           <div class="font-mono-num text-[12px] text-gut font-semibold">${escHtml(dr.verdict_ko)}</div>
+           <div class="text-[11.5px] text-muted font-mono-num">Grand-Mean RMSE=${dr.rmse_grand_mean_null} &rarr; DrEval 가산기준선 RMSE=${dr.rmse_dreval_additive_marginal} &rarr; 양익 상호작용 RMSE=${dr.rmse_dual_interaction_model}</div>`
+        : `<div class="text-[12px] text-muted">Stage 6 전사체 반복 데이터가 없습니다.</div>`;
+    }
+
+    const spBox = document.getElementById('nrSpatialBox');
+    const sp = js.spatial_disentanglement || {};
+    if (spBox) {
+      spBox.innerHTML = sp.available
+        ? `<div class="text-[12.5px] font-bold text-ink">CytoSignal &amp; Celcomen 공간 접촉 vs 확산 신호 분해 <span class="font-mono-num text-[11px] text-muted">(${sp.n_spots} Visium Spots)</span></div>
+           <div class="text-[12px] font-semibold text-sys">${escHtml(sp.dominant_spatial_mode_ko)}</div>
+           <div class="text-[11.5px] text-muted font-mono-num">자기세포 내재 ${sp.cell_intrinsic_share_pct}% &middot; 1-Hop 직접접촉 ${sp.juxtacrine_contact_share_pct}% &middot; 미세환경 확산기울기 ${sp.paracrine_diffusible_share_pct}%</div>`
+        : `<div class="text-[12px] text-muted">Stage 7 Visium 공간 전사체 데이터가 없습니다.</div>`;
+    }
+
+    const nafmBody = document.querySelector('#nrNafmTable tbody');
+    if (nafmBody) {
+      nafmBody.innerHTML = ((js.nafm_chemical_space || {}).compounds || []).map(c => `
+        <tr>
+          <th scope="row" class="font-mono-num font-semibold">${escHtml(c.compound_name)}</th>
+          <td class="font-mono-num">${Number(c.nafm_scaffold_similarity || 0).toFixed(3)}</td>
+          <td class="font-mono-num">${Number(c.nafm_sidechain_similarity || 0).toFixed(3)}</td>
+          <td class="font-mono-num">${Number(c.ood_reconstruction_error || 0).toFixed(3)}</td>
+          <td class="font-mono-num font-semibold text-gut">${Number(c.pml_epistemic_weight || 0).toFixed(3)}</td>
+          <td class="text-[11px]">${escHtml(c.memorization_regime_ko || '')}</td>
+        </tr>
+      `).join('');
+    }
+
+    const pageBody = document.querySelector('#nrPageTable tbody');
+    const pk = js.page_hallmarks_and_kinetics || {};
+    if (pageBody) {
+      pageBody.innerHTML = (pk.top_hallmarks || []).map(h => `
+        <tr>
+          <th scope="row" class="text-[11.5px] font-semibold">${escHtml(h.label_ko)}</th>
+          <td class="font-mono-num text-[11px]">${escHtml((h.matched_genes || []).join(', ') || '-')}</td>
+          <td class="font-mono-num">${(Number(h.signed_reversal_coherence || 0) * 100).toFixed(0)}%</td>
+          <td class="font-mono-num font-bold text-gut">${Number(h.page_rank_score || 0).toFixed(3)}</td>
+        </tr>
+      `).join('');
+    }
+
+    const ckBox = document.getElementById('nrCypKineticsBox');
+    if (ckBox) {
+      const alerts = (pk.cyp_pharmacogene_alerts || []).map(a =>
+        `<div><b class="font-mono-num text-hub">[${escHtml(a.pharmacogene)}] ${escHtml(a.compound)}</b>: ${escHtml(a.note_ko)}</div>`
+      );
+      const knotes = (pk.kinetics_and_bias_notes || []).map(k =>
+        `<div><b class="font-mono-num text-sys">[${escHtml(k.target)}]</b>: ${escHtml(k.principle_ko)}</div>`
+      );
+      ckBox.innerHTML = [...alerts, ...knotes].join('') || `<div class="text-muted">특이 CYP 대사 유전형 또는 주기성 수용체 경보 없음.</div>`;
+    }
+
+    await filterNatureRadarCorpus();
+  } catch (_) {}
+}
+
+async function filterNatureRadarCorpus() {
+  const mVal = document.getElementById('nrMonthFilter')?.value || 'MATCHED';
+  const tVal = document.getElementById('nrTierFilter')?.value || 'ALL';
+  const qVal = (document.getElementById('nrSearchInput')?.value || '').trim();
+  const tbody = document.querySelector('#nrCorpusTable tbody');
+  if (!tbody) return;
+
+  let rows = [];
+  if (mVal === 'MATCHED' && !qVal && tVal === 'ALL' && NATURE_RADAR_MATCHED.length > 0) {
+    rows = NATURE_RADAR_MATCHED;
+  } else {
+    const params = new URLSearchParams({
+      month: mVal === 'MATCHED' ? 'ALL' : mVal,
+      tier: tVal,
+      q: qVal,
+      limit: '120',
+    });
+    const res = await fetch(`/api/nature-radar/search?${params.toString()}`);
+    const js = await res.json();
+    rows = js.items || [];
+  }
+
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <th scope="row" class="font-mono-num text-[11.5px] whitespace-nowrap">${escHtml(r.study_id)}</th>
+      <td class="text-[11.5px]"><div class="font-semibold">${escHtml(r.journal)}</div><div class="text-muted">${escHtml(r.category)}</div></td>
+      <td class="text-[12px] max-w-[330px]"><div class="font-bold text-ink">${escHtml(r.title_ko)}</div><div class="text-[11px] text-muted italic">${escHtml(r.title_en)}</div></td>
+      <td class="text-[11px] font-semibold">${escHtml(r.tier_label_ko || r.compute_tier)}</td>
+      <td class="text-[11.5px] max-w-[360px] text-ink">${escHtml(r.drugtarget_note_ko || r.summary_ko || '')}</td>
+      <td class="font-mono-num text-[11px] whitespace-nowrap"><a href="${escHtml(r.doi_url)}" target="_blank" rel="noopener noreferrer" class="text-sys underline">${escHtml(r.doi)}</a></td>
+    </tr>
+  `).join('');
 }
 
 window.addEventListener('DOMContentLoaded', () => {

@@ -55,8 +55,11 @@ def execute_single_mode(
     markers_path: Optional[Path] = None,
     n_ppi_perms: int = 1000,
     online_chembl: bool = False,
+    administration_route: str = "oral",
+    parenteral_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     mode_name = "strict" if strict_mode else "standard"
+    route_mode = "injectable" if str(administration_route or "oral").strip().lower() in ("injectable", "parenteral") else "oral"
     run_dir = project_root / "runs" / slug / mode_name
     run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -69,7 +72,10 @@ def execute_single_mode(
     _, s1_sum = run_stage1_pipeline(
         compounds_csv,
         s1_dir,
-        PipelineConfig(bt_jar_path=project_root / "external/biotransformer/biotransformer-3.0.0.jar"),
+        PipelineConfig(
+            bt_jar_path=project_root / "external/biotransformer/biotransformer-3.0.0.jar",
+            administration_route=route_mode,
+        ),
     )
 
     # Stage 2
@@ -84,25 +90,37 @@ def execute_single_mode(
             herb2_csv=project_root / "data/raw/curated_db/herb2_targets.csv",
             tmmc2_csv=project_root / "data/raw/curated_db/tmmc2_targets.csv",
             strict_mode=strict_mode,
+            administration_route=route_mode,
         ),
     )
 
     # Stage 3
     s3_dir = run_dir / "stage3_gut_axis"
-    _, _, _, s3_sum = run_stage3_pipeline(
-        s1_dir / "herbal_candidates_tiered.csv",
-        s3_dir,
-        GutAxisConfig(
-            masi_interactions_csv=project_root / "data/raw/curated_db/masi_v2_interactions.csv",
-            masi_mmi_csv=project_root / "data/raw/curated_db/masi_v2_mmi.csv",
-            gutmgene_l2_l3_csv=project_root / "data/raw/curated_db/gutmgene_v2_microbe_metabolite.csv",
-            gutmgene_l3_l4_csv=project_root / "data/raw/curated_db/gutmgene_v2_metabolite_gene.csv",
-            gutmgene_l2_l4_csv=project_root / "data/raw/curated_db/gutmgene_v2_microbe_gene.csv",
-            ncbi_names_dmp=project_root / "data/raw/taxonomy/names.dmp",
-            ncbi_nodes_dmp=project_root / "data/raw/taxonomy/nodes.dmp",
+    if route_mode == "injectable":
+        from parenteral_extraction_engine import normalize_parenteral_config, run_stage3_parenteral_secondary_wing
+
+        pcfg = normalize_parenteral_config(parenteral_config)
+        _, _, _, s3_sum = run_stage3_parenteral_secondary_wing(
+            s1_dir / "herbal_candidates_tiered.csv",
+            s3_dir,
+            pcfg=pcfg,
             strict_mode=strict_mode,
-        ),
-    )
+        )
+    else:
+        _, _, _, s3_sum = run_stage3_pipeline(
+            s1_dir / "herbal_candidates_tiered.csv",
+            s3_dir,
+            GutAxisConfig(
+                masi_interactions_csv=project_root / "data/raw/curated_db/masi_v2_interactions.csv",
+                masi_mmi_csv=project_root / "data/raw/curated_db/masi_v2_mmi.csv",
+                gutmgene_l2_l3_csv=project_root / "data/raw/curated_db/gutmgene_v2_microbe_metabolite.csv",
+                gutmgene_l3_l4_csv=project_root / "data/raw/curated_db/gutmgene_v2_metabolite_gene.csv",
+                gutmgene_l2_l4_csv=project_root / "data/raw/curated_db/gutmgene_v2_microbe_gene.csv",
+                ncbi_names_dmp=project_root / "data/raw/taxonomy/names.dmp",
+                ncbi_nodes_dmp=project_root / "data/raw/taxonomy/nodes.dmp",
+                strict_mode=strict_mode,
+            ),
+        )
 
     # Stage 4
     s4_dir = run_dir / "stage4_synergy"
@@ -140,7 +158,7 @@ def execute_single_mode(
         s7_dir,
     )
 
-    # Stage 8 (Axis III: PK Bioenhancer, ADMET Safety & 6-Organ Compartment/Null-Calibrated Tropism)
+    # Stage 8 (Axis III: PK Bioenhancer / Parenteral Safety, ADMET & 6-Organ Compartment/Null-Calibrated Tropism)
     s8_dir = run_dir / "stage8_pk_admet_organ"
     s8_sum = run_stage8_pk_admet_organ(
         s1_dir / "herbal_candidates_tiered.csv",
@@ -148,6 +166,8 @@ def execute_single_mode(
         s8_dir,
         project_root=project_root,
         strict_mode=strict_mode,
+        administration_route=route_mode,
+        parenteral_config=parenteral_config,
     )
 
     # Stage 9 (Axis IV: KORE-Map 8-Disease Compartment/Null-Calibrated Transcriptome Reversal)
@@ -212,9 +232,29 @@ def _build_html_report(
     img_s7a = _img_to_b64(Path(std_res["stage7_visium"]["plot_png"]))
     img_s7b = _img_to_b64(Path(std_res["stage7_deconv"]["plot_png"]))
 
+    is_inj = manifest.get("administration_route") == "injectable"
+    ext_aud = manifest.get("extraction_audit_summary") or {}
+    psafe_sum = (std_res.get("stage8_pk_admet") or {}).get("parenteral_safety_summary") or {}
+    parenteral_banner_html = ""
+    if is_inj:
+        hsp_txt = ", ".join(str(x) for x in ext_aud.get("hsp_solvent", []))
+        parenteral_banner_html = f"""
+  <div style="background:#f0fdf4;border:1.5px solid #0d9488;border-radius:12px;padding:16px 20px;margin:16px 0 22px;font-size:13.5px;">
+    <div style="font-weight:800;color:#0f766e;font-size:15px;margin-bottom:6px;">
+      💉 비경구 주사제 · 약침 다중용매 추출 열역학 &amp; AI 비경구 안전성 감사 (FastSolv/HSP · MRGPRX2 · Hemolysis)
+    </div>
+    <div><b>추출 공정:</b> {ext_aud.get('extraction_label_ko', '-')} (용매 3D HSP [&delta;<sub>D</sub>, &delta;<sub>P</sub>, &delta;<sub>H</sub>] = [{hsp_txt}] MPa<sup>1/2</sup>) &nbsp;|&nbsp;
+         <b>주사 경로:</b> {ext_aud.get('route_label_ko', '-')} (생체이용률 F<sub>sys</sub> = {int(round(float(ext_aud.get('f_sys', 0.85))*100))}%) &nbsp;|&nbsp;
+         <b>부형액:</b> {ext_aud.get('vehicle_label_ko', '-')}</div>
+    <div style="margin-top:5px;"><b>제균 여과(0.22 &mu;m) 통과 성분:</b> {ext_aud.get('n_retained_sterile_injectable', 0)} / {ext_aud.get('n_raw_constituent_rows', 0)} 레코드 (질량 회수율 {ext_aud.get('overall_mass_recovery_pct', 0)}%) &nbsp;|&nbsp;
+         <b>MRGPRX2 비만세포 탈과립 최대 위험도:</b> {psafe_sum.get('max_mrgprx2_anaphylactoid_risk', 0)} ({psafe_sum.get('max_mrgprx2_compound', '-')}) &nbsp;|&nbsp;
+         <b>사포닌 적혈구 용혈 최대 위험도:</b> {psafe_sum.get('max_saponin_hemolysis_risk', 0)} ({psafe_sum.get('max_hemolysis_compound', '-')}) &nbsp;|&nbsp;
+         <b>종합 판정:</b> <b>{psafe_sum.get('parenteral_verdict', '-')}</b></div>
+  </div>"""
+    wing_b_label = "국소 신경면역·담즙 제2축 조절 유전자 (Stage 3)" if is_inj else "Gut-Regulated Host Genes (Stage 3)"
     comp_rows = [
         ("Systemic Target Genes (Stage 2)", std_res["stage2"]["n_systemic_genes"], str_res["stage2"]["n_systemic_genes"], "Tier2 Tanimoto excluded in Strict"),
-        ("Gut-Regulated Host Genes (Stage 3)", std_res["stage3"]["n_gut_regulated_genes"], str_res["stage3"]["n_gut_regulated_genes"], "Genus fallback excluded in Strict"),
+        (wing_b_label, std_res["stage3"]["n_gut_regulated_genes"], str_res["stage3"]["n_gut_regulated_genes"], "Parenteral Wing-B Microenvironment" if is_inj else "Genus fallback excluded in Strict"),
         ("Mean Gut Sign Coherence (SCI)", f"{std_res['stage3']['mean_sign_coherence_index']:.3f}", f"{str_res['stage3']['mean_sign_coherence_index']:.3f}", "Pathway sign consistency [0..1]"),
         ("Dual-Axis Convergent Hubs (L4)", std_res["stage4"]["n_convergent_dual_genes"], str_res["stage4"]["n_convergent_dual_genes"], "Direct gene-level convergence"),
         ("Co-Targeted KEGG Pathways (FDR<0.05)", std_res["stage4"]["n_enriched_dual_pathways"], str_res["stage4"]["n_enriched_dual_pathways"], f"Top: {std_res['stage4']['top_synergy_pathway']}"),
@@ -272,12 +312,13 @@ def _build_html_report(
 </head>
 <body>
 <div class="container">
-  <h1>천연물 양익(전신 흡수 + 장내 미생물 축) 시너지 통합 검증 리포트</h1>
+  <h1>{'천연물 주사제·약침 다중용매 추출 열역학 & 비경구 양익(혈중 순환 + 국소 신경면역) 통합 검증 리포트' if is_inj else '천연물 양익(전신 흡수 + 장내 미생물 축) 시너지 통합 검증 리포트'}</h1>
   <div class="meta">
     <b>처방 / 분석 대상:</b> {manifest['title_ko']} (<code>{manifest['slug']}</code>) &nbsp;|&nbsp;
     <b>적응증:</b> {manifest['indication']} &nbsp;|&nbsp;
     <b>생성 시각:</b> {ts}
   </div>
+  {parenteral_banner_html}
 
   <div class="kpi-grid">
     <div class="kpi">
@@ -365,6 +406,8 @@ def generate_full_synergy_report(
     herb_processings: Optional[Dict[str, str]] = None,
     custom_compounds: Optional[List[Dict[str, Any]]] = None,
     online_string: bool = True,
+    administration_route: str = "oral",
+    parenteral_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     init_and_seed_duckdb(project_root)
     manifest = resolve_prescription(
@@ -376,20 +419,28 @@ def generate_full_synergy_report(
         herb_weights=herb_weights,
         herb_processings=herb_processings,
         custom_compounds=custom_compounds,
+        administration_route=administration_route,
+        parenteral_config=parenteral_config,
     )
     slug = str(manifest["slug"])
     comp_csv = Path(manifest["compounds_csv"])
     use_online_chembl = bool(custom_compounds)
+    eff_route = str(manifest.get("administration_route") or "oral")
+    eff_pcfg = manifest.get("parenteral_config")
 
     std_res = execute_single_mode(
         project_root, slug, comp_csv, strict_mode=False,
         scrna_path=scrna_path, visium_path=visium_path, n_ppi_perms=n_ppi_perms,
         online_chembl=use_online_chembl,
+        administration_route=eff_route,
+        parenteral_config=eff_pcfg,
     )
     str_res = execute_single_mode(
         project_root, slug, comp_csv, strict_mode=True,
         scrna_path=scrna_path, visium_path=visium_path, n_ppi_perms=n_ppi_perms,
         online_chembl=use_online_chembl,
+        administration_route=eff_route,
+        parenteral_config=eff_pcfg,
     )
 
     rep_dir = project_root / "reports" / slug
@@ -469,11 +520,26 @@ def main() -> None:
     parser.add_argument("--scrna-csv", type=Path, default=None)
     parser.add_argument("--visium-csv", type=Path, default=None)
     parser.add_argument("--n-ppi-perms", type=int, default=1000)
+    parser.add_argument("--route", type=str, default="oral", choices=["oral", "injectable"])
+    parser.add_argument("--extraction-method", type=str, default="water_alcohol_precip")
+    parser.add_argument("--ethanol-pct", type=float, default=70.0)
+    parser.add_argument("--parenteral-route", type=str, default="acupoint_pharmacopuncture")
+    parser.add_argument("--vehicle", type=str, default="saline_wfi")
     args = parser.parse_args()
 
     root = args.project_root.resolve()
     hlist = [x.strip() for x in args.herbs.split(",") if x.strip()] if args.herbs else None
-    f_slug = "Scutellaria_Coptis_Colitis" if args.demo else (None if hlist else args.formula)
+    f_slug = "Scutellaria_Coptis_Colitis" if args.demo else (None if (hlist or args.route == "injectable") else args.formula)
+    pcfg = (
+        {
+            "extraction_method": args.extraction_method,
+            "ethanol_pct": args.ethanol_pct,
+            "parenteral_subtype": args.parenteral_route,
+            "vehicle": args.vehicle,
+        }
+        if args.route == "injectable"
+        else None
+    )
 
     generate_full_synergy_report(
         project_root=root,
@@ -484,6 +550,8 @@ def main() -> None:
         scrna_path=args.scrna_csv,
         visium_path=args.visium_csv,
         n_ppi_perms=args.n_ppi_perms,
+        administration_route=args.route,
+        parenteral_config=pcfg,
     )
 
 

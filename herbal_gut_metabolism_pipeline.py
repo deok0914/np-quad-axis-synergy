@@ -46,6 +46,7 @@ class PipelineConfig:
     max_workers: int = 4
     timeout_sec: int = 120
     min_metabolite_mw: float = 100.0
+    administration_route: str = "oral"
 
 
 _LARGEST_FRAG = rdMolStandardize.LargestFragmentChooser()
@@ -236,6 +237,18 @@ def assign_tier(row: pd.Series, min_mw: float) -> Tuple[str, str]:
     return "Excluded", "Failed ADME"
 
 
+def assign_tier_parenteral(row: pd.Series, min_mw: float) -> Tuple[str, str]:
+    """Tier assignment for parenteral/injectable administration (bypasses intestinal TPSA barrier & gut flora)."""
+    if row["MW"] < min_mw:
+        return "Excluded", "Too small fragment"
+    f_stat = str(row.get("filter_status", "Retained_Sterile_Injectable"))
+    if row["is_pure_sugar"] or f_stat != "Retained_Sterile_Injectable" or float(row.get("effective_mg_g", 0.0)) < 0.025:
+        return "Excluded_Extraction_Filtered", f_stat
+    if "plasma_metabolite" in str(row["source_type"]) and "parent" not in str(row["source_type"]):
+        return "Tier2_Plasma_Esterase_Metabolite", "TrackB_Parenteral_Plasma_CES"
+    return "Tier1_Parenteral_Direct_Systemic", "TrackA_Parenteral_Intravascular"
+
+
 def _should_biotransform(gly_class: str, adme_pass: bool, is_blood: bool, cfg: PipelineConfig) -> bool:
     if gly_class == "Pure_Carbohydrate":
         return False
@@ -352,9 +365,16 @@ def run_stage1_pipeline(
     if not required_cols.issubset(raw_df.columns):
         raise ValueError(f"Stage 1 input CSV missing required columns {required_cols}: {input_csv}")
 
-    use_jar = cfg.bt_jar_path.is_file()
-    engine_mode = "BioTransformer3_JAR" if use_jar else "RDKit_SMIRKS_GutEnzyme_Fallback"
-    logger.info("Stage 1 시작 (%d 입력 행) | 대사 엔진: %s", len(raw_df), engine_mode)
+    is_injectable = (
+        str(cfg.administration_route).strip().lower() in ("injectable", "parenteral")
+        or ("administration_route" in raw_df.columns and (raw_df["administration_route"].astype(str) == "injectable").any())
+    )
+    use_jar = (not is_injectable) and cfg.bt_jar_path.is_file()
+    if is_injectable:
+        engine_mode = "Parenteral_Direct_Intravascular_and_Plasma_CES_Esterase"
+    else:
+        engine_mode = "BioTransformer3_JAR" if use_jar else "RDKit_SMIRKS_GutEnzyme_Fallback"
+    logger.info("Stage 1 시작 (%d 입력 행) | 경로: %s | 대사 엔진: %s", len(raw_df), "injectable" if is_injectable else "oral", engine_mode)
 
     raw_candidates: List[Dict[str, Any]] = []
     bt_jobs: List[Tuple[str, Chem.Mol, str, float, str]] = []
@@ -375,25 +395,98 @@ def run_stage1_pipeline(
         abundance = float(row.get("effective_mg_g", row.get("relative_abundance", 1.0)))
         herb_src = str(row.get("herb_source", "Unknown_Herb"))
 
-        raw_candidates.append({
-            "compound_name": cname,
-            "std_smiles": st["std_smiles"],
-            "inchikey": st["inchikey"],
-            "inchikey_14": st["inchikey_14"],
-            "source_type": "parent",
-            "parent_compounds": cname,
-            "transformation_rule": "Original_Constituent",
-            "herb_source": herb_src,
-            "effective_mg_g": abundance,
-            "is_blood_absorbed": is_blood,
-            "is_marker": is_marker,
-            "glycoside_class": gly_class,
-            "is_pure_sugar": pure_sugar,
-            **adme,
-        })
+        extra_parenteral: Dict[str, Any] = {}
+        if is_injectable:
+            for pcol in (
+                "raw_herb_mg_g", "extraction_yield_pct", "vehicle_retention_pct",
+                "total_parenteral_yield_pct", "hsp_ra_distance", "steam_volatility_idx", "filter_status",
+            ):
+                if pcol in row.index:
+                    extra_parenteral[pcol] = row[pcol]
 
-        if is_bt_eligible(mol) and _should_biotransform(gly_class, bool(adme["ADME_Pass"]), is_blood, cfg):
-            bt_jobs.append((raw_smi, mol, cname, abundance * 0.65, herb_src))
+        if is_injectable:
+            # In parenteral injection, zero gut-microbial deglycosylation/nitroreductase occurs.
+            # Only unhindered phenolic esters undergo partial (~18%) human plasma CES1/CES2 esterase hydrolysis.
+            ester_rxn = _GUT_ENZYME_SMIRKS[2][2]
+            spawned_plasma_ester = False
+            f_stat = str(row.get("filter_status", "Retained_Sterile_Injectable"))
+            if (not pure_sugar) and f_stat == "Retained_Sterile_Injectable" and abundance >= 0.05 and ester_rxn is not None and gly_class == "Non_Glycoside":
+                try:
+                    psets = ester_rxn.RunReactants((mol,))
+                except Exception:
+                    psets = ()
+                seen_p_ik = {str(st["inchikey"])}
+                for pset in psets:
+                    for prod in pset:
+                        try:
+                            Chem.SanitizeMol(prod)
+                            pst = standardize_smiles(Chem.MolToSmiles(prod, isomericSmiles=True), cfg.canonicalize_tautomers)
+                        except Exception:
+                            pst = None
+                        if not pst or str(pst["inchikey"]) in seen_p_ik:
+                            continue
+                        pmol = pst["mol"]
+                        padme = calc_adme_properties(pmol)
+                        if float(padme["MW"]) < cfg.min_metabolite_mw or classify_glycoside(pmol) == "Pure_Carbohydrate":
+                            continue
+                        seen_p_ik.add(str(pst["inchikey"]))
+                        pik14 = str(pst["inchikey_14"])
+                        p_name = _KNOWN_METABOLITE_NAMES.get(pik14, f"{cname}_PlasmaCES")
+                        spawned_plasma_ester = True
+                        raw_candidates.append({
+                            "compound_name": p_name,
+                            "std_smiles": pst["std_smiles"],
+                            "inchikey": pst["inchikey"],
+                            "inchikey_14": pik14,
+                            "source_type": "plasma_metabolite",
+                            "parent_compounds": cname,
+                            "transformation_rule": "Human_Plasma_CES1_CES2_Esterase",
+                            "herb_source": herb_src,
+                            "effective_mg_g": round(abundance * 0.18, 4),
+                            "is_blood_absorbed": True,
+                            "is_marker": False,
+                            "glycoside_class": classify_glycoside(pmol),
+                            "is_pure_sugar": False,
+                            **extra_parenteral,
+                            **padme,
+                        })
+            raw_candidates.append({
+                "compound_name": cname,
+                "std_smiles": st["std_smiles"],
+                "inchikey": st["inchikey"],
+                "inchikey_14": st["inchikey_14"],
+                "source_type": "parent",
+                "parent_compounds": cname,
+                "transformation_rule": "Parenteral_Intact_Extracted",
+                "herb_source": herb_src,
+                "effective_mg_g": round(abundance * (0.82 if spawned_plasma_ester else 1.0), 4),
+                "is_blood_absorbed": is_blood,
+                "is_marker": is_marker,
+                "glycoside_class": gly_class,
+                "is_pure_sugar": pure_sugar,
+                **extra_parenteral,
+                **adme,
+            })
+        else:
+            raw_candidates.append({
+                "compound_name": cname,
+                "std_smiles": st["std_smiles"],
+                "inchikey": st["inchikey"],
+                "inchikey_14": st["inchikey_14"],
+                "source_type": "parent",
+                "parent_compounds": cname,
+                "transformation_rule": "Original_Constituent",
+                "herb_source": herb_src,
+                "effective_mg_g": abundance,
+                "is_blood_absorbed": is_blood,
+                "is_marker": is_marker,
+                "glycoside_class": gly_class,
+                "is_pure_sugar": pure_sugar,
+                **adme,
+            })
+
+            if is_bt_eligible(mol) and _should_biotransform(gly_class, bool(adme["ADME_Pass"]), is_blood, cfg):
+                bt_jobs.append((raw_smi, mol, cname, abundance * 0.65, herb_src))
 
     # Execute gut microbial biotransformation across eligible compounds
     def _exec_one(job: Tuple[str, Chem.Mol, str, float, str]) -> Tuple[Tuple[str, Chem.Mol, str, float, str], List[Dict[str, str]]]:
@@ -462,7 +555,8 @@ def run_stage1_pipeline(
         merged_rows.append(row_dict)
 
     dedup_df = pd.DataFrame(merged_rows)
-    tiers_tracks = dedup_df.apply(lambda r: assign_tier(r, cfg.min_metabolite_mw), axis=1)
+    tier_fn = assign_tier_parenteral if is_injectable else assign_tier
+    tiers_tracks = dedup_df.apply(lambda r: tier_fn(r, cfg.min_metabolite_mw), axis=1)
     dedup_df["compound_tier"] = [t[0] for t in tiers_tracks]
     dedup_df["analysis_track"] = [t[1] for t in tiers_tracks]
 

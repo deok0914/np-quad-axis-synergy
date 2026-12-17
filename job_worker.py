@@ -63,10 +63,12 @@ def run_job_directory(job_dir: Path, project_root: Optional[Path] = None) -> int
         herb_weights = spec.get("herb_weights") or None
         herb_processings = spec.get("herb_processings") or None
         custom_compounds = spec.get("custom_compounds") or None
+        administration_route = str(spec.get("administration_route") or "oral")
+        parenteral_config = spec.get("parenteral_config") or None
 
         bundle = generate_full_synergy_report(
             project_root=root,
-            formula_slug=None if (herbs or herb_weights or (custom_compounds and not formula_slug)) else (formula_slug or "Scutellaria_Coptis_Colitis"),
+            formula_slug=None if (administration_route == "injectable" or herbs or herb_weights or (custom_compounds and not formula_slug)) else (formula_slug or "Scutellaria_Coptis_Colitis"),
             herb_queries=herbs if herbs else None,
             processing_override=processing,
             out_slug=out_slug,
@@ -77,6 +79,8 @@ def run_job_directory(job_dir: Path, project_root: Optional[Path] = None) -> int
             herb_processings=herb_processings,
             custom_compounds=custom_compounds,
             online_string=bool(spec.get("online_string", True)),
+            administration_route=administration_route,
+            parenteral_config=parenteral_config,
         )
         resolved_slug = str(bundle["manifest"]["slug"])
 

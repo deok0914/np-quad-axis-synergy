@@ -95,6 +95,16 @@ NP_BIOISOSTERE_REACTIONS: List[Tuple[str, str, str]] = [
         "배당체 당 사슬 절단 → 고흡수 아글리콘 코어 추출 (SMIRKS 탈당 유도화)",
         "[O:1][CH1]1O[CH1]([CH2,C])[CH1](O)[CH1](O)[CH1]1O>>[OH1:1]",
     ),
+    (
+        "Injectable_Hydroxyethylamide_Solubilizer",
+        "주사제 가용화 아마이드 치환 (주사용수 LogS 수용해도 향상 · 침전 방지)",
+        "[CX3:1](=O)[OX2H1]>>[CX3:1](=O)NCCO",
+    ),
+    (
+        "Phenolic_Methoxyethyl_Injectable_Shield",
+        "페놀성 -OH 메톡시에틸 캡핑 (비만세포 MRGPRX2 자극 완화 및 주사 수용해도 균형)",
+        "[c:1][OX2H1]>>[c:1]OCCOC",
+    ),
 ]
 
 
@@ -179,10 +189,44 @@ def evaluate_np_candidate(
     elif objective == "potency_lipophilicity":
         logp_pref = 1.0 - min(1.0, abs(wlogp - 3.1) / 3.5)
         composite = 0.36 * qed_val + 0.30 * logp_pref + 0.22 * sim + (0.12 if pains_clean else 0.0)
+    elif objective == "parenteral_solubility_safety":
+        # Aqueous injectable solubility preference (moderate WLOGP -0.5..2.2, TPSA 55..135, zero PAINS/Brenk, low MRGPRX2 cationic-lipophilic liability)
+        wfi_sol_pref = 1.0 - min(1.0, abs(wlogp - 1.15) / 3.2)
+        has_basic_cation = any(a.GetAtomicNum() == 7 and not a.GetIsAromatic() for a in mol.GetAtoms())
+        mrgprx2_clean_bonus = 0.14 if not (has_basic_cation and wlogp >= 2.0) else 0.0
+        clean_safety = (0.10 if pains_clean else -0.08) + (0.08 if brenk_clean else -0.05)
+        composite = 0.38 * wfi_sol_pref + 0.26 * qed_val + 0.18 * sim + mrgprx2_clean_bonus + clean_safety
     else:
         # Default: oral_bioavailability_qed
         oral_bonus = 0.16 if oral_pass else 0.0
         composite = 0.46 * qed_val + 0.22 * bbb_mpo + 0.16 * sim + oral_bonus - (0.10 if not pains_clean else 0.0)
+
+    # 2026.04 NaFM Scaffold/SideChain + 2026.09 Nature Potency-vs-PK Decoupling Audit (10.1038/s41586-026-11013-5)
+    nafm_scaf_ret = round(sim, 3)
+    nafm_side_mod = round(1.0 - sim, 3)
+    ood_err = 0.35
+    try:
+        from nature_radar_2026_engine import evaluate_molecule_nature2026_profile
+
+        n26 = evaluate_molecule_nature2026_profile(smiles=can_smi, parent_smiles=parent_metrics.get("smiles"))
+        nafm_scaf_ret = n26.get("parent_scaffold_retention", nafm_scaf_ret)
+        nafm_side_mod = n26.get("parent_sidechain_modification", nafm_side_mod)
+        ood_err = n26.get("ood_reconstruction_error", ood_err)
+    except Exception:
+        pass
+
+    delta_qed = round(qed_val - parent_metrics["qed"], 3)
+    delta_tpsa = round(tpsa - parent_metrics["tpsa"], 2)
+    potency_proxy_gain = (2.0 <= wlogp <= 4.2) and (nafm_scaf_ret >= 0.55)
+    pk_improved = (delta_qed >= 0.0) and pains_clean and brenk_clean and (oral_pass or objective == "parenteral_solubility_safety")
+    if potency_proxy_gain and pk_improved:
+        decoupling_verdict = "Pareto_CoOptimized (효력·PK 동반 개선 · 2026.09 Nature 함정 회피)"
+    elif potency_proxy_gain and not pk_improved:
+        decoupling_verdict = "Potency_Up_PK_Penalty_Trap (효력 치중 · PK 악화 경고 — 2026.09 Nature)"
+    elif pk_improved:
+        decoupling_verdict = "PK_Exposure_Improved (노출·안전성 우위 개선)"
+    else:
+        decoupling_verdict = "Exploratory_Analog (탐색적 유사체)"
 
     return {
         "smiles": can_smi,
@@ -190,12 +234,16 @@ def evaluate_np_candidate(
         "source_engine": source_engine,
         "rationale_ko": rationale_ko,
         "tanimoto_to_parent": round(sim, 3),
+        "nafm_scaffold_retention": nafm_scaf_ret,
+        "nafm_sidechain_modification": nafm_side_mod,
+        "ood_reconstruction_error": ood_err,
+        "potency_pk_decoupling_verdict": decoupling_verdict,
         "mw": round(mw, 2),
         "tpsa": round(tpsa, 2),
-        "delta_tpsa": round(tpsa - parent_metrics["tpsa"], 2),
+        "delta_tpsa": delta_tpsa,
         "wlogp": round(wlogp, 2),
         "qed": round(qed_val, 3),
-        "delta_qed": round(qed_val - parent_metrics["qed"], 3),
+        "delta_qed": delta_qed,
         "hbd": hbd,
         "hba": hba,
         "bbb_mpo_score": round(bbb_mpo, 3),
