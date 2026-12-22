@@ -104,7 +104,7 @@
     "stage5": {
       "n_lcc_proteins": 485,
       "n_degree_bins": 19,
-      "n_permutations": 1000,
+      "n_permutations": 400,
       "shared_hub_genes": [
         "AHR",
         "NFKB1",
@@ -127,11 +127,11 @@
           "d_AB": 0.625,
           "d_AA": 1.0,
           "d_BB": 1.0,
-          "null_mean_s_AB": -0.2816,
-          "null_sd_s_AB": 0.0812,
-          "z_score": -1.1509,
-          "p_empirical_left": 0.14985,
-          "p_two_sided_z": 0.24979,
+          "null_mean_s_AB": -0.2806,
+          "null_sd_s_AB": 0.0816,
+          "z_score": -1.1571,
+          "p_empirical_left": 0.14963,
+          "p_two_sided_z": 0.247248,
           "topology_interpretation": "Overlapping_Synergistic_Neighborhood (s_AB < 0)"
         },
         {
@@ -144,11 +144,11 @@
           "d_AB": 1.0333,
           "d_AA": 1.1176,
           "d_BB": 1.0769,
-          "null_mean_s_AB": -0.1848,
-          "null_sd_s_AB": 0.1182,
-          "z_score": 1.0219,
-          "p_empirical_left": 0.86913,
-          "p_two_sided_z": 0.306811,
+          "null_mean_s_AB": -0.19,
+          "null_sd_s_AB": 0.1186,
+          "z_score": 1.0624,
+          "p_empirical_left": 0.87282,
+          "p_two_sided_z": 0.288043,
           "topology_interpretation": "Overlapping_Synergistic_Neighborhood (s_AB < 0)"
         }
       ],
@@ -641,7 +641,7 @@
     "stage5": {
       "n_lcc_proteins": 485,
       "n_degree_bins": 19,
-      "n_permutations": 1000,
+      "n_permutations": 400,
       "shared_hub_genes": [
         "NFKB1",
         "NLRP3",
@@ -663,11 +663,11 @@
           "d_AB": 0.6364,
           "d_AA": 1.0,
           "d_BB": 1.0,
-          "null_mean_s_AB": -0.2568,
-          "null_sd_s_AB": 0.0812,
-          "z_score": -1.316,
-          "p_empirical_left": 0.11988,
-          "p_two_sided_z": 0.188162,
+          "null_mean_s_AB": -0.2593,
+          "null_sd_s_AB": 0.0819,
+          "z_score": -1.2728,
+          "p_empirical_left": 0.11471,
+          "p_two_sided_z": 0.2031,
           "topology_interpretation": "Overlapping_Synergistic_Neighborhood (s_AB < 0)"
         },
         {
@@ -680,11 +680,11 @@
           "d_AB": 1.0357,
           "d_AA": 1.0667,
           "d_BB": 1.0769,
-          "null_mean_s_AB": -0.1738,
-          "null_sd_s_AB": 0.1243,
-          "z_score": 1.1082,
-          "p_empirical_left": 0.87413,
-          "p_two_sided_z": 0.267773,
+          "null_mean_s_AB": -0.1562,
+          "null_sd_s_AB": 0.1208,
+          "z_score": 0.9947,
+          "p_empirical_left": 0.85037,
+          "p_two_sided_z": 0.319866,
           "topology_interpretation": "Overlapping_Synergistic_Neighborhood (s_AB < 0)"
         }
       ],

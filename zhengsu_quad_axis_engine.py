@@ -1995,31 +1995,214 @@ def synthesize_de_novo_prescription(
 
 
 # ==============================================================================
-# 8. Injectable / Pharmacopuncture Feasibility & Biophysical Proposal Engine
+# 8. Independent Parenteral Single-Herb (단방 1미) & Few-Herb (2~3미 소수 복합)
+#    Multi-Solvent Extraction Probabilistic Inference Engine
 # ==============================================================================
-# Safe, clinically established pharmacopuncture candidate Materia Medica pool (excluding toxic aconites, minerals, insects, cathartics)
-SAFE_PHARMACOPUNCTURE_HERB_POOL: List[str] = [
-    "H01", "H02", "H04", "H05", "H06", "H09", "H11", "H14", "H15", "H16",
-    "H23", "H24", "H25", "H28", "H39", "H40", "H41", "H44", "H102", "H103",
-    "H105", "H111", "H130", "H149", "H154", "H160", "H166", "H167", "H168", "H170", "H171",
+# Hard parenteral exclusion set: toxic aconites/cathartics, insoluble minerals/shells, and crude foreign-protein animal/insect/fermented matrices.
+# All remaining ~180 botanical Materia Medica in the 220-herb pharmacopoeia are dynamically screened across 8 extraction regimes!
+NON_INJECTABLE_HERB_EXCLUSIONS: Set[str] = {
+    # Toxic aconites, drastic cathartics, vesicant seeds, muscarinic/aristolochic irritants
+    "H32", "H47", "H50", "H56", "H59", "H73", "H74", "H75", "H76", "H77",
+    "H93", "H124", "H136", "H138", "H141", "H174", "H175", "H192", "H194",
+    # Raw minerals, salts, clays, calcined shells
+    "H46", "H49", "H54", "H63", "H64", "H70", "H71", "H144", "H150", "H202", "H217",
+    # Crude macromolecular animal/insect/egg/syrup/fermented matrices (foreign protein anaphylaxis / pyrogen risk)
+    "H53", "H65", "H84", "H85", "H86", "H88", "H91", "H92", "H148", "H155", "H156", "H157",
+    "H164", "H165", "H179", "H184", "H201", "H210",
+}
+
+# Anatomical / Somato-Autonomic Segmental Acupoint & Perilesional Target Guide for all 20 Location Zhengsu
+SEGMENTAL_ACUPOINT_GUIDE: Dict[str, str] = {
+    "ZS01": "백회(GV20)·풍지(GB20)·심수(BL15) 두경부·자율신경 경혈 약침",
+    "ZS02": "심수(BL15)·궐음수(BL14)·내관(PC6)·단중(CV17) 심혈관 분절 약침",
+    "ZS03": "폐수(BL13)·정천(EX-B1)·단중(CV17) 호흡기 분절 경혈 약침",
+    "ZS04": "비수(BL20)·중완(CV12)·족삼리(ST36) 비위 자율신경 분절 약침",
+    "ZS05": "간수(BL18)·기문(LR14)·태충(LR3) 간담 분절 경혈 약침",
+    "ZS06": "신수(BL23)·지실(BL52)·관원(CV4) 신·내분비 분절 경혈 약침",
+    "ZS07": "위수(BL21)·중완(CV12)·양구(ST34)·족삼리(ST36) 위점막·미주신경 분절 약침",
+    "ZS08": "담수(BL19)·일월(GB24)·양릉천(GB34) 담도 분절 경혈 약침",
+    "ZS09": "소장수(BL27)·관원(CV4)·하거허(ST39) 하복 분절 경혈 약침",
+    "ZS10": "대장수(BL25)·천추(ST25)·상거허(ST37) 장관 분절 경혈 약침",
+    "ZS11": "방광수(BL28)·중극(CV3)·삼음교(SP6) 비뇨 분절 경혈 약침",
+    "ZS12": "관원(CV4)·차료(BL32)·자궁(EX-CA1)·삼음교(SP6) 골반·생식 분절 약침",
+    "ZS13": "신수(BL23)·차료(BL32)·회음·관원(CV4) 골반저·생식 분절 약침",
+    "ZS14": "단중(CV17)·폐수(BL13)·궐음수(BL14)·내관(PC6) 흉격 상초 약침",
+    "ZS15": "관원(CV4)·기해(CV6)·차료(BL32) 하복·골반 미세순환 약침",
+    "ZS16": "대추(GV14)·풍문(BL12)·합곡(LI4) 표부 면역·체온조절 경혈 약침",
+    "ZS17": "간수(BL18)·담수(BL19)·지구(TE6) 소양·림프 경계 분절 약침",
+    "ZS18": "병소 주위 피내·피하 약침 및 곡지(LI11)·혈해(SP10) 항염 약침",
+    "ZS19": "이환 경락 아시혈(阿是穴)·협척혈(夾脊穴) 신경주위·근막 약침",
+    "ZS20": "이환 관절강 주위·활막 병소 국소 주사 및 근골 아시혈 약침",
+}
+
+CANDIDATE_PARENTERAL_EXTRACTION_REGIMES: List[Tuple[str, float, str]] = [
+    ("steam_distillation", 70.0, "saline_wfi"),
+    ("water_alcohol_precip", 80.0, "saline_wfi"),
+    ("water_ultrafiltered", 70.0, "saline_wfi"),
+    ("ethanol_gradient", 30.0, "saline_wfi"),
+    ("ethanol_gradient", 70.0, "saline_wfi"),
+    ("supercritical_co2_etoh", 70.0, "cosolvent_micellar"),
+    ("ethyl_acetate", 70.0, "cosolvent_micellar"),
+    ("nades_choline_lactic", 70.0, "saline_wfi"),
 ]
+
+
+def _compute_parenteral_organ_scores(parenteral_gene_sig: Dict[str, float]) -> Dict[str, float]:
+    """Computes Stage 8 6-organ tropism strictly from parenteral bioavailability (zero luminal gut-microbiome inflation)."""
+    scores: Dict[str, float] = {}
+    for org_name, ogenes in ORGAN_GENE_ATLAS.items():
+        vals = [min(0.99, abs(float(parenteral_gene_sig.get(g, 0.0)))) for g in ogenes]
+        scores[org_name] = round(float(sum(vals)) / max(len(ogenes), 1), 4)
+    return scores
+
+
+def _get_or_build_parenteral_herb_method_unit(
+    hid: str,
+    h_meta: Dict[str, Any],
+    m_id: str,
+    etoh_pct: float,
+    route_id: str,
+    veh: str,
+    intact_tgt_by_comp: Dict[str, List[Tuple[str, int, float]]],
+    p_pool_cache: Dict[Tuple[str, str, float, str, str], Optional[Dict[str, Any]]],
+) -> Optional[Dict[str, Any]]:
+    """Precomputes and memoizes thermodynamic extraction yield, 0.22 um retention, Wing A+B signature, and safety QSAR for (herb, method, route)."""
+    ckey = (hid, m_id, float(etoh_pct), route_id, veh)
+    if ckey in p_pool_cache:
+        return p_pool_cache[ckey]
+
+    pcfg = normalize_parenteral_config({
+        "extraction_method": m_id,
+        "ethanol_pct": etoh_pct,
+        "parenteral_subtype": route_id,
+        "vehicle": veh,
+        "injection_volume_ml": 1.0,
+        "herb_to_solution_g_per_ml": 0.20,
+    })
+
+    retained_comps: List[str] = []
+    filtered_comps: List[str] = []
+    max_mrgprx2 = 0.0
+    max_hemo = 0.0
+    max_precip = 0.0
+    tot_extracted_mg = 0.0
+    weighted_ra_sum = 0.0
+    parenteral_gene_sig: Dict[str, float] = {}
+    f_sys = float(pcfg.get("f_sys", 0.84))
+    f_depot = float(pcfg.get("f_depot", 1.0))
+
+    comp_ext_cache: Dict[Tuple[str, str, float], Dict[str, Any]] = _ENGINE_MEM_CACHE.setdefault("parenteral_comp_ext", {})
+    for c in h_meta["compounds"]:
+        raw_mg = float(c["base_mg"]) * 0.20
+        ce_key = (c["smiles"], m_id, float(etoh_pct))
+        if ce_key not in comp_ext_cache:
+            # Compute unit-normalized (1.0 mg) extraction thermodynamics once per unique compound & solvent!
+            comp_ext_cache[ce_key] = compute_compound_extraction_profile(
+                c["smiles"], c["compound_name"], c["structural_class"], 1.0, pcfg
+            )
+        base_ext = comp_ext_cache[ce_key]
+        if base_ext["filter_status"] != "Retained_Sterile_Injectable":
+            filtered_comps.append(f"{c['compound_name']}({base_ext['filter_status'].replace('Filtered_', '')})")
+            continue
+        eff_mg = raw_mg * float(base_ext["eta_total"])
+        if eff_mg <= 1e-4:
+            continue
+        tot_extracted_mg += eff_mg
+        weighted_ra_sum += eff_mg * float(base_ext.get("hsp_ra", 6.0))
+        retained_comps.append(f"{c['compound_name']} ({eff_mg:.2f}mg, 수율 {base_ext['eta_total'] * 100:.0f}%)")
+
+        saf = evaluate_parenteral_compound_safety(c["smiles"], c["compound_name"], c["structural_class"], eff_mg, pcfg)
+        max_mrgprx2 = max(max_mrgprx2, float(saf["mrgprx2_anaphylactoid_risk"]))
+        max_hemo = max(max_hemo, float(saf["saponin_hemolysis_risk"]))
+        max_precip = max(max_precip, float(saf["wfi_precipitation_risk"]))
+
+        eta_w = min(1.0, 0.34 + 1.15 * float(base_ext["eta_total"]))
+        # Wing A: intact blood-circulating glycosides/alkaloids + directly active aglycones/volatiles
+        for gsym, rsign, bprob in intact_tgt_by_comp.get(c["compound_name"].lower(), []):
+            parenteral_gene_sig[gsym] = float(np.clip(
+                parenteral_gene_sig.get(gsym, 0.0) + rsign * bprob * eta_w * f_sys,
+                -1.25,
+                1.25,
+            ))
+        for gsym, sval in h_meta["s_sys"].items():
+            if not base_ext["is_glycoside"]:
+                parenteral_gene_sig[gsym] = float(np.clip(
+                    parenteral_gene_sig.get(gsym, 0.0) + float(sval) * eta_w * 0.88 * f_sys,
+                    -1.25,
+                    1.25,
+                ))
+
+        # Wing B: local acupoint / perilesional neuro-immune & microvascular depot + biliary axis
+        is_vol = float(base_ext["steam_volatility_idx"]) >= 0.08
+        tag_key = "volatile_nociceptor" if is_vol else ("terpene_saponin_trophic" if base_ext["is_glycoside"] else "phenolic_antioxidant")
+        for r_tag, _, _, _, g_l4, r_sgn, r_conf, _ in PARENTERAL_WING_B_RULES:
+            if r_tag == tag_key:
+                parenteral_gene_sig[g_l4] = float(np.clip(
+                    parenteral_gene_sig.get(g_l4, 0.0) + r_sgn * r_conf * 0.32 * eta_w * f_depot,
+                    -1.25,
+                    1.25,
+                ))
+
+    safety_cap = 0.36 if route_id == "intravenous" else 0.52
+    if not retained_comps or tot_extracted_mg < 0.06 or max(max_mrgprx2, max_hemo, max_precip) >= safety_cap:
+        p_pool_cache[ckey] = None
+        return None
+
+    method_label = pcfg["extraction_short_ko"]
+    if m_id == "ethanol_gradient":
+        method_label = f"{int(round(etoh_pct))}% 에탄올 맞춤추출"
+
+    mean_ra = weighted_ra_sum / max(tot_extracted_mg, 1e-6)
+    organ_scores_inj = _compute_parenteral_organ_scores(parenteral_gene_sig)
+
+    unit = {
+        "pcfg": pcfg,
+        "method_id": m_id,
+        "method_label_ko": method_label,
+        "ethanol_pct": float(etoh_pct),
+        "vehicle_id": veh,
+        "vehicle_label_ko": "HP-β-CD/공용매 가용화" if veh == "cosolvent_micellar" else "0.9% NaCl WFI",
+        "retained_comps": retained_comps[:3],
+        "filtered_comps": filtered_comps[:2],
+        "max_mrgprx2": round(max_mrgprx2, 3),
+        "max_hemo": round(max_hemo, 3),
+        "max_precip": round(max_precip, 3),
+        "tot_extracted_mg": round(tot_extracted_mg, 2),
+        "mean_hsp_ra": round(mean_ra, 2),
+        "parenteral_gene_sig": parenteral_gene_sig,
+        "organ_scores_inj": organ_scores_inj,
+    }
+    p_pool_cache[ckey] = unit
+    return unit
 
 
 def evaluate_pharmacopuncture_feasibility_and_proposals(
     z_diff: Dict[str, Any],
     mech_index: Dict[str, Any],
+    preferred_route: str = "auto",
 ) -> Dict[str, Any]:
     """
-    Analyzes whether and how Injectable / Pharmacopuncture (`주사제·약침`) proposals can be derived
-    from the patient's Zhengsu differentiation, coupling clinical location/nature gating with
-    `parenteral_extraction_engine.py` multi-solvent thermodynamics and `MRGPRX2`/hemolysis QSAR.
+    Independent Parenteral Extraction Composition Probabilistic Inference Engine (`단방 1미 · 소수 2~3미 약침 추출 구성 추론`).
+
+    Does NOT convert classical oral multi-herb prescriptions into injections. Instead, directly couples the patient's
+    53-Zhengsu differentiation (`병위·병성`), constitutional safety prior, and `v_patient` transcriptomic demand with
+    `parenteral_extraction_engine.py` across ~180 botanical Materia Medica × 8 extraction processes to infer:
+      1. `single_herb_ranked`: Top probabilistically ranked Single-Herb (`단방 1미`) extraction compositions.
+      2. `few_herb_compositions`: Top de novo 2-Herb (`2미`) and 3-Herb (`3미`) extraction compositions with optimized
+         gram ratios (`2:1`, `1:1`, `3:2:1`) and either Same-Solvent Co-Extraction (`동일공법 공추출`) or Dual-Fraction
+         Sterile Blending (`증류 정유분획 + 수침 수용성분획 이원추출 무균배합`).
+      3. Quantitative Parenteral Mechanistic Coverage (`parenteral_coverage_pct`), Segmental Acupoint Target Guide,
+         and 3-Tier Clinical Role assessment.
     """
     herbs_idx = mech_index["herbs"]
     v_pat = z_diff["v_patient_signature"]
+    org_dem = z_diff["organ_demand"]
     act_locs = z_diff["active_locations"]
     act_nats = z_diff["active_natures"]
     const_meta = z_diff["constitution"]
     caut_set = set(const_meta.get("caution_herbs", []))
+    fav_set = set(const_meta.get("favored_herbs", []))
+    yak_set = set(z_diff.get("yakjing_direct_herbs", []))
 
     loc_tiers = [ZHENGSU_53_CATALOG[x["id"]]["parenteral_loc_tier"] for x in act_locs]
     has_high_depot_loc = any(t == "local_depot_high" for t in loc_tiers)
@@ -2029,234 +2212,460 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
     mean_nat_fit = float(np.mean(nat_fit_scores))
     def_idx = float(z_diff["patient_deficiency_index"])
     gamma_gut = float(z_diff["gamma_gut_patient"])
+    p_heat = float(z_diff["patient_heat_index"])
 
-    # 3-Tier Clinical-Biophysical Parenteral Feasibility Decision
-    if has_high_depot_loc and mean_nat_fit >= 0.15 and def_idx <= 0.55:
-        tier_code = "Tier_A_Recommended"
-        tier_badge_ko = "Tier A · 약침·국소 비경구 제안 적합 (High Biophysical Feasibility)"
-        recommended_route = "intra_articular_local" if any(x["id"] == "ZS20" for x in act_locs) else "acupoint_pharmacopuncture"
-        feasibility_summary_ko = (
-            f"병위증소가 국소 표적 구획({', '.join(x['short_ko'] for x in act_locs[:2])})에 위치하고 "
-            f"병성증소({', '.join(x['short_ko'] for x in act_nats[:2])})가 국소 신경-면역·미세혈관 데포(f_depot≥1.0) 기전과 직접 부합합니다. "
-            "장관 초회통과를 우회하는 1~2미(최대 3미 이하) 정제 약침 설계가 과학적으로 유효합니다."
-        )
-    elif all_luminal_chronic or (def_idx >= 0.65 and not has_high_depot_loc) or (gamma_gut >= 0.72 and not has_high_depot_loc):
-        tier_code = "Tier_C_Oral_Mandatory"
-        tier_badge_ko = "Tier C · 약침 단독 부적합 — 경구 탕제 필수 (Oral-Mandatory / Parenteral Unsuitable)"
-        recommended_route = "acupoint_pharmacopuncture"
-        feasibility_summary_ko = (
-            f"핵심 병기가 장관 내강·미생물 생태계(γ_gut={gamma_gut:.2f}) 또는 만성 정허·기음혈허(허실지수={def_idx:+.2f})에 있습니다. "
-            "주사·약침 공정(수침법·증류·0.22 μm 제균여과)에서는 장내 유익균의 기질인 고분자 다당류(Tier 3)가 96~99.9% 제거되고 "
-            "장내 미생물 β-글루쿠로니다제(gusA) 프로드럭 활성화 경로가 소실되므로 경구 처방이 필수이며, 아래 약침안은 국소 증상 보조 참고용으로만 제한됩니다."
-        )
+    # Determine target parenteral route (auto clinical selection or explicit user override)
+    valid_routes = {"acupoint_pharmacopuncture", "intra_articular_local", "intramuscular_sc", "intravenous"}
+    if preferred_route in valid_routes:
+        recommended_route = preferred_route
     else:
-        tier_code = "Tier_B_Adjunctive"
-        tier_badge_ko = "Tier B · 경구 주치료 + 조건부 보조 약침 병용 가능 (Adjunctive Pharmacopuncture)"
-        recommended_route = "acupoint_pharmacopuncture"
-        feasibility_summary_ko = (
-            f"내상 장부 병기({z_diff['composite_syndrome_ko']})가 주축이므로 경구 처방을 주치료로 삼되, "
-            "급성 통증·혈어 미세순환 장애·국소 염증 완화를 위해 1~2미 저자극 경혈 약침을 보조 병용할 수 있습니다."
+        recommended_route = (
+            "intra_articular_local"
+            if any(x["id"] == "ZS20" for x in act_locs[:2]) and has_high_depot_loc
+            else "acupoint_pharmacopuncture"
         )
+
+    # Build anatomical / segmental acupoint target recommendation from active Location Zhengsu
+    acupoint_targets = [
+        SEGMENTAL_ACUPOINT_GUIDE[x["id"]]
+        for x in act_locs[:3]
+        if x["id"] in SEGMENTAL_ACUPOINT_GUIDE
+    ]
+    segmental_acupoint_guide_ko = (
+        " / ".join(acupoint_targets)
+        if acupoint_targets
+        else "주증상 관련 배수혈(背兪穴)·모혈(募穴) 및 아시혈 경혈 약침"
+    )
 
     # Index parenteral intact targets by compound name
     intact_tgt_by_comp: Dict[str, List[Tuple[str, int, float]]] = {}
     for _, cname, _, gsym, _, pval, rsign, _ in PARENTERAL_INTACT_CURATED_TARGETS:
-        intact_tgt_by_comp.setdefault(cname.lower(), []).append((gsym.upper(), int(rsign), min(0.95, 0.55 + 0.14 * (float(pval) - 5.5))))
+        intact_tgt_by_comp.setdefault(cname.lower(), []).append(
+            (gsym.upper(), int(rsign), min(0.95, 0.55 + 0.14 * (float(pval) - 5.5)))
+        )
 
-    # Evaluate candidate (1-herb & 2-herb) × extraction methods under real parenteral thermodynamics & safety gates!
-    candidate_methods = [
-        ("water_alcohol_precip", 70.0, "saline_wfi"),
-        ("steam_distillation", 70.0, "saline_wfi"),
-        ("supercritical_co2_etoh", 70.0, "cosolvent_micellar"),
-        ("ethanol_gradient", 50.0, "saline_wfi"),
-    ]
+    p_pool_cache: Dict[Tuple[str, str, float, str, str], Optional[Dict[str, Any]]] = _ENGINE_MEM_CACHE.setdefault(
+        "parenteral_pool_v2", {}
+    )
 
-    p_heat = float(z_diff["patient_heat_index"])
-    single_herb_evals: List[Dict[str, Any]] = []
-    p_pool_cache: Dict[Tuple[str, str, float, str, str], Optional[Dict[str, Any]]] = _ENGINE_MEM_CACHE.setdefault("parenteral_pool", {})
+    # Screen all ~180 eligible botanical herbs across 8 MODE 05 extraction regimes
+    all_unit_evals: List[Dict[str, Any]] = []
+    screened_botanical_count = 0
 
-    for hid in SAFE_PHARMACOPUNCTURE_HERB_POOL:
-        if hid in caut_set or hid not in herbs_idx:
+    for hid, h_meta in herbs_idx.items():
+        if hid in NON_INJECTABLE_HERB_EXCLUSIONS:
             continue
-        h_meta = herbs_idx[hid]
-        if p_heat > 0.38 and h_meta["thermal_valence"] > 0.45:
+        screened_botanical_count += 1
+        if hid in caut_set:
             continue
-        if p_heat < -0.38 and h_meta["thermal_valence"] < -0.45:
+        if p_heat > 0.42 and float(h_meta["thermal_valence"]) > 0.50:
+            continue
+        if p_heat < -0.42 and float(h_meta["thermal_valence"]) < -0.50:
             continue
 
-        for m_id, etoh_pct, veh in candidate_methods:
-            ckey = (hid, m_id, float(etoh_pct), recommended_route, veh)
-            if ckey not in p_pool_cache:
-                pcfg = normalize_parenteral_config({
-                    "extraction_method": m_id,
-                    "ethanol_pct": etoh_pct,
-                    "parenteral_subtype": recommended_route,
-                    "vehicle": veh,
-                    "injection_volume_ml": 1.0,
-                    "herb_to_solution_g_per_ml": 0.20,
-                })
-
-                retained_comps: List[str] = []
-                filtered_comps: List[str] = []
-                max_mrgprx2 = 0.0
-                max_hemo = 0.0
-                max_precip = 0.0
-                tot_extracted_mg = 0.0
-                parenteral_gene_sig: Dict[str, float] = {}
-
-                for c in h_meta["compounds"]:
-                    raw_mg = float(c["base_mg"]) * 0.20
-                    ext = compute_compound_extraction_profile(c["smiles"], c["compound_name"], c["structural_class"], raw_mg, pcfg)
-                    if ext["filter_status"] != "Retained_Sterile_Injectable":
-                        filtered_comps.append(f"{c['compound_name']}({ext['filter_status'].replace('Filtered_', '')})")
-                        continue
-                    eff_mg = float(ext["extracted_mg"])
-                    tot_extracted_mg += eff_mg
-                    retained_comps.append(f"{c['compound_name']} ({eff_mg:.2f}mg, 수율 {ext['eta_total'] * 100:.0f}%)")
-
-                    saf = evaluate_parenteral_compound_safety(c["smiles"], c["compound_name"], c["structural_class"], eff_mg, pcfg)
-                    max_mrgprx2 = max(max_mrgprx2, float(saf["mrgprx2_anaphylactoid_risk"]))
-                    max_hemo = max(max_hemo, float(saf["saponin_hemolysis_risk"]))
-                    max_precip = max(max_precip, float(saf["wfi_precipitation_risk"]))
-
-                    eta_w = min(1.0, 0.35 + 1.15 * float(ext["eta_total"]))
-                    for gsym, rsign, bprob in intact_tgt_by_comp.get(c["compound_name"].lower(), []):
-                        parenteral_gene_sig[gsym] = float(np.clip(parenteral_gene_sig.get(gsym, 0.0) + rsign * bprob * eta_w, -1.2, 1.2))
-                    for gsym, sval in h_meta["s_sys"].items():
-                        if not ext["is_glycoside"]:
-                            parenteral_gene_sig[gsym] = float(np.clip(parenteral_gene_sig.get(gsym, 0.0) + float(sval) * eta_w * 0.85, -1.2, 1.2))
-
-                    is_vol = float(ext["steam_volatility_idx"]) >= 0.08
-                    tag_key = "volatile_nociceptor" if is_vol else ("terpene_saponin_trophic" if ext["is_glycoside"] else "phenolic_antioxidant")
-                    for r_tag, _, _, _, g_l4, r_sgn, r_conf, _ in PARENTERAL_WING_B_RULES:
-                        if r_tag == tag_key:
-                            parenteral_gene_sig[g_l4] = float(np.clip(
-                                parenteral_gene_sig.get(g_l4, 0.0) + r_sgn * r_conf * 0.32 * eta_w * float(pcfg["f_depot"]),
-                                -1.2,
-                                1.2,
-                            ))
-
-                if not retained_comps or tot_extracted_mg < 0.08 or max(max_mrgprx2, max_hemo, max_precip) >= 0.52:
-                    p_pool_cache[ckey] = None
-                else:
-                    p_pool_cache[ckey] = {
-                        "pcfg": pcfg,
-                        "retained_comps": retained_comps[:3],
-                        "filtered_comps": filtered_comps[:2],
-                        "max_mrgprx2": round(max_mrgprx2, 3),
-                        "max_hemo": round(max_hemo, 3),
-                        "max_precip": round(max_precip, 3),
-                        "tot_extracted_mg": round(tot_extracted_mg, 2),
-                        "parenteral_gene_sig": parenteral_gene_sig,
-                    }
-
-            cached_unit = p_pool_cache[ckey]
-            if cached_unit is None:
+        for m_id, etoh_pct, veh in CANDIDATE_PARENTERAL_EXTRACTION_REGIMES:
+            unit = _get_or_build_parenteral_herb_method_unit(
+                hid, h_meta, m_id, etoh_pct, recommended_route, veh, intact_tgt_by_comp, p_pool_cache
+            )
+            if unit is None:
                 continue
-            pcfg = cached_unit["pcfg"]
-            parenteral_gene_sig = cached_unit["parenteral_gene_sig"]
-            max_mrgprx2 = cached_unit["max_mrgprx2"]
-            max_hemo = cached_unit["max_hemo"]
-            max_precip = cached_unit["max_precip"]
-            tot_extracted_mg = cached_unit["tot_extracted_mg"]
 
-            p_trs, p_rev = _score_transcriptomic_reversal(parenteral_gene_sig, {}, v_pat, 0.0)
-            if p_trs <= 0.02:
+            p_trs, p_rev = _score_transcriptomic_reversal(unit["parenteral_gene_sig"], {}, v_pat, 0.0)
+            if p_trs <= 0.01:
                 continue
-            safety_margin = 1.0 - 0.55 * max(max_mrgprx2, max_hemo, max_precip)
-            rank_score = 0.62 * p_trs + 0.24 * safety_margin + 0.14 * min(1.0, tot_extracted_mg / 3.5)
+            s_org_inj = _score_organ_alignment(unit["organ_scores_inj"], org_dem)
+            max_risk = max(unit["max_mrgprx2"], unit["max_hemo"], unit["max_precip"])
+            safety_margin = 1.0 - 0.60 * max_risk
+            yield_norm = min(1.0, unit["tot_extracted_mg"] / 3.2)
+            const_yak_bonus = (0.035 if hid in fav_set else 0.0) + (0.045 if hid in yak_set else 0.0)
+            # Constitutional allergy sensitivity penalty for Wang Qi allergic constitution (특름질)
+            if const_meta.get("id") == "wq_allergic":
+                safety_margin -= 0.15 * unit["max_mrgprx2"]
 
-            single_herb_evals.append({
-                "design_type": "단일 약침 (1미 고선택 추출)",
-                "herbs_ko": f"{h_meta['korean_name']} 단독",
-                "herb_ids": [hid],
-                "extraction_method": pcfg["extraction_method"],
-                "extraction_label_ko": pcfg["extraction_short_ko"],
-                "ethanol_pct": pcfg["ethanol_pct"],
-                "route_id": recommended_route,
-                "route_label_ko": pcfg["route_short_ko"],
-                "vehicle_id": veh,
-                "vehicle_label_ko": "HP-β-CD 공용매" if veh == "cosolvent_micellar" else "0.9% NaCl WFI",
-                "extracted_active_mg_per_ml": tot_extracted_mg,
-                "retained_compounds": cached_unit["retained_comps"],
-                "filtered_out": cached_unit["filtered_comps"],
+            raw_utility = (
+                0.54 * p_trs
+                + 0.18 * s_org_inj
+                + 0.18 * safety_margin
+                + 0.10 * yield_norm
+                + const_yak_bonus
+            )
+            all_unit_evals.append({
+                "hid": hid,
+                "herb_name": h_meta["korean_name"],
+                "category": h_meta["category"],
+                "yakjing_juchi": h_meta.get("yakjing_juchi", ""),
+                "unit": unit,
                 "trs_parenteral": round(p_trs, 4),
-                "reversed_genes": p_rev[:6],
-                "mrgprx2_risk": max_mrgprx2,
-                "hemolysis_risk": max_hemo,
-                "wfi_precip_risk": max_precip,
-                "safety_grade": "Clean_Optimal" if max(max_mrgprx2, max_hemo, max_precip) < 0.28 else "Acupoint_IM_Eligible",
-                "rank_score": round(rank_score, 4),
-                "_gene_sig": parenteral_gene_sig,
+                "s_organ_inj": round(s_org_inj, 4),
+                "reversed_genes": p_rev,
+                "safety_margin": round(safety_margin, 4),
+                "raw_utility": raw_utility,
             })
 
-    single_herb_evals.sort(key=lambda x: x["rank_score"], reverse=True)
+    # Null distribution stats across all valid single-herb extraction candidates for Z_spec_inj
+    trs_pool = np.array([x["trs_parenteral"] for x in all_unit_evals], dtype=np.float64) if all_unit_evals else np.array([0.0])
+    mu_inj1 = float(np.mean(trs_pool))
+    sd_inj1 = max(0.035, float(np.std(trs_pool)))
 
-    # Deduplicate best extraction method per single herb, then synthesize top synergistic 2-herb pharmacopuncture pair (same solvent!)
-    best_by_herb: Dict[str, Dict[str, Any]] = {}
-    for ev in single_herb_evals:
-        hid0 = ev["herb_ids"][0]
-        if hid0 not in best_by_herb:
-            best_by_herb[hid0] = ev
+    # Group by herb -> best extraction method + top alternate extraction methods for that herb
+    by_herb_units: Dict[str, List[Dict[str, Any]]] = {}
+    for ev in sorted(all_unit_evals, key=lambda x: x["raw_utility"], reverse=True):
+        by_herb_units.setdefault(ev["hid"], []).append(ev)
 
-    top_singles = list(best_by_herb.values())[:6]
-    pair_candidates: List[Dict[str, Any]] = []
-    for i in range(min(4, len(top_singles))):
-        for j in range(i + 1, min(5, len(top_singles))):
-            a = top_singles[i]
-            b = top_singles[j]
-            if a["extraction_method"] != b["extraction_method"]:
+    single_herb_candidates: List[Dict[str, Any]] = []
+    for hid, ev_list in by_herb_units.items():
+        best = ev_list[0]
+        u = best["unit"]
+        alt_methods = [
+            f"{alt['unit']['method_label_ko']}(TRS {alt['trs_parenteral']:.3f})"
+            for alt in ev_list[1:3]
+        ]
+        z_inj = round((best["trs_parenteral"] - mu_inj1) / sd_inj1, 2)
+        max_risk = max(u["max_mrgprx2"], u["max_hemo"], u["max_precip"])
+        single_herb_candidates.append({
+            "composition_kind": "single_1herb",
+            "design_type": "단방 추출 약침 (1미 최적 용매·공법 매칭)",
+            "herbs_ko": f"{best['herb_name']} 단방 (10g 기준 추출)",
+            "herb_ids": [hid],
+            "herb_weights": [{"herb_id": hid, "herb_name": best["herb_name"], "grams": 10.0}],
+            "herb_count": 1,
+            "category": best["category"],
+            "extraction_method": u["method_id"],
+            "extraction_label_ko": u["method_label_ko"],
+            "alternate_extractions_ko": alt_methods,
+            "co_extraction_mode_ko": "단일 원약재 순수 추출 (공침전 ΔHSP=0)",
+            "ethanol_pct": u["ethanol_pct"],
+            "route_id": recommended_route,
+            "route_label_ko": u["pcfg"]["route_short_ko"],
+            "vehicle_id": u["vehicle_id"],
+            "vehicle_label_ko": u["vehicle_label_ko"],
+            "extracted_active_mg_per_ml": u["tot_extracted_mg"],
+            "retained_compounds": u["retained_comps"],
+            "filtered_out": u["filtered_comps"],
+            "trs_parenteral": best["trs_parenteral"],
+            "z_spec_inj": z_inj,
+            "organ_alignment": best["s_organ_inj"],
+            "reversed_genes": best["reversed_genes"][:7],
+            "mrgprx2_risk": u["max_mrgprx2"],
+            "hemolysis_risk": u["max_hemo"],
+            "wfi_precip_risk": u["max_precip"],
+            "safety_grade": "Clean_Optimal" if max_risk < 0.28 else "Acupoint_IM_Eligible",
+            "rank_score": round(best["raw_utility"], 4),
+            "rationale_ko": (
+                f"{best['category']} · 비경구 직격 역전({', '.join(best['reversed_genes'][:3]) or '항염·미세순환'})"
+                + (f" · 《약징》 {best['yakjing_juchi'][:26]}" if best["yakjing_juchi"] else "")
+            ),
+            "_gene_sig": u["parenteral_gene_sig"],
+            "_mean_ra": u["mean_hsp_ra"],
+        })
+
+    single_herb_candidates.sort(key=lambda x: x["rank_score"], reverse=True)
+    # Compute Softmax Posterior Probability P_inj(%) across top 35 single-herb extraction candidates
+    if single_herb_candidates:
+        s_pool = single_herb_candidates[:35]
+        s_logits = np.array([x["rank_score"] * 10.5 for x in s_pool], dtype=np.float64)
+        s_logits -= np.max(s_logits)
+        s_probs = np.exp(s_logits) / (np.sum(np.exp(s_logits)) + 1e-9)
+        for idx_s, item in enumerate(single_herb_candidates[:12]):
+            item["rank"] = idx_s + 1
+            item["posterior_prob_pct"] = round(float(s_probs[idx_s]) * 100.0, 2)
+
+    # --------------------------------------------------------------------------
+    # Synthesize De Novo Few-Herb (2-Herb & 3-Herb) Parenteral Extraction Compositions
+    # --------------------------------------------------------------------------
+    safety_limit_multi = 0.35 if recommended_route == "intravenous" else 0.50
+    by_method_key: Dict[Tuple[str, float, str], List[Dict[str, Any]]] = {}
+    for ev in sorted(all_unit_evals, key=lambda x: x["raw_utility"], reverse=True):
+        u = ev["unit"]
+        mkey = (u["method_id"], u["ethanol_pct"], u["vehicle_id"])
+        lst = by_method_key.setdefault(mkey, [])
+        if len(lst) < 10 and all(x["hid"] != ev["hid"] for x in lst):
+            lst.append(ev)
+
+    few_herb_raw: List[Dict[str, Any]] = []
+
+    def _eval_multi_same_solvent(
+        items_ev: List[Dict[str, Any]],
+        grams_tuple: Tuple[float, ...],
+        ratio_tag: str,
+    ) -> Optional[Dict[str, Any]]:
+        tot_g = sum(grams_tuple)
+        shares = [g / tot_g for g in grams_tuple]
+        u0 = items_ev[0]["unit"]
+        # Hansen HSP co-extraction dispersion check: closer mean_hsp_ra => lower co-precipitation penalty
+        ras = [ev["unit"]["mean_hsp_ra"] for ev in items_ev]
+        ra_spread = max(ras) - min(ras)
+        coprecip_add = 0.025 * (len(items_ev) - 1) + 0.012 * max(0.0, ra_spread - 2.5)
+        comb_mrg = round(min(0.95, max(ev["unit"]["max_mrgprx2"] * (0.75 + 0.5 * sh) for ev, sh in zip(items_ev, shares)) + 0.03 * (len(items_ev) - 1)), 3)
+        comb_hem = round(min(0.95, sum(ev["unit"]["max_hemo"] * sh for ev, sh in zip(items_ev, shares)) + 0.03 * (len(items_ev) - 1)), 3)
+        comb_prc = round(min(0.95, max(ev["unit"]["max_precip"] for ev in items_ev) + coprecip_add), 3)
+        if max(comb_mrg, comb_hem, comb_prc) >= safety_limit_multi:
+            return None
+
+        merged_sig: Dict[str, float] = {}
+        all_genes = set().union(*(ev["unit"]["parenteral_gene_sig"].keys() for ev in items_ev))
+        # Sub-linear Hill concentration scaling across multi-herb shares
+        scale_k = 1.28 if len(items_ev) == 2 else 1.42
+        for gsym in all_genes:
+            acc = sum((sh ** 0.80) * ev["unit"]["parenteral_gene_sig"].get(gsym, 0.0) for ev, sh in zip(items_ev, shares))
+            merged_sig[gsym] = float(np.clip(scale_k * acc, -1.30, 1.30))
+
+        p_trs, p_rev = _score_transcriptomic_reversal(merged_sig, {}, v_pat, 0.0)
+        if p_trs <= 0.03:
+            return None
+        org_sc = _score_organ_alignment(_compute_parenteral_organ_scores(merged_sig), org_dem)
+        max_r = max(comb_mrg, comb_hem, comb_prc)
+        saf_m = 1.0 - 0.60 * max_r
+        hsp_compat = round(max(0.55, min(0.99, 1.0 - 0.055 * ra_spread)), 2)
+        tot_mg = round(sum(ev["unit"]["tot_extracted_mg"] * sh for ev, sh in zip(items_ev, shares)) * (1.12 if len(items_ev) == 2 else 1.18), 2)
+        # Reward genuine complementarity over single-herb baseline (enforce parenteral parsimony: no redundant herb dilution)
+        best_single_trs = max(ev["trs_parenteral"] for ev in items_ev)
+        if p_trs < best_single_trs - 0.002:
+            return None
+        synergy_gain = max(0.0, p_trs - best_single_trs)
+        util = 0.54 * p_trs + 0.16 * org_sc + 0.18 * saf_m + 0.07 * hsp_compat + 0.05 * min(1.0, tot_mg / 3.5) + 0.35 * synergy_gain
+
+        n_k = len(items_ev)
+        herbs_label = " + ".join(f"{ev['herb_name']} {g:g}g" for ev, g in zip(items_ev, grams_tuple))
+        ret_merged: List[str] = []
+        flt_merged: List[str] = []
+        for ev in items_ev:
+            if ev["unit"]["retained_comps"]:
+                ret_merged.append(f"[{ev['herb_name']}] {ev['unit']['retained_comps'][0]}")
+            if ev["unit"]["filtered_comps"]:
+                flt_merged.append(ev["unit"]["filtered_comps"][0])
+
+        return {
+            "composition_kind": f"multi_{n_k}herb_coextract",
+            "design_type": f"{n_k}미 동일용매 공추출 약침 ({ratio_tag})",
+            "herbs_ko": f"{herbs_label} ({ratio_tag})",
+            "herb_ids": [ev["hid"] for ev in items_ev],
+            "herb_weights": [
+                {"herb_id": ev["hid"], "herb_name": ev["herb_name"], "grams": float(g)}
+                for ev, g in zip(items_ev, grams_tuple)
+            ],
+            "herb_count": n_k,
+            "extraction_method": u0["method_id"],
+            "extraction_label_ko": u0["method_label_ko"],
+            "co_extraction_mode_ko": f"동일공법 공추출 (Hansen 용매호환도 {int(hsp_compat * 100)}%)",
+            "hsp_compatibility": hsp_compat,
+            "ethanol_pct": u0["ethanol_pct"],
+            "route_id": recommended_route,
+            "route_label_ko": u0["pcfg"]["route_short_ko"],
+            "vehicle_id": u0["vehicle_id"],
+            "vehicle_label_ko": u0["vehicle_label_ko"],
+            "extracted_active_mg_per_ml": tot_mg,
+            "retained_compounds": ret_merged[:4],
+            "filtered_out": flt_merged[:2],
+            "trs_parenteral": round(p_trs, 4),
+            "synergy_delta_trs": round(p_trs - best_single_trs, 4),
+            "z_spec_inj": round((p_trs - mu_inj1) / sd_inj1, 2),
+            "organ_alignment": round(org_sc, 4),
+            "reversed_genes": p_rev[:8],
+            "mrgprx2_risk": comb_mrg,
+            "hemolysis_risk": comb_hem,
+            "wfi_precip_risk": comb_prc,
+            "safety_grade": "Clean_Optimal" if max_r < 0.28 else "Acupoint_IM_Eligible",
+            "rank_score": round(util, 4),
+            "rationale_ko": f"단방 최고 TRS 대비 ΔTRS {p_trs - best_single_trs:+.4f} 상보 역전 ({', '.join(p_rev[:4])})",
+        }
+
+    for _, m_list in by_method_key.items():
+        # Top 2-herb co-extractions with ratio optimization (2:1 vs 1:1)
+        for i in range(min(5, len(m_list))):
+            for j in range(i + 1, min(7, len(m_list))):
+                best_pair = None
+                for g_tup, r_tag in (((8.0, 4.0), "2:1 주·보 배합"), ((6.0, 6.0), "1:1 등량 배합")):
+                    cand_p = _eval_multi_same_solvent([m_list[i], m_list[j]], g_tup, r_tag)
+                    if cand_p and (best_pair is None or cand_p["rank_score"] > best_pair["rank_score"]):
+                        best_pair = cand_p
+                if best_pair is not None:
+                    few_herb_raw.append(best_pair)
+
+        # Top 3-herb co-extractions with ratio optimization (3:2:1 balanced vs 4:2:1 sovereign-focused)
+        for i in range(min(3, len(m_list))):
+            for j in range(i + 1, min(5, len(m_list))):
+                for k in range(j + 1, min(6, len(m_list))):
+                    best_triad = None
+                    for g_tup, r_tag in (((6.0, 4.0, 2.0), "3:2:1 표적·협동·안정"), ((8.0, 4.0, 2.0), "4:2:1 주약집중 배합")):
+                        cand_t = _eval_multi_same_solvent([m_list[i], m_list[j], m_list[k]], g_tup, r_tag)
+                        if cand_t and (best_triad is None or cand_t["rank_score"] > best_triad["rank_score"]):
+                            best_triad = cand_t
+                    if best_triad is not None:
+                        few_herb_raw.append(best_triad)
+
+    # Also evaluate Dual-Fraction Sterile Blending (수증기 증류 정유분획 1미 + 수침법 수용성분획 1미 → 무균 혼합)
+    steam_top = by_method_key.get(("steam_distillation", 70.0, "saline_wfi"), [])[:3]
+    wap_top = by_method_key.get(("water_alcohol_precip", 80.0, "saline_wfi"), [])[:3]
+    for sv in steam_top:
+        for wv in wap_top:
+            if sv["hid"] == wv["hid"]:
                 continue
-            comb_mrg = round(min(0.95, max(a["mrgprx2_risk"], b["mrgprx2_risk"]) + 0.04), 3)
-            comb_hem = round(min(0.95, max(a["hemolysis_risk"], b["hemolysis_risk"]) + 0.03), 3)
-            comb_prc = round(min(0.95, max(a["wfi_precip_risk"], b["wfi_precip_risk"]) + 0.03), 3)
-            if max(comb_mrg, comb_hem, comb_prc) >= 0.50:
+            comb_mrg = round(min(0.95, max(sv["unit"]["max_mrgprx2"], wv["unit"]["max_mrgprx2"]) + 0.03), 3)
+            comb_hem = round(min(0.95, 0.5 * (sv["unit"]["max_hemo"] + wv["unit"]["max_hemo"]) + 0.02), 3)
+            comb_prc = round(min(0.95, max(sv["unit"]["max_precip"], wv["unit"]["max_precip"]) + 0.04), 3)
+            if max(comb_mrg, comb_hem, comb_prc) >= safety_limit_multi:
                 continue
-            merged_sig: Dict[str, float] = {}
-            for g in set(a["_gene_sig"].keys()) | set(b["_gene_sig"].keys()):
-                merged_sig[g] = float(np.clip(0.6 * a["_gene_sig"].get(g, 0.0) + 0.6 * b["_gene_sig"].get(g, 0.0), -1.3, 1.3))
+            merged_sig = {}
+            for gsym in set(sv["unit"]["parenteral_gene_sig"].keys()) | set(wv["unit"]["parenteral_gene_sig"].keys()):
+                merged_sig[gsym] = float(np.clip(
+                    0.65 * sv["unit"]["parenteral_gene_sig"].get(gsym, 0.0)
+                    + 0.65 * wv["unit"]["parenteral_gene_sig"].get(gsym, 0.0),
+                    -1.30,
+                    1.30,
+                ))
             p_trs, p_rev = _score_transcriptomic_reversal(merged_sig, {}, v_pat, 0.0)
-            safety_m = 1.0 - 0.55 * max(comb_mrg, comb_hem, comb_prc)
-            r_sc = 0.62 * p_trs + 0.24 * safety_m + 0.14 * min(1.0, (a["extracted_active_mg_per_ml"] + b["extracted_active_mg_per_ml"]) / 4.5)
-            pair_candidates.append({
-                "design_type": "복합 약침 (2미 동일공법 정제 배오)",
-                "herbs_ko": f"{a['herbs_ko'].replace(' 단독', '')} + {b['herbs_ko'].replace(' 단독', '')} (1:1)",
-                "herb_ids": a["herb_ids"] + b["herb_ids"],
-                "extraction_method": a["extraction_method"],
-                "extraction_label_ko": a["extraction_label_ko"],
-                "ethanol_pct": a["ethanol_pct"],
-                "route_id": a["route_id"],
-                "route_label_ko": a["route_label_ko"],
-                "vehicle_id": a["vehicle_id"],
-                "vehicle_label_ko": a["vehicle_label_ko"],
-                "extracted_active_mg_per_ml": round(0.5 * (a["extracted_active_mg_per_ml"] + b["extracted_active_mg_per_ml"]), 2),
-                "retained_compounds": (a["retained_compounds"][:2] + b["retained_compounds"][:2]),
-                "filtered_out": (a["filtered_out"][:1] + b["filtered_out"][:1]),
+            best_s = max(sv["trs_parenteral"], wv["trs_parenteral"])
+            if p_trs <= best_s + 0.008:
+                continue
+            org_sc = _score_organ_alignment(_compute_parenteral_organ_scores(merged_sig), org_dem)
+            max_r = max(comb_mrg, comb_hem, comb_prc)
+            saf_m = 1.0 - 0.60 * max_r
+            tot_mg = round(0.5 * (sv["unit"]["tot_extracted_mg"] + wv["unit"]["tot_extracted_mg"]) * 1.15, 2)
+            util = 0.55 * p_trs + 0.16 * org_sc + 0.18 * saf_m + 0.11 * min(1.0, tot_mg / 3.2) + 0.35 * (p_trs - best_s)
+            few_herb_raw.append({
+                "composition_kind": "multi_2herb_dual_fraction",
+                "design_type": "2미 이원분획 무균배합 약침 (증류분획 + 수침분획)",
+                "herbs_ko": f"{sv['herb_name']} 6g(증류) + {wv['herb_name']} 6g(수침)",
+                "herb_ids": [sv["hid"], wv["hid"]],
+                "herb_weights": [
+                    {"herb_id": sv["hid"], "herb_name": sv["herb_name"], "grams": 6.0},
+                    {"herb_id": wv["hid"], "herb_name": wv["herb_name"], "grams": 6.0},
+                ],
+                "herb_count": 2,
+                # Maps to supercritical_co2_etoh + cosolvent_micellar in single-process MODE 05 simulation
+                "extraction_method": "supercritical_co2_etoh",
+                "extraction_label_ko": "이원추출 무균배합 (증류+수침 / MODE05: 초임계CO₂+EtOH 모사)",
+                "co_extraction_mode_ko": "휘발성 정유 증류액 + 수용성 수침 정제액 분리추출 후 등장 무균배합",
+                "hsp_compatibility": 0.94,
+                "ethanol_pct": 70.0,
+                "route_id": recommended_route,
+                "route_label_ko": sv["unit"]["pcfg"]["route_short_ko"],
+                "vehicle_id": "cosolvent_micellar",
+                "vehicle_label_ko": "HP-β-CD/등장 가용화 무균배합",
+                "extracted_active_mg_per_ml": tot_mg,
+                "retained_compounds": (
+                    ([f"[{sv['herb_name']}·증류] {sv['unit']['retained_comps'][0]}"] if sv["unit"]["retained_comps"] else [])
+                    + ([f"[{wv['herb_name']}·수침] {wv['unit']['retained_comps'][0]}"] if wv["unit"]["retained_comps"] else [])
+                ),
+                "filtered_out": (sv["unit"]["filtered_comps"][:1] + wv["unit"]["filtered_comps"][:1]),
                 "trs_parenteral": round(p_trs, 4),
-                "reversed_genes": p_rev[:7],
+                "synergy_delta_trs": round(p_trs - best_s, 4),
+                "z_spec_inj": round((p_trs - mu_inj1) / sd_inj1, 2),
+                "organ_alignment": round(org_sc, 4),
+                "reversed_genes": p_rev[:8],
                 "mrgprx2_risk": comb_mrg,
                 "hemolysis_risk": comb_hem,
                 "wfi_precip_risk": comb_prc,
-                "safety_grade": "Clean_Optimal" if max(comb_mrg, comb_hem, comb_prc) < 0.28 else "Acupoint_IM_Eligible",
-                "rank_score": round(r_sc, 4),
+                "safety_grade": "Clean_Optimal" if max_r < 0.28 else "Acupoint_IM_Eligible",
+                "rank_score": round(util, 4),
+                "rationale_ko": f"휘발성 통각·혈류 분획({sv['herb_name']})과 수용성 항염·보호 분획({wv['herb_name']}) 직교 결합 (ΔTRS {p_trs - best_s:+.4f})",
             })
 
-    combined_out = []
-    for x in top_singles[:4] + sorted(pair_candidates, key=lambda r: r["rank_score"], reverse=True)[:2]:
-        cp = {k: v for k, v in x.items() if not k.startswith("_")}
-        combined_out.append(cp)
-    combined_out.sort(key=lambda r: r["rank_score"], reverse=True)
+    # Deduplicate few-herb compositions by sorted herb_id set so top list shows diverse 2-herb & 3-herb designs
+    few_herb_raw.sort(key=lambda x: x["rank_score"], reverse=True)
+    seen_sets: Set[Tuple[str, ...]] = set()
+    few_herb_compositions: List[Dict[str, Any]] = []
+    for cand in few_herb_raw:
+        skey = tuple(sorted(cand["herb_ids"]))
+        if skey in seen_sets:
+            continue
+        seen_sets.add(skey)
+        few_herb_compositions.append(cand)
+        if len(few_herb_compositions) >= 12:
+            break
+
+    # Ensure at least two synergistic 3-herb compositions appear in the top few-herb showcase if available, then keep monotonic score order
+    if sum(1 for x in few_herb_compositions[:6] if x["herb_count"] == 3) < 2:
+        triads_extra = [
+            x for x in few_herb_raw
+            if x["herb_count"] == 3 and tuple(sorted(x["herb_ids"])) not in {tuple(sorted(c["herb_ids"])) for c in few_herb_compositions[:6]}
+        ]
+        if triads_extra:
+            few_herb_compositions = few_herb_compositions[:5] + triads_extra[:2] + few_herb_compositions[5:]
+            few_herb_compositions.sort(key=lambda x: x["rank_score"], reverse=True)
+            few_herb_compositions = few_herb_compositions[:10]
+
+    if few_herb_compositions:
+        f_logits = np.array([x["rank_score"] * 10.5 for x in few_herb_compositions], dtype=np.float64)
+        f_logits -= np.max(f_logits)
+        f_probs = np.exp(f_logits) / (np.sum(np.exp(f_logits)) + 1e-9)
+        for idx_f, item in enumerate(few_herb_compositions):
+            item["rank"] = idx_f + 1
+            item["posterior_prob_pct"] = round(float(f_probs[idx_f]) * 100.0, 2)
+
+    single_out = [
+        {k: v for k, v in x.items() if not k.startswith("_")}
+        for x in single_herb_candidates[:8]
+    ]
+    few_out = few_herb_compositions[:8]
+
+    # Compute quantitative Parenteral Mechanistic Coverage (% of v_patient directly reversed via Wing A + Wing B)
+    best_all_sigs = (
+        [x["_gene_sig"] for x in single_herb_candidates[:1]]
+        + [x["trs_parenteral"] for x in few_out[:1]]
+    )
+    top_parenteral_trs = max(
+        ([single_out[0]["trs_parenteral"]] if single_out else [0.0])
+        + ([few_out[0]["trs_parenteral"]] if few_out else [0.0])
+    )
+    # Fraction of v_patient demand genes directly hit with reversing sign by top single or few-herb extract
+    best_rev_genes: Set[str] = set()
+    if single_out:
+        best_rev_genes |= set(single_out[0]["reversed_genes"])
+    if few_out:
+        best_rev_genes |= set(few_out[0]["reversed_genes"])
+    tot_v_weight = sum(abs(float(val)) for val in v_pat.values()) or 1.0
+    hit_v_weight = sum(abs(float(val)) for g, val in v_pat.items() if g in best_rev_genes)
+    parenteral_coverage_pct = round(min(98.0, max(12.0, (hit_v_weight / tot_v_weight) * 100.0 * (0.65 + 0.55 * top_parenteral_trs))), 1)
+    luminal_only_share_pct = round(min(75.0, max(5.0, gamma_gut * 58.0 + max(0.0, def_idx) * 18.0)), 1)
+
+    # 3-Tier Clinical Role & Mechanistic Scope Verdict (Strictly framed around independent 1~3 herb pharmacopuncture!)
+    if has_high_depot_loc and mean_nat_fit >= 0.15 and def_idx <= 0.55:
+        tier_code = "Tier_A_Recommended"
+        tier_badge_ko = f"Tier A · 단방(1미)·소수복합(2~3미) 약침 주치료 고적합 (비경구 기전 커버리지 {parenteral_coverage_pct}%)"
+        feasibility_summary_ko = (
+            f"병위({', '.join(x['short_ko'] for x in act_locs[:2])})와 병성({', '.join(x['short_ko'] for x in act_nats[:2])})이 "
+            f"국소 신경-면역·미세혈관 데포(Wing B, f_depot≥1.0) 및 혈중 직격 순환(Wing A) 기전과 직접 일치합니다. "
+            f"경구 처방과 별개로 {screened_botanical_count}종 식물성 본초 × 8종 추출공정에서 추론된 단방(1미) 및 2~3미 공추출/이원분획 약침이 주치료로 유효합니다."
+        )
+    elif all_luminal_chronic or (def_idx >= 0.65 and not has_high_depot_loc) or (gamma_gut >= 0.72 and not has_high_depot_loc):
+        tier_code = "Tier_C_Oral_Mandatory"
+        tier_badge_ko = f"Tier C · 분절 경혈 단방·2~3미 약침 보조 제안 (비경구 커버리지 {parenteral_coverage_pct}% / 장내 다당류 축 {luminal_only_share_pct}%는 경구 분담)"
+        feasibility_summary_ko = (
+            f"환자 병기 중 장관 내강 미생물·고분자 다당류(Tier 3) 의존 분율({luminal_only_share_pct}%) 또는 만성 허손 비중이 높습니다. "
+            f"따라서 장내 생태계·대사 기질 복원은 경구로 분담하되, 약침 트랙에서는 내장-자율신경 분절 혈위({segmental_acupoint_guide_ko})를 표적으로 "
+            f"급성 염증·통증·미세순환을 직접 역전시키는 단방(1미) 및 2~3미 정제 추출 구성을 독립 도출했습니다."
+        )
+    else:
+        tier_code = "Tier_B_Adjunctive"
+        tier_badge_ko = f"Tier B · 분절 경혈·전신 단방(1미) 및 2~3미 약침 표적 설계 가능 (비경구 기전 커버리지 {parenteral_coverage_pct}%)"
+        feasibility_summary_ko = (
+            f"복합 증소({z_diff['composite_syndrome_ko']})의 전사체 수요 벡터(v_patient)에 대해 배수혈·모혈 분절 경로({segmental_acupoint_guide_ko}) 및 "
+            f"전신 혈중 순환(F_sys=84~88%)으로 직격 가능한 단방(1미) 및 2~3미 추출 구성을 독립 추론했습니다 (경구 치료와 병용 시 양익 시너지 극대화)."
+        )
+
+    # Combined top proposals (backward-compatible `proposals` list mixing top single + top 2~3 herb compositions)
+    combined_out = sorted(single_out[:3] + few_out[:4], key=lambda r: r["rank_score"], reverse=True)
 
     return {
         "feasibility_tier": tier_code,
         "feasibility_badge_ko": tier_badge_ko,
         "feasibility_summary_ko": feasibility_summary_ko,
+        "recommended_route": recommended_route,
+        "segmental_acupoint_guide_ko": segmental_acupoint_guide_ko,
+        "screened_botanical_herbs": screened_botanical_count,
+        "screened_extraction_regimes": len(CANDIDATE_PARENTERAL_EXTRACTION_REGIMES),
+        "parenteral_coverage_pct": parenteral_coverage_pct,
+        "luminal_only_share_pct": luminal_only_share_pct,
         "scientific_constraints_ko": [
-            "① 약재 수 상한(≤2~3미): 다미 탕제를 그대로 주사화하면 용해도 구(Hansen HSP) 불일치에 따른 미세입자 공침전(USP <788>)과 MRGPRX2 비만세포 가성알레르기 위험이 비선형 급증함.",
-            "② 장내 프로드럭·프리바이오틱 경로 우회: 0.22 μm 제균여과 및 수침/증류 공정에서 고분자 다당류(Tier 3)는 배제되므로 장-미생물 축(비위허약·장점막 재생)은 반드시 경구 투여로 해결해야 함.",
-            "③ 공법-성분 열역학 정합: 휘발성 정유·페닐프로파노이드(계지·당귀·천궁·곽향)는 수증기 증류 또는 초임계 CO₂+EtOH, 수용성 배당체·페놀산(단삼·작약·황금·삼칠)은 수침법(80% EtOH 침전) 또는 50% EtOH 정제가 필수임.",
+            "① 처방 비의존 독립 추론: 주사제·약침은 경구 고방(탕제)을 변환하지 않고, 환자 증소·전사체 수요(v_patient)로부터 180여 종 식물성 본초 × 8종 추출공법 공간에서 단방(1미)과 소수 약재(2~3미) 추출 구성을 별도 확률 추론함.",
+            "② 공추출 열역학(Hansen HSP) 및 이원분획 배합: 2~3미 복합 약침은 동일 용매 내 Hansen 용해도 구 호환성(공침전 억제)과 배합 비율(2:1, 1:1, 3:2:1)을 최적화하거나, 휘발성 증류분획+수용성 수침분획 이원 무균배합으로 설계함.",
+            "③ 비경구 하드 안전 게이트: 0.22 μm 제균여과 통과 유효성분만 반영하며, 비만세포 가성알레르기(MRGPRX2 < 0.50~0.52), 사포닌 적혈구 용혈(pHC50), 주사용수 재용해 침전 위험을 통과한 구성만 제안함.",
         ],
-        "proposals": combined_out[:5],
+        "single_herb_ranked": single_out,
+        "few_herb_compositions": few_out,
+        "proposals": combined_out[:6],
     }
 
 
@@ -2264,7 +2673,7 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
 # 9. Unified Public Entry Points for FastAPI WebApp & CLI
 # ==============================================================================
 def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
-    """Returns symptom scale grouped by domain, constitutions, presets, 10 Guoyi Dashi roster, and DB stats."""
+    """Returns symptom scale grouped by domain, constitutions, presets, 10 Guoyi Dashi roster, parenteral routes, and DB stats."""
     idx = _build_or_load_mechanistic_index(project_root)
     by_domain: Dict[str, List[Dict[str, Any]]] = {}
     for s in CLINICAL_SYMPTOM_SCALE:
@@ -2288,6 +2697,13 @@ def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
         "constitutions": list(CONSTITUTION_CATALOG.values()),
         "presets": CLINICAL_PRESET_CASES,
         "guoyi_dashi_10_roster": GUOYI_DASHI_10_ROSTER,
+        "parenteral_route_options": [
+            {"id": "auto", "label_ko": "자동 최적 비경구 경로 (병위증소 기반 경혈·분절 / 관절·병소 자동 선택)"},
+            {"id": "acupoint_pharmacopuncture", "label_ko": "경혈·배수/모혈 분절 약침 (F_sys=84% · 국소 신경면역 데포)"},
+            {"id": "intra_articular_local", "label_ko": "관절강·국소 병소 주사 (F_sys=62% · 활막·병소 고농도 데포)"},
+            {"id": "intramuscular_sc", "label_ko": "근육·피하 주사 IM/SC (F_sys=88% · 서방 전신 순환)"},
+            {"id": "intravenous", "label_ko": "정맥 주사 IV (F_sys=100% · 초엄격 MRGPRX2/용혈 안전 게이트)"},
+        ],
     }
 
 
@@ -2297,9 +2713,10 @@ def run_zhengsu_quad_axis_inference(
     constitution_id: str = "neutral",
     free_text: str = "",
     tradition_filter: str = "all",
+    parenteral_route: str = "auto",
     top_n: int = 12,
 ) -> Dict[str, Any]:
-    """End-to-end probabilistic Zhengsu × Quad-Axis inference for Oral & Pharmacopuncture modes."""
+    """End-to-end probabilistic Zhengsu × Quad-Axis inference for Oral & Independent Parenteral (1~3 Herb) Extraction modes."""
     mech_index = _build_or_load_mechanistic_index(project_root)
     z_diff = compute_zhengsu_differentiation(symptom_inputs, constitution_id=constitution_id, free_text=free_text)
     ranked_oral = rank_oral_prescriptions(z_diff, mech_index, tradition_filter=tradition_filter, top_n=top_n)
@@ -2310,7 +2727,9 @@ def run_zhengsu_quad_axis_inference(
         else {"base_slug": "", "base_korean_name": "", "base_trs": 0.0, "proposals": []}
     )
     de_novo = synthesize_de_novo_prescription(z_diff, mech_index, target_herb_count=5)
-    pharmacopuncture = evaluate_pharmacopuncture_feasibility_and_proposals(z_diff, mech_index)
+    pharmacopuncture = evaluate_pharmacopuncture_feasibility_and_proposals(
+        z_diff, mech_index, preferred_route=parenteral_route
+    )
 
     return {
         "differentiation": z_diff,
@@ -2321,5 +2740,6 @@ def run_zhengsu_quad_axis_inference(
         "catalog_scope": {
             "total_evaluated_formulas": len(mech_index["formulas"]),
             "tradition_filter": tradition_filter,
+            "parenteral_route": pharmacopuncture["recommended_route"],
         },
     }

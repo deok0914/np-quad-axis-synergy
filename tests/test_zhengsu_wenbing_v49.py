@@ -194,11 +194,55 @@ def test_pharmacopuncture_three_tier_feasibility_and_safety_gating() -> None:
     )
     pharm_a = res_a["pharmacopuncture_analysis"]
     assert pharm_a["feasibility_tier"] == "Tier_A_Recommended"
-    assert len(pharm_a["proposals"]) >= 2
-    for p in pharm_a["proposals"]:
-        assert 1 <= len(p["herb_ids"]) <= 2
-        assert max(p["mrgprx2_risk"], p["hemolysis_risk"], p["wfi_precip_risk"]) < 0.52
+    assert pharm_a["screened_botanical_herbs"] >= 165
+    assert pharm_a["screened_extraction_regimes"] == 8
+    assert 10.0 <= pharm_a["parenteral_coverage_pct"] <= 100.0
+    assert pharm_a["segmental_acupoint_guide_ko"]
 
+    # Track D-1: Independent Single-Herb (단방 1미) ranked extraction compositions
+    singles = pharm_a["single_herb_ranked"]
+    assert len(singles) >= 5
+    assert singles[0]["posterior_prob_pct"] >= singles[-1]["posterior_prob_pct"]
+    for s in singles:
+        assert s["herb_count"] == 1
+        assert len(s["herb_ids"]) == 1
+        assert s["herb_weights"][0]["grams"] == 10.0
+        assert max(s["mrgprx2_risk"], s["hemolysis_risk"], s["wfi_precip_risk"]) < 0.52
+
+    # Track D-2: Independent Few-Herb (2~3미 소수 복합) extraction compositions with gram-ratio optimization
+    few = pharm_a["few_herb_compositions"]
+    assert len(few) >= 4
+    assert few[0]["posterior_prob_pct"] >= few[-1]["posterior_prob_pct"]
+    herb_counts = {f["herb_count"] for f in few}
+    assert herb_counts.issubset({2, 3})
+    assert 2 in herb_counts
+    # Across clinical cases (joint arthralgia + gastric metaplasia), both 2-herb and 3-herb parsimony-passing designs are synthesized
+    preset_gastric = next(p for p in CLINICAL_PRESET_CASES if "장상피화생" in p["title_ko"] or "위염" in p["title_ko"])
+    res_g = run_zhengsu_quad_axis_inference(
+        PROJECT_ROOT,
+        symptom_inputs=preset_gastric["symptoms"],
+        constitution_id=preset_gastric["constitution"],
+    )
+    all_few_counts = herb_counts | {f["herb_count"] for f in res_g["pharmacopuncture_analysis"]["few_herb_compositions"]}
+    assert 2 in all_few_counts and 3 in all_few_counts
+    for f in few:
+        assert 2 <= len(f["herb_ids"]) <= 3
+        assert len(f["herb_weights"]) == len(f["herb_ids"])
+        assert max(f["mrgprx2_risk"], f["hemolysis_risk"], f["wfi_precip_risk"]) < 0.50
+
+    # Intravenous route override must enforce ultra-strict (< 0.36) MRGPRX2/hemolysis/precipitation ceiling
+    res_iv = run_zhengsu_quad_axis_inference(
+        PROJECT_ROOT,
+        symptom_inputs=preset_joint["symptoms"],
+        constitution_id=preset_joint["constitution"],
+        parenteral_route="intravenous",
+    )
+    pharm_iv = res_iv["pharmacopuncture_analysis"]
+    assert pharm_iv["recommended_route"] == "intravenous"
+    for item in pharm_iv["single_herb_ranked"] + pharm_iv["few_herb_compositions"]:
+        assert max(item["mrgprx2_risk"], item["hemolysis_risk"], item["wfi_precip_risk"]) < 0.36
+
+    # Internal / chronic deficiency case still generates independent segmental single & 2~3 herb proposals while flagging luminal share
     preset_luminal = next(p for p in CLINICAL_PRESET_CASES if "근무력" in p["title_ko"] or "기허" in p["title_ko"])
     res_c = run_zhengsu_quad_axis_inference(
         PROJECT_ROOT,
@@ -208,6 +252,8 @@ def test_pharmacopuncture_three_tier_feasibility_and_safety_gating() -> None:
     )
     pharm_c = res_c["pharmacopuncture_analysis"]
     assert pharm_c["feasibility_tier"] == "Tier_C_Oral_Mandatory"
+    assert len(pharm_c["single_herb_ranked"]) >= 3
+    assert len(pharm_c["few_herb_compositions"]) >= 2
 
 
 def test_fastapi_zhengsu_and_atlas_asgi_endpoints() -> None:
