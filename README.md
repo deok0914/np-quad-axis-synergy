@@ -7,7 +7,7 @@
 
 **`NP Quad-Axis`**는 복합 천연물·한의학 처방(`상한금궤 273방` + `동의수세보원 사상 68방` + `길익동동 약징 64항목` + `개인 맞춤형 가감방`)을 **① 전신 혈중 흡수 축(Systemic Blood Wing)**과 **② 비흡수 배당체·다당류의 장내 미생물 생태 대사 축(Gut Microbiome Wing: $L_1 \to L_2 \to L_3 \to L_4$)**의 이중 국경(Dual-Border)으로 분기하고, **인터랙톰 위상 분리도(`STRING v12.0` $s_{AB}$)**, **단일세포 `Pseudobulk` $2\times 2$ Bliss 시너지(`EoB`)**, **완전 비순환 `10x Visium` 공간 역합성($\theta_{\text{syn}}$)**, **$k$-본초 영가설 보정 6대 장기 귀경($Z_{\text{spec}}$) 및 `KORE-Map` 질환 역전(`TRS`)**, 그리고 **`NVIDIA BioNeMo` 하이브리드 3D 결합 포켓 & 반합성 유도화(`Stage 11`)**까지 통합 검증하는 오픈소스 연구·설계 워크스테이션입니다.
 
-> **일반 8 GB RAM · 내장 그래픽 노트북(Windows / macOS)에서도 100% 구동 가능**하며, `NVIDIA_API_KEY` 입력 시 클라우드 `Boltz-2` / `MolMIM` NIM으로, `DGX Spark` / `H100 × 8` 서버에서는 로컬 Docker NIM으로 코드 변경 없이 확장됩니다.
+> **일반 8 GB RAM · 내장 그래픽 노트북(Windows PC)부터 현행 Apple Silicon Mac(MacBook Pro M5/M6 · Mac Studio Ultra 포함 macOS)까지 100% 네이티브 구동 가능**하며, `NVIDIA_API_KEY` 입력 시 클라우드 `Boltz-2` / `MolMIM` NIM으로, `Mac + DGX Spark (GB10)` 클러스터 및 `H100 × 8` 서버에서는 로컬 Docker NIM으로 코드 변경 없이 확장됩니다.
 
 ---
 
@@ -17,8 +17,8 @@
    * 상한·금궤 상용 용량 273방(`1兩 = 2g`)과 동의수세보원 사상처방 전체, 《약징》 본편·속편 주치·방치 원문 수록.
    * 마우스 휠·모바일 핀치 줌/팬 처방 가감 계보 지도에서 두 처방 간 약재 가감 및 그램(`g`) 배량 변화에 따른 `Hill` 몰 용량-수용체 점유율($\phi_{\text{dose}}$) 이동 실시간 비교.
 2. **한의사·연구자 개인 맞춤형 처방 빌더 & 프리셋 영구 저장 (`MODE 03` + `kmd_custom_presets.py`)**
-   * 약재별 자유 그램(`g`) 배합 및 4종 포제(`생용 raw` / `주자 wine_fried` / `초탄 charred` / **`사전발효 fermented` 양익 트레이드오프 비교**) 지원.
-   * 원내 경험방·맞춤 가감방을 로컬 JSON 프리셋으로 영구 저장·불러오기·동료 공유 가능하며, `configs/custom_presets/custom_herb_compounds.csv` 드롭인으로 코딩 없이 신규 본초·성분 확장 가능. 자세한 방법은 **[한의사 맞춤 설계 매뉴얼 (`CUSTOMIZATION_GUIDE_FOR_KMD.md`)](CUSTOMIZATION_GUIDE_FOR_KMD.md)** 참조.
+   * 약재별 자유 그램(`g`) 배합 및 포제(`생용 raw` / `주자 wine_fried` / `초탄 charred` / **`사전발효 fermented` — 대장 프리바이오틱 기질 감소·`LogS`/`UGT` 재포합·균주 `CAZyme` 및 아미노산 대사부산물 하류정제 조건 비교**) 지원.
+   * 원내 경험방·맞춤 가감방을 로컬 JSON 프리셋으로 영구 저장·불러오기·동료 공유 가능하며, `configs/custom_presets/custom_herb_compounds.csv` 드롭인으로 코딩 없이 신규 본초·성분 확장 가능. 자세한 방법은 **[한의사 맞춤 설계 매뉴얼 (`CUSTOMIZATION_GUIDE_FOR_KMD.md`)](CUSTOMIZATION_GUIDE_FOR_KMD.md)** 및 **[macOS 설치·운용 및 하드웨어 경계선 가이드 (`MAC_INSTALL_AND_OPERATION_TUTORIAL.md`)](MAC_INSTALL_AND_OPERATION_TUTORIAL.md)** 참조.
 3. **4대 축 · 10단계 정량 검증 및 반증 가능성(Falsifiability) 내장 (`Stage 1–10`)**
    * 내장 `RDKit SMIRKS` 장내 효소 탈당화·환원 분기, `MASI v2.0 + gutMGene v2.0` 부호 일관성(`SCI`), `KEGG PCSI`, `Full vs Disjoint` `STRING` 위상 분리도, 4분할 완전 비순환 `Visium NNLS` 공간 블록 부트스트랩($\theta_{\text{syn}}$), `k`-본초 무작위 처방 영가설 특이도($Z_{\text{spec}}$ — 40% 다당류 공유에 의한 대장염 쏠림 편향 완전 교정), `Standard vs --strict` 이중 감사 및 한의학/생명과학 분리형 2-트랙 튜토리얼 자동 생성.
 4. **NVIDIA BioNeMo 3D 결합 포켓 뷰어 & Stage 11 반합성 유도화 스튜디오 (`#tab-bionemo`)**

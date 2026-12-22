@@ -1491,7 +1491,7 @@ try {
                         <option value="raw">일괄 생용 (Raw — 배당체·장내축 강화)</option>
                         <option value="wine_fried">일괄 주자 (Wine-fried — 혈중 아글리콘 강화)</option>
                         <option value="charred">일괄 초탄 (Charred — 저분자 아글리콘 중심)</option>
-                        <option value="fermented">일괄 사전발효 (Fermented — 아글리콘↑ · 대장 프리바이오틱스↓ 비교)</option>
+                        <option value="fermented">일괄 사전발효 (Fermented — 아글리콘↑ · 대장 프리바이오틱스↓ · LogS/UGT 재포합·균주 정제 조건 비교)</option>
                       </select>
                     </div>
                   </div>
@@ -1589,7 +1589,7 @@ try {
                         <button type="button" class="preset-chip" onclick="applyInjPreset('distill_neuro')">계지+백작약 (수증기 증류 약침)</button>
                         <button type="button" class="preset-chip" onclick="applyInjPreset('water_etoh_antiinf')">황금+황련+황백+치자 (수침법 80% EtOH 정제)</button>
                         <button type="button" class="preset-chip" onclick="applyInjPreset('scco2_vascular')">단삼+천궁+강황 (초임계 CO₂+EtOH)</button>
-                        <button type="button" class="preset-chip" onclick="applyInjPreset('single_angelica_etoh70')">당귀 단독 (70% 에탄올 추출)</button>
+                        <button type="button" class="preset-chip" onclick="applyInjPreset('single_paeonia_etoh70')">백작약 단독 (70% 에탄올 추출 · Paeoniflorin/Albiflorin)</button>
                         <button type="button" class="preset-chip" onclick="applyInjPreset('saponin_buoh_iv')">인삼+황기 (n-부탄올 사포닌 · IV 용혈 감사)</button>
                       </div>
                     </div>
@@ -1608,7 +1608,7 @@ try {
                           <option value="활혈·대사·신경">활혈·대사·신경</option>
                         </select>
                         <label for="injHerbSearch" class="sr-only">주사 원료 본초명 검색</label>
-                        <input type="search" id="injHerbSearch" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="단일·복합 원료 본초 검색 (예: 당귀, 단삼, 황련, 계지, 홍화, 인삼, 시호...)" oninput="renderInjHerbGrid()" class="ui-input flex-1 px-3 py-1.5 text-[12.5px]"/>
+                        <input type="search" id="injHerbSearch" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="단일·복합 원료 본초 검색 (예: 백작약, 단삼, 황금, 황련, 계지, 인삼, 시호...)" oninput="renderInjHerbGrid()" class="ui-input flex-1 px-3 py-1.5 text-[12.5px]"/>
                       </search>
                       <div id="injHerbCatalogGrid" class="surface-card grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[205px] overflow-y-auto p-2"></div>
                       <div class="flex items-center justify-between pt-1">
@@ -2833,9 +2833,9 @@ function applyInjPreset(code) {
     document.getElementById('injExtractMethod').value = 'supercritical_co2_etoh';
     document.getElementById('injSubRoute').value = 'intramuscular_sc';
     document.getElementById('injVehicle').value = 'cosolvent_micellar';
-  } else if (code === 'single_angelica_etoh70') {
+  } else if (code === 'single_paeonia_etoh70') {
     INJ_CART = [
-      { herb_slug: 'angelicae_gigas_radix', korean_name: '당귀', grams: 12 }
+      { herb_slug: 'paeoniae_radix', korean_name: '작약', grams: 12 }
     ];
     document.getElementById('injExtractMethod').value = 'ethanol_gradient';
     setInjEthanolPct(70);

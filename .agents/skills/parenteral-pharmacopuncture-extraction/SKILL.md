@@ -3,7 +3,7 @@ name: parenteral-pharmacopuncture-extraction
 description: Executes and audits non-oral Parenteral / Injectable & Pharmacopuncture (약침·한약 주사제) formulations across 10 multi-solvent extraction methods (steam distillation, water+80% EtOH precipitation 수침법, 10 kDa ultrafiltration, continuous 5-99% ethanol gradient, supercritical CO2, SC-CO2+EtOH, ethyl acetate, n-butanol, NaDES, cosolvent/HP-beta-CD) and 4 parenteral routes (acupoint pharmacopuncture, IM/SC, IV, intra-articular) using FastSolv/BigSolDB 3D Hansen solubility thermodynamics, MRGPRX2 mast-cell anaphylactoid QSAR, and e-Hemolytic-Saponin RBC lysis safety screening.
 ---
 
-# Parenteral / Pharmacopuncture Multi-Solvent Extraction & Safety Skill (`v4.7`)
+# Parenteral / Pharmacopuncture Multi-Solvent Extraction & Safety Skill (`v4.8`)
 
 Extends the `NP Quad-Axis` platform to non-oral **Injectable / Pharmacopuncture (`administration_route="injectable"`)** formulations while keeping the existing **Oral (`administration_route="oral"`)** model 100% intact.
 
@@ -18,12 +18,14 @@ Extends the `NP Quad-Axis` platform to non-oral **Injectable / Pharmacopuncture 
    - **Stage 1–2 (`Wing A` Intravascular Systemic Circulation)**: Bypasses intestinal `TPSA` permeability barriers and gut-microbial `gusA/GH1` deglycosylation; intact water-soluble glycosides circulate directly (`F_sys = 0.62–1.00`, partial human plasma `CES1/CES2` esterase hydrolysis only) and map to curated intact-glycoside/alkaloid targets (`PARENTERAL_INTACT_CURATED_TARGETS`).
    - **Stage 3 (`Wing B` Local Interstitial Neuro-Immune Depot & Hepatic `MRP2` Biliary Axis)**: Models high-concentration local acupoint/interstitial nociceptor (`TRPV1/TRPA1`), purinergic (`ADORA2A`), microvascular (`NOS3`), and resident macrophage (`IL10/NLRP3`) signaling (`f_depot`) alongside hepatic `OATP1B1/MRP2` biliary enterohepatic feedback (`f_biliary` for `MW >= 330 Da`).
    - **Stage 8 & BioNeMo 3D Safety**: Screens human mast-cell `MRGPRX2` (`PDB: 7S8N` 3D pocket in `#tab-bionemo`) non-IgE anaphylactoid risk, `e-Hemolytic-Saponin` RBC lysis (`pHC50`), and `USP <788>` WFI precipitation stability, plus Stage 11 `"parenteral_solubility_safety"` optimization.
+4. **Isomer Resolution & Equipment Tier Epistemic Guardrails**:
+   - Explicitly distinguishes crude solvent fractionation / dispensary sterile filtration from `>99%` pharmaceutical single-API isolation (which requires `UHPLC-QTOF-MS/MS`, `400–600 MHz NMR`, and large-bore `DAC Prep-HPLC / Prep-SFC` to resolve co-eluting structural isomers/epimers such as `Ginsenoside Rb2 vs Rc`, `20(S) vs 20(R)-Rg3`, `Paeoniflorin vs Albiflorin`, `Wogonin vs Oroxylin A`, or `Paclitaxel vs Cephalomannine`, as well as cGMP microfluidics/high-pressure homogenization with `DLS PDI < 0.20` and `Cryo-TEM` for precision nano-liposomal parenterals).
 
 ## Standard CLI & WebApp Usage
 
 ```powershell
 # Run full 10-stage + 2-track tutorial report for a Steam-Distillation Acupoint Pharmacopuncture
-.venv/Scripts/python.exe generate_synergy_report.py --route injectable --herbs cinnamomi_ramulus,paeoniae_radix,angelicae_gigas_radix --extraction-method steam_distillation --parenteral-route acupoint_pharmacopuncture --n-ppi-perms 800
+.venv/Scripts/python.exe generate_synergy_report.py --route injectable --herbs cinnamomi_ramulus,paeoniae_radix --extraction-method steam_distillation --parenteral-route acupoint_pharmacopuncture --n-ppi-perms 800
 
 # Run 70% Ethanol Extraction vs n-Butanol IV Safety Audit
 .venv/Scripts/python.exe generate_synergy_report.py --route injectable --herbs ginseng_radix,astragali_radix --extraction-method n_butanol --parenteral-route intravenous --n-ppi-perms 800

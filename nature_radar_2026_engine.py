@@ -1089,16 +1089,16 @@ def get_hardware_tier_roadmap_spec(project_root: Path = PROJECT_ROOT) -> Dict[st
             },
             {
                 "tier_id": "Tier1_Mac_AppleSilicon_MPS_MLX",
-                "name_ko": "Tier 1 · Mac 단독 운용 (Apple Silicon M3/M4 Pro·Max·Ultra · 36~192GB 통합메모리)",
-                "hardware": "macOS ARM64, PyTorch MPS + Apple MLX + CoreML, Unified Memory (150~819 GB/s)",
+                "name_ko": "Tier 1 · Mac 단독 운용 (현행 MacBook Pro M6 / M5 Pro·M5 Max ~128GB · Mac Studio M4 Max / M3 Ultra ~512GB 및 차기 M5 Ultra·M6 계열)",
+                "hardware": "macOS ARM64, PyTorch MPS + Apple MLX + CoreML, Unified Memory (153~819 GB/s; M5 Max 최대 128GB · ~614 GB/s, Mac Studio Ultra 최대 512GB)",
                 "study_count": tc.get("Tier1_Mac_AppleSilicon_MPS_MLX", 0),
                 "unlockable_workloads": [
                     "미지 대사체 및 LC-MS/MS 주석 로컬 추론: DeepMet 화학 언어모델(2026.01), MS2DeepScore 2.0 양/음이온 교차 스펙트럼(2026.02), ICEBERG 신경망 스펙트럼 파편 예측(2026.12)",
                     "중소형 전사체 섭동·약물 반응 트랜스포머(100M~3B): XPert 이중분기 섭동 예측(2026.01), PrePR-CT 소표본 공발현 사전지식 모델(2026.03), TxPert 다중 지식그래프 섭동(2026.05), CMonge 최적수송 단일세포 분포 예측(2026.06)",
                     "지식그래프·효소·비암호화 RNA 결합: BioPathNet 다중경로 링크 예측(2026.01), SMRTnet 2차구조 기반 RNA-저분자 결합(2026.01), KinForm/EnzGFM 대사효소 kcat·KM 추정(2026.03/07), DECODE 다중오믹스 디컨볼루션(2026.03)",
-                    "세포 형태·문헌 추론(MLX 4/8-bit 양자화): DINOv2 Cell Painting 특징 추출(2026.10), SmileyLlama 화학공간 탐색(2026.05), MedGemma/로컬 14B~32B RAG 원고 감사",
+                    "세포 형태·문헌 추론(MLX 4/8-bit 양자화): DINOv2 Cell Painting 특징 추출(2026.10), SmileyLlama 화학공간 탐색(2026.05), MedGemma/로컬 14B~70B RAG 원고 감사",
                 ],
-                "hard_ceiling": "NVIDIA CUDA / Triton / FlashAttention-3 / cuEquivariance 전용 커널 미지원으로 로컬 Docker BioNeMo NIM(Boltz-2, OpenFold3, Evo 2 40B, PhysDock) 네이티브 구동 불가",
+                "hard_ceiling": "NVIDIA CUDA / Triton / FlashAttention-3 / cuEquivariance 전용 커널 미지원으로 로컬 Docker BioNeMo NIM(Boltz-2, OpenFold3, Evo 2 40B, PhysDock) 네이티브 구동 불가 및 다성분 명시적 용매 분자동역학(MD/FEP) 처리량 한계",
             },
             {
                 "tier_id": "Tier2_Mac_Plus_4xDGX_Spark_Cluster",

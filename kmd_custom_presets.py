@@ -47,7 +47,7 @@ DEFAULT_SAMPLE_PRESETS: List[Dict[str, Any]] = [
         "preset_id": "kmd_sample_fermented_ginseng_compare",
         "title_ko": "[맞춤예시] 인삼·백출·감초 사전발효 vs 생용 비교방 (장내 효소 결손 환자용)",
         "author": "KMD Open-Source Template",
-        "indication": "장내 미생물 β-glucosidase 저하 비응답자(Non-responder) 대상 조건부 발효 설계 예시",
+        "indication": "장내 미생물 β-glucosidase 저하 비응답자 대상 조건부 발효 비교 (균주별 CAZyme 특이성 · 대장 프리바이오틱 기질 감소 · UGT/SULT 재포합 및 트립토판 등 아미노산 대사부산물 하류정제 조건 점검용)",
         "created_at": "2026-12-14T09:00:00Z",
         "herbs": [
             {"herb_id": "H03", "name_ko": "인삼", "grams": 8.0, "processing": "fermented"},
@@ -65,7 +65,7 @@ def ensure_preset_storage(root: Path = PROJECT_ROOT) -> Path:
     pjson = pdir / "kmd_personal_formulas.json"
     if not pjson.is_file():
         pjson.write_text(
-            json.dumps({"version": "4.6", "presets": DEFAULT_SAMPLE_PRESETS}, ensure_ascii=False, indent=2),
+            json.dumps({"version": "4.8", "presets": DEFAULT_SAMPLE_PRESETS}, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
     tmpl = pdir / "custom_herb_compounds_template.csv"
