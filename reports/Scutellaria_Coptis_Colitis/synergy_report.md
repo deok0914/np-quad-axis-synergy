@@ -2,10 +2,10 @@
 
 - **적응증**: 궤양성 대장염 및 점막장벽 염증 (Ulcerative Colitis)
 - **고유 대사/원성분 수 (Stage 1)**: 14종 (`RDKit_SMIRKS_GutEnzyme_Fallback`)
-- **전신 표적 유전자 (Stage 2)**: Standard 25종 / Strict 23종
+- **전신 표적 유전자 (Stage 2)**: Standard 26종 / Strict 23종
 - **장내 미생물 축 조절 유전자 (Stage 3)**: Standard 22종 / Strict 21종 (평균 부호일관성 SCI = 1.000)
-- **양익 수렴 허브 유전자 (Stage 4 L4)**: NLRP3, RELA, PPARG, NFKB1, TNF, TLR4, NOS2, STAT3, AHR
+- **양익 수렴 허브 유전자 (Stage 4 L4)**: NLRP3, RELA, NFKB1, TNF, PPARG, TLR4, NOS2, STAT3, AHR
 - **최상위 공표적 KEGG 경로 (Stage 4 L5)**: HIF-1 & Oxidative Stress Response (PCSI = 0.4716)
-- **STRING PPI 위상 분리도 (Stage 5)**: Menche `s_AB = -0.3830` (`Z = -1.23`, `p = 0.1247`)
-- **전사체 2x2 시너지 검정 (Stage 6)**: `beta_int = 0.5145` (`p = 1.434e-09`), `Excess over Bliss = +0.3386`
-- **Visium 공간 디컨볼루션 보정 시너지 (Stage 7)**: `Moran's I = -0.2052`, `theta_syn = +0.0917` (`p = 0.0120`)
+- **STRING PPI 위상 분리도 (Stage 5)**: Menche `s_AB = -0.3750` (`Z = -1.15`, `p = 0.1499`)
+- **전사체 2x2 시너지 검정 (Stage 6)**: `beta_int = 0.5367` (`p = 3.831e-09`), `Excess over Bliss = +0.3466`
+- **Visium 공간 디컨볼루션 보정 시너지 (Stage 7)**: `Moran's I = -0.2747`, `theta_syn = +0.0782` (`p = 0.0878`)

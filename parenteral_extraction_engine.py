@@ -276,6 +276,20 @@ PARENTERAL_INTACT_CURATED_TARGETS: List[Tuple[str, str, str, str, str, float, in
     ("ChEMBL_Ref", "Rutin", "C[C@@H]1O[C@@H](OC[C@H]2O[C@@H](Oc3c(-c4ccc(O)c(O)c4)oc4cc(O)cc(O)c4c3=O)[C@H](O)[C@@H](O)[C@@H]2O)[C@H](O)[C@H](O)[C@H]1O", "ICAM1", "ICAM-1 vascular adhesion", 6.45, -1, "31782012"),
     ("HERB2.0", "Liquiritin", "O=c1CC(c2ccc(O[C@@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O)cc2)Oc2cc(O)ccc12", "NLRP3", "NLRP3 inflammasome", 6.35, -1, "31092834"),
     ("HERB2.0", "Harpagoside", "O=C(/C=C/c1ccccc1)O[C@]1(C)C[C@@H](O)[C@H]2C=CO[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O)[C@]21O", "PTGS2", "COX-2", 6.45, -1, "31029384"),
+    # v4.9 Intact Parenteral Glycosides from Wenbing & Guoyi Dashi Materia Medica (Xuesaitong/Gastrodin/Breviscapine/Polydatin/Salidroside)
+    ("ChEMBL_Ref", "Notoginsenoside_R1", "CC(C)=CCC[C@](C)(O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O)[C@H]1CC[C@]2(C)[C@@H]1[C@H](O)C[C@@H]1[C@@]3(C)CC[C@H](O)C(C)(C)[C@@H]3[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O[C@@H]3OC[C@@H](O)[C@H](O)[C@H]3O)C[C@]12C", "NOS3", "Endothelial nitric oxide synthase", 6.80, 1, "33119284"),
+    ("HERB2.0", "Notoginsenoside_R1", "CC(C)=CCC[C@](C)(O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O)[C@H]1CC[C@]2(C)[C@@H]1[C@H](O)C[C@@H]1[C@@]3(C)CC[C@H](O)C(C)(C)[C@@H]3[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O[C@@H]3OC[C@@H](O)[C@H](O)[C@H]3O)C[C@]12C", "ICAM1", "ICAM-1 microvascular shield", 6.65, -1, "33119284"),
+    ("ChEMBL_Ref", "Gastrodin", "OC[C@H]1O[C@@H](Oc2ccc(CO)cc2)[C@H](O)[C@@H](O)[C@@H]1O", "NFE2L2", "NRF2 neurovascular shield", 6.65, 1, "32661920"),
+    ("HERB2.0", "Gastrodin", "OC[C@H]1O[C@@H](Oc2ccc(CO)cc2)[C@H](O)[C@@H](O)[C@@H]1O", "TRPV1", "TRPV1 nociceptor desensitization", 6.50, 1, "32661920"),
+    ("ChEMBL_Ref", "Scutellarin", "O=C(O)[C@H]1O[C@@H](Oc2cc3oc(-c4ccc(O)cc4)cc(=O)c3c(O)c2O)[C@H](O)[C@@H](O)[C@@H]1O", "NOS3", "Endothelial nitric oxide synthase", 6.85, 1, "33119204"),
+    ("HERB2.0", "Scutellarin", "O=C(O)[C@H]1O[C@@H](Oc2cc3oc(-c4ccc(O)cc4)cc(=O)c3c(O)c2O)[C@H](O)[C@@H](O)[C@@H]1O", "STAT3", "STAT3", 6.65, -1, "33119204"),
+    ("ChEMBL_Ref", "Polydatin", "OC[C@H]1O[C@@H](Oc2cc(O)cc(/C=C/c3ccc(O)cc3)c2)[C@H](O)[C@@H](O)[C@@H]1O", "SIRT1", "Sirtuin 1", 6.75, 1, "33291044"),
+    ("HERB2.0", "Polydatin", "OC[C@H]1O[C@@H](Oc2cc(O)cc(/C=C/c3ccc(O)cc3)c2)[C@H](O)[C@@H](O)[C@@H]1O", "NLRP3", "NLRP3 inflammasome", 6.60, -1, "33291044"),
+    ("ChEMBL_Ref", "Salidroside", "OC[C@H]1O[C@@H](OCCc2ccc(O)cc2)[C@H](O)[C@@H](O)[C@@H]1O", "PRKAA1", "AMPK alpha-1", 6.70, 1, "33519201"),
+    ("HERB2.0", "Salidroside", "OC[C@H]1O[C@@H](OCCc2ccc(O)cc2)[C@H](O)[C@@H](O)[C@@H]1O", "HIF1A", "HIF-1alpha hypoxia balance", 6.55, -1, "33519201"),
+    ("HERB2.0", "Arctiin", "COc1cc(C[C@@H]2COC(=O)[C@H]2Cc2ccc(OC)c(OC)c2)ccc1O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O", "TLR4", "Toll-like receptor 4", 6.45, -1, "31892411"),
+    ("HERB2.0", "Astilbin", "C[C@@H]1O[C@@H](O[C@H]2[C@H](c3ccc(O)c(O)c3)Oc3cc(O)cc(O)c3C2=O)[C@H](O)[C@H](O)[C@H]1O", "TNF", "Tumor necrosis factor", 6.55, -1, "33401928"),
+    ("HERB2.0", "Icariin", "COc1ccc(-c2oc3c(CC=C(C)C)c(O[C@@H]4O[C@H](CO)[C@@H](O)[C@H](O)[C@H]4O)cc(O)c3c(=O)c2O[C@@H]2O[C@@H](C)[C@H](O)[C@@H](O)[C@H]2O)cc1", "NOS3", "Endothelial nitric oxide synthase", 6.55, 1, "33440192"),
 ]
 
 

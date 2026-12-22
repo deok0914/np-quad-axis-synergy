@@ -22,6 +22,7 @@ dist_macos/
 data/cache/
 data/resolved/*.sqlite*
 data/resolved/*.duckdb*
+data/resolved/zhengsu_quad_axis_index*.json
 data/resolved/*/
 !data/resolved/Oryeong_San/
 !data/resolved/Scutellaria_Coptis_Colitis/

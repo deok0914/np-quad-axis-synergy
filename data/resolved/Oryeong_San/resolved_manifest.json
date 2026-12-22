@@ -2,6 +2,7 @@
   "slug": "Oryeong_San",
   "title_ko": "오령산 (五苓散)",
   "indication": "수분·전해질 대사 및 신장-장 축 염증 조절",
+  "administration_route": "oral",
   "herbs": [
     {
       "herb_id": "H12",
@@ -32,7 +33,7 @@
       "herb_slug": "alismatis_rhizoma",
       "korean_name": "택사",
       "english_name": "Alismatis Rhizoma",
-      "weight_ratio": 9.0,
+      "weight_ratio": 10.0,
       "processing_method": "raw"
     },
     {
@@ -47,5 +48,5 @@
   "custom_compounds": [],
   "n_input_records": 13,
   "n_unique_compounds": 8,
-  "compounds_csv": "data\\resolved\\Oryeong_San\\compounds_input.csv"
+  "compounds_csv": "C:\\Users\\설덕인\\Documents\\DrugTarget2\\data\\resolved\\Oryeong_San\\compounds_input.csv"
 }

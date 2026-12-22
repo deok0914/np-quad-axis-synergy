@@ -59,3 +59,35 @@ HERB2.0,Britannilactone,C=C1C(=O)O[C@@H]2C[C@@H](C)[C@H](CCCOC(C)=O)[C@@H](OC(C)
 HERB2.0,Sinomenine,COC1=CC23CCN(C)C4Cc5ccc(OC)c(c5C42)OC3CC1=O,AQP2,Aquaporin-2 water channel,6.55,-1,31448291
 HERB2.0,Eupatilin,COc1ccc(-c2cc(=O)c3c(O)c(OC)c(O)cc3o2)cc1OC,MUC2,Mucin-2,6.75,1,31209381
 HERB2.0,Tectorigenin,COc1c(O)cc(O)c2c(=O)c(-c3ccc(O)cc3)coc12,TLR4,Toll-like receptor 4,6.65,-1,31582910
+HERB2.0,1_Deoxynojirimycin,OC[C@H]1NC[C@H](O)[C@@H](O)[C@@H]1O,TLR4,Toll-like receptor 4,6.45,-1,32419820
+HERB2.0,Arctigenin,COc1cc(C[C@@H]2COC(=O)[C@H]2Cc2ccc(OC)c(OC)c2)ccc1O,PRKAA1,AMPK alpha-1,6.75,1,31892411
+HERB2.0,Artemisinin,C[C@@H]1CC[C@H]2[C@@H](C)C(=O)O[C@@H]3O[C@@]4(C)CC[C@@H]1[C@@]23OO4,STAT3,STAT3,6.85,-1,32910284
+HERB2.0,Taurine_Endogenous,NCCS(=O)(=O)O,HMOX1,Heme oxygenase 1,6.5,1,33109281
+HERB2.0,Epigoitrin,C=C[C@@H]1CNC(=S)O1,TNF,Tumor necrosis factor,6.55,-1,32718290
+HERB2.0,Germacrone,CC1=CCC(=C(C)C)C(=O)C/C(C)=C/CC1,NFE2L2,NRF2,6.6,1,32119082
+HERB2.0,Eucalyptol_1_8_Cineole,CC1(C)O[C@@]2(C)CC[C@@H]1CC2,RELA,NF-kappaB p65,6.55,-1,31592811
+HERB2.0,N_Acetyldopamine,CC(=O)NCCc1ccc(O)c(O)c1,IL6,Interleukin-6,6.55,-1,32009182
+HERB2.0,Beta_Ecdysterone,C[C@@H]([C@H](O)CCC(C)(C)O)[C@@]1(O)CC[C@H]2C3=CC(=O)[C@@H]4C[C@@H](O)[C@@H](O)C[C@]4(C)[C@H]3CC[C@@]21C,MMP9,Matrix metalloproteinase-9,6.6,-1,32881920
+HERB2.0,Tetrahydropalmatine,COc1ccc2c(c1OC)CN1CCc3cc(OC)c(OC)cc3[C@@H]1C2,PTGS2,COX-2,6.7,-1,33119284
+HERB2.0,4_Hydroxybenzyl_alcohol,OCc1ccc(O)cc1,BCL2,BCL-2 neuroprotection,6.65,1,32661920
+HERB2.0,Rhynchophylline,CCC1CN2CC[C@]3(C(=O)Nc4ccccc43)[C@@H]2C[C@@H]1/C(=C/OC)C(=O)OC,NLRP3,NLRP3 inflammasome,6.8,-1,32991023
+HERB2.0,Icaritin,COc1ccc(-c2oc3c(CC=C(C)C)c(O)cc(O)c3c(=O)c2O)cc1,SIRT1,Sirtuin 1,6.75,1,33440192
+HERB2.0,Gallic_acid,O=C(O)c1cc(O)c(O)c(O)c1,HMOX1,Heme oxygenase 1,6.6,1,31982011
+HERB2.0,Arecoline,COC(=O)C1=CCCN(C)C1,TNF,Tumor necrosis factor,6.4,-1,32109481
+HERB2.0,Costunolide,C=C1C(=O)O[C@@H]2/C=C(\C)CC/C=C(\C)CC[C@@H]12,NLRP3,NLRP3 inflammasome,6.85,-1,32441829
+HERB2.0,Nobiletin,COc1ccc(-c2cc(=O)c3c(OC)c(OC)c(OC)c(OC)c3o2)cc1OC,SIRT1,Sirtuin 1,6.7,1,32884910
+HERB2.0,Thymol,Cc1ccc(C(C)C)c(O)c1,TLR4,Toll-like receptor 4,6.55,-1,31772019
+HERB2.0,Nuciferine,COc1cc2c3c(c1OC)-c1ccccc1C[C@H]3N(C)CC2,NLRP3,NLRP3 inflammasome,6.65,-1,33102944
+HERB2.0,Eugenol,C=CCc1ccc(O)c(OC)c1,PTGS2,COX-2,6.6,-1,31550291
+HERB2.0,Borneol_D,CC1(C)[C@@H]2CC[C@@]1(C)[C@H](O)C2,ICAM1,ICAM-1 BBB vascular shield,6.55,-1,32510922
+HERB2.0,AKBA_Boswellic_acid,CC(=O)O[C@H]1CC[C@]2(C)[C@H]3C(=O)C=C4[C@@H]5[C@H](C)[C@@H](C)CC[C@]5(C)CC[C@]4(C)[C@@]3(C)CC[C@@H]2[C@]1(C)C(=O)O,RELA,NF-kappaB p65,6.9,-1,31884920
+HERB2.0,Guggulsterone_E,C/C=C1\C(=O)CC2C3CCC4=CC(=O)CCC4(C)C3CCC12C,STAT3,STAT3,6.8,-1,31662910
+HERB2.0,Trans_Anethole,COc1ccc(/C=C/C)cc1,TNF,Tumor necrosis factor,6.5,-1,31449201
+HERB2.0,Galangin,O=c1c(O)c(-c2ccccc2)oc2cc(O)cc(O)c12,PRKAA1,AMPK alpha-1,6.7,1,32771920
+HERB2.0,Isorhamnetin,COc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2O)ccc1O,PIK3CG,PI3K gamma,6.75,-1,32918273
+HERB2.0,Apigenin,O=c1cc(-c2ccc(O)cc2)oc2cc(O)cc(O)c12,FOXP3,FOXP3 Treg factor,6.65,1,32619283
+HERB2.0,Ganoderic_acid_A,C[C@H](CC(=O)CC(=O)O)[C@H]1CC(=O)[C@@]2(C)C3=C(C(=O)C[C@]12C)[C@@]1(C)CC[C@H](O)C(C)(C)[C@@H]1[C@@H](O)C3,FOXP3,FOXP3 Treg factor,6.75,1,33419280
+HERB2.0,Psoralen,O=c1ccc2cc3ccoc3cc2o1,SIRT1,Sirtuin 1,6.65,1,32819204
+HERB2.0,Leonurine,COc1cc(C(=O)OCCCCNC(=N)N)cc(OC)c1O,NFE2L2,NRF2,6.85,1,33201928
+HERB2.0,Shikonin,CC(C)=CC[C@H](O)C1=CC(=O)c2c(O)ccc(O)c2C1=O,TNF,Tumor necrosis factor,6.85,-1,33192018
+HERB2.0,Cordycepin,Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO)C[C@H]1O,TGFB1,TGF-beta 1,6.8,-1,33501922

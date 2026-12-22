@@ -57,3 +57,17 @@ Rosmarinic_acid,Escherichia coli,562,species,lps_gram_neg_suppression,-1,0.84,31
 Acteoside,Akkermansia muciniphila,239935,species,phenylethanoid_barrier_trophic,1,0.9,31827364
 Acteoside,Bacteroides fragilis,817,species,il10_treg_commensal,1,0.86,31827364
 TSG_Stilbene_Glucoside,Bifidobacterium longum,216816,species,stilbene_bifidogenic_bloom,1,0.87,30119283
+3_5_Dicaffeoylquinic_acid,Akkermansia muciniphila,239935,species,polyphenol_mucin_barrier_enrichment,1,0.89,32419820
+3_5_Dicaffeoylquinic_acid,Escherichia coli,562,species,pathobiont_endotoxin_suppression,-1,0.86,32419820
+Arctiin,Bifidobacterium adolescentis,1680,species,lignan_deglycosylation_indole_boost,1,0.9,31892411
+Arctiin,Faecalibacterium prausnitzii,853,species,butyrate_commensal_support,1,0.85,31892411
+Gastrodin,Lactobacillus plantarum,1590,species,gut_brain_indole_vagal_enrichment,1,0.88,32661920
+Notoginsenoside_R1,Akkermansia muciniphila,239935,species,vascular_barrier_saponin_trophic,1,0.91,33119284
+Notoginsenoside_R1,Bacteroides thetaiotaomicron,818,species,saponin_propionate_biotransformation,1,0.86,33119284
+Icariin,Faecalibacterium prausnitzii,853,species,prenylflavone_deglycosylation_scfa,1,0.88,33440192
+Hyperoside,Bifidobacterium longum,216816,species,galactoside_cleavage_acetate_boost,1,0.89,32884910
+Scutellarin,Akkermansia muciniphila,239935,species,flavone_glucuronide_mucin_shield,1,0.9,33119204
+Scutellarin,Escherichia coli,562,species,turbid_toxin_endotoxin_suppression,-1,0.87,33119204
+Polydatin,Roseburia intestinalis,166486,species,stilbene_butyrate_hepatoprotective_shift,1,0.89,33291044
+Astilbin,Faecalibacterium prausnitzii,853,species,uric_acid_turbid_excretion_butyrate,1,0.9,33401928
+Salidroside,Lactobacillus rhamnosus,47715,species,renal_gut_barrier_indole_support,1,0.88,33519201

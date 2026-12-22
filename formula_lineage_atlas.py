@@ -236,6 +236,57 @@ CURATED_PAIR_COMMENTARIES: Dict[Tuple[str, str], Dict[str, str]] = {
             "간담도 자극 없이 위장 상피 장벽 밀폐능과 미생물 인돌-AHR 항상성을 정밀 강화합니다."
         ),
     },
+    ("WB_TB002", "WB_TB003"): {
+        "headline": "[온병조변·상초위분] 은교산 ↔ 상국음: 금은화·우방자·형개·향시의 '신량해표·청열해독'에서 상엽·국화·행인의 '청폐선강·지해'로 초점 이동",
+        "kmd_fangyi": (
+            "오국통 《온병조변》에서 은교산은 '신량평제(辛涼平劑)'로 풍온 초기 위분 울열·발열·인통을 투표해독하는 반면, "
+            "상국음은 '신량경제(辛涼輕劑)'로 표열은 가볍고 폐락 해수가 주증일 때 상엽·국화·행인을 중심으로 폐기를 부드럽게 선강시킵니다."
+        ),
+        "bio_mech": (
+            "은교산의 Arctigenin(우방자 → STAT3/NLRP3 강력 억제) 및 Chlorogenic acid 고함량 해독 축에서, "
+            "상국음의 1-Deoxynojirimycin(상엽)·3,5-Dicaffeoylquinic acid(국화)·Amygdalin(행인) 기관지 점막 보호 및 AMPK 항염 축으로 전이됩니다."
+        ),
+    },
+    ("WB_TB056", "WB_TB065"): {
+        "headline": "[온병조변·자음통부] 증액탕 → 증액승기탕: 현삼·맥문동·생지황 '증수행주(增水行舟)' 기질 위에 대황·망초를 얹어 음허열결 조시를 통하",
+        "kmd_fangyi": (
+            "양명 온병에서 진액이 말라 배가 좌초된 상태에서는 승기탕만 쓰면 통변되지 않고 음액만 더 고갈됩니다. "
+            "증액탕 3미로 장관 진액을 먼저 채운 뒤 대황·망초를 결합한 증액승기탕은 온병학 자음공하법의 정수를 보여줍니다."
+        ),
+        "bio_mech": (
+            "Harpagoside/Catalpol/Acteoside 및 맥문동 다당류의 점막 수복·프리바이오틱 장벽 보호 위에 Emodin/Rhein(P2RX7-NLRP3 차단)과 삼투성 수분 유입이 결합됩니다."
+        ),
+    },
+    ("WB_TB026", "WB_TB148"): {
+        "headline": "[온병 위기영혈] 청영탕 → 서각지황탕: 금은화·연교·죽엽 '투열전기(透熱轉氣)'를 거두고 백작약/적작약·목단피 고농도 '량혈산어(涼血散瘀)'로 전환",
+        "kmd_fangyi": (
+            "영분증(청영탕)에서는 아직 열을 기분으로 되돌려 내보낼(透熱轉氣: 은화·연교·죽엽) 여지가 있으나, "
+            "혈분증(서각지황탕)에 이르면 출혈과 어열이 이미 형성되었으므로 작약·목단피를 중용하여 량혈과 산어를 동시에 수행해 열입혈분 어혈화를 막습니다."
+        ),
+        "bio_mech": (
+            "작약·목단피(Paeonol·Gallic acid·Paeoniflorin) 유입으로 혈관내피 ICAM1·PTGS2 염증 유착 및 미세혈전 억제 신호가 혈관내피 축(Vascular_Endothelium)에서 급상승합니다."
+        ),
+    },
+    ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_02_Nizhuan_Changhua"): {
+        "headline": "[국의대사·이전규 탁독론] 화탁해독기본방 → 역전장화방: 삼릉·아출·현호색·지룡·인삼 가미로 단순 위습열탁독에서 위암전병변(장상피화생) 미세환경 역전으로 심화",
+        "kmd_fangyi": (
+            "이전규 대사의 탁독론에서 초기 만성위염은 곽향·패란·황련·백화사설초로 기분 습탁독을 화탁해독하지만, "
+            "장상피화생(IM)·이형증생 단계에서는 탁독이 위락 혈분에 고착되므로 삼릉·현호색·삼칠·지룡으로 파어통락하고 인삼으로 정기를 북돋아 점막 재분화를 유도합니다."
+        ),
+        "bio_mech": (
+            "Apigenin/Scutellarin(반지련 → STAT3/CDK9 억제) + Tetrahydropalmatine/Notoginsenoside R1(내피 eNOS 및 P2RX7 염증 차단) 결합으로 점막 이형성 증식 신호 역전 폭이 커집니다."
+        ),
+    },
+    ("GD06_ZhangDaning_01_Bushen_Huoxue", "GD06_ZhangDaning_02_Shenshuai_Paidu"): {
+        "headline": "[국의대사·장대녕 신허혈어론] 보신활혈기본방 → 신쇠배독탕: 숙지황·산수유 자보약을 덜고 대황·토복령·동충하초를 투입해 만성신부전 요독 배설로 전환",
+        "kmd_fangyi": (
+            "장대녕 대사의 보신활혈법에서 CKD 초기(보신활혈기본방)는 보신익정과 활혈화어를 병행하나, "
+            "CKD 3~4기 질소혈증(신쇠배독탕)에 진입하면 자니한 숙지황을 빼고 대황·토복령·반하·진피로 장관-신장 축의 습탁요독을 통부설탁하면서 황기30g·동충하초·단삼으로 사구체 잔여 기능을 지킵니다."
+        ),
+        "bio_mech": (
+            "Cordycepin(동충하초 ADORA2A/AMPK·항-TGFB1 섬유화 억제) + Astilbin(토복령 장내 부티르산·요산/탁독 배설) + Emodin 장관 요독소 차단 축이 결합되어 신장-장 축 귀경 특이도가 상승합니다."
+        ),
+    },
 }
 
 
@@ -503,6 +554,56 @@ CURATED_LINEAGE_EDGES: List[Tuple[str, str, str]] = [
     ("SS_SE05_Gunggwi_Hyangso_San", "SS_SE17_Hyangbuja_Palmul_Tang", "-소엽·창출·총백 +작약8·백출4·백하수오4"),
     ("SS_SE05_Gunggwi_Hyangso_San", "SS_SE16_Gwakhyang_Jeonggi_San", "+곽향8·백출·반하·후박·계지·건강 (곽란)"),
     ("SS_SE16_Gwakhyang_Jeonggi_San", "SS_SE18_Hyangsa_Yangwi_Tang", "-소엽·창출·계지 +인삼4·사인4·향부자4·작약4"),
+    # --- 온병 방제 전수 (317방) 핵심 골격 계보 & 독자 체계 국의대사 10인 (74방) 계보 ---
+    ("WB_TB002", "WB_TB003", "-은화·우방자 +상엽·국화·행인 (풍온폐해)"),
+    ("WB_TB003", "WB_TB042", "+북사삼·패모·치자 (온조상폐)"),
+    ("WB_TB042", "WB_TB045", "+석고·맥동·아교·인삼·비파엽 (중증온조)"),
+    ("WB_TB003", "WB_TB046", "소엽·반하·전호·진피 전환 (양조외감)"),
+    ("WB_TB004", "WB_TB005", "+인삼9 (기진대갈)"),
+    ("WB_TB004", "WB_TB062", "+대황·행인·과루피 (담열폐위통부)"),
+    ("WB_TB004", "WB_TB011", "+수우각·현삼 (기혈양번발반)"),
+    ("WB_TB011", "WB_JW005", "+황련·황금·치자·연교·적작약·단피 (온역기혈양번)"),
+    ("WB_TB056", "WB_TB065", "+대황·망초 (증수행주 통변)"),
+    ("WB_TB065", "WB_TB061", "+인삼·당귀·아교·감초 (기음양허열결)"),
+    ("WB_TB065", "WB_TB063", "+황련·황백·적작약 (심소장열결)"),
+    ("WB_TB056", "WB_TB057", "-현삼 +북사삼·옥죽 (위음복구)"),
+    ("WB_TB056", "WB_TB138", "+백작약·아교·마인·자감초 (하초복맥)"),
+    ("WB_TB138", "WB_TB147", "+귀판·별갑·모려·계자황·오미자 (허풍내동)"),
+    ("WB_TB138", "WB_TB121", "청호·별갑·생지황·지모·목단피 (야열조량)"),
+    ("WB_TB026", "WB_TB013", "-생지황·단삼·황련 (청심포액열)"),
+    ("WB_TB026", "WB_TB148", "수우각·생지황·작약·목단피 (열입혈분)"),
+    ("WB_TB013", "WB_TB014", "+우황·사향·울금·황련·황금·치자 (량개심포)"),
+    ("WB_TB032", "WB_JW003", "+곽향·복령·택사·저령·향시 (습중열경)"),
+    ("WB_TB032", "WB_TB101", "+황금·복령·저령·대복피 (중초습열)"),
+    ("WB_TB101", "WB_JW084", "+인진호·석창포·사간·연교·박하 (습열시독)"),
+    ("WB_TB101", "WB_JW002", "황련·후박·석창포·향시·치자·노근 (습열곽란)"),
+    ("WB_TB032", "WB_YL01", "빈랑·후박·초과·황금·지모·작약 (온역막원)"),
+    ("WB_YL01", "WB_YL02", "+대황·갈근·강활·시호 (표리삼소)"),
+    ("WB_YL01", "WB_YLS01", "백강잠·선퇴·강황·대황 (승청강탁총방)"),
+    ("WB_YLS01", "WB_YLS02", "+은화·연교·황금·황련·지모·생지황 (경즉청지)"),
+    ("WB_YLS01", "WB_YLS13", "+지실·후박·망초·삼황·치자 (중자사지)"),
+    ("WB_TB057", "WB_JW001", "+서양삼·석곡·황련·죽엽·하엽·서과취의 (왕씨청서익기)"),
+    # --- 국의대사 10인 대표 방제 내부 진화 계보 ---
+    ("GD01_WangQi_08_Tebing_Guominkang", "GD01_WangQi_09_Tuomin_Tang", "+목단피·생지황·적작약 (혈열풍조 탈민)"),
+    ("GD01_WangQi_08_Tebing_Guominkang", "GD01_WangQi_10_Tuomin_Zhiti", "+백지·세신 (알레르기 비염 통규)"),
+    ("GD04_XiaGuicheng_02_Jinghou_Ziyin", "GD04_XiaGuicheng_03_Jinghou_Culuan", "+토사자·파극천 (음중구양 촉난포)"),
+    ("GD04_XiaGuicheng_03_Jinghou_Culuan", "GD04_XiaGuicheng_04_Jingjian_Pailuan", "+단삼·적작약·익모초·홍화 (보신활혈 촉배란)"),
+    ("GD04_XiaGuicheng_04_Jingjian_Pailuan", "GD04_XiaGuicheng_05_Jingqian_Zhuyang", "+당삼·백출·음양곽 (경전 황체조양)"),
+    ("GD04_XiaGuicheng_05_Jingqian_Zhuyang", "GD04_XiaGuicheng_06_Jingqian_Qingxin", "시호·단피·치자·황련·조구등 (심간울열 조율)"),
+    ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_02_Nizhuan_Changhua", "+삼릉·현호색·지룡·인삼 (장상피화생 역전)"),
+    ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_03_Huazhuo_Baowei", "+북사삼·석곡·백합·백작약 (위음휴손 보위)"),
+    ("GD07_ZhouZhongying_01_Xiaoai_Jiedu", "GD07_ZhouZhongying_07_Sanqi_Kangliu", "+백출·북사삼·삼칠 (부정화담소류)"),
+    ("GD03_LvRenhe_02_Zhixiao_Baoshen", "GD03_LvRenhe_01_Zhixiao_Tongmai", "+수질·지룡·익모초·현삼 (신락미형징가 파어)"),
+    ("GD03_LvRenhe_01_Zhixiao_Tongmai", "GD03_LvRenhe_07_Zhixiao_Xiezhuo", "+대황·토복령·반하 (신부전 설탁배독)"),
+    ("GD06_ZhangDaning_01_Bushen_Huoxue", "GD06_ZhangDaning_02_Shenshuai_Paidu", "+대황·토복령·동충하초 (만성신부전 배독)"),
+    ("GD05_LiuJiaxiang_01_Yifei_Jinfukang", "GD05_LiuJiaxiang_02_Ziyin_Shengjin", "+백합·석곡·생지황·상엽 (방사선 폐음복구)"),
+    ("GD05_LiuJiaxiang_01_Yifei_Jinfukang", "GD05_LiuJiaxiang_03_Wenyang_Kangai", "+토사자·파극천·당삼·영지 (비신양허 항암)"),
+    ("GD08_DengTietao_04_Wuzhi_Jianpi", "GD08_DengTietao_01_Qiangji_Jianli", "오지모도30·황기30 +승마·시호 (중증근무력증)"),
+    ("GD08_DengTietao_04_Wuzhi_Jianpi", "GD08_DengTietao_03_Jianpi_Yangxin", "+인삼·계지·단삼·맥동·오미자 (심비양허 심부전)"),
+    ("GD09_ZhuLiangchun_01_Yishen_Juanbi", "GD09_ZhuLiangchun_02_Tongfeng_Xiezhuo", "토복령30·의이인20·차전자·황백 (통풍설탁)"),
+    ("GD10_ZhangXuewen_01_Naoqiaotong", "GD10_ZhangXuewen_02_Qingnao_Tongluo", "+천마·조구등·하고초·차전자 (간열풍양 로뇌수어)"),
+    ("GD10_ZhangXuewen_01_Naoqiaotong", "GD10_ZhangXuewen_03_Xiaozhongfeng", "+황기20·삼칠·천마·반하 (TIA 익기활혈)"),
+
 ]
 
 
@@ -532,6 +633,23 @@ SASANG_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
     "동의수세보원·태음인": (620.0, 1180.0, "#1F7A6E", "SS_TE01_Taeeum_Jowi_Tang"),
     "동의수세보원·소음인": (1760.0, 1080.0, "#C84B31", "SS_SE03_Seungyang_Ikgi_Tang"),
     "고전 원류 모방(상한·후세방)": (1780.0, 340.0, "#4A5568", "SH001_Gyeji_Tang"),
+}
+
+WENBING_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
+    "온병전수·상초위분·신량추조": (420.0, 420.0, "#1F7A6E", "WB_TB002"),
+    "온병전수·기분양명·통부사열": (1180.0, 400.0, "#C84B31", "WB_TB004"),
+    "온병전수·습온서습·삼초분소": (1920.0, 520.0, "#2A7B88", "WB_TB032"),
+    "온병전수·영혈분·개규청심": (420.0, 1220.0, "#9B2C2C", "WB_TB026"),
+    "온병전수·하초자음·복맥식풍": (1180.0, 1240.0, "#6B46C1", "WB_TB138"),
+    "온병전수·온역막원·승강해독": (1960.0, 1280.0, "#B85D19", "WB_YL01"),
+}
+
+GUOYI_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
+    "국의대사10인·왕기(구종체질)·하계성(조주)": (460.0, 440.0, "#1F7A6E", "GD01_WangQi_08_Tebing_Guominkang"),
+    "국의대사10인·이전규(탁독)·주중영(암독어열)": (1320.0, 420.0, "#C84B31", "GD02_LiDiangui_01_Huazhuo_Jiedu"),
+    "국의대사10인·여인화(미형징가)·장대녕(신허혈어)": (2020.0, 520.0, "#2B6CB0", "GD06_ZhangDaning_01_Bushen_Huoxue"),
+    "국의대사10인·유가상(부정치암)·등철도(오장상관)": (680.0, 1220.0, "#8C6D46", "GD05_LiuJiaxiang_01_Yifei_Jinfukang"),
+    "국의대사10인·주양춘(충류통락)·장학문(로뇌수어)": (1660.0, 1220.0, "#6B46C1", "GD09_ZhuLiangchun_01_Yishen_Juanbi"),
 }
 
 
@@ -574,10 +692,20 @@ def _load_all_formulas_from_duckdb(db_path: Path) -> Tuple[Dict[str, Dict[str, A
         tradition = (
             "shanghan"
             if cat.startswith("상한금궤") or slug.startswith(("SH", "SJ_"))
-            else ("sasang" if cat.startswith("동의수세보원") or slug.startswith("SS_") else "classic")
+            else (
+                "sasang"
+                if cat.startswith("동의수세보원") or slug.startswith("SS_")
+                else (
+                    "wenbing"
+                    if cat.startswith("온병") or slug.startswith("WB_")
+                    else ("guoyi" if cat.startswith("국의대사") or slug.startswith("GD") else "classic")
+                )
+            )
         )
-        family = cat.replace("상한금궤·", "") if cat.startswith("상한금궤·") else (
-            cat if cat.startswith("동의수세보원") else "고전 원류 모방(상한·후세방)"
+        family = (
+            cat.replace("상한금궤·", "")
+            if cat.startswith("상한금궤·")
+            else (cat if cat.startswith(("동의수세보원", "온병", "국의대사")) else "고전 원류 모방(상한·후세방)")
         )
         bm = book_meta.get(slug, {})
         formulas[slug] = {
@@ -659,6 +787,12 @@ def build_formula_atlas_graph(
             if f["tradition"] == "sasang" or s in Sasang_Anchors
         }
         sectors = SASANG_FAMILY_SECTORS
+    elif tradition == "wenbing":
+        active_slugs = {s for s, f in formulas.items() if f["tradition"] == "wenbing"}
+        sectors = WENBING_FAMILY_SECTORS
+    elif tradition == "guoyi":
+        active_slugs = {s for s, f in formulas.items() if f["tradition"] == "guoyi"}
+        sectors = GUOYI_FAMILY_SECTORS
     else:
         active_slugs = {s for s, f in formulas.items() if f["tradition"] == "shanghan"}
         sectors = SHANGHAN_FAMILY_SECTORS
@@ -815,19 +949,8 @@ def build_formula_atlas_graph(
             "root_slug": root_slug,
         })
 
-    featured_pairs = (
-        [
-            {"base": "SH001_Gyeji_Tang", "target": "SH004_Gyeji_Geo_Jakyak_Tang", "title": "계지탕 vs 계지거작약탕 (-작약)"},
-            {"base": "SJ_P1_Gyeji_Ga_Hwanggi_Tang", "target": "SJ_P7_Hwanggi_Gyeji_Omul_Tang", "title": "계지가황기탕 vs 황기계지오물탕 (-감초·생강배량)"},
-            {"base": "SH001_Gyeji_Tang", "target": "SH007_Gyeji_Gamcho_Tang", "title": "계지탕 vs 계지감초탕 (2미 압축)"},
-            {"base": "SH001_Gyeji_Tang", "target": "SH003_Gyeji_Ga_Gye_Tang", "title": "계지탕 vs 계지가계탕 (계지 6→10g)"},
-            {"base": "SH018_Gyeji_Ga_Jakyak_Tang", "target": "SH008_Sogeonjung_Tang", "title": "계지가작약탕 vs 소건중탕 (+교이36)"},
-            {"base": "SH043_Soseunggi_Tang", "target": "SJ_P7_Hubak_Sammul_Tang", "title": "소승기탕 vs 후박삼물탕 (동일3미 용량역전)"},
-            {"base": "SH072_Sayeok_Tang", "target": "SH074_Tongmaek_Sayeok_Tang", "title": "사역탕 vs 통맥사역탕 (건강 3→6g)"},
-            {"base": "SH068_Oryeong_San_SH", "target": "SH069_Jeoryeong_Tang", "title": "오령산 vs 저령탕 (온양기화 vs 자음청열)"},
-        ]
-        if tradition != "sasang"
-        else [
+    if tradition == "sasang":
+        featured_pairs = [
             {"base": "SS_TE13_Galgeun_Haegi_Tang", "target": "SS_TE04_Yeolda_Hanso_Tang", "title": "갈근해기탕 vs 열다한소탕 (+나복자·길경)"},
             {"base": "SS_TE04_Yeolda_Hanso_Tang", "target": "SS_TE25_Cheongpye_Sagan_Tang", "title": "열다한소탕 vs 청폐사간탕 (+대황4)"},
             {"base": "SS_TE01_Taeeum_Jowi_Tang", "target": "SS_TE16_Handa_Yeolso_Tang", "title": "태음조위탕 vs 한다열소탕 (-건율 +행인)"},
@@ -837,7 +960,39 @@ def build_formula_atlas_graph(
             {"base": "SS_SE04_Hwanggi_Gyeji_Tang", "target": "SS_SE01_Hwanggi_Gyeji_Buja_Tang", "title": "황기계지탕 vs 황기계지부자탕 (+부자6)"},
             {"base": "Bojung_Ikgi_Tang", "target": "SS_SE14_Soeumin_Bojung_Ikgi_Tang", "title": "보중익기탕 vs 소음인 보중익기탕 (시호·승마→곽향·소엽)"},
         ]
-    )
+    elif tradition == "wenbing":
+        featured_pairs = [
+            {"base": "WB_TB002", "target": "WB_TB003", "title": "은교산 vs 상국음 (풍온투표 vs 청폐지해)"},
+            {"base": "WB_TB056", "target": "WB_TB065", "title": "증액탕 vs 증액승기탕 (+대황·망초 증수행주)"},
+            {"base": "WB_TB065", "target": "WB_TB061", "title": "증액승기탕 vs 신가황룡탕 (+인삼·당귀 정허사실)"},
+            {"base": "WB_TB026", "target": "WB_TB148", "title": "청영탕 vs 서각지황탕 (투열전기 vs 량혈산어)"},
+            {"base": "WB_TB032", "target": "WB_JW003", "title": "삼인탕 vs 곽박하령탕 (습온삼초 vs 표습해표)"},
+            {"base": "WB_TB138", "target": "WB_TB147", "title": "가감복맥탕 vs 대정풍주 (+삼갑·계자황 허풍식풍)"},
+            {"base": "WB_YL01", "target": "WB_YLS01", "title": "달원음 vs 승강산 (막원개달 vs 승청강탁)"},
+            {"base": "WB_TB011", "target": "WB_JW005", "title": "화반탕 vs 청온패독음 (기혈양번 12경 설화)"},
+        ]
+    elif tradition == "guoyi":
+        featured_pairs = [
+            {"base": "GD01_WangQi_08_Tebing_Guominkang", "target": "GD01_WangQi_09_Tuomin_Tang", "title": "[왕기] 특품질 과민강방 vs 탈민탕"},
+            {"base": "GD02_LiDiangui_01_Huazhuo_Jiedu", "target": "GD02_LiDiangui_02_Nizhuan_Changhua", "title": "[이전규] 화탁해독기본방 vs 역전장화방(IM역전)"},
+            {"base": "GD03_LvRenhe_02_Zhixiao_Baoshen", "target": "GD03_LvRenhe_01_Zhixiao_Tongmai", "title": "[여인화] 지소보신녕 vs 지소통맥녕(미형징가)"},
+            {"base": "GD04_XiaGuicheng_03_Jinghou_Culuan", "target": "GD04_XiaGuicheng_04_Jingjian_Pailuan", "title": "[하계성] 경후말기 촉난포탕 vs 경간기 촉배란탕"},
+            {"base": "GD05_LiuJiaxiang_01_Yifei_Jinfukang", "target": "GD05_LiuJiaxiang_03_Wenyang_Kangai", "title": "[유가상] 익폐소적탕(금복강) vs 온양보신항암방"},
+            {"base": "GD06_ZhangDaning_01_Bushen_Huoxue", "target": "GD06_ZhangDaning_02_Shenshuai_Paidu", "title": "[장대녕] 보신활혈기본방 vs 신쇠배독탕(CKD)"},
+            {"base": "GD08_DengTietao_04_Wuzhi_Jianpi", "target": "GD08_DengTietao_01_Qiangji_Jianli", "title": "[등철도] 오지모도건비방 vs 강기건력음(MG)"},
+            {"base": "GD10_ZhangXuewen_01_Naoqiaotong", "target": "GD10_ZhangXuewen_02_Qingnao_Tongluo", "title": "[장학문] 뇌규통활혈이수탕 vs 청뇌통락평간방"},
+        ]
+    else:
+        featured_pairs = [
+            {"base": "SH001_Gyeji_Tang", "target": "SH004_Gyeji_Geo_Jakyak_Tang", "title": "계지탕 vs 계지거작약탕 (-작약)"},
+            {"base": "SJ_P1_Gyeji_Ga_Hwanggi_Tang", "target": "SJ_P7_Hwanggi_Gyeji_Omul_Tang", "title": "계지가황기탕 vs 황기계지오물탕 (-감초·생강배량)"},
+            {"base": "SH001_Gyeji_Tang", "target": "SH007_Gyeji_Gamcho_Tang", "title": "계지탕 vs 계지감초탕 (2미 압축)"},
+            {"base": "SH001_Gyeji_Tang", "target": "SH003_Gyeji_Ga_Gye_Tang", "title": "계지탕 vs 계지가계탕 (계지 6→10g)"},
+            {"base": "SH018_Gyeji_Ga_Jakyak_Tang", "target": "SH008_Sogeonjung_Tang", "title": "계지가작약탕 vs 소건중탕 (+교이36)"},
+            {"base": "SH043_Soseunggi_Tang", "target": "SJ_P7_Hubak_Sammul_Tang", "title": "소승기탕 vs 후박삼물탕 (동일3미 용량역전)"},
+            {"base": "SH072_Sayeok_Tang", "target": "SH074_Tongmaek_Sayeok_Tang", "title": "사역탕 vs 통맥사역탕 (건강 3→6g)"},
+            {"base": "SH068_Oryeong_San_SH", "target": "SH069_Jeoryeong_Tang", "title": "오령산 vs 저령탕 (온양기화 vs 자음청열)"},
+        ]
 
     return {
         "tradition": tradition,

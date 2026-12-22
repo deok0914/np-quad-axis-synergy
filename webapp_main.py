@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 import uvicorn
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Body, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from cytoscape_desktop_bridge import get_cytoscape_status, push_report_to_cytoscape_desktop
@@ -68,6 +68,7 @@ from nature_radar_2026_engine import (
     run_nature_radar_2026_audit,
 )
 from shanghan_jingui_yakjing_catalog import YAKJING_NAME_ALIASES, YAKJING_SUMMARY_DB, get_book_formula_metadata_map
+from zhengsu_quad_axis_engine import get_zhengsu_studio_schema, run_zhengsu_quad_axis_inference
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DB_PATH = init_and_seed_duckdb(PROJECT_ROOT)
@@ -141,10 +142,41 @@ def api_catalog() -> JSONResponse:
 
 @app.get("/api/formulas/atlas")
 def api_formulas_atlas(tradition: str = Query("shanghan")) -> JSONResponse:
-    trad = "sasang" if tradition.lower() == "sasang" else "shanghan"
+    t_low = tradition.strip().lower()
+    trad = t_low if t_low in ("shanghan", "sasang", "wenbing", "guoyi") else "shanghan"
     done_slugs = {r["slug"] for r in _list_completed_reports()}
     graph = build_formula_atlas_graph(DB_PATH, tradition=trad, completed_slugs=done_slugs)
     return JSONResponse({"ok": True, **graph})
+
+
+@app.get("/api/zhengsu/schema")
+def api_zhengsu_schema() -> JSONResponse:
+    try:
+        data = get_zhengsu_studio_schema(PROJECT_ROOT)
+        return JSONResponse({"ok": True, **data})
+    except Exception as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
+
+
+@app.post("/api/zhengsu/infer")
+def api_zhengsu_infer(payload: Dict[str, Any] = Body(...)) -> JSONResponse:
+    try:
+        symptoms = payload.get("symptoms") or []
+        constitution = str(payload.get("constitution") or "neutral")
+        free_text = str(payload.get("free_text") or "")
+        tradition_filter = str(payload.get("tradition_filter") or "all")
+        top_n = int(payload.get("top_n") or 12)
+        res = run_zhengsu_quad_axis_inference(
+            PROJECT_ROOT,
+            symptom_inputs=symptoms,
+            constitution_id=constitution,
+            free_text=free_text,
+            tradition_filter=tradition_filter,
+            top_n=max(3, min(30, top_n)),
+        )
+        return JSONResponse({"ok": True, **res})
+    except Exception as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
 
 
 @app.get("/api/formulas/compare")
@@ -1214,18 +1246,21 @@ try {
       <div class="flex items-center gap-2">
         <span class="ms-icon text-[#2DD4BF]" aria-hidden="true">biotech</span>
         <span class="font-display font-bold text-white text-[15px] tracking-tight">NP QUAD-AXIS</span>
-        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v4.8</span>
+        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v4.9</span>
       </div>
       <div class="text-[11.5px] text-[#8A92A0] mt-1">10-Stage Translational Systems Pharmacology</div>
     </div>
 
     <nav aria-label="워크스테이션 섹션 내비게이션">
-      <div class="nav-group-label">01 / Formulation &amp; Lineage Atlas</div>
+      <div class="nav-group-label">01 / Zhengsu · Formulation · Atlas</div>
+      <button type="button" class="nav-item" id="btn-tab-zhengsu" onclick="switchTab('tab-zhengsu'); ensureZhengsuStudioReady();">
+        <span class="ms-icon" aria-hidden="true">clinical_notes</span><span>문진·증소·체질 × 4대축 추론</span>
+      </button>
       <button type="button" class="nav-item" id="btn-tab-atlas" onclick="switchTab('tab-atlas'); ensureAtlasLoaded();">
-        <span class="ms-icon" aria-hidden="true">explore</span><span>상한·사상 처방 지도 &amp; 가감 비교</span>
+        <span class="ms-icon" aria-hidden="true">explore</span><span>상한·사상·온병·국의대사 계보도</span>
       </button>
       <button type="button" class="nav-item" id="btn-tab-builder" onclick="switchTab('tab-builder')">
-        <span class="ms-icon" aria-hidden="true">science</span><span>처방 · 약재 · 주사제(약침) 설계</span>
+        <span class="ms-icon" aria-hidden="true">science</span><span>처방(750) · 약재(220) · 약침 설계</span>
       </button>
 
       <div class="nav-group-label">02 / Multi-Axis Networks</div>
@@ -1292,8 +1327,11 @@ try {
         <select id="reportSelect" onchange="loadSelectedReport()" class="ui-input px-3 py-1.5 text-[13px] font-semibold max-w-[380px]"></select>
       </div>
       <div class="flex flex-wrap items-center gap-2">
+        <button type="button" class="btn-ghost" onclick="switchTab('tab-zhengsu'); ensureZhengsuStudioReady();">
+          <span class="ms-icon" aria-hidden="true">clinical_notes</span><span>문진·증소·체질 추론</span>
+        </button>
         <button type="button" class="btn-ghost" onclick="switchTab('tab-atlas'); ensureAtlasLoaded();">
-          <span class="ms-icon" aria-hidden="true">explore</span><span>상한·사상 처방 가감 지도</span>
+          <span class="ms-icon" aria-hidden="true">explore</span><span>4대 처방 계보 지도 (750방)</span>
         </button>
         <button type="button" class="btn-ghost" onclick="switchTab('tab-bionemo'); ensureBionemoStudioReady();">
           <span class="ms-icon" aria-hidden="true">deployed_code</span><span>BioNeMo 3D · Stage 11</span>
@@ -1320,12 +1358,14 @@ try {
         <div class="surface-card atlas-studio-container">
           <div class="card-header">
             <div>
-              <h1 id="heading-atlas" tabindex="-1" class="card-title panel-focus-heading">상한금궤(273방) · 동의수세보원 사상의학(73방) 처방 계보 지도 &amp; 가감·용량 증감 비교 스튜디오</h1>
-              <div class="text-[12px] text-muted mt-0.5">특정 약재의 가미(+加)·거제(−去) 및 그램 용량 증감(Δg)에 따라 《약징(藥徵)》 주치·방치와 4대 축(전신 흡수·장내 미생물·L4 수렴 유전자·6대 장기 귀경)이 어떻게 달라지는지 시각적·수리적으로 대비합니다. (모바일 두 손가락 핀치 줌·드래그 팬 지원)</div>
+              <h1 id="heading-atlas" tabindex="-1" class="card-title panel-focus-heading">상한금궤(273방) · 동의수세보원 사상(75방) · 온병 4대경전 전수(317방) · 독자체계 국의대사 10인(74방) 처방 계보 지도</h1>
+              <div class="text-[12px] text-muted mt-0.5">특정 약재의 가미(+加)·거제(−去) 및 그램 용량 증감(Δg)에 따라 《약징(藥徵)》 주치·방치와 4대 축(전신 흡수·장내 미생물·L4 수렴 유전자·6대 장기 귀경)이 어떻게 달라지는지 시각적·수리적으로 대비합니다. (모바일 핀치 줌·드래그 팬 지원)</div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="btnTradShanghan" class="btn-obsidian" onclick="loadFormulaAtlas('shanghan')">상한금궤 처방 지도 (273방)</button>
-              <button type="button" id="btnTradSasang" class="btn-ghost" onclick="loadFormulaAtlas('sasang')">동의수세보원 사상 지도 (73방)</button>
+              <button type="button" id="btnTradShanghan" class="btn-obsidian" onclick="loadFormulaAtlas('shanghan')">상한금궤 (273방)</button>
+              <button type="button" id="btnTradSasang" class="btn-ghost" onclick="loadFormulaAtlas('sasang')">사상의학 (75방)</button>
+              <button type="button" id="btnTradWenbing" class="btn-ghost" onclick="loadFormulaAtlas('wenbing')">온병 전수 (317방)</button>
+              <button type="button" id="btnTradGuoyi" class="btn-ghost" onclick="loadFormulaAtlas('guoyi')">국의대사 10인 (74방)</button>
             </div>
           </div>
 
@@ -1412,6 +1452,94 @@ try {
         </div>
       </section>
 
+      <!-- PANEL 0B: ZHENGSU DIFFERENTIATION x QUAD-AXIS TRANSCRIPTOMIC & PHARMACOPUNCTURE INFERENCE STUDIO -->
+      <section class="panel" id="tab-zhengsu" aria-labelledby="heading-zhengsu">
+        <div class="surface-card mb-6">
+          <div class="card-header">
+            <div>
+              <h1 id="heading-zhengsu" tabindex="-1" class="card-title panel-focus-heading">문진 · 증상 · 체질 · 증소변증(《證素辨證學》 53증소) × 4대축 전사체·시스템 약리 확률 추론 &amp; 약침 적합성 스튜디오</h1>
+              <div class="text-[12px] text-muted mt-0.5">주문봉(朱文鋒) 《증소변증학》의 삼계쌍망(병위 20증소 × 병성 33증소 · 부동역치 70/100/150)을 사상·구종체질, 《약징》 복진, Stage 1~9 전사체 역전 코사인(<code>TRS</code> · <code>Z_spec</code>), 그리고 비경구 약침 다중용매 열역학·<code>MRGPRX2</code>/용혈 안전성 게이트와 결합하여 경구 처방·가감비율·신규 약재구성 및 약침 가능성을 동시 추론합니다.</div>
+            </div>
+            <div id="zhengsuDbStatsBadge" class="font-mono-num text-[11.5px] px-3 py-1.5 rounded subtle-box font-semibold">750방 · 220본초 · 53증소 준비 중</div>
+          </div>
+
+          <div class="card-body space-y-4">
+            <div>
+              <div class="text-[11.5px] font-semibold text-muted mb-1.5">원클릭 임상 검증 프리셋 (클릭 시 문진·체질 자동 입력 및 즉시 추론)</div>
+              <div id="zhengsuPresetStrip" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <form id="zhengsuInferForm" aria-labelledby="heading-zhengsu" onsubmit="event.preventDefault(); submitZhengsuInference();" class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <div class="md:col-span-4 flex flex-col gap-1">
+                  <label for="zsConstitutionSelect" class="text-[12px] font-semibold text-ink">체질 소인 (사상체질 4종 · 왕기 구종체질 9종)</label>
+                  <select id="zsConstitutionSelect" name="constitution" class="ui-input px-2.5 py-1.5 text-[12.5px] font-semibold"></select>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-1">
+                  <label for="zsTraditionFilter" class="text-[12px] font-semibold text-ink">경구 처방 추론 범위</label>
+                  <select id="zsTraditionFilter" name="tradition_filter" class="ui-input px-2.5 py-1.5 text-[12.5px]">
+                    <option value="all" selected>전체 통합 방제 (750방)</option>
+                    <option value="shanghan">상한금궤 처방 전수 (273방)</option>
+                    <option value="sasang">동의수세보원 사상방 (69방)</option>
+                    <option value="wenbing">온병 4대경전 전수 (317방)</option>
+                    <option value="guoyi">독자체계 국의대사 10인 전방 (74방)</option>
+                  </select>
+                </div>
+                <div class="md:col-span-5 flex flex-col gap-1">
+                  <label for="zsFreeTextInput" class="text-[12px] font-semibold text-ink">자유 문진 서술 (증상·설맥·복진 키워드 자동 파싱)</label>
+                  <input id="zsFreeTextInput" name="free_text" type="text" placeholder="예: 오후발열, 두중신곤, 심하비경, 장상피화생, 무릎 관절냉통, 단백뇨, 설자암..." class="ui-input px-3 py-1.5 text-[12.5px]" />
+                </div>
+              </div>
+
+              <fieldset class="subtle-box p-3.5 space-y-3 border border-hairline rounded-lg">
+                <legend class="px-2 text-[12px] font-bold text-ink">사진(四診) 문진 · 설맥 · 《약징》 복진 정량 척도 선택 (클릭하여 선택 · 중증도 배율 경미×0.7 / 중등×1.0 / 주증×1.5)</legend>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <search class="flex-1 min-w-[220px]">
+                    <label for="zsSymptomSearch" class="sr-only">문진 증상 필터</label>
+                    <input id="zsSymptomSearch" type="search" oninput="filterZhengsuSymptomGrid(this.value)" placeholder="증상·설맥·복진 빠른 검색 (예: 오한, 야열조량, 흉협고만, 변비, 부종, 불면, 통경, 치흔설...)" class="ui-input w-full px-3 py-1.5 text-[12.5px]" />
+                  </search>
+                  <div class="flex items-center gap-2">
+                    <span id="zsSelectedCountBadge" class="font-mono-num text-[12px] font-semibold text-gut">선택 증상: 0개</span>
+                    <button type="button" class="btn-ghost text-[12px]" onclick="clearZhengsuSymptoms()">초기화</button>
+                    <button type="submit" id="btnRunZhengsuInfer" class="btn-obsidian">
+                      <span class="ms-icon" aria-hidden="true">psychology</span><span>증소변증 × 4대축 확률 추론 실행</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="zsSymptomDomainsBox" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[340px] overflow-y-auto pr-1"></div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+
+        <!-- LIVE INFERENCE OUTPUTS -->
+        <div id="zhengsuResultContainer" aria-live="polite" class="space-y-6"></div>
+
+        <!-- TOP 10 INDEPENDENT GUOYI DASHI ROSTER REFERENCE -->
+        <div class="surface-card mt-6">
+          <div class="card-header">
+            <div>
+              <h2 id="caption-guoyi-roster" class="card-title">수록 독자 체계 최신 국의대사(國醫大師) 10인 학술 체계 &amp; 전방 일람 (상한·온병 비중복 독자 병기론)</h2>
+              <div class="text-[12px] text-muted">각 대사의 대표 이론(구종체질·탁독론·미형징가·7기 조주법·부정치암·신허혈어·암독어열·오장상관·충류통락·로뇌수어) 전방 74방이 정량 본초·RDKit 분자 구조와 함께 수록되어 있습니다.</div>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="caption-guoyi-roster" class="table-wrapper">
+            <table class="data-table" id="guoyiRosterTable">
+              <thead>
+                <tr>
+                  <th scope="col">국의대사</th>
+                  <th scope="col">선정 기수</th>
+                  <th scope="col">독자 학술 체계</th>
+                  <th scope="col">핵심 임상 영역</th>
+                  <th scope="col">전방 조회</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- PANEL 1: UNIVERSAL FORMULATION & 9-DB FEDERATION STUDIO -->
       <section class="panel" id="tab-builder" aria-labelledby="heading-builder">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1427,10 +1555,10 @@ try {
                 <!-- Accessible Single-Row Tablist (`tabs` guide) -->
                 <div class="mode-tablist" role="tablist" aria-label="처방 및 천연물 입력 모드" id="builderModeTablist">
                   <button type="button" role="tab" class="mode-tab" id="pill-formula" aria-selected="true" tabindex="0" onclick="setBuilderMode('formula')">
-                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 01 · 경구</div><div>상한금궤·사상·표준 처방 (359종)</div>
+                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 01 · 경구</div><div>상한·사상·온병·국의대사 (750종)</div>
                   </button>
                   <button type="button" role="tab" class="mode-tab" id="pill-single_herb" aria-selected="false" tabindex="-1" onclick="setBuilderMode('single_herb')">
-                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 02 · 경구</div><div>단일 본초 단독 (150종)</div>
+                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 02 · 경구</div><div>단일 본초 단독 (220종)</div>
                   </button>
                   <button type="button" role="tab" class="mode-tab" id="pill-custom_cart" aria-selected="false" tabindex="-1" onclick="setBuilderMode('custom_cart')">
                     <div class="font-mono-num text-[10.5px] opacity-75">MODE 03 · 경구</div><div>자율 배합 · 가감방(g)</div>
@@ -1450,7 +1578,7 @@ try {
                       <div class="sm:col-span-5">
                         <label for="formulaSourceFilter" class="block text-[11.5px] font-semibold text-muted mb-1">원전 · 상한금궤 계보 · 사상체질 분류</label>
                         <select id="formulaSourceFilter" onchange="filterFormulaSelect()" class="ui-input w-full px-2.5 py-1.5 text-[12.5px]">
-                          <option value="ALL">전체 수록 처방 (359방)</option>
+                          <option value="ALL">전체 수록 처방 (750방)</option>
                           <option value="상한금궤">상한금궤처방 상용 용량 — 273방 전체</option>
                           <option value="계지탕 계보">└ 상한금궤 · 계지탕 계보</option>
                           <option value="건중·황기 계보">└ 상한금궤 · 건중·황기 계보</option>
@@ -1471,6 +1599,22 @@ try {
                           <option value="동의수세보원·소양인">└ 동의수세보원 · 소양인</option>
                           <option value="동의수세보원·태음인">└ 동의수세보원 · 태음인</option>
                           <option value="동의수세보원·소음인">└ 동의수세보원 · 소음인</option>
+                          <option value="온병전수">온병 4대 경전 방제 전수 — 317방 전체</option>
+                          <option value="[온병조변">└ 《온병조변》 (오국통 상·중·하초편 전수)</option>
+                          <option value="[온역론">└ 《온역론》 (오유성 막원·해후양영 전방)</option>
+                          <option value="[상한온역조변">└ 《상한온역조변》 (양율산 치온십오방 전수)</option>
+                          <option value="[온열경위">└ 《온열경위·습열병편·역진일득》 전방</option>
+                          <option value="국의대사10인">독자체계 최신 국의대사 10인 전방 — 74방 전체</option>
+                          <option value="왕기">└ 국의대사 · 왕기 (구종체질·탈민 12방)</option>
+                          <option value="이전규">└ 국의대사 · 이전규 (탁독론·장상피화생 역전 7방)</option>
+                          <option value="여인화">└ 국의대사 · 여인화 (당뇨 미형징가론 7방)</option>
+                          <option value="하계성">└ 국의대사 · 하계성 (심-신-자궁 7기 조주법 7방)</option>
+                          <option value="유가상">└ 국의대사 · 유가상 (부정치암 종양면역 7방)</option>
+                          <option value="장대녕">└ 국의대사 · 장대녕 (신허혈어·보신활혈 7방)</option>
+                          <option value="주중영">└ 국의대사 · 주중영 (암독학설·어열론 7방)</option>
+                          <option value="등철도">└ 국의대사 · 등철도 (오장상관·강기건력 7방)</option>
+                          <option value="주양춘">└ 국의대사 · 주양춘 (충류약 수척통락·완비 7방)</option>
+                          <option value="장학문">└ 국의대사 · 장학문 (로뇌수어론 뇌병 6방)</option>
                           <option value="CLASSIC_OTHER">후세방 · 대표 연구약대</option>
                         </select>
                       </div>
@@ -2550,7 +2694,7 @@ function filterFormulaSelect() {
     const kname = String(f.korean_name || '');
     const matchSrc =
       srcVal === 'ALL' ? true :
-      srcVal === 'CLASSIC_OTHER' ? (!ctx.startsWith('상한') && !ctx.startsWith('동의수세보원')) :
+      srcVal === 'CLASSIC_OTHER' ? (!ctx.startsWith('상한') && !ctx.startsWith('동의수세보원') && !ctx.startsWith('온병') && !ctx.startsWith('국의대사')) :
       (ctx.includes(srcVal) || kname.includes(srcVal));
     if (!matchSrc) return false;
     if (!q) return true;
@@ -3197,12 +3341,15 @@ async function ensureAtlasLoaded() {
 
 async function loadFormulaAtlas(tradition) {
   ATLAS_TRADITION = tradition;
-  const bSh = document.getElementById('btnTradShanghan');
-  const bSs = document.getElementById('btnTradSasang');
-  if (bSh && bSs) {
-    bSh.className = (tradition === 'shanghan') ? 'btn-obsidian' : 'btn-ghost';
-    bSs.className = (tradition === 'sasang') ? 'btn-obsidian' : 'btn-ghost';
-  }
+  const btnMap = {
+    shanghan: document.getElementById('btnTradShanghan'),
+    sasang: document.getElementById('btnTradSasang'),
+    wenbing: document.getElementById('btnTradWenbing'),
+    guoyi: document.getElementById('btnTradGuoyi'),
+  };
+  Object.entries(btnMap).forEach(([k, el]) => {
+    if (el) el.className = (k === tradition) ? 'btn-obsidian' : 'btn-ghost';
+  });
   const res = await fetch('/api/formulas/atlas?tradition=' + encodeURIComponent(tradition));
   const js = await res.json();
   if (!js.ok) return;
@@ -3227,8 +3374,9 @@ async function loadFormulaAtlas(tradition) {
   document.getElementById('cmpBaseSelect').innerHTML = optsHtml;
   document.getElementById('cmpTargetSelect').innerHTML = optsHtml;
 
+  const tradLabelMap = { shanghan: '상한금궤', sasang: '동의수세보원 사상', wenbing: '온병 4대경전 전수', guoyi: '독자체계 국의대사 10인' };
   document.getElementById('atlasStatsBadge').textContent =
-    `${tradition === 'shanghan' ? '상한금궤' : '동의수세보원 사상'} ${js.node_count}개 처방 · ${js.edge_count}개 가감·용량 계보선`;
+    `${tradLabelMap[tradition] || tradition} ${js.node_count}개 처방 · ${js.edge_count}개 가감·용량 계보선`;
 
   const fp0 = (js.featured_pairs && js.featured_pairs[0]) || null;
   if (fp0) {
@@ -4505,6 +4653,462 @@ async function filterNatureRadarCorpus() {
       <td class="font-mono-num text-[11px] whitespace-nowrap"><a href="${escHtml(r.doi_url)}" target="_blank" rel="noopener noreferrer" class="text-sys underline">${escHtml(r.doi)}</a></td>
     </tr>
   `).join('');
+}
+
+/* ============================================================================
+   Zhengsu Syndrome-Element x Quad-Axis Probabilistic Oral & Pharmacopuncture JS
+   ============================================================================ */
+let ZHENGSU_SCHEMA = null;
+let ZHENGSU_SELECTED = {}; // code -> severity (0.7 | 1.0 | 1.5)
+let ZHENGSU_LAST_RESULT = null;
+let ZHENGSU_SORT = { col: 'posterior_prob_pct', dir: 'desc' };
+
+async function ensureZhengsuStudioReady() {
+  if (ZHENGSU_SCHEMA) return;
+  try {
+    const res = await fetch('/api/zhengsu/schema');
+    const js = await res.json();
+    if (!js.ok) return;
+    ZHENGSU_SCHEMA = js;
+    const badge = document.getElementById('zhengsuDbStatsBadge');
+    if (badge) {
+      badge.textContent = `${js.total_formulas}처방 · ${js.total_herbs}본초 · ${js.total_zhengsu}증소 활성`;
+    }
+    const cSel = document.getElementById('zsConstitutionSelect');
+    if (cSel) {
+      cSel.innerHTML = (js.constitutions || []).map(c =>
+        `<option value="${escHtml(c.id)}">${escHtml(c.label_ko)}</option>`
+      ).join('');
+    }
+    const pStrip = document.getElementById('zhengsuPresetStrip');
+    if (pStrip) {
+      pStrip.innerHTML = (js.presets || []).map((p, idx) =>
+        `<button type="button" class="preset-chip ${idx === 0 ? 'active' : ''}" onclick="loadZhengsuPreset('${escHtml(p.preset_id)}', this)">${escHtml(p.title_ko)}</button>`
+      ).join('');
+    }
+    const gBody = document.querySelector('#guoyiRosterTable tbody');
+    if (gBody) {
+      gBody.innerHTML = (js.guoyi_dashi_10_roster || []).map(m => {
+        const shortMaster = (m.name_ko || '').split(' ')[0];
+        return `
+          <tr>
+            <th scope="row" class="font-bold text-[12.5px] whitespace-nowrap">${escHtml(m.name_ko)}</th>
+            <td data-label="선정 기수" class="text-[11.5px] text-muted">${escHtml(m.batch)}</td>
+            <td data-label="독자 학술 체계" class="text-[12px] font-semibold text-sys">${escHtml(m.theory)}</td>
+            <td data-label="핵심 임상 영역" class="text-[11.8px]">${escHtml(m.domain)}</td>
+            <td data-label="전방 조회"><button type="button" class="btn-ghost text-[11.5px] px-2.5 py-1" onclick="jumpToMasterFormulas('${escHtml(shortMaster)}')">전방 보기 &rarr;</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+    renderZhengsuSymptomDomains('');
+    if ((js.presets || []).length > 0) {
+      await loadZhengsuPreset(js.presets[0].preset_id, pStrip ? pStrip.querySelector('button') : null);
+    }
+  } catch (e) {
+    console.warn('Zhengsu schema init error:', e);
+  }
+}
+
+function jumpToMasterFormulas(masterKo) {
+  switchTab('tab-builder');
+  setBuilderMode('formula');
+  const fSel = document.getElementById('formulaSourceFilter');
+  if (fSel) {
+    fSel.value = masterKo;
+    filterFormulaSelect();
+  }
+}
+
+function renderZhengsuSymptomDomains(filterQuery = '') {
+  if (!ZHENGSU_SCHEMA) return;
+  const q = String(filterQuery || '').trim().toLowerCase();
+  const box = document.getElementById('zsSymptomDomainsBox');
+  if (!box) return;
+
+  box.innerHTML = (ZHENGSU_SCHEMA.symptom_domains || []).map(dom => {
+    const items = (dom.items || []).filter(it =>
+      !q || it.label_ko.toLowerCase().includes(q) || (it.keywords || []).some(k => k.toLowerCase().includes(q))
+    );
+    if (!items.length) return '';
+    return `
+      <div class="surface-card p-3 space-y-2">
+        <div class="text-[12px] font-bold text-sys border-b border-hairline pb-1">${escHtml(dom.domain)}</div>
+        <div class="space-y-1.5">
+          ${items.map(it => {
+            const sev = ZHENGSU_SELECTED[it.code];
+            const isOn = sev !== undefined;
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-1.5 p-1.5 rounded ${isOn ? 'subtle-box border border-hairline' : ''}">
+                <button type="button" aria-pressed="${isOn ? 'true' : 'false'}" onclick="toggleZhengsuSymptom('${escHtml(it.code)}')" class="text-left text-[12px] ${isOn ? 'font-bold text-ink' : 'text-muted'} cursor-pointer bg-transparent border-0 p-0 flex-1">
+                  ${isOn ? '☑ ' : '☐ '}${escHtml(it.label_ko)}
+                </button>
+                ${isOn ? `
+                  <div class="inline-flex gap-1 font-mono-num text-[10.5px]" role="group" aria-label="중증도 배율">
+                    <button type="button" onclick="setZhengsuSeverity('${escHtml(it.code)}', 0.7)" class="px-1.5 py-0.5 rounded border cursor-pointer ${sev === 0.7 ? 'btn-obsidian' : 'btn-ghost'}">경0.7</button>
+                    <button type="button" onclick="setZhengsuSeverity('${escHtml(it.code)}', 1.0)" class="px-1.5 py-0.5 rounded border cursor-pointer ${sev === 1.0 ? 'btn-obsidian' : 'btn-ghost'}">중1.0</button>
+                    <button type="button" onclick="setZhengsuSeverity('${escHtml(it.code)}', 1.5)" class="px-1.5 py-0.5 rounded border cursor-pointer ${sev === 1.5 ? 'btn-obsidian' : 'btn-ghost'}">주1.5</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const cnt = Object.keys(ZHENGSU_SELECTED).length;
+  const cBadge = document.getElementById('zsSelectedCountBadge');
+  if (cBadge) cBadge.textContent = `선택 증상: ${cnt}개`;
+}
+
+function filterZhengsuSymptomGrid(val) {
+  renderZhengsuSymptomDomains(val);
+}
+
+function toggleZhengsuSymptom(code) {
+  if (ZHENGSU_SELECTED[code] !== undefined) {
+    delete ZHENGSU_SELECTED[code];
+  } else {
+    ZHENGSU_SELECTED[code] = 1.0;
+  }
+  renderZhengsuSymptomDomains(document.getElementById('zsSymptomSearch')?.value || '');
+}
+
+function setZhengsuSeverity(code, sev) {
+  ZHENGSU_SELECTED[code] = Number(sev);
+  renderZhengsuSymptomDomains(document.getElementById('zsSymptomSearch')?.value || '');
+}
+
+function clearZhengsuSymptoms() {
+  ZHENGSU_SELECTED = {};
+  const ft = document.getElementById('zsFreeTextInput');
+  if (ft) ft.value = '';
+  renderZhengsuSymptomDomains(document.getElementById('zsSymptomSearch')?.value || '');
+}
+
+async function loadZhengsuPreset(presetId, btnEl) {
+  if (!ZHENGSU_SCHEMA) return;
+  const p = (ZHENGSU_SCHEMA.presets || []).find(x => x.preset_id === presetId);
+  if (!p) return;
+  document.querySelectorAll('#zhengsuPresetStrip .preset-chip').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  ZHENGSU_SELECTED = {};
+  (p.symptoms || []).forEach(s => { ZHENGSU_SELECTED[s.code] = Number(s.severity || 1.0); });
+  const cSel = document.getElementById('zsConstitutionSelect');
+  if (cSel) cSel.value = p.constitution || 'neutral';
+  const tSel = document.getElementById('zsTraditionFilter');
+  if (tSel) tSel.value = p.tradition_filter || 'all';
+  const ft = document.getElementById('zsFreeTextInput');
+  if (ft) ft.value = p.free_text || '';
+  renderZhengsuSymptomDomains(document.getElementById('zsSymptomSearch')?.value || '');
+  await submitZhengsuInference();
+}
+
+async function submitZhengsuInference() {
+  const btn = document.getElementById('btnRunZhengsuInfer');
+  const out = document.getElementById('zhengsuResultContainer');
+  if (!out) return;
+  const symptoms = Object.entries(ZHENGSU_SELECTED).map(([code, severity]) => ({ code, severity }));
+  const constitution = document.getElementById('zsConstitutionSelect')?.value || 'neutral';
+  const tradition_filter = document.getElementById('zsTraditionFilter')?.value || 'all';
+  const free_text = document.getElementById('zsFreeTextInput')?.value || '';
+
+  if (btn) btn.disabled = true;
+  out.innerHTML = `<div class="surface-card p-5 text-[13px] text-muted">53 증소 부동역치 연산 및 750처방 × Stage 1~9 전사체 역전·약침 열역학 추론 중...</div>`;
+  try {
+    const res = await fetch('/api/zhengsu/infer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ symptoms, constitution, tradition_filter, free_text, top_n: 12 }),
+    });
+    const js = await res.json();
+    if (!js.ok) {
+      out.innerHTML = `<div class="surface-card p-4 text-hub font-semibold">추론 오류: ${escHtml(js.error || '알 수 없는 오류')}</div>`;
+      return;
+    }
+    ZHENGSU_LAST_RESULT = js;
+    renderZhengsuInferenceResult();
+  } catch (e) {
+    out.innerHTML = `<div class="surface-card p-4 text-hub font-semibold">네트워크 오류: ${escHtml(e.message)}</div>`;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function sortZhengsuOralTable(col) {
+  if (ZHENGSU_SORT.col === col) {
+    ZHENGSU_SORT.dir = ZHENGSU_SORT.dir === 'desc' ? 'asc' : 'desc';
+  } else {
+    ZHENGSU_SORT = { col, dir: 'desc' };
+  }
+  renderZhengsuInferenceResult();
+}
+
+function loadZhengsuHerbsIntoOralCart(herbsList, customTitle) {
+  if (!Array.isArray(herbsList) || !herbsList.length) return;
+  const herbById = Object.fromEntries((CATALOG.herbs || []).map(h => [h.herb_id, h]));
+  CART = herbsList.map(item => {
+    const hm = herbById[item.herb_id] || {};
+    return {
+      herb_slug: hm.herb_slug || item.herb_id,
+      korean_name: item.herb_name || hm.korean_name || item.herb_id,
+      grams: Number(item.grams || 6),
+      processing: item.processing || 'raw',
+    };
+  });
+  switchTab('tab-builder');
+  setBuilderMode('custom_cart');
+  renderCart();
+  const cSlug = document.getElementById('customRunName');
+  if (cSlug && customTitle) cSlug.value = customTitle.replace(/[^가-힣a-zA-Z0-9_]/g, '_').slice(0, 36);
+}
+
+function loadZhengsuProposalIntoInjectable(propIdx) {
+  const props = ((ZHENGSU_LAST_RESULT || {}).pharmacopuncture_analysis || {}).proposals || [];
+  const p = props[propIdx];
+  if (!p) return;
+  const herbById = Object.fromEntries((CATALOG.herbs || []).map(h => [h.herb_id, h]));
+  INJ_CART = (p.herb_ids || []).map(hid => {
+    const hm = herbById[hid] || {};
+    return {
+      herb_slug: hm.herb_slug || hid,
+      korean_name: hm.korean_name || hid,
+      grams: 6,
+    };
+  });
+  switchTab('tab-builder');
+  setBuilderMode('injectable', true);
+  const mSel = document.getElementById('injExtractionMethod');
+  if (mSel) mSel.value = p.extraction_method || 'water_alcohol_precip';
+  const rSel = document.getElementById('injRouteSelect');
+  if (rSel) rSel.value = p.route_id || 'acupoint_pharmacopuncture';
+  const vSel = document.getElementById('injVehicleSelect');
+  if (vSel) vSel.value = p.vehicle_id || 'saline_wfi';
+  renderInjCart();
+  if (typeof refreshParenteralPreview === 'function') refreshParenteralPreview();
+}
+
+function renderZhengsuInferenceResult() {
+  const js = ZHENGSU_LAST_RESULT;
+  const out = document.getElementById('zhengsuResultContainer');
+  if (!js || !out) return;
+  const diff = js.differentiation || {};
+  const oralRows = [...(js.oral_ranked_prescriptions || [])];
+  oralRows.sort((a, b) => {
+    const va = Number(a[ZHENGSU_SORT.col] ?? 0);
+    const vb = Number(b[ZHENGSU_SORT.col] ?? 0);
+    return ZHENGSU_SORT.dir === 'desc' ? (vb - va) : (va - vb);
+  });
+  const mods = js.oral_within_formula_modifications || {};
+  const dn = js.oral_de_novo_synthesis || {};
+  const ph = js.pharmacopuncture_analysis || {};
+
+  const vEntries = Object.entries(diff.v_patient_signature || {})
+    .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+    .slice(0, 12);
+
+  const tierColor =
+    ph.feasibility_tier === 'Tier_A_Recommended' ? 'text-[#10B981]' :
+    ph.feasibility_tier === 'Tier_C_Oral_Mandatory' ? 'text-hub' : 'text-[#F59E0B]';
+
+  const sortAttr = (col) => ZHENGSU_SORT.col === col ? (ZHENGSU_SORT.dir === 'desc' ? 'descending' : 'ascending') : 'none';
+  const sortArrow = (col) => ZHENGSU_SORT.col === col ? (ZHENGSU_SORT.dir === 'desc' ? ' ↓' : ' ↑') : '';
+
+  out.innerHTML = `
+    <!-- 1. ZHENGSU DECOMPOSITION & TRANSCRIPTOMIC DEMAND CARD -->
+    <div class="surface-card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Step 1 · 규범증명 도출: <span class="text-gut">${escHtml(diff.composite_syndrome_ko || '')}</span></h2>
+          <div class="text-[12px] text-muted mt-0.5">${escHtml(diff.threshold_mode || '')} · 장관-전신 구획 가중치(γ_gut)=<b class="font-mono-num">${diff.gamma_gut_patient}</b> · 한열지수=<b class="font-mono-num">${diff.patient_heat_index}</b> · 허실지수=<b class="font-mono-num">${diff.patient_deficiency_index}</b></div>
+        </div>
+        <div class="font-mono-num text-[11.5px] px-2.5 py-1 rounded subtle-box">${escHtml((diff.constitution || {}).label_ko || '')}</div>
+      </div>
+      <div class="card-body grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-4 subtle-box p-3.5 space-y-2">
+          <div class="text-[12px] font-bold text-sys">성립 병위증소 (病位證素 · #01~#20)</div>
+          <div class="space-y-1.5">
+            ${(diff.active_locations || []).map(z => `
+              <div class="text-[12px]"><b class="text-ink">${escHtml(z.name_ko)}</b> <span class="font-mono-num text-gut font-bold">${z.score}점</span> <span class="text-[11px] text-muted">(${escHtml(z.grade)})</span><div class="text-[11px] text-muted">${escHtml((z.evidence || []).join(' · '))}</div></div>
+            `).join('') || '<div class="text-muted text-[12px]">성립 병위 없음</div>'}
+          </div>
+        </div>
+        <div class="lg:col-span-4 subtle-box p-3.5 space-y-2">
+          <div class="text-[12px] font-bold text-hub">성립 병성증소 (病性證素 · #21~#53)</div>
+          <div class="space-y-1.5">
+            ${(diff.active_natures || []).map(z => `
+              <div class="text-[12px]"><b class="text-ink">${escHtml(z.name_ko)}</b> <span class="font-mono-num text-hub font-bold">${z.score}점</span> <span class="text-[11px] text-muted">(${escHtml(z.grade)})</span><div class="text-[11px] text-muted">${escHtml((z.evidence || []).join(' · '))}</div></div>
+            `).join('') || '<div class="text-muted text-[12px]">성립 병성 없음</div>'}
+          </div>
+        </div>
+        <div class="lg:col-span-4 subtle-box p-3.5 space-y-2">
+          <div class="text-[12px] font-bold text-ink">환자 병태 전사체 수요 벡터 (<code>v_patient</code> · 역전 대상)</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${vEntries.map(([g, val]) => `
+              <span class="font-mono-num text-[11px] px-2 py-0.5 rounded surface-card ${val > 0 ? 'text-hub' : 'text-sys'}">${escHtml(g)} ${val > 0 ? '+' : ''}${Number(val).toFixed(2)}</span>
+            `).join('')}
+          </div>
+          <div class="text-[11px] text-muted pt-1">양수(+) 병적 과발현 유전자는 억제(−)하고, 음수(−) 결핍 방어 유전자(eNOS·TJP1·AMPK·FOXP3 등)는 복구(+)하는 처방일수록 코사인 역전(TRS)이 극대화됩니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ORAL RANKED PRESCRIPTIONS (SORTABLE RESPONSIVE TABLE) -->
+    <div class="surface-card">
+      <div class="card-header">
+        <div>
+          <h2 id="caption-zs-oral" class="card-title">Step 2A · [경구 탕제] 750처방 중 확률 순위 도출 (증소 정합 × Stage 1~9 전사체 역전 × 체질·약징)</h2>
+          <div class="text-[12px] text-muted">열 제목 버튼을 클릭하면 사후확률(<code>P%</code>), 전사체 역전(<code>TRS</code>), 영분포 특이도(<code>Z_spec</code>) 순으로 정렬됩니다.</div>
+        </div>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="caption-zs-oral" class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">순위 · 처방명</th>
+              <th scope="col" aria-sort="${sortAttr('posterior_prob_pct')}"><button type="button" onclick="sortZhengsuOralTable('posterior_prob_pct')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">사후확률 P(%)${sortArrow('posterior_prob_pct')}</button></th>
+              <th scope="col" aria-sort="${sortAttr('s_zhengsu')}"><button type="button" onclick="sortZhengsuOralTable('s_zhengsu')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">증소정합${sortArrow('s_zhengsu')}</button></th>
+              <th scope="col" aria-sort="${sortAttr('trs_patient')}"><button type="button" onclick="sortZhengsuOralTable('trs_patient')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">전사체 TRS${sortArrow('trs_patient')}</button></th>
+              <th scope="col" aria-sort="${sortAttr('z_spec')}"><button type="button" onclick="sortZhengsuOralTable('z_spec')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">특이도 Z${sortArrow('z_spec')}</button></th>
+              <th scope="col">역전 표적 유전자</th>
+              <th scope="col">구성 본초 (g) &amp; 워크스테이션 실행</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${oralRows.map((r, idx) => `
+              <tr>
+                <th scope="row" class="text-[12px]">
+                  <div class="font-bold text-ink">#${r.rank} ${escHtml(r.korean_name)}</div>
+                  <div class="text-[11px] text-muted">${escHtml(r.category)} · ${escHtml(r.confidence_grade)}</div>
+                </th>
+                <td data-label="사후확률" class="font-mono-num font-bold text-gut text-[13px]">${Number(r.posterior_prob_pct).toFixed(2)}%</td>
+                <td data-label="증소정합" class="font-mono-num">${Number(r.s_zhengsu).toFixed(3)}</td>
+                <td data-label="전사체 TRS" class="font-mono-num font-semibold text-sys">${Number(r.trs_patient).toFixed(4)}</td>
+                <td data-label="특이도 Z" class="font-mono-num">${Number(r.z_spec).toFixed(2)}</td>
+                <td data-label="역전 유전자" class="font-mono-num text-[11px]">${escHtml((r.reversed_genes || []).join(', ') || '-')}</td>
+                <td data-label="구성 및 실행" class="text-[11.5px] space-y-1">
+                  <div>${escHtml(r.herb_summary_ko)}</div>
+                  <button type="button" class="btn-ghost text-[11px] px-2 py-0.5" onclick='loadZhengsuHerbsIntoOralCart(${JSON.stringify(r.herbs)}, ${JSON.stringify(r.slug)})'>MODE 03 적재·10단계 실행 &rarr;</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. ORAL WITHIN-FORMULA MODIFICATION & DE NOVO SYNTHESIS -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 surface-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Step 2B · [경구] 1위 처방 내 가감(+가미/−거제) 및 용량 비율 최적화</h2>
+            <div class="text-[12px] text-muted">기준: <b>${escHtml(mods.base_korean_name || '')}</b> (기본 TRS=${mods.base_trs ?? 0})</div>
+          </div>
+        </div>
+        <div class="card-body space-y-2.5">
+          ${(mods.proposals || []).map(m => `
+            <div class="subtle-box p-3 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-[12.5px] text-ink">[${escHtml(m.mod_type)}] ${escHtml(m.action_ko)}</span>
+                <span class="font-mono-num text-[12px] font-bold text-gut">&Delta;TRS ${m.delta_trs >= 0 ? '+' : ''}${Number(m.delta_trs).toFixed(4)} &rarr; ${Number(m.new_trs).toFixed(4)}</span>
+              </div>
+              <div class="text-[11.5px] text-muted">${escHtml(m.rationale_ko)}</div>
+              <button type="button" class="btn-ghost text-[11px] px-2.5 py-1" onclick='loadZhengsuHerbsIntoOralCart(${JSON.stringify(m.modified_herbs)}, "Zhengsu_Mod")'>이 가감·용량조정안으로 분석 &rarr;</button>
+            </div>
+          `).join('') || '<div class="text-muted text-[12px]">원방 구성이 현재 전사체 수요에 이미 최적 수렴되어 있습니다.</div>'}
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 surface-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Step 2C · [경구] 새로운 약재 자율 구성 도출 (군·신·좌·사 맞춤 신방)</h2>
+            <div class="text-[12px] text-muted">기존 고방에 얽매이지 않고 220종 본초에서 전사체 역전·양익 시너지·체질 안전성을 극대화한 조합</div>
+          </div>
+        </div>
+        <div class="card-body space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-[13px] text-sys">${escHtml(dn.title_ko || '')}</span>
+            <span class="font-mono-num text-[12px] font-bold text-gut">TRS=${dn.trs_patient} · Clean ADMET=${dn.clean_admet_fraction}</span>
+          </div>
+          <div class="space-y-1.5">
+            ${(dn.herbs || []).map(h => `
+              <div class="subtle-box px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[12px]">
+                <div><b class="text-ink">${escHtml(h.herb_name)} ${h.grams}g</b> <span class="text-muted">(${escHtml(h.role_ko)})</span></div>
+                <div class="text-[11px] text-muted">${escHtml(h.yakjing_note)}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="font-mono-num text-[11px] text-muted">역전 유전자: ${escHtml((dn.reversed_genes || []).join(', '))}</span>
+            <button type="button" class="btn-obsidian text-[12px]" onclick='loadZhengsuHerbsIntoOralCart(${JSON.stringify(dn.herbs || [])}, "Zhengsu_DeNovo_5Herb")'>이 신방으로 10-Stage 실행 &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. INJECTABLE / PHARMACOPUNCTURE FEASIBILITY & SAFETY-CONSTRAINED PROPOSALS -->
+    <div class="surface-card">
+      <div class="card-header">
+        <div>
+          <h2 id="caption-zs-inj" class="card-title">Step 3 · [주사제 · 약침] 비경구 약침 구성 제안 가능성 판정 &amp; 다중용매 열역학·안전성 제약 설계</h2>
+          <div class="text-[12.5px] font-bold mt-1 ${tierColor}">${escHtml(ph.feasibility_badge_ko || '')}</div>
+        </div>
+      </div>
+      <div class="card-body space-y-4">
+        <div class="subtle-box p-3.5 space-y-2 text-[12.3px] leading-relaxed">
+          <div class="font-semibold text-ink">${escHtml(ph.feasibility_summary_ko || '')}</div>
+          <ul class="m-0 pl-4 space-y-1 text-[11.5px] text-muted">
+            ${(ph.scientific_constraints_ko || []).map(c => `<li>${escHtml(c)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="caption-zs-inj" class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">약침 구성 (≤2미 제약)</th>
+                <th scope="col">최적 추출공법 · 부형제 · 경로</th>
+                <th scope="col">제균 보존 유효성분 (0.22 &mu;m 통과)</th>
+                <th scope="col">비경구 TRS</th>
+                <th scope="col">MRGPRX2 / 용혈 위험</th>
+                <th scope="col">MODE 05 연동</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(ph.proposals || []).map((p, idx) => `
+                <tr>
+                  <th scope="row" class="text-[12px]">
+                    <div class="font-bold text-ink">${escHtml(p.herbs_ko)}</div>
+                    <div class="text-[11px] text-muted">${escHtml(p.design_type)}</div>
+                  </th>
+                  <td data-label="추출공법·경로" class="text-[11.8px]">
+                    <div class="font-semibold text-sys">${escHtml(p.extraction_label_ko)}</div>
+                    <div class="text-muted">${escHtml(p.route_label_ko)} · ${escHtml(p.vehicle_label_ko)}</div>
+                  </td>
+                  <td data-label="보존 유효성분" class="text-[11.5px]">
+                    <div class="font-mono-num">${escHtml((p.retained_compounds || []).join(', '))}</div>
+                    ${(p.filtered_out || []).length ? `<div class="text-[10.8px] text-muted">여과배제: ${escHtml(p.filtered_out.join(', '))}</div>` : ''}
+                  </td>
+                  <td data-label="비경구 TRS" class="font-mono-num font-bold text-gut">${Number(p.trs_parenteral).toFixed(4)}<div class="text-[10.5px] font-normal text-muted">${escHtml((p.reversed_genes || []).slice(0, 4).join(', '))}</div></td>
+                  <td data-label="안전성 QSAR" class="font-mono-num text-[11.5px]">
+                    <div>MRGPRX2: <b>${p.mrgprx2_risk}</b> · 용혈: <b>${p.hemolysis_risk}</b></div>
+                    <div class="text-[11px] text-gut font-semibold">${escHtml(p.safety_grade)}</div>
+                  </td>
+                  <td data-label="스튜디오 적재">
+                    <button type="button" class="btn-ghost text-[11.5px] px-2.5 py-1" onclick="loadZhengsuProposalIntoInjectable(${idx})">MODE 05 약침 적재 &rarr;</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 window.addEventListener('DOMContentLoaded', () => {
