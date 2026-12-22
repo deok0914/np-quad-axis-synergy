@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="light dark"/>
+<title>설덕인한의원 — 분자시스템약리 AI × 전신관절역학 추나 · Cranial Technique</title>
+<meta name="description" content="생명과학·약학·분석화학 전공 및 추나 협회 한의사 교육 지도자급 추나 기술자 설덕인 원장의 다중오믹스 AI 정밀 한약·경로분리 약침·전신관절역학 추나·Cranial Technique 통합 진료 시스템 (부산 수영역 3번 출구)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#F7F6F2, #0C0F14);
+    --surface: light-dark(#FFFFFF, #131820);
+    --surface-muted: light-dark(#F1F0EB, #19202B);
+    --surface-obsidian: #0E131A;
+    --ink: light-dark(#121519, #F3F5F7);
+    --ink-muted: light-dark(#4F5663, #9CA6B5);
+    --border: light-dark(#DFDDD5, #27303F);
+    --border-strong: light-dark(#C4C1B6, #3B475C);
+    --accent: light-dark(#0F5E54, #2DD4BF);
+    --accent-soft: light-dark(#E7F3F0, #112B29);
+    --accent-navy: light-dark(#1E3A5F, #7DD3FC);
+    --accent-warm: light-dark(#8C3B2B, #FDA4AF);
+    --cta-bg: light-dark(#121519, #F3F5F7);
+    --cta-fg: light-dark(#FFFFFF, #0C0F14);
+    --max-w: 1200px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif-kr { font-family: 'Noto Serif KR', Georgia, serif; letter-spacing: -0.02em; }
+  .font-display { font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; letter-spacing: -0.025em; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  .skip-link {
+    position: absolute;
+    inset-block-start: -999px;
+    inset-inline-start: 12px;
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    padding: 8px 14px;
+    border-radius: 6px;
+    z-index: 100;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .skip-link:focus { inset-block-start: 12px; }
+
+  .container {
+    max-inline-size: var(--max-w);
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4vw, 36px);
+  }
+
+  /* Responsive Accessible Top Navbar (`navbar` guide) */
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    background: color-mix(in oklab, var(--bg) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-block-end: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 68px;
+    gap: 16px;
+  }
+  .brand-link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-title {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding-block: 6px;
+    border-block-end: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    color: var(--accent);
+    border-block-end-color: var(--accent);
+    outline: none;
+  }
+
+  .menu-toggle {
+    display: none;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .menu-toggle { display: inline-flex; align-items: center; gap: 6px; }
+    .nav-menu-wrap {
+      display: none;
+      position: absolute;
+      inset-block-start: 68px;
+      inset-inline: 0;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      padding: 16px 24px 22px;
+    }
+    .nav-menu-wrap[data-open="true"] { display: block; }
+    .nav-links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    border: 1px solid var(--cta-bg);
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Hero & Asymmetric Authority Pillars */
+  .hero {
+    padding-block: clamp(44px, 7vw, 84px) clamp(36px, 5vw, 60px);
+    border-block-end: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 11px;
+    border-radius: 4px;
+    margin-block-end: 18px;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(27px, 4vw, 44px);
+    line-height: 1.32;
+    margin: 0 0 18px;
+    max-inline-size: 23ch;
+  }
+  .hero-lead {
+    font-size: clamp(15.5px, 1.4vw, 17.5px);
+    color: var(--ink-muted);
+    max-inline-size: 68ch;
+    margin: 0 0 28px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-end: 42px;
+  }
+
+  .authority-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 860px) {
+    .authority-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 24px;
+  }
+  .card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-block-end: 8px;
+  }
+  .card h2, .card h3 {
+    margin: 0 0 8px;
+    font-size: 17.5px;
+    line-height: 1.38;
+  }
+  .card p {
+    margin: 0;
+    font-size: 14.2px;
+    color: var(--ink-muted);
+  }
+
+  /* Section Layout */
+  .section {
+    padding-block: clamp(48px, 6vw, 76px);
+    border-block-end: 1px solid var(--border);
+  }
+  .section-head {
+    max-inline-size: 72ch;
+    margin-block-end: 32px;
+  }
+  .section-head h2 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(23px, 2.8vw, 33px);
+    line-height: 1.35;
+    margin: 6px 0 12px;
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  /* Epistemic Philosophy Quote Band */
+  .manifesto-band {
+    background: var(--surface-obsidian);
+    color: #F3F5F7;
+    border-radius: 10px;
+    padding: clamp(26px, 4vw, 40px);
+    margin-block-top: 26px;
+  }
+  .manifesto-band blockquote {
+    margin: 0;
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(16.5px, 1.8vw, 20.5px);
+    line-height: 1.65;
+    color: #F8FAFC;
+  }
+  .manifesto-band footer {
+    margin-block-top: 14px;
+    font-size: 13px;
+    color: #94A3B8;
+  }
+
+  /* 5-Phase Protocol Grid */
+  .protocol-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 1040px) {
+    .protocol-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .protocol-steps { grid-template-columns: 1fr; }
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .step-card h3 {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.38;
+  }
+  .step-card p {
+    margin: 0;
+    font-size: 13.4px;
+    color: var(--ink-muted);
+  }
+
+  /* Accessible Single-Row Tabs (`tabs` guide) */
+  .tablist {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    border-block-end: 1px solid var(--border);
+    padding-block-end: 10px;
+    margin-block-end: 20px;
+  }
+  .tab-btn {
+    background: var(--surface);
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 13.8px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    border-color: var(--cta-bg);
+  }
+  .tab-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .tabpanel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: clamp(20px, 3vw, 30px);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 820px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  .spec-list {
+    margin: 12px 0 0;
+    padding-inline-start: 18px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .spec-list li { margin-block-end: 7px; }
+
+  /* Reserved Modular Expansion Architecture for Whole-Body Joint Biomechanics & Cranial Technique */
+  .module-banner {
+    background: var(--surface-muted);
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13.2px;
+    color: var(--ink-muted);
+    margin-block-top: 14px;
+  }
+  .slot-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-block-top: 10px;
+  }
+  .slot-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  /* Native Exclusive Accordion (`accordion` guide: `<details name="...">`) */
+  .accordion-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  details.clinic-acc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  details.clinic-acc summary {
+    padding: 18px 22px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    list-style: none;
+  }
+  details.clinic-acc summary::-webkit-details-marker { display: none; }
+  details.clinic-acc summary::after {
+    content: "+";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: var(--accent);
+  }
+  details.clinic-acc[open] summary::after { content: "−"; }
+  details.clinic-acc summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .acc-body {
+    padding: 0 22px 22px;
+    border-block-start: 1px solid var(--border);
+    padding-block-start: 16px;
+    font-size: 14.4px;
+    color: var(--ink-muted);
+  }
+
+  .site-footer {
+    padding-block: 44px 56px;
+    background: var(--surface-muted);
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 780px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="#" class="brand-link" aria-label="설덕인한의원 홈">
+      <span class="brand-title">설덕인한의원</span>
+      <span class="brand-sub">Molecular Pharmacology &middot; Biomechanics &middot; Cranial</span>
+    </a>
+
+    <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="primaryNavWrap">
+      메뉴 열기
+    </button>
+
+    <div class="nav-menu-wrap" id="primaryNavWrap">
+      <nav aria-label="주요 메뉴">
+        <ul class="nav-links">
+          <li><a href="#authority">원장 학술 역량</a></li>
+          <li><a href="#ai-system">다중오믹스 AI 약리</a></li>
+          <li><a href="#protocol">5단계 정밀 프로토콜</a></li>
+          <li><a href="#chuna-cranial">전신관절역학 · Cranial</a></li>
+          <li><a href="#clinics">중점 클리닉</a></li>
+          <li><a href="#visit" class="btn-primary" style="color:var(--cta-fg);padding:8px 15px;">예약 · 오시는 길</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- 1. HERO: SYSTEM 1 IMMEDIATE AUTHORITY & CLARITY -->
+  <section class="hero" id="authority">
+    <div class="container">
+      <span class="eyebrow">Life Sciences &middot; Pharmacy &middot; Analytical Chemistry &times; Master Biomechanics</span>
+      <h1>분자 수준의 정밀 약리 연산과<br/>지도자급 전신관절·두개 신경역학의 결합</h1>
+      <p class="hero-lead">
+        생명과학·약학·분석화학을 전공하고 추나 협회에서 한의사들을 대상으로 추나를 교육하는 설덕인 원장이,
+        자체 설계한 다중오믹스·화학정보학 추론 워크스테이션(<code>NP Quad-Axis v5.0</code>)을 통해 환자의 병태를 정량 해독하고
+        <strong>경구 정밀 한약 · 경로분리 정밀 약침 · 전신관절역학 추나 · 뇌 Cranial Technique</strong>을 하나의 시스템으로 통합합니다.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#protocol" class="btn-primary">5단계 정밀 진단·치료 프로토콜 보기</a>
+        <a href="tel:051-756-2777" class="btn-secondary">초진 상담 · 예약 051-756-2777</a>
+        <a href="/" class="btn-secondary">NP Quad-Axis v5.0 연구 워크스테이션 열기 &rarr;</a>
+      </div>
+
+      <div class="authority-grid" aria-label="설덕인한의원 3대 핵심 전문성">
+        <article class="card">
+          <div class="card-tag">01 / Molecular &amp; Analytical Rigor</div>
+          <h2>생명과학 · 약학 · 분석화학 전공</h2>
+          <p>천연물을 모호한 경험칙이 아닌 분자 화학구조(SMILES), 추출 용매별 열역학 수율, 정제 순도, 장내 미생물 생물전환, 약동학·독성학(PK/ADMET)의 정밀 과학 언어로 검증합니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">02 / Computational Systems Pharmacology</div>
+          <h2>다중오믹스 AI 워크스테이션 자체 설계·운용</h2>
+          <p>79개 임상 표현형 벡터(CPV)와 53개 잠재 병태생리 인자(LPF), 890개 방제, 14대 국제 천연물·베놈·세포치료물질 DB를 연동하여 경구 한약과 비경구 약침을 분리 연산합니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">03 / Instructor-Level Manual Medicine</div>
+          <h2>추나 협회 한의사 교육 지도자급 추나 기술자</h2>
+          <p>일반 한의사들에게 추나 기법을 지도하는 정밀 수기 역학으로 전신 운동사슬을 바로잡는 <strong>전신관절역학 추나</strong>와 두개-뇌신경 축을 조율하는 <strong>Cranial Technique</strong>을 시행합니다.</p>
+        </article>
+      </div>
+
+      <div class="manifesto-band">
+        <blockquote>
+          “인체와 천연물의 상호작용에는 현대 생명과학으로도 다 밝혀지지 않은 불확실성이 존재합니다.
+          우리는 바로 그 불확실성을 겸허히 인지하기 때문에, 현재 과학으로 확인할 수 있는 분자 구조, 추출 공정,
+          전사체 경로, 그리고 관절·두개 신경역학의 모든 단계에서 단 하나의 어림짐작도 허용하지 않습니다.”
+        </blockquote>
+        <footer>— 설덕인한의원 진료 철학 (Epistemic Humility &amp; Scientific Precision)</footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SCIENTIFIC AI SYSTEM OVERVIEW & ORAL VS PARENTERAL ROUTE SEPARATION -->
+  <section class="section" id="ai-system">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">NP Quad-Axis v5.0 &amp; QTMIG Architecture</span>
+        <h2>먹는 한약과 주입하는 약침은 인체 도달 경로가 다르기에, 과학적 연산 모델부터 완전히 분리합니다</h2>
+        <p>설덕인한의원의 임상 의사결정 보조 시스템은 경구 복용 탕제와 비경구 약침을 동일 선상에서 혼동하지 않고 각각의 생물약제학·열역학·안전성 원리에 따라 독립 추론합니다.</p>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="정밀 약리 설계 트랙 비교" id="pharmaTablist">
+        <button type="button" role="tab" class="tab-btn" id="tab-qtmig" aria-selected="true" aria-controls="panel-qtmig" tabindex="0">01. QTMIG 정밀 병태 추론 (79 CPV &rarr; 53 LPF)</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-oral" aria-selected="false" aria-controls="panel-oral" tabindex="-1">02. 경구 정밀 한약 (혈중 흡수 + 장내 미생물 양익)</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-parenteral" aria-selected="false" aria-controls="panel-parenteral" tabindex="-1">03. 비경구 정밀 약침 (다중용매 추출 &amp; 정제 베놈·세포분획)</button>
+      </div>
+
+      <div id="panel-qtmig" role="tabpanel" aria-labelledby="tab-qtmig" class="tabpanel">
+        <div class="two-col">
+          <div>
+            <div class="card-tag">Quad-Layer Tripartite Mechanistic Inference Graph</div>
+            <h3 style="margin-top:0;font-size:20px;">4대 임상 계열 통합 표현형 계측과 잠재 병태 엔도타입 분해</h3>
+            <p style="color:var(--ink-muted);font-size:14.5px;">
+              단편적인 증상명으로 처방을 대응시키지 않습니다. 고방 복진·체성 징후, 사상·9종 체질 소인, 점막 염증·설맥 징후,
+              그리고 두개-턱관절·척추관절 신경역학 지표를 아우르는 <strong>79개 임상 표현형 벡터(CPV)</strong>와 <strong>음성 배제 징후</strong>를 입력받아
+              베이지안 우도 교차보정(<code>SLL-SCC</code>)을 수행합니다.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><strong>20 Anatomical Compartment Factors (ACF):</strong> 질환의 핵심 해부학적 표적 장기와 장관-전신 분담률(&gamma;_gut) 정량 산출</li>
+              <li><strong>33 Pathophysiological Perturbation Factors (PPF):</strong> 염증 사이토카인, 미세혈전·내피 기능저하, 자율신경 과각성, 점막장벽 결손 점수화</li>
+              <li><strong>Adaptive Sparsity Thresholding (AST):</strong> 유의성이 검증된 핵심 병태 인자만 채택하여 과잉 약재 투여 방지</li>
+              <li><strong>유전자 교란 역전 벡터 (<code>v_patient</code>):</strong> 억제할 과발현 병적 유전자와 복구할 보호 유전자 수요를 동시에 도출</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-oral" role="tabpanel" aria-labelledby="tab-oral" class="tabpanel" hidden="until-found">
+        <div class="two-col">
+          <div>
+            <div class="card-tag">Oral Dual-Wing Systems Pharmacology (890 Formularies)</div>
+            <h3 style="margin-top:0;font-size:20px;">혈중 흡수 저분자 성분과 대장 미생물 생태계의 양익(Dual-Wing) 시너지</h3>
+            <p style="color:var(--ink-muted);font-size:14.5px;">
+              경구 한약에는 소장에서 혈액으로 흡수되는 저분자 성분(Wing A)과, 흡수되지 않고 대장에 도달해 유익균에 의해 단쇄지방산(부티르산 등)·인돌 대사체로 전환되어 장벽과 면역을 복원하는 고극성 배당체·다당류(Wing B)가 공존합니다.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><strong>890개 처방 4대 계열 합의 검증:</strong> 상한금궤(273)·사상의학(69)·온병전집(317)·현대전문임상(214) 교차 순위 및 특이도(<code>Z_spec</code>) 검증</li>
+              <li><strong>반사실적 가감(+가미/&minus;거제) &amp; 그램 비율 최적화:</strong> 약재 증감과 포제(생용·주자·초탄)에 따른 수용체 점유율 및 전사체 역전율(<code>&Delta;TRS</code>) 시뮬레이션</li>
+              <li><strong>경구 안전성 감사:</strong> 간·신장 대사 부담, 심장 이온채널(<code>hERG</code>), 구조 경보(<code>PAINS/Brenk</code>) 사전 점검</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-parenteral" role="tabpanel" aria-labelledby="tab-parenteral" class="tabpanel" hidden="until-found">
+        <div class="two-col">
+          <div>
+            <div class="card-tag">Route-Separated Parenteral Thermodynamics &amp; Purified Biologics</div>
+            <h3 style="margin-top:0;font-size:20px;">다중용매 추출 열역학 매칭 &amp; 비경구 전용 정제 베놈·세포재생 분획</h3>
+            <p style="color:var(--ink-muted);font-size:14.5px;">
+              소화관을 거치지 않는 약침에서는 다미 경구 처방이나 미정제 동물 원약재를 사용하지 않습니다.
+              3차원 Hansen 용해도 열역학에 기반한 <strong>식물성 단방(1미)·소수복합(2~3미) 정제 추출액</strong>과, 위장 효소에 분해되어 비경구로만 유효한
+              <strong>고순도 정제 베놈 펩타이드·동물세포/ECM 재생 분획</strong>을 독립 설계합니다.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><strong>10종 추출 공정 열역학 시뮬레이션:</strong> 수증기 증류, 수침법(80% EtOH 다당류 제거), 10 kDa 한외여과, 초임계 CO₂ 등 용매별 수율 계산</li>
+              <li><strong>국제 검증 생물의약 DB 연동:</strong> <code>UniProt Tox-Prot</code> · <code>VenomKB v2.0</code> · <code>DBAASP v3</code> · <code>THPdb2</code> · <code>MatrisomeDB 2.0</code> 기반 효소제거 정제봉독, 아파민, PDRN, &lt;5–10 kDa 저분자 매트리킨 분획 적용</li>
+              <li><strong>3중 비경구 안전 게이트:</strong> <code>0.22 &mu;m</code> 제균여과 보존성, 비만세포 가성알레르기(<code>MRGPRX2</code>), 적혈구 막 용혈(<code>HC50</code>) 사전 필터링</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 5-PHASE DIAGNOSTIC & TREATMENT PROTOCOL -->
+  <section class="section" id="protocol">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Standardized Clinical Workflow</span>
+        <h2>설덕인한의원 5단계 정밀 진단 및 삼중 수렴 치료 프로토콜</h2>
+        <p>초진 계측부터 분자 약리 설계, 전신관절·두개 수기 처치, 재진 추적 보정까지 모든 진료 과정이 일관된 과학적 프로토콜로 운영됩니다.</p>
+      </div>
+
+      <div class="protocol-steps">
+        <article class="step-card">
+          <span class="step-num">PHASE 01</span>
+          <h3>4계열 CPV 표현형 &amp; 신경관절 계측</h3>
+          <p>79개 정량 표현형(양성 중증도·음성 배제), 《약징》 복진, 설맥, 전신 관절 정렬축 및 두개-상부경추·턱관절 긴장도를 종합 평가합니다.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">PHASE 02</span>
+          <h3>QTMIG 53-LPF 병태 엔도타이핑</h3>
+          <p>20개 해부학 구획(ACF)과 33개 병태생리 교란 인자(PPF)를 분리 산출하여 복합 병태 엔도타입(CPE)과 표적 유전자 수요를 규명합니다.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">PHASE 03</span>
+          <h3>경구 정밀 한약 &amp; 가감·용량 설계</h3>
+          <p>890 방제 4계열 교차검증 및 약재 가감·그램 비율·포제법 시뮬레이션을 통해 혈중-장내미생물 양익 맞춤 한약을 처방합니다.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">PHASE 04</span>
+          <h3>경로분리 정밀 약침 분절 처치</h3>
+          <p>병소 및 체성-자율신경 분절 경혈에 다중용매 식물 추출 약침 또는 정제 베놈 펩타이드·PDRN/세포재생 약침을 안전 기준 하에 투여합니다.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">PHASE 05</span>
+          <h3>전신관절역학 추나 · Cranial 통합 &amp; 재보정</h3>
+          <p>전신관절역학 교정과 뇌 Cranial 기법으로 구조·신경 압박을 해소하고, 재진 시 CPV 변화량에 맞춰 처방 비율을 동적 업데이트합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MODULAR BIOMECHANICS & CRANIAL ARCHITECTURE (RESERVED FOR DIRECTOR'S UPCOMING PROPRIETARY SYSTEMS) -->
+  <section class="section" id="chuna-cranial">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Master Manual Medicine &middot; Modular System Architecture</span>
+        <h2>지도자급 수기 역학의 두 기둥: 전신관절역학 추나 &amp; 뇌 Cranial Technique</h2>
+        <p>추나 협회에서 일반 한의사들을 교육하는 설덕인 원장의 수기 치료는 전신 골격의 생체역학 축과 중추·두개 신경계 축을 명확히 구분하여 한약·약침과 유기적으로 결합합니다.</p>
+      </div>
+
+      <div class="two-col" id="proprietaryManualModules">
+        <!-- RESERVED MODULE A: WHOLE-BODY JOINT BIOMECHANICS CHUNA -->
+        <article class="card" data-module-slot="whole-body-joint-biomechanics">
+          <div class="card-tag">Pillar M1 &middot; Whole-Body Structural Axis</div>
+          <h3 style="font-size:21px;margin-bottom:10px;">전신 교정 — 전신관절역학 추나</h3>
+          <p>
+            통증이 나타나는 단일 분절만 국소적으로 자극하지 않습니다. 족부·발목에서 슬관절, 고관절·골반, 요·흉·경추, 흉곽 및 견갑대에 이르는
+            <strong>전신 관절 운동사슬(Whole-Body Joint Kinetic Chain)</strong>의 회전축 편위와 비정상 장력 분포를 역학적으로 정밀 분석·교정하며,
+            관절 주위 약침 및 미세순환·조직복원 한약과 결합하여 교정 유지력을 높입니다.
+          </p>
+          <div class="module-banner">
+            <strong>[원장 고유 임상 체계 상세 아카이브 — 확장 모듈 슬롯 A]</strong><br/>
+            설덕인 원장의 독자적인 《전신관절역학 추나 진단·교정 시스템》 세부 기법 도해 및 임상 프로토콜 시리즈가 본 모듈에 순차 탑재됩니다.
+            <div class="slot-pills">
+              <span class="slot-pill">Slot A-1 · 전신 관절축 역학 평가</span>
+              <span class="slot-pill">Slot A-2 · 하지-골반-척추 사슬 교정</span>
+              <span class="slot-pill">Slot A-3 · 흉곽-견갑-경추 연동 기법</span>
+              <span class="slot-pill">Slot A-4 · 약침·한약 구조 안정화 연동</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- RESERVED MODULE B: BRAIN & NEURO-MENINGEAL CRANIAL TECHNIQUE -->
+        <article class="card" data-module-slot="brain-cranial-technique">
+          <div class="card-tag">Pillar M2 &middot; Brain &amp; Cranio-Autonomic Axis</div>
+          <h3 style="font-size:21px;margin-bottom:10px;">뇌 · 두개신경 기법 — Cranial Technique</h3>
+          <p>
+            만성 두통, 브레인포그, 어지럼증, 이명, 수면·자율신경 기능저하 및 악관절(TMJ) 복합 증상에서
+            두개골-상부경추(C0–C1–C2)-천골로 이어지는 신경경막 긴장과 악관절-접형골 역학, 뇌신경·자율신경 조율 축을 세밀하게 다루는
+            <strong>뇌 중심 Cranial Technique</strong>을 시행하며, 뇌신경계 표적 정밀 한약·분절 약침과 시너지를 이룹니다.
+          </p>
+          <div class="module-banner">
+            <strong>[원장 고유 임상 체계 상세 아카이브 — 확장 모듈 슬롯 B]</strong><br/>
+            설덕인 원장의 독자적인 《뇌 Cranial Technique 임상 시스템》 세부 기전·수기 프로토콜 및 증례 해설이 본 모듈에 순차 탑재됩니다.
+            <div class="slot-pills">
+              <span class="slot-pill">Slot B-1 · 두개-경막-상부경추 평가</span>
+              <span class="slot-pill">Slot B-2 · Cranial 미세 수기 조율 기법</span>
+              <span class="slot-pill">Slot B-3 · 두개-턱관절(TMJ)-자율신경 축</span>
+              <span class="slot-pill">Slot B-4 · 뇌신경 한약·약침 병행 프로토콜</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CORE CLINICAL CENTERS (EXCLUSIVE NATIVE ACCORDION) -->
+  <section class="section" id="clinics">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Specialized Clinical Centers</span>
+        <h2>3대 중점 통합 클리닉</h2>
+        <p>분자 약리(정밀 한약·약침)와 구조·두개 신경역학(전신관절역학 추나·Cranial Technique)이 동시에 요구되는 고난도 만성 영역에 집중합니다.</p>
+      </div>
+
+      <div class="accordion-group">
+        <details class="clinic-acc" name="seoldeokin-clinic" open>
+          <summary>01. 뇌신경 · 두개(Cranial) · 자율신경 · 턱관절 클리닉</summary>
+          <div class="acc-body">
+            <strong>주요 진료 영역:</strong> 만성 두통·편두통, 후두하 압박감·브레인포그, 경추성 현훈·어지럼증, 이명, 수면장애·자율신경 기능저하, 턱관절(TMJ) 통증 및 비대칭.<br/>
+            <strong>통합 프로토콜:</strong> 뇌 <strong>Cranial Technique</strong> 및 상부경추·악관절 역학 조율 + 후두하·경추 분절 정유 증류/신경펩타이드 미세약침 + 뇌혈관장벽(CNS-MPO)·미주신경-장-뇌 축을 고려한 정밀 한약 처방.
+          </div>
+        </details>
+
+        <details class="clinic-acc" name="seoldeokin-clinic">
+          <summary>02. 전신관절역학 추나 · 척추관절 · 난치 통증 클리닉</summary>
+          <div class="acc-body">
+            <strong>주요 진료 영역:</strong> 경추·요추 디스크 및 협착증, 만성 목·어깨·허리·골반 통증, 체형 불균형, 퇴행성·염증성 관절 통증, 말초신경 포착·저림.<br/>
+            <strong>통합 프로토콜:</strong> 추나학회 교육 지도자급 <strong>전신관절역학 추나</strong>로 하지-골반-척추 전신 하중축 교정 + 알레르겐(PLA2) 제거 정제봉독·PDRN·저분자 매트리킨 또는 다중용매 식물 추출 약침 + 미세혈관 내피 및 연골·신경주위 조직 회복 한약.
+          </div>
+        </details>
+
+        <details class="clinic-acc" name="seoldeokin-clinic">
+          <summary>03. 만성 소화기 점막 · 장-간/장-뇌 대사 클리닉</summary>
+          <div class="acc-body">
+            <strong>주요 진료 영역:</strong> 역류성식도염, 만성 위염(위축성위염·장상피화생 관리), 기능성 소화불량(심하비경), 과민성장증후군(설사·변비·복부팽만), 만성 대사 피로.<br/>
+            <strong>통합 프로토콜:</strong> 혈중 흡수 항염 아글리콘과 대장 미생물 유래 부티르산·점막 밀착연접(<code>TJP1/MUC2</code>) 복원 프리바이오틱스를 동시 설계한 양익 정밀 한약 + 배수혈·모혈 내장-체성 자율신경 분절 약침 + 흉추·횡격막 관절역학 이완.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 6. VISIT, CONSULTATION & MEDICAL ADVERTISING COMPLIANCE FOOTER -->
+<footer class="site-footer" id="visit">
+  <div class="container footer-grid">
+    <div>
+      <div class="serif-kr" style="font-size:21px;font-weight:700;color:var(--ink);margin-bottom:8px;">설덕인한의원 (seoldeokin.com)</div>
+      <p style="margin:0 0 12px;">
+        <strong>주소:</strong> 부산광역시 수영구 수영로 703, 3층 (부산 지하철 2호선 <strong>수영역 3번 출구</strong> 인근)<br/>
+        <strong>대표 전화 · 예약 문의:</strong> <a href="tel:051-756-2777" class="mono" style="color:var(--ink);font-weight:700;">051-756-2777</a>
+      </p>
+      <p style="margin:0;font-size:12.4px;">
+        ※ 원내 운용 중인 <code>NP Quad-Axis</code> 시스템은 생명과학·약학·분석화학을 전공한 원장의 한의학적 임상 진단과 처방 설계를 보조하는 정량 문헌·분자약리 시뮬레이션 워크스테이션입니다. 모든 한약·약침·추나 치료는 환자의 체질과 병태에 따라 개인차가 있을 수 있으며, 사전 문진 및 안전성 평가 후 시행됩니다.
+      </p>
+    </div>
+    <div class="card" style="padding:18px 20px;">
+      <div class="card-tag">Initial Consultation Notice</div>
+      <h3 style="font-size:16px;margin-bottom:6px;">초진 정밀 진료 안내</h3>
+      <p style="font-size:13.4px;margin-bottom:14px;">
+        4대 계열 정밀 표현형 문진(CPV), 복진 및 전신관절역학 · Cranial 초기 평가를 위해 초진 시 충분한 진료 시간을 확보합니다. 내원 전 전화 예약을 권장합니다.
+      </p>
+      <a href="tel:051-756-2777" class="btn-primary" style="width:100%;">전화 예약 연결 (051-756-2777)</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Responsive mobile menu with Escape & click-outside dismissal (`navbar` guide)
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const navWrap = document.getElementById('primaryNavWrap');
+  function closeMenu(returnFocus = false) {
+    if (!navWrap || !menuBtn) return;
+    navWrap.dataset.open = 'false';
+    menuBtn.setAttribute('aria-expanded', 'false');
+    if (returnFocus) menuBtn.focus();
+  }
+  menuBtn?.addEventListener('click', () => {
+    const open = navWrap.dataset.open === 'true';
+    navWrap.dataset.open = open ? 'false' : 'true';
+    menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navWrap?.dataset.open === 'true') closeMenu(true);
+  });
+  document.addEventListener('click', (e) => {
+    if (navWrap?.dataset.open === 'true' && !navWrap.contains(e.target) && e.target !== menuBtn) closeMenu(false);
+  });
+  navWrap?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeMenu(false)));
+
+  // Accessible WAI-ARIA Tablist (`tabs` guide: roving tabindex + ArrowLeft/Right/Home/End + hidden="until-found")
+  const tabIds = ['qtmig', 'oral', 'parenteral'];
+  function activatePharmaTab(key, focusTab = false) {
+    tabIds.forEach((id) => {
+      const btn = document.getElementById('tab-' + id);
+      const panel = document.getElementById('panel-' + id);
+      const sel = id === key;
+      if (btn) {
+        btn.setAttribute('aria-selected', sel ? 'true' : 'false');
+        btn.tabIndex = sel ? 0 : -1;
+        if (sel && focusTab) btn.focus();
+      }
+      if (panel) {
+        if (sel) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', 'until-found');
+      }
+    });
+  }
+  tabIds.forEach((id) => {
+    document.getElementById('tab-' + id)?.addEventListener('click', () => activatePharmaTab(id, false));
+    document.getElementById('panel-' + id)?.addEventListener('beforematch', () => activatePharmaTab(id, false));
+  });
+  document.getElementById('pharmaTablist')?.addEventListener('keydown', (e) => {
+    const cur = tabIds.findIndex((id) => document.getElementById('tab-' + id)?.getAttribute('aria-selected') === 'true');
+    let nxt = -1;
+    if (e.key === 'ArrowRight') nxt = (cur + 1) % tabIds.length;
+    else if (e.key === 'ArrowLeft') nxt = (cur - 1 + tabIds.length) % tabIds.length;
+    else if (e.key === 'Home') nxt = 0;
+    else if (e.key === 'End') nxt = tabIds.length - 1;
+    if (nxt >= 0) {
+      e.preventDefault();
+      activatePharmaTab(tabIds[nxt], true);
+    }
+  });
+</script>
+</body>
+</html>

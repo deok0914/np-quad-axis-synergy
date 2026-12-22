@@ -268,7 +268,7 @@ CURATED_PAIR_COMMENTARIES: Dict[Tuple[str, str], Dict[str, str]] = {
         ),
     },
     ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_02_Nizhuan_Changhua"): {
-        "headline": "[국의대사·이전규 탁독론] 화탁해독기본방 → 역전장화방: 삼릉·아출·현호색·지룡·인삼 가미로 단순 위습열탁독에서 위암전병변(장상피화생) 미세환경 역전으로 심화",
+        "headline": "[현대전문임상·이전규 탁독론] 화탁해독기본방 → 역전장화방: 삼릉·아출·현호색·지룡·인삼 가미로 단순 위습열탁독에서 위암전병변(장상피화생) 미세환경 역전으로 심화",
         "kmd_fangyi": (
             "이전규 대사의 탁독론에서 초기 만성위염은 곽향·패란·황련·백화사설초로 기분 습탁독을 화탁해독하지만, "
             "장상피화생(IM)·이형증생 단계에서는 탁독이 위락 혈분에 고착되므로 삼릉·현호색·삼칠·지룡으로 파어통락하고 인삼으로 정기를 북돋아 점막 재분화를 유도합니다."
@@ -278,7 +278,7 @@ CURATED_PAIR_COMMENTARIES: Dict[Tuple[str, str], Dict[str, str]] = {
         ),
     },
     ("GD06_ZhangDaning_01_Bushen_Huoxue", "GD06_ZhangDaning_02_Shenshuai_Paidu"): {
-        "headline": "[국의대사·장대녕 신허혈어론] 보신활혈기본방 → 신쇠배독탕: 숙지황·산수유 자보약을 덜고 대황·토복령·동충하초를 투입해 만성신부전 요독 배설로 전환",
+        "headline": "[현대전문임상·장대녕 신허혈어론] 보신활혈기본방 → 신쇠배독탕: 숙지황·산수유 자보약을 덜고 대황·토복령·동충하초를 투입해 만성신부전 요독 배설로 전환",
         "kmd_fangyi": (
             "장대녕 대사의 보신활혈법에서 CKD 초기(보신활혈기본방)는 보신익정과 활혈화어를 병행하나, "
             "CKD 3~4기 질소혈증(신쇠배독탕)에 진입하면 자니한 숙지황을 빼고 대황·토복령·반하·진피로 장관-신장 축의 습탁요독을 통부설탁하면서 황기30g·동충하초·단삼으로 사구체 잔여 기능을 지킵니다."
@@ -554,7 +554,7 @@ CURATED_LINEAGE_EDGES: List[Tuple[str, str, str]] = [
     ("SS_SE05_Gunggwi_Hyangso_San", "SS_SE17_Hyangbuja_Palmul_Tang", "-소엽·창출·총백 +작약8·백출4·백하수오4"),
     ("SS_SE05_Gunggwi_Hyangso_San", "SS_SE16_Gwakhyang_Jeonggi_San", "+곽향8·백출·반하·후박·계지·건강 (곽란)"),
     ("SS_SE16_Gwakhyang_Jeonggi_San", "SS_SE18_Hyangsa_Yangwi_Tang", "-소엽·창출·계지 +인삼4·사인4·향부자4·작약4"),
-    # --- 온병 방제 전수 (317방) 핵심 골격 계보 & 독자 체계 국의대사 10인 (74방) 계보 ---
+    # --- 온병 방제 전수 (317방) 핵심 골격 계보 & 현대 전문임상 10인 전집 (214방) 계보 ---
     ("WB_TB002", "WB_TB003", "-은화·우방자 +상엽·국화·행인 (풍온폐해)"),
     ("WB_TB003", "WB_TB042", "+북사삼·패모·치자 (온조상폐)"),
     ("WB_TB042", "WB_TB045", "+석고·맥동·아교·인삼·비파엽 (중증온조)"),
@@ -583,7 +583,7 @@ CURATED_LINEAGE_EDGES: List[Tuple[str, str, str]] = [
     ("WB_YLS01", "WB_YLS02", "+은화·연교·황금·황련·지모·생지황 (경즉청지)"),
     ("WB_YLS01", "WB_YLS13", "+지실·후박·망초·삼황·치자 (중자사지)"),
     ("WB_TB057", "WB_JW001", "+서양삼·석곡·황련·죽엽·하엽·서과취의 (왕씨청서익기)"),
-    # --- 국의대사 10인 대표 방제 내부 진화 계보 ---
+    # --- 현대 전문임상 10인 전집 내부 진화 계보 ---
     ("GD01_WangQi_08_Tebing_Guominkang", "GD01_WangQi_09_Tuomin_Tang", "+목단피·생지황·적작약 (혈열풍조 탈민)"),
     ("GD01_WangQi_08_Tebing_Guominkang", "GD01_WangQi_10_Tuomin_Zhiti", "+백지·세신 (알레르기 비염 통규)"),
     ("GD04_XiaGuicheng_02_Jinghou_Ziyin", "GD04_XiaGuicheng_03_Jinghou_Culuan", "+토사자·파극천 (음중구양 촉난포)"),
@@ -645,11 +645,11 @@ WENBING_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
 }
 
 GUOYI_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
-    "국의대사10인·왕기(구종체질)·하계성(조주)": (460.0, 440.0, "#1F7A6E", "GD01_WangQi_08_Tebing_Guominkang"),
-    "국의대사10인·이전규(탁독)·주중영(암독어열)": (1320.0, 420.0, "#C84B31", "GD02_LiDiangui_01_Huazhuo_Jiedu"),
-    "국의대사10인·여인화(미형징가)·장대녕(신허혈어)": (2020.0, 520.0, "#2B6CB0", "GD06_ZhangDaning_01_Bushen_Huoxue"),
-    "국의대사10인·유가상(부정치암)·등철도(오장상관)": (680.0, 1220.0, "#8C6D46", "GD05_LiuJiaxiang_01_Yifei_Jinfukang"),
-    "국의대사10인·주양춘(충류통락)·장학문(로뇌수어)": (1660.0, 1220.0, "#6B46C1", "GD09_ZhuLiangchun_01_Yishen_Juanbi"),
+    "현대전문임상·왕기(체질의학)·하계성(생식조주)": (460.0, 440.0, "#1F7A6E", "GD01_WangQi_08_Tebing_Guominkang"),
+    "현대전문임상·이전규(탁독병기)·주중영(어열암독)": (1320.0, 420.0, "#C84B31", "GD02_LiDiangui_01_Huazhuo_Jiedu"),
+    "현대전문임상·여인화(미형징가)·장대녕(신장혈어)": (2020.0, 520.0, "#2B6CB0", "GD06_ZhangDaning_01_Bushen_Huoxue"),
+    "현대전문임상·유가상(종양면역)·등철도(오장신경근)": (680.0, 1220.0, "#8C6D46", "GD05_LiuJiaxiang_01_Yifei_Jinfukang"),
+    "현대전문임상·주양춘(통락설탁)·장학문(뇌혈관수어)": (1660.0, 1220.0, "#6B46C1", "GD09_ZhuLiangchun_01_Yishen_Juanbi"),
 }
 
 
@@ -698,14 +698,14 @@ def _load_all_formulas_from_duckdb(db_path: Path) -> Tuple[Dict[str, Dict[str, A
                 else (
                     "wenbing"
                     if cat.startswith("온병") or slug.startswith("WB_")
-                    else ("guoyi" if cat.startswith("국의대사") or slug.startswith("GD") else "classic")
+                    else ("modern_clinical" if cat.startswith(("현대전문임상", "현대임상")) or slug.startswith("GD") else "classic")
                 )
             )
         )
         family = (
             cat.replace("상한금궤·", "")
             if cat.startswith("상한금궤·")
-            else (cat if cat.startswith(("동의수세보원", "온병", "국의대사")) else "고전 원류 모방(상한·후세방)")
+            else (cat if cat.startswith(("동의수세보원", "온병", "현대전문임상")) else "고전 원류 모방(상한·후세방)")
         )
         bm = book_meta.get(slug, {})
         formulas[slug] = {
@@ -790,8 +790,8 @@ def build_formula_atlas_graph(
     elif tradition == "wenbing":
         active_slugs = {s for s, f in formulas.items() if f["tradition"] == "wenbing"}
         sectors = WENBING_FAMILY_SECTORS
-    elif tradition == "guoyi":
-        active_slugs = {s for s, f in formulas.items() if f["tradition"] == "guoyi"}
+    elif tradition in ("modern_clinical", "guoyi"):
+        active_slugs = {s for s, f in formulas.items() if f["tradition"] == "modern_clinical"}
         sectors = GUOYI_FAMILY_SECTORS
     else:
         active_slugs = {s for s, f in formulas.items() if f["tradition"] == "shanghan"}

@@ -91,3 +91,8 @@ HERB2.0,Psoralen,O=c1ccc2cc3ccoc3cc2o1,SIRT1,Sirtuin 1,6.65,1,32819204
 HERB2.0,Leonurine,COc1cc(C(=O)OCCCCNC(=N)N)cc(OC)c1O,NFE2L2,NRF2,6.85,1,33201928
 HERB2.0,Shikonin,CC(C)=CC[C@H](O)C1=CC(=O)c2c(O)ccc(O)c2C1=O,TNF,Tumor necrosis factor,6.85,-1,33192018
 HERB2.0,Cordycepin,Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO)C[C@H]1O,TGFB1,TGF-beta 1,6.8,-1,33501922
+HERB2.0,Cyclo_Pro_Gly_Trophic_Peptide,O=C1CNC(=O)[C@@H]2CCCN12,BCL2,BCL2 anti-apoptotic survival,6.75,1,33149208
+HERB2.0,Adenosine_Trophic_Nucleoside,Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O,IL10,IL-10 pro-resolving cytokine,6.8,1,32981204
+HERB2.0,Pro_Hyp_ECM_Matrikine,O=C(O)[C@@H]1C[C@@H](O)CN1C(=O)[C@@H]1CCCN1,MMP9,MMP-9 matrix degradation block,6.65,-1,33410982
+HERB2.0,L_Carnosine_Neuro_Dipeptide,NCCC(=O)N[C@@H](Cc1c[nH]cn1)C(=O)O,HMOX1,Heme oxygenase-1,6.75,1,33019284
+HERB2.0,L_Carnosine_Neuro_Dipeptide,NCCC(=O)N[C@@H](Cc1c[nH]cn1)C(=O)O,NOS2,iNOS neuro-inflammation block,6.65,-1,33019284

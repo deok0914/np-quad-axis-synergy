@@ -69,6 +69,14 @@ from nature_radar_2026_engine import (
 )
 from shanghan_jingui_yakjing_catalog import YAKJING_NAME_ALIASES, YAKJING_SUMMARY_DB, get_book_formula_metadata_map
 from zhengsu_quad_axis_engine import get_zhengsu_studio_schema, run_zhengsu_quad_axis_inference
+from animal_venom_cell_db import (
+    ANIMAL_VENOM_CELL_DB_REGISTRY,
+    DUAL_ROUTE_ANIMAL_HERB_IDS,
+    ORAL_ONLY_ANIMAL_HERB_IDS,
+    PARENTERAL_BIOLOGIC_SPECS,
+    PARENTERAL_ONLY_BIOLOGIC_HERB_IDS,
+    query_uniprot_toxprot_live,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DB_PATH = init_and_seed_duckdb(PROJECT_ROOT)
@@ -131,6 +139,12 @@ def api_catalog() -> JSONResponse:
     cat["parenteral_extraction_methods"] = list(EXTRACTION_METHODS_CATALOG.values())
     cat["parenteral_routes"] = list(PARENTERAL_ROUTES_CATALOG.values())
     cat["injection_vehicles"] = list(INJECTION_VEHICLES_CATALOG.values())
+    cat["animal_venom_cell_db_registry"] = ANIMAL_VENOM_CELL_DB_REGISTRY
+    cat["route_governance"] = {
+        "parenteral_only_herb_ids": sorted(PARENTERAL_ONLY_BIOLOGIC_HERB_IDS),
+        "oral_only_herb_ids": sorted(ORAL_ONLY_ANIMAL_HERB_IDS),
+        "dual_route_herb_ids": sorted(DUAL_ROUTE_ANIMAL_HERB_IDS),
+    }
     book_map = get_book_formula_metadata_map()
     cat["book_dosages"] = {
         k: {"book_dosage_raw": v["book_dosage_raw"], "family_group": v["family_group"], "hanja_name": v["hanja_name"]}
@@ -143,7 +157,7 @@ def api_catalog() -> JSONResponse:
 @app.get("/api/formulas/atlas")
 def api_formulas_atlas(tradition: str = Query("shanghan")) -> JSONResponse:
     t_low = tradition.strip().lower()
-    trad = t_low if t_low in ("shanghan", "sasang", "wenbing", "guoyi") else "shanghan"
+    trad = t_low if t_low in ("shanghan", "sasang", "wenbing", "modern_clinical", "guoyi") else "shanghan"
     done_slugs = {r["slug"] for r in _list_completed_reports()}
     graph = build_formula_atlas_graph(DB_PATH, tradition=trad, completed_slugs=done_slugs)
     return JSONResponse({"ok": True, **graph})
@@ -209,6 +223,15 @@ def api_federation_lotus(q: str = Query(..., min_length=3), limit: int = Query(1
         knap_res = query_knapsack_live(q, max_items=8)
         lotus_res["knapsack_xrefs"] = knap_res
         return JSONResponse({"ok": True, **lotus_res})
+    except Exception as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
+
+
+@app.get("/api/federation/toxprot")
+def api_federation_toxprot(q: str = Query("Apis mellifera", min_length=2), limit: int = Query(10, ge=1, le=25)) -> JSONResponse:
+    try:
+        res = query_uniprot_toxprot_live(q, max_items=limit, cache_dir=PROJECT_ROOT / "data/cache/toxprot_cache")
+        return JSONResponse({"ok": True, **res})
     except Exception as exc:
         return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
 
@@ -1248,21 +1271,21 @@ try {
       <div class="flex items-center gap-2">
         <span class="ms-icon text-[#2DD4BF]" aria-hidden="true">biotech</span>
         <span class="font-display font-bold text-white text-[15px] tracking-tight">NP QUAD-AXIS</span>
-        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v4.9</span>
+        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v5.0</span>
       </div>
       <div class="text-[11.5px] text-[#8A92A0] mt-1">10-Stage Translational Systems Pharmacology</div>
     </div>
 
     <nav aria-label="워크스테이션 섹션 내비게이션">
-      <div class="nav-group-label">01 / Zhengsu · Formulation · Atlas</div>
+      <div class="nav-group-label">01 / QTMIG · Formulation · Atlas</div>
       <button type="button" class="nav-item" id="btn-tab-zhengsu" onclick="switchTab('tab-zhengsu'); ensureZhengsuStudioReady();">
-        <span class="ms-icon" aria-hidden="true">clinical_notes</span><span>문진·증소·체질 × 4대축 추론</span>
+        <span class="ms-icon" aria-hidden="true">clinical_notes</span><span>4계열 정밀 문진 · LPF × 4대축 추론</span>
       </button>
       <button type="button" class="nav-item" id="btn-tab-atlas" onclick="switchTab('tab-atlas'); ensureAtlasLoaded();">
-        <span class="ms-icon" aria-hidden="true">explore</span><span>상한·사상·온병·국의대사 계보도</span>
+        <span class="ms-icon" aria-hidden="true">explore</span><span>상한·사상·온병·전문임상 계보도</span>
       </button>
       <button type="button" class="nav-item" id="btn-tab-builder" onclick="switchTab('tab-builder')">
-        <span class="ms-icon" aria-hidden="true">science</span><span>처방(750) · 약재(220) · 약침 설계</span>
+        <span class="ms-icon" aria-hidden="true">science</span><span>처방(890) · 소재(232) · 약침 설계</span>
       </button>
 
       <div class="nav-group-label">02 / Multi-Axis Networks</div>
@@ -1330,10 +1353,10 @@ try {
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" class="btn-ghost" onclick="switchTab('tab-zhengsu'); ensureZhengsuStudioReady();">
-          <span class="ms-icon" aria-hidden="true">clinical_notes</span><span>문진·증소·체질 추론</span>
+          <span class="ms-icon" aria-hidden="true">clinical_notes</span><span>4계열 정밀 문진 · LPF 추론</span>
         </button>
         <button type="button" class="btn-ghost" onclick="switchTab('tab-atlas'); ensureAtlasLoaded();">
-          <span class="ms-icon" aria-hidden="true">explore</span><span>4대 처방 계보 지도 (750방)</span>
+          <span class="ms-icon" aria-hidden="true">explore</span><span>4대 처방 계보 지도 (890방)</span>
         </button>
         <button type="button" class="btn-ghost" onclick="switchTab('tab-bionemo'); ensureBionemoStudioReady();">
           <span class="ms-icon" aria-hidden="true">deployed_code</span><span>BioNeMo 3D · Stage 11</span>
@@ -1341,14 +1364,14 @@ try {
         <button type="button" class="btn-ghost" onclick="switchTab('tab-tutorial')">
           <span class="ms-icon" aria-hidden="true">menu_book</span><span>도표·기전 해독 튜토리얼</span>
         </button>
-        <button type="button" class="btn-ghost" onclick="pushCurrentToCytoscapeDesktop()">
-          <span class="ms-icon" aria-hidden="true">open_in_new</span><span>Cytoscape v3.10.3 전송</span>
-        </button>
+        <a href="/seoldeokin-preview" target="_blank" rel="noopener" class="btn-ghost no-underline">
+          <span class="ms-icon" aria-hidden="true">language</span><span>설덕인한의원 홈페이지 시안 ↗</span>
+        </a>
         <button type="button" class="btn-ghost" onclick="switchTab('tab-builder'); setBuilderMode('injectable', true);">
           <span class="ms-icon" aria-hidden="true">vaccines</span><span>주사제 · 약침 추출 설계</span>
         </button>
         <button type="button" class="btn-obsidian" onclick="switchTab('tab-builder')">
-          <span class="ms-icon" aria-hidden="true">add</span><span>새 처방 · 약재 · 9대 DB 실행</span>
+          <span class="ms-icon" aria-hidden="true">add</span><span>새 처방 · 소재 · 14대 DB 실행</span>
         </button>
       </div>
     </header>
@@ -1360,14 +1383,14 @@ try {
         <div class="surface-card atlas-studio-container">
           <div class="card-header">
             <div>
-              <h1 id="heading-atlas" tabindex="-1" class="card-title panel-focus-heading">상한금궤(273방) · 동의수세보원 사상(75방) · 온병 4대경전 전수(317방) · 독자체계 국의대사 10인(74방) 처방 계보 지도</h1>
+              <h1 id="heading-atlas" tabindex="-1" class="card-title panel-focus-heading">상한금궤(273방) · 동의수세보원 사상(69방) · 온병 4대경전 전수(317방) · 현대 전문임상 10인 전집(214방) 처방 계보 지도</h1>
               <div class="text-[12px] text-muted mt-0.5">특정 약재의 가미(+加)·거제(−去) 및 그램 용량 증감(Δg)에 따라 《약징(藥徵)》 주치·방치와 4대 축(전신 흡수·장내 미생물·L4 수렴 유전자·6대 장기 귀경)이 어떻게 달라지는지 시각적·수리적으로 대비합니다. (모바일 핀치 줌·드래그 팬 지원)</div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="btnTradShanghan" class="btn-obsidian" onclick="loadFormulaAtlas('shanghan')">상한금궤 (273방)</button>
-              <button type="button" id="btnTradSasang" class="btn-ghost" onclick="loadFormulaAtlas('sasang')">사상의학 (75방)</button>
+              <button type="button" id="btnTradSasang" class="btn-ghost" onclick="loadFormulaAtlas('sasang')">사상의학 (69방)</button>
               <button type="button" id="btnTradWenbing" class="btn-ghost" onclick="loadFormulaAtlas('wenbing')">온병 전수 (317방)</button>
-              <button type="button" id="btnTradGuoyi" class="btn-ghost" onclick="loadFormulaAtlas('guoyi')">국의대사 10인 (74방)</button>
+              <button type="button" id="btnTradGuoyi" class="btn-ghost" onclick="loadFormulaAtlas('modern_clinical')">현대 전문임상 전집 (214방)</button>
             </div>
           </div>
 
@@ -1454,71 +1477,87 @@ try {
         </div>
       </section>
 
-      <!-- PANEL 0B: ZHENGSU DIFFERENTIATION x QUAD-AXIS TRANSCRIPTOMIC & PHARMACOPUNCTURE INFERENCE STUDIO -->
+      <!-- PANEL 0B: 4-LINEAGE CPV x 53-LPF (QTMIG) x QUAD-AXIS PRECISION DIAGNOSTIC & ROUTE-SEPARATED FORMULATION WORKSTATION -->
       <section class="panel" id="tab-zhengsu" aria-labelledby="heading-zhengsu">
         <div class="surface-card mb-6">
           <div class="card-header">
             <div>
-              <h1 id="heading-zhengsu" tabindex="-1" class="card-title panel-focus-heading">문진 · 증상 · 체질 · 증소변증(《證素辨證學》 53증소) × 4대축 전사체·시스템 약리 확률 추론 &amp; 단방·소수복합 약침 추출 설계 스튜디오</h1>
-              <div class="text-[12px] text-muted mt-0.5">주문제(朱文鋒) 《증소변증학》의 삼계쌍망(병위 20증소 × 병성 33증소 · 부동역치 70/100/150)을 사상·구종체질, 《약징》 복진, Stage 1~9 전사체 역전 코사인(<code>TRS</code> · <code>Z_spec</code>)과 결합하여 <b>[경구]</b> 750처방 순위·가감비율·신규 약재구성과 <b>[주사제·약침 독립 트랙]</b> 처방 비의존 <b>단방(1미) 및 소수 약재(2~3미) 다중용매 추출 구성</b>을 각각 독립 확률 추론합니다.</div>
+              <div class="font-mono-num text-[11px] uppercase tracking-wider text-gut">QTMIG · Quad-Layer Tripartite Mechanistic Inference Graph (CPV &rarr; 53 LPF [20 ACF + 33 PPF] &rarr; CPE &amp; v_patient &rarr; Formulation)</div>
+              <h1 id="heading-zhengsu" tabindex="-1" class="card-title panel-focus-heading mt-0.5">4대 계열 통합 정밀 표현형 문진보드 (79 CPV) &times; 53 잠재 병태생리 인자(LPF) &times; 4대축 전사체·약침 확률 추론 스튜디오</h1>
+              <div class="text-[12px] text-muted mt-0.5">Tri-Layer Bipartite Bayesian Network(<code>TBBN</code> · <code>SLL-SCC</code> 부호화 우도 교차보정 · <code>AST L0&le;8</code> 적응 희소 게이팅)와 4대 임상 계열(고방 복진·사상체질·온병 점막·현대 장기/신경두개/관절역학), Stage 1~9 전사체 역전 코사인(<code>TRS</code> · <code>Z_spec</code>)을 결합하여 <b>[경구]</b> 890처방 순위·4계열 합의 매트릭스·가감비율·자율 신방과 <b>[비경구 독립 트랙]</b> 식물성 단방(1미)·소수복합(2~3미) 추출액 및 <b>정제 베놈 펩타이드·동물세포/ECM 재생 분획</b>을 경로 분리 추론합니다.</div>
             </div>
-            <div id="zhengsuDbStatsBadge" class="font-mono-num text-[11.5px] px-3 py-1.5 rounded subtle-box font-semibold">750방 · 220본초 · 53증소 준비 중</div>
+            <div id="zhengsuDbStatsBadge" class="font-mono-num text-[11.5px] px-3 py-1.5 rounded subtle-box font-semibold">890처방 · 232소재 · 53 LPF 활성</div>
           </div>
 
           <div class="card-body space-y-4">
             <div>
-              <div class="text-[11.5px] font-semibold text-muted mb-1.5">원클릭 임상 검증 프리셋 (클릭 시 문진·체질 자동 입력 및 즉시 추론)</div>
+              <div class="text-[11.5px] font-semibold text-muted mb-1.5">원클릭 정밀 임상 시나리오 프리셋 (클릭 시 4계열 CPV·체질 자동 입력 및 즉시 추론)</div>
               <div id="zhengsuPresetStrip" class="flex flex-wrap gap-2"></div>
             </div>
 
             <form id="zhengsuInferForm" aria-labelledby="heading-zhengsu" onsubmit="event.preventDefault(); submitZhengsuInference();" class="space-y-4">
               <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                 <div class="md:col-span-3 flex flex-col gap-1">
-                  <label for="zsConstitutionSelect" class="text-[12px] font-semibold text-ink">체질 소인 (사상 4종 · 구종체질 9종)</label>
-                  <select id="zsConstitutionSelect" name="constitution" class="ui-input px-2.5 py-1.5 text-[12.5px] font-semibold"></select>
+                  <label for="zsConstitutionSelect" class="text-[12px] font-semibold text-ink">체질 사전분포 (Sasang 4종 · 9-Type Phenotype)</label>
+                  <select id="zsConstitutionSelect" name="constitution" onchange="updateAxisCoverageMeter()" class="ui-input px-2.5 py-1.5 text-[12.5px] font-semibold"></select>
                 </div>
                 <div class="md:col-span-3 flex flex-col gap-1">
                   <label for="zsTraditionFilter" class="text-[12px] font-semibold text-ink">경구 처방 추론 범위</label>
                   <select id="zsTraditionFilter" name="tradition_filter" class="ui-input px-2.5 py-1.5 text-[12.5px]">
-                    <option value="all" selected>전체 통합 방제 (750방)</option>
-                    <option value="shanghan">상한금궤 처방 전수 (273방)</option>
-                    <option value="sasang">동의수세보원 사상방 (69방)</option>
-                    <option value="wenbing">온병 4대경전 전수 (317방)</option>
-                    <option value="guoyi">독자체계 국의대사 10인 전방 (74방)</option>
+                    <option value="all" selected>전체 통합 방제 (890방)</option>
+                    <option value="shanghan">Lineage I · 상한금궤 고방 전수 (273방)</option>
+                    <option value="sasang">Lineage II · 동의수세보원 사상방 (69방)</option>
+                    <option value="wenbing">Lineage III · 온병 4대경전 전수 (317방)</option>
+                    <option value="modern_clinical">Lineage IV · 현대 전문임상 전집 (214방)</option>
                   </select>
                 </div>
                 <div class="md:col-span-3 flex flex-col gap-1">
-                  <label for="zsParenteralRoute" class="text-[12px] font-semibold text-ink">주사·약침 추론 표적 경로</label>
+                  <label for="zsParenteralRoute" class="text-[12px] font-semibold text-ink">비경구·약침 추론 표적 경로</label>
                   <select id="zsParenteralRoute" name="parenteral_route" class="ui-input px-2.5 py-1.5 text-[12.5px]">
-                    <option value="auto" selected>자동 최적 비경구 경로 (병위 연동)</option>
+                    <option value="auto" selected>자동 최적 비경구 경로 (ACF 구획 연동)</option>
                     <option value="acupoint_pharmacopuncture">경혈·배수/모혈 분절 약침 (F_sys=84%)</option>
                     <option value="intra_articular_local">관절강·국소 병소 주사 (f_depot=1.18)</option>
                     <option value="intramuscular_sc">근육·피하 주사 IM/SC (F_sys=88%)</option>
-                    <option value="intravenous">정맥 주사 IV (F_sys=100% · 초엄격)</option>
+                    <option value="intravenous">정맥 주사 IV (F_sys=100% · 봉독 원천차단)</option>
                   </select>
                 </div>
                 <div class="md:col-span-3 flex flex-col gap-1">
-                  <label for="zsFreeTextInput" class="text-[12px] font-semibold text-ink">자유 문진 서술 (자동 키워드 파싱)</label>
-                  <input id="zsFreeTextInput" name="free_text" type="text" placeholder="예: 오후발열, 심하비경, 무릎 관절냉통, 단백뇨..." class="ui-input px-3 py-1.5 text-[12.5px]" />
+                  <label for="zsFreeTextInput" class="text-[12px] font-semibold text-ink">자유 임상 표현형 서술 (NLP CPV 파싱)</label>
+                  <input id="zsFreeTextInput" name="free_text" type="text" placeholder="예: 후두하 압박두통, 턱관절통, 심하비경, 단백뇨..." class="ui-input px-3 py-1.5 text-[12.5px]" />
+                </div>
+              </div>
+
+              <!-- 4-LINEAGE DIAGNOSTIC COMPLETENESS & AXIS FILTER BAR -->
+              <div class="subtle-box p-3 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-[12px] font-bold text-ink">4대 계열 통합 진단 축 필터 &amp; 실시간 문진 균형도 (4-Lineage CPV Coverage)</div>
+                  <div id="zsAxisBalanceSummary" class="font-mono-num text-[11.5px] text-gut font-semibold">Axis I: 0 · Axis II: 0 · Axis III: 0 · Axis IV: 0</div>
+                </div>
+                <div id="zsAxisFilterBar" role="tablist" aria-label="4대 진단 계열 표현형 필터" class="flex flex-wrap gap-1.5">
+                  <button type="button" role="tab" aria-selected="true" data-axis="ALL" onclick="setZhengsuAxisFilter('ALL')" class="btn-obsidian text-[11.5px] px-2.5 py-1">전체 통합 (79 CPV)</button>
+                  <button type="button" role="tab" aria-selected="false" data-axis="axis_shanghan_yakjing" onclick="setZhengsuAxisFilter('axis_shanghan_yakjing')" class="btn-ghost text-[11.5px] px-2.5 py-1">Axis I · 고방·복진[Yakjing]·체성</button>
+                  <button type="button" role="tab" aria-selected="false" data-axis="axis_sasang_constitution" onclick="setZhengsuAxisFilter('axis_sasang_constitution')" class="btn-ghost text-[11.5px] px-2.5 py-1">Axis II · 사상·체질·수액·생식</button>
+                  <button type="button" role="tab" aria-selected="false" data-axis="axis_wenbing_mucosal" onclick="setZhengsuAxisFilter('axis_wenbing_mucosal')" class="btn-ghost text-[11.5px] px-2.5 py-1">Axis III · 온병 점막염증·설맥</button>
+                  <button type="button" role="tab" aria-selected="false" data-axis="axis_modern_organ_neuro" onclick="setZhengsuAxisFilter('axis_modern_organ_neuro')" class="btn-ghost text-[11.5px] px-2.5 py-1">Axis IV · 장기병기·신경두개[Cranial]·관절역학</button>
                 </div>
               </div>
 
               <fieldset class="subtle-box p-3.5 space-y-3 border border-hairline rounded-lg">
-                <legend class="px-2 text-[12px] font-bold text-ink">사진(四診) 문진 · 설맥 · 《약징》 복진 정량 척도 선택 (클릭하여 선택 · 중증도 배율 경미×0.7 / 중등×1.0 / 주증×1.5)</legend>
+                <legend class="px-2 text-[12px] font-bold text-ink">Observable Clinical Phenotype Vector (CPV · 79항목) 정량 입력 — 양성 중증도(경×0.7 / 중×1.0 / 주×1.5) 및 음성 배제(배제 −0.8)</legend>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <search class="flex-1 min-w-[220px]">
-                    <label for="zsSymptomSearch" class="sr-only">문진 증상 필터</label>
-                    <input id="zsSymptomSearch" type="search" oninput="filterZhengsuSymptomGrid(this.value)" placeholder="증상·설맥·복진 빠른 검색 (예: 오한, 야열조량, 흉협고만, 변비, 부종, 불면, 통경, 치흔설...)" class="ui-input w-full px-3 py-1.5 text-[12.5px]" />
+                    <label for="zsSymptomSearch" class="sr-only">임상 표현형 CPV 필터</label>
+                    <input id="zsSymptomSearch" type="search" oninput="filterZhengsuSymptomGrid(this.value)" placeholder="표현형·복진·설맥·신경두개·관절역학 빠른 검색 (예: 후두하, 턱관절, 브레인포그, 심하비경, 야열조량, 치흔설...)" class="ui-input w-full px-3 py-1.5 text-[12.5px]" />
                   </search>
                   <div class="flex items-center gap-2">
-                    <span id="zsSelectedCountBadge" class="font-mono-num text-[12px] font-semibold text-gut">선택 증상: 0개</span>
+                    <span id="zsSelectedCountBadge" class="font-mono-num text-[12px] font-semibold text-gut">선택 CPV: 0개</span>
                     <button type="button" class="btn-ghost text-[12px]" onclick="clearZhengsuSymptoms()">초기화</button>
                     <button type="submit" id="btnRunZhengsuInfer" class="btn-obsidian">
-                      <span class="ms-icon" aria-hidden="true">psychology</span><span>증소변증 × 4대축 확률 추론 실행</span>
+                      <span class="ms-icon" aria-hidden="true">psychology</span><span>QTMIG 53-LPF &times; 4대축 확률 추론 실행</span>
                     </button>
                   </div>
                 </div>
-                <div id="zsSymptomDomainsBox" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[340px] overflow-y-auto pr-1"></div>
+                <div id="zsSymptomDomainsBox" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1"></div>
               </fieldset>
             </form>
           </div>
@@ -1527,23 +1566,23 @@ try {
         <!-- LIVE INFERENCE OUTPUTS -->
         <div id="zhengsuResultContainer" aria-live="polite" class="space-y-6"></div>
 
-        <!-- TOP 10 INDEPENDENT GUOYI DASHI ROSTER REFERENCE -->
+        <!-- TOP 10 MODERN SPECIALIZED CLINICIANS COMPLETE FORMULARY ROSTER -->
         <div class="surface-card mt-6">
           <div class="card-header">
             <div>
-              <h2 id="caption-guoyi-roster" class="card-title">수록 독자 체계 최신 국의대사(國醫大師) 10인 학술 체계 &amp; 전방 일람 (상한·온병 비중복 독자 병기론)</h2>
-              <div class="text-[12px] text-muted">각 대사의 대표 이론(구종체질·탁독론·미형징가·7기 조주법·부정치암·신허혈어·암독어열·오장상관·충류통락·로뇌수어) 전방 74방이 정량 본초·RDKit 분자 구조와 함께 수록되어 있습니다.</div>
+              <h2 id="caption-guoyi-roster" class="card-title">수록 현대 전문임상 10인 학술 체계 &amp; 전집 214방 일람 (독자 병기론 + 상한·온병 융합 임상처방 전집)</h2>
+              <div class="text-[12px] text-muted">10인의 전문 병기 이론(9종체질·탁독론·당뇨 미형징가·심신자궁 생식조주·부정치암·신병 보신활혈·암독어열·오장상관·류마티스 통락·뇌신경 수어) 전집 214방이 정량 본초·RDKit 분자 구조와 함께 수록되어 있습니다.</div>
             </div>
           </div>
           <div tabindex="0" role="region" aria-labelledby="caption-guoyi-roster" class="table-wrapper">
             <table class="data-table" id="guoyiRosterTable">
               <thead>
                 <tr>
-                  <th scope="col">국의대사</th>
-                  <th scope="col">선정 기수</th>
-                  <th scope="col">독자 학술 체계</th>
-                  <th scope="col">핵심 임상 영역</th>
-                  <th scope="col">전방 조회</th>
+                  <th scope="col">임상가</th>
+                  <th scope="col">전문 분과</th>
+                  <th scope="col">핵심 병기·학술 체계</th>
+                  <th scope="col">주요 적응 질환군</th>
+                  <th scope="col">전집 조회</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -1559,38 +1598,38 @@ try {
             <div class="surface-card">
               <div class="card-header">
                 <div>
-                  <h1 id="heading-builder" tabindex="-1" class="card-title panel-focus-heading">경구 처방 · 단일/자율 본초 · 주사제(약침 다중용매 추출) · 9대 천연물 DB 통합 설계</h1>
-                  <div class="text-[12px] text-muted mt-0.5">경구 복용(상한·사상·단일·자율 가감)뿐 아니라 비경구 주사제·약침(단일/복수 본초 × 수증기 증류·수침법·에탄올 농도별·초임계 CO₂ 등)의 추출 열역학 및 안전성·오믹스를 통합 연산합니다.</div>
+                  <h1 id="heading-builder" tabindex="-1" class="card-title panel-focus-heading">경구 처방(890방) · 단일/자율 소재 · 비경구 약침(다중용매 추출 &amp; 정제 베놈·세포재생) · 14대 DB 통합 설계</h1>
+                  <div class="text-[12px] text-muted mt-0.5">경구 복용(상한·사상·온병·전문임상 890방 및 경구 유효 식물·동물성 소재 225종)과 비경구 주사제·약침(식물성 다중용매 추출 + 정제 베놈 펩타이드·동물세포/ECM 재생 분획, 미정제 동물성 원약재 주입 원천차단)을 엄격히 경로 분리하여 연산합니다.</div>
                 </div>
               </div>
               <div class="card-body space-y-4">
                 <!-- Accessible Single-Row Tablist (`tabs` guide) -->
                 <div class="mode-tablist" role="tablist" aria-label="처방 및 천연물 입력 모드" id="builderModeTablist">
                   <button type="button" role="tab" class="mode-tab" id="pill-formula" aria-selected="true" tabindex="0" onclick="setBuilderMode('formula')">
-                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 01 · 경구</div><div>상한·사상·온병·국의대사 (750종)</div>
+                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 01 · 경구</div><div>상한·사상·온병·전문임상 (890종)</div>
                   </button>
                   <button type="button" role="tab" class="mode-tab" id="pill-single_herb" aria-selected="false" tabindex="-1" onclick="setBuilderMode('single_herb')">
-                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 02 · 경구</div><div>단일 본초 단독 (220종)</div>
+                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 02 · 경구</div><div>단일 본초·동물성 (경구 225종)</div>
                   </button>
                   <button type="button" role="tab" class="mode-tab" id="pill-custom_cart" aria-selected="false" tabindex="-1" onclick="setBuilderMode('custom_cart')">
                     <div class="font-mono-num text-[10.5px] opacity-75">MODE 03 · 경구</div><div>자율 배합 · 가감방(g)</div>
                   </button>
                   <button type="button" role="tab" class="mode-tab" id="pill-federation_only" aria-selected="false" tabindex="-1" onclick="setBuilderMode('federation_only')">
-                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 04 · 경구</div><div>LOTUS · 9대 DB 실시간</div>
+                    <div class="font-mono-num text-[10.5px] opacity-75">MODE 04 · 페더레이션</div><div>LOTUS · Tox-Prot · 14대 DB</div>
                   </button>
                   <button type="button" role="tab" class="mode-tab" id="pill-injectable" aria-selected="false" tabindex="-1" onclick="setBuilderMode('injectable')">
-                    <div class="font-mono-num text-[10.5px] text-gut font-bold">MODE 05 · 비경구</div><div>주사제 · 약침 (본초 × 추출법)</div>
+                    <div class="font-mono-num text-[10.5px] text-gut font-bold">MODE 05 · 비경구</div><div>약침·주사 (추출 &amp; 정제베놈·세포)</div>
                   </button>
                 </div>
 
-                <!-- MODE 01: CLASSIC FORMULAS (Photo-Standard Shanghan-Jingui 273 + Donguisusebowon 68 + Post-Classical) -->
+                <!-- MODE 01: CLASSIC & MODERN FORMULAS (890 Total) -->
                 <div id="box-formula" role="tabpanel" aria-labelledby="pill-formula">
                   <div class="space-y-3 pt-1">
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                       <div class="sm:col-span-5">
-                        <label for="formulaSourceFilter" class="block text-[11.5px] font-semibold text-muted mb-1">원전 · 상한금궤 계보 · 사상체질 분류</label>
+                        <label for="formulaSourceFilter" class="block text-[11.5px] font-semibold text-muted mb-1">원전 · 상한금궤 · 사상 · 온병 · 현대전문임상 분류</label>
                         <select id="formulaSourceFilter" onchange="filterFormulaSelect()" class="ui-input w-full px-2.5 py-1.5 text-[12.5px]">
-                          <option value="ALL">전체 수록 처방 (750방)</option>
+                          <option value="ALL">전체 수록 처방 (890방)</option>
                           <option value="상한금궤">상한금궤처방 상용 용량 — 273방 전체</option>
                           <option value="계지탕 계보">└ 상한금궤 · 계지탕 계보</option>
                           <option value="건중·황기 계보">└ 상한금궤 · 건중·황기 계보</option>
@@ -1606,7 +1645,7 @@ try {
                           <option value="치자시탕 계보">└ 상한금궤 · 치자시탕 계보</option>
                           <option value="반하·귤피·후박 기역 계보">└ 상한금궤 · 반하·귤피·후박 기역 계보</option>
                           <option value="활혈·어혈·부인·잡병 계보">└ 상한금궤 · 활혈·어혈·부인·잡병 계보</option>
-                          <option value="동의수세보원">동의수세보원 (東醫壽世保元) — 사상체질 전체</option>
+                          <option value="동의수세보원">동의수세보원 (東醫壽世保元) — 사상체질 전체 (69방)</option>
                           <option value="동의수세보원·태양인">└ 동의수세보원 · 태양인</option>
                           <option value="동의수세보원·소양인">└ 동의수세보원 · 소양인</option>
                           <option value="동의수세보원·태음인">└ 동의수세보원 · 태음인</option>
@@ -1616,18 +1655,18 @@ try {
                           <option value="[온역론">└ 《온역론》 (오유성 막원·해후양영 전방)</option>
                           <option value="[상한온역조변">└ 《상한온역조변》 (양율산 치온십오방 전수)</option>
                           <option value="[온열경위">└ 《온열경위·습열병편·역진일득》 전방</option>
-                          <option value="국의대사10인">독자체계 최신 국의대사 10인 전방 — 74방 전체</option>
-                          <option value="왕기">└ 국의대사 · 왕기 (구종체질·탈민 12방)</option>
-                          <option value="이전규">└ 국의대사 · 이전규 (탁독론·장상피화생 역전 7방)</option>
-                          <option value="여인화">└ 국의대사 · 여인화 (당뇨 미형징가론 7방)</option>
-                          <option value="하계성">└ 국의대사 · 하계성 (심-신-자궁 7기 조주법 7방)</option>
-                          <option value="유가상">└ 국의대사 · 유가상 (부정치암 종양면역 7방)</option>
-                          <option value="장대녕">└ 국의대사 · 장대녕 (신허혈어·보신활혈 7방)</option>
-                          <option value="주중영">└ 국의대사 · 주중영 (암독학설·어열론 7방)</option>
-                          <option value="등철도">└ 국의대사 · 등철도 (오장상관·강기건력 7방)</option>
-                          <option value="주양춘">└ 국의대사 · 주양춘 (충류약 수척통락·완비 7방)</option>
-                          <option value="장학문">└ 국의대사 · 장학문 (로뇌수어론 뇌병 6방)</option>
-                          <option value="CLASSIC_OTHER">후세방 · 대표 연구약대</option>
+                          <option value="현대임상">현대 전문임상 10인 전집 — 214방 전체 (전문병기+상한·온병 융합)</option>
+                          <option value="왕기">└ 현대임상 · 왕기 (9종체질·알레르기·남과 전집 24방)</option>
+                          <option value="이전규">└ 현대임상 · 이전규 (화탁해독·장상피화생 역전 전집 22방)</option>
+                          <option value="여인화">└ 현대임상 · 여인화 (당뇨병·신병 미형징가 전집 22방)</option>
+                          <option value="하계성">└ 현대임상 · 하계성 (심-신-자궁 생식내분비 전집 22방)</option>
+                          <option value="유가상">└ 현대임상 · 유가상 (부정치암 종양면역 전집 20방)</option>
+                          <option value="장대녕">└ 현대임상 · 장대녕 (신장병 보신활혈·설탁 전집 20방)</option>
+                          <option value="주중영">└ 현대임상 · 주중영 (암독·어열·자가면역 전집 22방)</option>
+                          <option value="등철도">└ 현대임상 · 등철도 (오장상관·심혈관·신경근 전집 20방)</option>
+                          <option value="주양춘">└ 현대임상 · 주양춘 (난치 류마티스·동물성 통락 전집 22방)</option>
+                          <option value="장학문">└ 현대임상 · 장학문 (뇌혈관·두개신경 수어 전집 20방)</option>
+                          <option value="CLASSIC_OTHER">후세방 · 대표 연구약대 (17방)</option>
                         </select>
                       </div>
                       <div class="sm:col-span-7">
@@ -1653,10 +1692,10 @@ try {
                   </div>
                 </div>
 
-                <!-- MODE 02: SINGLE HERB -->
+                <!-- MODE 02: SINGLE HERB (ORAL ONLY — GI-DEGRADED BIOLOGICS AUTOMATICALLY EXCLUDED) -->
                 <div id="box-single_herb" role="tabpanel" aria-labelledby="pill-single_herb" hidden="until-found">
                   <div class="space-y-3 pt-1">
-                    <input type="text" id="singleHerbFilter" aria-label="단일 본초 검색" placeholder="220종 본초 검색 (예: 택사, 복령, 시호, 삼칠근, 천마, 청호, 백화사설초, 오가피...)" oninput="filterSingleHerbSelect()" class="ui-input w-full px-3 py-2 text-[13px]"/>
+                    <input type="text" id="singleHerbFilter" aria-label="단일 본초 검색" placeholder="경구 유효 본초·동물성 천연물 225종 검색 (주사전용 펩타이드·PDRN 제외 · 예: 택사, 복령, 시호, 수질분말, 자하거, TUDCA...)" oninput="filterSingleHerbSelect()" class="ui-input w-full px-3 py-2 text-[13px]"/>
                     <select id="singleHerbSelect" aria-label="단일 본초 목록" size="7" class="ui-input w-full p-2 text-[13px]"></select>
                     <div class="grid grid-cols-2 gap-3">
                       <div>
@@ -1681,12 +1720,14 @@ try {
                   <div class="space-y-3 pt-1">
                     <div class="flex gap-2">
                       <select id="catFilter" aria-label="본초군 분류 필터" onchange="renderHerbCatalogGrid()" class="ui-input px-3 py-1.5 text-[12.5px]">
-                        <option value="ALL">전체 본초군 (220종)</option>
+                        <option value="ALL">전체 경구 유효 소재군 (225종 · 주사전용 생물의약 제외)</option>
                         <option value="청열약(항염)">청열약(항염)</option>
                         <option value="보익약(면역·대사)">보익약(면역·대사)</option>
                         <option value="해표·화해약">해표·화해약</option>
                         <option value="위장·이습·사하약">위장·이습·사하약</option>
                         <option value="활혈·대사·신경">활혈·대사·신경</option>
+                        <option value="경구전용·동물성">경구전용 · 동물성 천연물 (수질·오공·전갈·자하거 등)</option>
+                        <option value="경구·주사겸용">경구·주사 겸용 · 정제 담즙산 (TUDCA)</option>
                       </select>
                       <input type="text" id="cartSearchInput" aria-label="배합 본초 검색" placeholder="본초명·학명 검색..." oninput="renderHerbCatalogGrid()" class="ui-input flex-1 px-3 py-1.5 text-[12.5px]"/>
                     </div>
@@ -1724,47 +1765,51 @@ try {
                   </div>
                 </div>
 
-                <!-- MODE 04: LIVE 9-DB FEDERATION -->
+                <!-- MODE 04: LIVE 14-DB FEDERATION -->
                 <div id="box-federation_only" role="tabpanel" aria-labelledby="pill-federation_only" hidden="until-found">
                   <div class="subtle-box p-3 text-[12.5px] text-muted">
-                    아래 실시간 페더레이션 검색창에서 임의의 식물 학명(예: <code class="font-mono-num">Theobroma cacao</code>, <code class="font-mono-num">Artemisia annua</code>) 또는 단일 천연물 구조명을 조회하여 곧바로 4대 축 · 10단계 파이프라인으로 분석합니다.
+                    아래 실시간 페더레이션 검색창에서 식물 학명(<code>LOTUS / KNApSAcK</code>), 단일 천연물(<code>PubChem / ChEMBL</code>), 또는 동물 베놈 펩타이드(<code>UniProt Tox-Prot / VenomKB / DBAASP</code>)를 조회하여 4대 축 · 10단계 파이프라인으로 분석합니다.
                   </div>
                 </div>
 
-                <!-- MODE 05: PARENTERAL / INJECTABLE & PHARMACOPUNCTURE EXTRACTION STUDIO -->
+                <!-- MODE 05: PARENTERAL / INJECTABLE & PHARMACOPUNCTURE EXTRACTION & BIOLOGICS STUDIO -->
                 <div id="box-injectable" role="tabpanel" aria-labelledby="pill-injectable" hidden="until-found">
                   <div class="space-y-3.5 pt-1">
                     <div class="audit-banner p-3 rounded-md text-[12px] leading-relaxed">
-                      <b>주사제 · 약침(비경구) 전용 다중용매 추출 열역학 &amp; AI 안전성 엔진</b>: 주사제에서는 상한금궤·사상의학 경구 탕제 처방을 사용하지 않고, <b>단일 또는 복수 원약재(g)</b>와 <b>추출 용매·공정</b>을 직접 지정합니다. FastSolv/BigSolDB 3D Hansen 용해도 구(<code>&delta;<sub>D</sub>, &delta;<sub>P</sub>, &delta;<sub>H</sub></code>)·수증기 증류 공비 휘발도·0.22 &mu;m 제균여과 재용해율 및 비만세포(<code>MRGPRX2</code>)·적혈구 용혈(<code>e-Hemolytic-Saponin</code>) 모델이 Stage 1–11 전 과정에 자동 반영됩니다.
+                      <b>비경구(주사제 · 약침) 전용 다중용매 추출 열역학 &amp; 정제 베놈·동물세포 생물의약 안전성 엔진</b>: 주사제에서는 경구 탕제 처방 및 미정제 동물성 원약재(수질·오공·전갈·아교 등 이종 거대단백 아나필락시스 위험군)를 원천 차단하고, <b>식물성 본초 다중용매 추출액</b>과 <b>크로마토그래피·한외여과 정제 베놈 펩타이드(<code>Tox-Prot / VenomKB / DBAASP</code>) 및 동물세포 재생 분획(<code>PDRN / &lt;5–10 kDa 매트리킨</code>)</b>만 경로 분리하여 연산합니다.
                     </div>
 
-                    <!-- Quick Representative Single/Multi-Herb Pharmacopuncture Presets (No Shanghan/Sasang Formulas) -->
+                    <!-- Quick Representative Single/Multi-Herb & Purified Venom/Cell Pharmacopuncture Presets -->
                     <div class="space-y-1.5">
-                      <div class="text-[11.5px] font-semibold text-muted">빠른 예시 적재 (단일·복합 본초 × 대표 추출 방식 비교용)</div>
+                      <div class="text-[11.5px] font-semibold text-muted">빠른 예시 적재 (식물 다중용매 추출 &amp; 정제 베놈·세포재생 약침 비교용)</div>
                       <div class="flex flex-wrap gap-1.5">
                         <button type="button" class="preset-chip" onclick="applyInjPreset('distill_neuro')">계지+백작약 (수증기 증류 약침)</button>
                         <button type="button" class="preset-chip" onclick="applyInjPreset('water_etoh_antiinf')">황금+황련+황백+치자 (수침법 80% EtOH 정제)</button>
                         <button type="button" class="preset-chip" onclick="applyInjPreset('scco2_vascular')">단삼+천궁+강황 (초임계 CO₂+EtOH)</button>
-                        <button type="button" class="preset-chip" onclick="applyInjPreset('single_paeonia_etoh70')">백작약 단독 (70% 에탄올 추출 · Paeoniflorin/Albiflorin)</button>
+                        <button type="button" class="preset-chip" onclick="applyInjPreset('sweet_bee_venom')">정제봉독(스위트비베놈·PLA2제거) 경혈약침 [VenomKB/DBAASP]</button>
+                        <button type="button" class="preset-chip" onclick="applyInjPreset('pdrn_placenta_regen')">PDRN + 자하거가수분해(&lt;5kDa) 세포재생 약침 [THPdb2/MatrisomeDB]</button>
                         <button type="button" class="preset-chip" onclick="applyInjPreset('saponin_buoh_iv')">인삼+황기 (n-부탄올 사포닌 · IV 용혈 감사)</button>
                       </div>
                     </div>
 
-                    <!-- Step 1: Single or Multi-Herb Selection for Injectable -->
+                    <!-- Step 1: Single or Multi-Herb / Purified Biologic Selection for Injectable -->
                     <fieldset class="subtle-box p-3.5 m-0 space-y-2.5">
-                      <legend class="text-[12.5px] font-bold text-ink px-1">1. 주사·약침 원료 본초 선택 (단일 1미 또는 복합 복수 선택 · 원료 g수 지정)</legend>
+                      <legend class="text-[12.5px] font-bold text-ink px-1">1. 비경구 원료 선택 (식물성 추출 본초 &amp; 주사전용 정제 베놈·동물세포 분획 · 경구전용 미정제 동물약재 자동 배제)</legend>
                       <search class="flex gap-2">
-                        <label for="injCatFilter" class="sr-only">주사 원료 본초군 필터</label>
+                        <label for="injCatFilter" class="sr-only">주사 원료 분류 필터</label>
                         <select id="injCatFilter" onchange="renderInjHerbGrid()" class="ui-input px-2.5 py-1.5 text-[12.5px]">
-                          <option value="ALL">전체 본초군 (220종)</option>
-                          <option value="청열약(항염)">청열약(항염)</option>
-                          <option value="보익약(면역·대사)">보익약(면역·대사)</option>
-                          <option value="해표·화해약">해표·화해약</option>
-                          <option value="위장·이습·사하약">위장·이습·사하약</option>
-                          <option value="활혈·대사·신경">활혈·대사·신경</option>
+                          <option value="ALL">비경구 적격 전체 소재 (정제베놈·세포재생 + 식물본초)</option>
+                          <option value="주사전용·정제베놈">주사전용 · 정제 베놈 펩타이드 (봉독멜리틴·아파민·Nav1.7·히루딘)</option>
+                          <option value="주사전용·동물세포">주사전용 · 동물세포·조직재생 (PDRN·태반&lt;5kDa·녹용&lt;10kDa)</option>
+                          <option value="경구·주사겸용">경구·주사 겸용 · 정제 담즙산 (TUDCA)</option>
+                          <option value="청열약(항염)">식물성 · 청열약(항염)</option>
+                          <option value="보익약(면역·대사)">식물성 · 보익약(면역·대사)</option>
+                          <option value="해표·화해약">식물성 · 해표·화해약</option>
+                          <option value="위장·이습·사하약">식물성 · 위장·이습·사하약</option>
+                          <option value="활혈·대사·신경">식물성 · 활혈·대사·신경</option>
                         </select>
-                        <label for="injHerbSearch" class="sr-only">주사 원료 본초명 검색</label>
-                        <input type="search" id="injHerbSearch" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="단일·복합 원료 본초 검색 (예: 백작약, 단삼, 황금, 황련, 계지, 인삼, 시호...)" oninput="renderInjHerbGrid()" class="ui-input flex-1 px-3 py-1.5 text-[12.5px]"/>
+                        <label for="injHerbSearch" class="sr-only">주사 원료 검색</label>
+                        <input type="search" id="injHerbSearch" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="비경구 원료 검색 (예: 정제봉독, 아파민, PDRN, 자하거가수분해, 녹용10kDa, 백작약, 단삼, 황련...)" oninput="renderInjHerbGrid()" class="ui-input flex-1 px-3 py-1.5 text-[12.5px]"/>
                       </search>
                       <div id="injHerbCatalogGrid" class="surface-card grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[205px] overflow-y-auto p-2"></div>
                       <div class="flex items-center justify-between pt-1">
@@ -1842,20 +1887,24 @@ try {
                   </div>
                 </div>
 
-                <!-- UNIVERSAL ADDON: LIVE 9-DB FEDERATION (LOTUS + KNAPSACK + PUBCHEM/CHEMBL) -->
+                <!-- UNIVERSAL ADDON: LIVE 14-DB FEDERATION (LOTUS + KNAPSACK + PUBCHEM/CHEMBL + UNIPROT TOX-PROT) -->
                 <div class="subtle-box p-3.5 space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-[12.5px] font-semibold text-ink">외부 천연물 DB 실시간 페더레이션 조회 (LOTUS · KNApSAcK · PubChem · ChEMBL)</span>
-                    <span class="font-mono-num text-[11px] text-gut">InChIKey-14 Unified</span>
+                    <span class="text-[12.5px] font-semibold text-ink">외부 14대 DB 실시간 페더레이션 조회 (LOTUS · KNApSAcK · PubChem · UniProt Tox-Prot 베놈)</span>
+                    <span class="font-mono-num text-[11px] text-gut">InChIKey-14 &amp; UniProt Unified</span>
                   </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div class="flex gap-1.5">
-                      <input type="text" id="lotusTaxonQuery" aria-label="LOTUS 식물 학명 검색" placeholder="식물 학명 (예: Theobroma cacao, Artemisia annua)" class="ui-input flex-1 px-2.5 py-1.5 text-[12.5px]"/>
-                      <button type="button" class="btn-ghost" onclick="queryLotusSpecies()">LOTUS 종 조회</button>
+                      <input type="text" id="lotusTaxonQuery" aria-label="LOTUS 식물 학명 검색" placeholder="식물 학명 (예: Theobroma cacao)" class="ui-input flex-1 px-2.5 py-1.5 text-[12px]"/>
+                      <button type="button" class="btn-ghost text-[11.5px]" onclick="queryLotusSpecies()">LOTUS 조회</button>
                     </div>
                     <div class="flex gap-1.5">
-                      <input type="text" id="pubchemQuery" aria-label="PubChem 단일 성분 검색" placeholder="단일 성분명/SMILES (예: Resveratrol, Epicatechin)" class="ui-input flex-1 px-2.5 py-1.5 text-[12.5px]"/>
-                      <button type="button" class="btn-ghost" onclick="searchAndAddPubChem()">성분 추가</button>
+                      <input type="text" id="pubchemQuery" aria-label="PubChem 단일 성분 검색" placeholder="성분명/SMILES (예: Resveratrol)" class="ui-input flex-1 px-2.5 py-1.5 text-[12px]"/>
+                      <button type="button" class="btn-ghost text-[11.5px]" onclick="searchAndAddPubChem()">성분 추가</button>
+                    </div>
+                    <div class="flex gap-1.5">
+                      <input type="text" id="toxprotQuery" aria-label="UniProt Tox-Prot 동물 베놈 펩타이드 검색" placeholder="베놈/펩타이드 (예: Apis mellifera, Scolopendra)" class="ui-input flex-1 px-2.5 py-1.5 text-[12px]"/>
+                      <button type="button" class="btn-ghost text-[11.5px]" onclick="queryToxProtLive()">Tox-Prot</button>
                     </div>
                   </div>
                   <div id="lotusPreviewBox" class="text-[12px] text-muted" aria-live="polite"></div>
@@ -1906,8 +1955,8 @@ try {
 
             <div class="surface-card">
               <div class="card-header">
-                <h2 id="caption-db-registry" class="card-title">9대 천연물 · 전통의학 외부 DB 연동 아키텍처</h2>
-                <span class="font-mono-num text-[11px] text-gut">data/external_imports/</span>
+                <h2 id="caption-db-registry" class="card-title">14대 천연물 · 정제 베놈 · 동물세포 치료물질 DB 연동 아키텍처</h2>
+                <span class="font-mono-num text-[11px] text-gut">Oral / Parenteral Route-Separated</span>
               </div>
               <div tabindex="0" role="region" aria-labelledby="caption-db-registry" class="table-wrapper" style="max-block-size: 310px;">
                 <table class="data-table" id="dbRegistryTable">
@@ -2706,7 +2755,8 @@ function filterFormulaSelect() {
     const kname = String(f.korean_name || '');
     const matchSrc =
       srcVal === 'ALL' ? true :
-      srcVal === 'CLASSIC_OTHER' ? (!ctx.startsWith('상한') && !ctx.startsWith('동의수세보원') && !ctx.startsWith('온병') && !ctx.startsWith('국의대사')) :
+      srcVal === '현대임상' ? (ctx.startsWith('현대전문임상') || ctx.startsWith('현대임상')) :
+      srcVal === 'CLASSIC_OTHER' ? (!ctx.startsWith('상한') && !ctx.startsWith('동의수세보원') && !ctx.startsWith('온병') && !ctx.startsWith('현대전문임상') && !ctx.startsWith('현대임상')) :
       (ctx.includes(srcVal) || kname.includes(srcVal));
     if (!matchSrc) return false;
     if (!q) return true;
@@ -2782,11 +2832,22 @@ function loadFormulaIntoCart() {
   renderCart();
 }
 
+function isParenteralOnlyHerb(h) {
+  const pSet = new Set(((CATALOG.route_governance || {}).parenteral_only_herb_ids) || []);
+  return pSet.has(h.herb_id) || String(h.family || '').startsWith('주사전용');
+}
+
+function isOralOnlyHerb(h) {
+  const oSet = new Set(((CATALOG.route_governance || {}).oral_only_herb_ids) || []);
+  return oSet.has(h.herb_id) || String(h.family || '').startsWith('경구전용');
+}
+
 function filterSingleHerbSelect() {
   const q = (document.getElementById('singleHerbFilter').value || '').trim().toLowerCase();
   const sel = document.getElementById('singleHerbSelect');
-  const filtered = CATALOG.herbs.filter(h =>
-    !q || h.korean_name.toLowerCase().includes(q) || h.english_name.toLowerCase().includes(q) || h.latin_name.toLowerCase().includes(q) || h.family.toLowerCase().includes(q)
+  const filtered = (CATALOG.herbs || []).filter(h =>
+    !isParenteralOnlyHerb(h) &&
+    (!q || h.korean_name.toLowerCase().includes(q) || h.english_name.toLowerCase().includes(q) || h.latin_name.toLowerCase().includes(q) || h.family.toLowerCase().includes(q))
   );
   sel.innerHTML = filtered.map((h, idx) =>
     `<option value="${h.herb_slug}" ${idx === 0 ? 'selected' : ''}>[${h.family}] ${h.korean_name} — ${h.latin_name}</option>`
@@ -2796,8 +2857,9 @@ function filterSingleHerbSelect() {
 function renderHerbCatalogGrid() {
   const cat = document.getElementById('catFilter').value;
   const q = (document.getElementById('cartSearchInput').value || '').trim().toLowerCase();
-  const list = CATALOG.herbs.filter(h =>
-    (cat === 'ALL' || h.family === cat) &&
+  const list = (CATALOG.herbs || []).filter(h =>
+    !isParenteralOnlyHerb(h) &&
+    (cat === 'ALL' || h.family === cat || String(h.family || '').startsWith(cat)) &&
     (!q || h.korean_name.toLowerCase().includes(q) || h.english_name.toLowerCase().includes(q) || h.latin_name.toLowerCase().includes(q))
   );
   document.getElementById('herbCatalogGrid').innerHTML = list.map(h => `
@@ -2892,24 +2954,48 @@ function renderCustomCompounds() {
 /* ============================================================================
  * Mode 05: Parenteral / Injectable Multi-Solvent Extraction Builder & Live Preview
  * ============================================================================ */
+async function queryToxProtLive() {
+  const q = (document.getElementById('toxprotQuery')?.value || 'Apis mellifera').trim();
+  if (!q) return;
+  const pBox = document.getElementById('lotusPreviewBox');
+  pBox.textContent = `UniProtKB Tox-Prot & VenomKB에서 '${q}' 정제 베놈 펩타이드·표적 이온채널 조회 중...`;
+  try {
+    const res = await fetch('/api/federation/toxprot?q=' + encodeURIComponent(q) + '&limit=8');
+    const js = await res.json();
+    if (!js.ok) { pBox.textContent = js.error || 'Tox-Prot 조회 실패'; return; }
+    const entries = js.entries || [];
+    const summary = entries.slice(0, 4).map(e => `${e.protein_name} [${e.accession}]`).join(' · ');
+    pBox.innerHTML = `<span class="text-gut font-semibold">[UniProt Tox-Prot · ${escHtml(js.source_mode || 'curated')}]</span> 매칭 ${entries.length}건: ${escHtml(summary || '항목 없음')} <span class="text-hub font-semibold">(비경구·약침 전용 펩타이드 — MODE 05에서 정제 분획 선택)</span>`;
+  } catch (e) {
+    pBox.textContent = 'Tox-Prot 조회 오류: ' + e.message;
+  }
+}
+
 function renderInjHerbGrid() {
   const grid = document.getElementById('injHerbCatalogGrid');
   if (!grid || !CATALOG.herbs) return;
   const cat = document.getElementById('injCatFilter')?.value || 'ALL';
   const q = (document.getElementById('injHerbSearch')?.value || '').trim().toLowerCase();
   const list = CATALOG.herbs.filter(h =>
-    (cat === 'ALL' || h.family === cat) &&
-    (!q || h.korean_name.toLowerCase().includes(q) || h.english_name.toLowerCase().includes(q) || h.latin_name.toLowerCase().includes(q))
+    !isOralOnlyHerb(h) &&
+    (cat === 'ALL' || h.family === cat || String(h.family || '').startsWith(cat)) &&
+    (!q || h.korean_name.toLowerCase().includes(q) || h.english_name.toLowerCase().includes(q) || h.latin_name.toLowerCase().includes(q) || String(h.family || '').toLowerCase().includes(q))
   );
-  grid.innerHTML = list.map(h => `
-    <div class="subtle-box p-2 flex items-center justify-between gap-1">
-      <div class="min-w-0 truncate">
-        <div class="font-semibold text-[12px] truncate">${escHtml(h.korean_name)}</div>
-        <div class="text-[10px] text-muted truncate">${escHtml(h.latin_name)}</div>
+  list.sort((a, b) => (isParenteralOnlyHerb(b) ? 1 : 0) - (isParenteralOnlyHerb(a) ? 1 : 0));
+  grid.innerHTML = list.map(h => {
+    const bioBadge = isParenteralOnlyHerb(h)
+      ? `<span class="font-mono-num text-[9.5px] px-1.5 py-0.5 rounded bg-[#0F766E]/15 text-gut font-bold">주사전용·정제</span> `
+      : '';
+    return `
+      <div class="subtle-box p-2 flex items-center justify-between gap-1">
+        <div class="min-w-0 truncate">
+          <div class="font-semibold text-[12px] truncate">${bioBadge}${escHtml(h.korean_name)}</div>
+          <div class="text-[10px] text-muted truncate">${escHtml(h.latin_name)}</div>
+        </div>
+        <button type="button" class="btn-ghost px-2 py-1 text-[11px]" onclick="addToInjCart('${escHtml(h.herb_slug)}', '${escHtml(h.korean_name)}')">+선택</button>
       </div>
-      <button type="button" class="btn-ghost px-2 py-1 text-[11px]" onclick="addToInjCart('${escHtml(h.herb_slug)}', '${escHtml(h.korean_name)}')">+선택</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 function addToInjCart(slug, kname) {
@@ -2989,12 +3075,19 @@ function applyInjPreset(code) {
     document.getElementById('injExtractMethod').value = 'supercritical_co2_etoh';
     document.getElementById('injSubRoute').value = 'intramuscular_sc';
     document.getElementById('injVehicle').value = 'cosolvent_micellar';
-  } else if (code === 'single_paeonia_etoh70') {
+  } else if (code === 'sweet_bee_venom') {
     INJ_CART = [
-      { herb_slug: 'paeoniae_radix', korean_name: '작약', grams: 12 }
+      { herb_slug: 'apis_venom_sweet_purified', korean_name: '정제봉독(스위트비베놈·효소제거)', grams: 5 }
     ];
-    document.getElementById('injExtractMethod').value = 'ethanol_gradient';
-    setInjEthanolPct(70);
+    document.getElementById('injExtractMethod').value = 'water_ultrafiltered';
+    document.getElementById('injSubRoute').value = 'acupoint_pharmacopuncture';
+    document.getElementById('injVehicle').value = 'saline_wfi';
+  } else if (code === 'pdrn_placenta_regen') {
+    INJ_CART = [
+      { herb_slug: 'pdrn_salmon_polynucleotide_inj', korean_name: 'PDRN(연어세포DNA재생분획)', grams: 6 },
+      { herb_slug: 'hominis_placenta_hydrolysate_inj', korean_name: '자하거가수분해추출액(세포영양약침)', grams: 6 }
+    ];
+    document.getElementById('injExtractMethod').value = 'water_ultrafiltered';
     document.getElementById('injSubRoute').value = 'acupoint_pharmacopuncture';
     document.getElementById('injVehicle').value = 'saline_wfi';
   } else if (code === 'saponin_buoh_iv') {
@@ -3357,10 +3450,12 @@ async function loadFormulaAtlas(tradition) {
     shanghan: document.getElementById('btnTradShanghan'),
     sasang: document.getElementById('btnTradSasang'),
     wenbing: document.getElementById('btnTradWenbing'),
+    modern_clinical: document.getElementById('btnTradGuoyi'),
     guoyi: document.getElementById('btnTradGuoyi'),
   };
+  const normTrad = tradition === 'guoyi' ? 'modern_clinical' : tradition;
   Object.entries(btnMap).forEach(([k, el]) => {
-    if (el) el.className = (k === tradition) ? 'btn-obsidian' : 'btn-ghost';
+    if (el && k !== 'guoyi') el.className = (k === normTrad) ? 'btn-obsidian' : 'btn-ghost';
   });
   const res = await fetch('/api/formulas/atlas?tradition=' + encodeURIComponent(tradition));
   const js = await res.json();
@@ -3386,7 +3481,7 @@ async function loadFormulaAtlas(tradition) {
   document.getElementById('cmpBaseSelect').innerHTML = optsHtml;
   document.getElementById('cmpTargetSelect').innerHTML = optsHtml;
 
-  const tradLabelMap = { shanghan: '상한금궤', sasang: '동의수세보원 사상', wenbing: '온병 4대경전 전수', guoyi: '독자체계 국의대사 10인' };
+  const tradLabelMap = { shanghan: '상한금궤', sasang: '동의수세보원 사상', wenbing: '온병 4대경전 전수', modern_clinical: '현대 전문임상 10인 전집', guoyi: '현대 전문임상 10인 전집' };
   document.getElementById('atlasStatsBadge').textContent =
     `${tradLabelMap[tradition] || tradition} ${js.node_count}개 처방 · ${js.edge_count}개 가감·용량 계보선`;
 
@@ -4668,10 +4763,11 @@ async function filterNatureRadarCorpus() {
 }
 
 /* ============================================================================
-   Zhengsu Syndrome-Element x Quad-Axis Probabilistic Oral & Pharmacopuncture JS
+   QTMIG 4-Lineage CPV x 53-LPF x Quad-Axis Probabilistic Oral & Parenteral JS
    ============================================================================ */
 let ZHENGSU_SCHEMA = null;
-let ZHENGSU_SELECTED = {}; // code -> severity (0.7 | 1.0 | 1.5)
+let ZHENGSU_SELECTED = {}; // code -> severity (0.7 | 1.0 | 1.5 | -0.8)
+let ZHENGSU_AXIS_FILTER = 'ALL';
 let ZHENGSU_LAST_RESULT = null;
 let ZHENGSU_SORT = { col: 'posterior_prob_pct', dir: 'desc' };
 
@@ -4684,7 +4780,7 @@ async function ensureZhengsuStudioReady() {
     ZHENGSU_SCHEMA = js;
     const badge = document.getElementById('zhengsuDbStatsBadge');
     if (badge) {
-      badge.textContent = `${js.total_formulas}처방 · ${js.total_herbs}본초 · ${js.total_zhengsu}증소 활성`;
+      badge.textContent = `${js.total_formulas}처방 · ${js.total_herbs}소재 · ${js.total_lpf_factors || js.total_zhengsu} LPF 활성`;
     }
     const cSel = document.getElementById('zsConstitutionSelect');
     if (cSel) {
@@ -4699,16 +4795,17 @@ async function ensureZhengsuStudioReady() {
       ).join('');
     }
     const gBody = document.querySelector('#guoyiRosterTable tbody');
+    const rosterList = js.modern_clinical_10_roster || js.guoyi_dashi_10_roster || [];
     if (gBody) {
-      gBody.innerHTML = (js.guoyi_dashi_10_roster || []).map(m => {
+      gBody.innerHTML = rosterList.map(m => {
         const shortMaster = (m.name_ko || '').split(' ')[0];
         return `
           <tr>
             <th scope="row" class="font-bold text-[12.5px] whitespace-nowrap">${escHtml(m.name_ko)}</th>
-            <td data-label="선정 기수" class="text-[11.5px] text-muted">${escHtml(m.batch)}</td>
-            <td data-label="독자 학술 체계" class="text-[12px] font-semibold text-sys">${escHtml(m.theory)}</td>
-            <td data-label="핵심 임상 영역" class="text-[11.8px]">${escHtml(m.domain)}</td>
-            <td data-label="전방 조회"><button type="button" class="btn-ghost text-[11.5px] px-2.5 py-1" onclick="jumpToMasterFormulas('${escHtml(shortMaster)}')">전방 보기 &rarr;</button></td>
+            <td data-label="전문 분과" class="text-[11.5px] text-muted">${escHtml(m.specialty || m.batch || '')}</td>
+            <td data-label="핵심 병기·학술 체계" class="text-[12px] font-semibold text-sys">${escHtml(m.theory)}</td>
+            <td data-label="주요 적응 질환군" class="text-[11.8px]">${escHtml(m.domain)}</td>
+            <td data-label="전집 조회"><button type="button" class="btn-ghost text-[11.5px] px-2.5 py-1" onclick="jumpToMasterFormulas('${escHtml(shortMaster)}')">전집 보기 &rarr;</button></td>
           </tr>
         `;
       }).join('');
@@ -4718,7 +4815,7 @@ async function ensureZhengsuStudioReady() {
       await loadZhengsuPreset(js.presets[0].preset_id, pStrip ? pStrip.querySelector('button') : null);
     }
   } catch (e) {
-    console.warn('Zhengsu schema init error:', e);
+    console.warn('QTMIG schema init error:', e);
   }
 }
 
@@ -4732,34 +4829,85 @@ function jumpToMasterFormulas(masterKo) {
   }
 }
 
+function setZhengsuAxisFilter(axisId) {
+  ZHENGSU_AXIS_FILTER = axisId || 'ALL';
+  document.querySelectorAll('#zsAxisFilterBar [role="tab"]').forEach(btn => {
+    const active = btn.dataset.axis === ZHENGSU_AXIS_FILTER;
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    btn.className = (active ? 'btn-obsidian' : 'btn-ghost') + ' text-[11.5px] px-2.5 py-1';
+  });
+  renderZhengsuSymptomDomains(document.getElementById('zsSymptomSearch')?.value || '');
+}
+
+function updateAxisCoverageMeter() {
+  if (!ZHENGSU_SCHEMA) return;
+  const codeToAxis = {};
+  (ZHENGSU_SCHEMA.symptom_domains || []).forEach(dom => {
+    (dom.items || []).forEach(it => { codeToAxis[it.code] = it.lineage_axis || dom.lineage_axis || 'axis_modern_organ_neuro'; });
+  });
+  const cVal = document.getElementById('zsConstitutionSelect')?.value || 'neutral';
+  const counts = {
+    axis_shanghan_yakjing: 0,
+    axis_sasang_constitution: cVal !== 'neutral' ? 1 : 0,
+    axis_wenbing_mucosal: 0,
+    axis_modern_organ_neuro: 0,
+  };
+  Object.keys(ZHENGSU_SELECTED).forEach(c => {
+    const ax = codeToAxis[c] || 'axis_modern_organ_neuro';
+    counts[ax] = (counts[ax] || 0) + 1;
+  });
+  const coveredAxes = Object.values(counts).filter(v => v > 0).length;
+  const el = document.getElementById('zsAxisBalanceSummary');
+  if (el) {
+    el.textContent = `4계열 진단 커버리지(${coveredAxes}/4축): 고방·복진 ${counts.axis_shanghan_yakjing} · 사상·체질 ${counts.axis_sasang_constitution} · 온병·점막 ${counts.axis_wenbing_mucosal} · 장기·두개·관절 ${counts.axis_modern_organ_neuro}`;
+  }
+}
+
 function renderZhengsuSymptomDomains(filterQuery = '') {
   if (!ZHENGSU_SCHEMA) return;
   const q = String(filterQuery || '').trim().toLowerCase();
   const box = document.getElementById('zsSymptomDomainsBox');
   if (!box) return;
 
+  const axisBadgeMap = {
+    axis_shanghan_yakjing: 'Axis I · 고방·복진',
+    axis_sasang_constitution: 'Axis II · 사상·체질',
+    axis_wenbing_mucosal: 'Axis III · 온병·점막',
+    axis_modern_organ_neuro: 'Axis IV · 장기·두개·관절',
+  };
+
   box.innerHTML = (ZHENGSU_SCHEMA.symptom_domains || []).map(dom => {
-    const items = (dom.items || []).filter(it =>
-      !q || it.label_ko.toLowerCase().includes(q) || (it.keywords || []).some(k => k.toLowerCase().includes(q))
-    );
+    const items = (dom.items || []).filter(it => {
+      const itAxis = it.lineage_axis || dom.lineage_axis || 'axis_modern_organ_neuro';
+      if (ZHENGSU_AXIS_FILTER !== 'ALL' && itAxis !== ZHENGSU_AXIS_FILTER) return false;
+      return !q || it.label_ko.toLowerCase().includes(q) || (it.keywords || []).some(k => k.toLowerCase().includes(q));
+    });
     if (!items.length) return '';
+    const domAxisTag = axisBadgeMap[dom.lineage_axis] || '4-Lineage CPV';
     return `
       <div class="surface-card p-3 space-y-2">
-        <div class="text-[12px] font-bold text-sys border-b border-hairline pb-1">${escHtml(dom.domain)}</div>
+        <div class="flex items-center justify-between gap-2 border-b border-hairline pb-1">
+          <span class="text-[12px] font-bold text-sys">${escHtml(dom.domain)}</span>
+          <span class="font-mono-num text-[10px] text-muted">${escHtml(domAxisTag)}</span>
+        </div>
         <div class="space-y-1.5">
           ${items.map(it => {
             const sev = ZHENGSU_SELECTED[it.code];
             const isOn = sev !== undefined;
+            const isNeg = isOn && sev < 0;
+            const mark = !isOn ? '☐ ' : (isNeg ? '⊘ [배제] ' : '☑ ');
+            const textCls = !isOn ? 'text-muted' : (isNeg ? 'font-bold text-hub' : 'font-bold text-ink');
             return `
               <div class="flex flex-wrap items-center justify-between gap-1.5 p-1.5 rounded ${isOn ? 'subtle-box border border-hairline' : ''}">
-                <button type="button" aria-pressed="${isOn ? 'true' : 'false'}" onclick="toggleZhengsuSymptom('${escHtml(it.code)}')" class="text-left text-[12px] ${isOn ? 'font-bold text-ink' : 'text-muted'} cursor-pointer bg-transparent border-0 p-0 flex-1">
-                  ${isOn ? '☑ ' : '☐ '}${escHtml(it.label_ko)}
+                <button type="button" aria-pressed="${isOn ? 'true' : 'false'}" onclick="toggleZhengsuSymptom('${escHtml(it.code)}')" class="text-left text-[12px] ${textCls} cursor-pointer bg-transparent border-0 p-0 flex-1">
+                  ${mark}${escHtml(it.label_ko)}
                 </button>
                 ${isOn ? `
-                  <div class="inline-flex gap-1 font-mono-num text-[10.5px]" role="group" aria-label="중증도 배율">
+                  <div class="inline-flex gap-1 font-mono-num text-[10.5px]" role="group" aria-label="CPV 중증도 및 음성 배제">
                     <button type="button" onclick="setZhengsuSeverity('${escHtml(it.code)}', 0.7)" class="px-1.5 py-0.5 rounded border cursor-pointer ${sev === 0.7 ? 'btn-obsidian' : 'btn-ghost'}">경0.7</button>
                     <button type="button" onclick="setZhengsuSeverity('${escHtml(it.code)}', 1.0)" class="px-1.5 py-0.5 rounded border cursor-pointer ${sev === 1.0 ? 'btn-obsidian' : 'btn-ghost'}">중1.0</button>
                     <button type="button" onclick="setZhengsuSeverity('${escHtml(it.code)}', 1.5)" class="px-1.5 py-0.5 rounded border cursor-pointer ${sev === 1.5 ? 'btn-obsidian' : 'btn-ghost'}">주1.5</button>
+                    <button type="button" onclick="setZhengsuSeverity('${escHtml(it.code)}', -0.8)" title="음성 배제 징후 (SLL-SCC 음수 우도 반영)" class="px-1.5 py-0.5 rounded border cursor-pointer ${sev < 0 ? 'btn-obsidian' : 'btn-ghost'}">배제−0.8</button>
                   </div>
                 ` : ''}
               </div>
@@ -4770,9 +4918,12 @@ function renderZhengsuSymptomDomains(filterQuery = '') {
     `;
   }).join('');
 
-  const cnt = Object.keys(ZHENGSU_SELECTED).length;
+  const allVals = Object.values(ZHENGSU_SELECTED);
+  const posCnt = allVals.filter(v => v > 0).length;
+  const negCnt = allVals.filter(v => v < 0).length;
   const cBadge = document.getElementById('zsSelectedCountBadge');
-  if (cBadge) cBadge.textContent = `선택 증상: ${cnt}개`;
+  if (cBadge) cBadge.textContent = `선택 CPV: 양성 ${posCnt}개` + (negCnt ? ` · 배제 ${negCnt}개` : '');
+  updateAxisCoverageMeter();
 }
 
 function filterZhengsuSymptomGrid(val) {
@@ -4829,7 +4980,7 @@ async function submitZhengsuInference() {
   const free_text = document.getElementById('zsFreeTextInput')?.value || '';
 
   if (btn) btn.disabled = true;
-  out.innerHTML = `<div class="surface-card p-5 text-[13px] text-muted">53 증소 부동역치 연산 · 750경구처방 및 단방(1미)·소수복합(2~3미) 약침 다중용매 열역학 추론 중...</div>`;
+  out.innerHTML = `<div class="surface-card p-5 text-[13px] text-muted">QTMIG 53-LPF (20 ACF + 33 PPF) AST 게이팅 · 890 경구처방 4계열 합의 및 비경구(식물 다중용매 + 정제 베놈·세포재생) 확률 추론 중...</div>`;
   try {
     const res = await fetch('/api/zhengsu/infer', {
       method: 'POST',
@@ -4874,7 +5025,7 @@ function loadZhengsuHerbsIntoOralCart(herbsList, customTitle) {
   switchTab('tab-builder');
   setBuilderMode('custom_cart');
   renderCart();
-  const cSlug = document.getElementById('customRunName');
+  const cSlug = document.getElementById('customSlugInput');
   if (cSlug && customTitle) cSlug.value = customTitle.replace(/[^가-힣a-zA-Z0-9_]/g, '_').slice(0, 36);
 }
 
@@ -4883,6 +5034,7 @@ function loadZhengsuProposalIntoInjectable(listKind, propIdx) {
   const list =
     listKind === 'single' ? (ph.single_herb_ranked || []) :
     listKind === 'few' ? (ph.few_herb_compositions || []) :
+    listKind === 'biologic' ? (ph.parenteral_venom_cell_biologics || []) :
     (ph.proposals || []);
   const p = list[propIdx];
   if (!p) return;
@@ -4919,6 +5071,7 @@ function renderZhengsuInferenceResult() {
   const out = document.getElementById('zhengsuResultContainer');
   if (!js || !out) return;
   const diff = js.differentiation || {};
+  const lineageBest = js.oral_best_per_lineage || [];
   const oralRows = [...(js.oral_ranked_prescriptions || [])];
   oralRows.sort((a, b) => {
     const va = Number(a[ZHENGSU_SORT.col] ?? 0);
@@ -4928,6 +5081,7 @@ function renderZhengsuInferenceResult() {
   const mods = js.oral_within_formula_modifications || {};
   const dn = js.oral_de_novo_synthesis || {};
   const ph = js.pharmacopuncture_analysis || {};
+  const bioRows = ph.parenteral_venom_cell_biologics || [];
 
   const vEntries = Object.entries(diff.v_patient_signature || {})
     .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
@@ -4941,50 +5095,75 @@ function renderZhengsuInferenceResult() {
   const sortArrow = (col) => ZHENGSU_SORT.col === col ? (ZHENGSU_SORT.dir === 'desc' ? ' ↓' : ' ↑') : '';
 
   out.innerHTML = `
-    <!-- 1. ZHENGSU DECOMPOSITION & TRANSCRIPTOMIC DEMAND CARD -->
+    <!-- 1. QTMIG LPF ENDOTYPE DECOMPOSITION & TRANSCRIPTOMIC DEMAND CARD -->
     <div class="surface-card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">Step 1 · 규범증명 도출: <span class="text-gut">${escHtml(diff.composite_syndrome_ko || '')}</span></h2>
-          <div class="text-[12px] text-muted mt-0.5">${escHtml(diff.threshold_mode || '')} · 장관-전신 구획 가중치(γ_gut)=<b class="font-mono-num">${diff.gamma_gut_patient}</b> · 한열지수=<b class="font-mono-num">${diff.patient_heat_index}</b> · 허실지수=<b class="font-mono-num">${diff.patient_deficiency_index}</b></div>
+          <h2 class="card-title">Step 1 · Composite Pathophysiological Endotype (CPE): <span class="text-gut">${escHtml(diff.composite_endotype_en || diff.composite_syndrome_ko || '')}</span></h2>
+          <div class="text-[12px] text-muted mt-0.5">${escHtml(diff.threshold_mode || '')} · 장관-전신 구획 게이트(&gamma;_gut)=<b class="font-mono-num">${diff.gamma_gut_patient}</b> · Thermal Index=<b class="font-mono-num">${diff.patient_heat_index}</b> · Bioenergetic Deficiency Index=<b class="font-mono-num">${diff.patient_deficiency_index}</b></div>
         </div>
         <div class="font-mono-num text-[11.5px] px-2.5 py-1 rounded subtle-box">${escHtml((diff.constitution || {}).label_ko || '')}</div>
       </div>
       <div class="card-body grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-4 subtle-box p-3.5 space-y-2">
-          <div class="text-[12px] font-bold text-sys">성립 병위증소 (病位證素 · #01~#20)</div>
+          <div class="text-[12px] font-bold text-sys">Anatomical Compartment Factors (ACF · #01~#20)</div>
           <div class="space-y-1.5">
             ${(diff.active_locations || []).map(z => `
-              <div class="text-[12px]"><b class="text-ink">${escHtml(z.name_ko)}</b> <span class="font-mono-num text-gut font-bold">${z.score}점</span> <span class="text-[11px] text-muted">(${escHtml(z.grade)})</span><div class="text-[11px] text-muted">${escHtml((z.evidence || []).join(' · '))}</div></div>
-            `).join('') || '<div class="text-muted text-[12px]">성립 병위 없음</div>'}
+              <div class="text-[12px]"><b class="text-ink">${escHtml(z.name_ko)}</b> <span class="font-mono-num text-gut font-bold">${z.score} pts</span> <span class="text-[11px] text-muted">(${escHtml(z.grade)})</span><div class="text-[11px] text-muted">${escHtml((z.evidence || []).join(' · '))}</div></div>
+            `).join('') || '<div class="text-muted text-[12px]">성립 ACF 구획 없음</div>'}
           </div>
         </div>
         <div class="lg:col-span-4 subtle-box p-3.5 space-y-2">
-          <div class="text-[12px] font-bold text-hub">성립 병성증소 (病性證素 · #21~#53)</div>
+          <div class="text-[12px] font-bold text-hub">Pathophysiological Perturbation Factors (PPF · #21~#53)</div>
           <div class="space-y-1.5">
             ${(diff.active_natures || []).map(z => `
-              <div class="text-[12px]"><b class="text-ink">${escHtml(z.name_ko)}</b> <span class="font-mono-num text-hub font-bold">${z.score}점</span> <span class="text-[11px] text-muted">(${escHtml(z.grade)})</span><div class="text-[11px] text-muted">${escHtml((z.evidence || []).join(' · '))}</div></div>
-            `).join('') || '<div class="text-muted text-[12px]">성립 병성 없음</div>'}
+              <div class="text-[12px]"><b class="text-ink">${escHtml(z.name_ko)}</b> <span class="font-mono-num text-hub font-bold">${z.score} pts</span> <span class="text-[11px] text-muted">(${escHtml(z.grade)})</span><div class="text-[11px] text-muted">${escHtml((z.evidence || []).join(' · '))}</div></div>
+            `).join('') || '<div class="text-muted text-[12px]">성립 PPF 병태 없음</div>'}
           </div>
         </div>
         <div class="lg:col-span-4 subtle-box p-3.5 space-y-2">
-          <div class="text-[12px] font-bold text-ink">환자 병태 전사체 수요 벡터 (<code>v_patient</code> · 역전 대상)</div>
+          <div class="text-[12px] font-bold text-ink">Host-Gene Perturbation Demand Vector (<code>v_patient</code>)</div>
           <div class="flex flex-wrap gap-1.5">
             ${vEntries.map(([g, val]) => `
               <span class="font-mono-num text-[11px] px-2 py-0.5 rounded surface-card ${val > 0 ? 'text-hub' : 'text-sys'}">${escHtml(g)} ${val > 0 ? '+' : ''}${Number(val).toFixed(2)}</span>
             `).join('')}
           </div>
-          <div class="text-[11px] text-muted pt-1">양수(+) 병적 과발현 유전자는 억제(−)하고, 음수(−) 결핍 방어 유전자(eNOS·TJP1·AMPK·FOXP3 등)는 복구(+)하는 처방일수록 코사인 역전(TRS)이 극대화됩니다.</div>
+          <div class="text-[11px] text-muted pt-1">양수(+) 병적 과발현 유전자는 억제(&minus;)하고, 음수(&minus;) 결핍 보호 유전자(eNOS·TJP1·AMPK·FOXP3 등)는 복구(+)하는 제형일수록 코사인 역전(<code>TRS</code>)이 극대화됩니다.</div>
         </div>
       </div>
     </div>
+
+    <!-- 1B. 4-LINEAGE BEST-MATCHED CONSENSUS MATRIX -->
+    ${lineageBest.length ? `
+      <div class="surface-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Step 2A-0 · 4-Lineage Consensus Matrix (4대 임상 계열별 #1 최상위 정합 처방 교차비교)</h2>
+            <div class="text-[12px] text-muted">동일 환자의 CPV &rarr; 53-LPF &rarr; <code>v_patient</code> 수요에 대해 상한금궤·사상의학·온병학·현대전문임상 각 계열에서 독립 도출된 최상위 처방을 나란히 비교합니다.</div>
+          </div>
+        </div>
+        <div class="card-body grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
+          ${lineageBest.map(lb => `
+            <div class="subtle-box p-3.5 flex flex-col justify-between space-y-2.5">
+              <div class="space-y-1">
+                <div class="font-mono-num text-[10.5px] font-bold text-sys uppercase">${escHtml(lb.lineage_label_ko)}</div>
+                <div class="font-bold text-[13px] text-ink">${escHtml(lb.korean_name)}</div>
+                <div class="font-mono-num text-[11.5px] text-gut font-semibold">Score ${Number(lb.composite_score).toFixed(3)} · TRS ${Number(lb.trs_patient).toFixed(4)} · Z=${Number(lb.z_spec).toFixed(2)}</div>
+                <div class="text-[11.5px] text-muted leading-snug">${escHtml(lb.herb_summary_ko)}</div>
+              </div>
+              <button type="button" class="btn-ghost text-[11px] px-2.5 py-1 justify-center" onclick='loadZhengsuHerbsIntoOralCart(${JSON.stringify(lb.herbs)}, ${JSON.stringify(lb.slug)})'>MODE 03 적재·분석 &rarr;</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
 
     <!-- 2. ORAL RANKED PRESCRIPTIONS (SORTABLE RESPONSIVE TABLE) -->
     <div class="surface-card">
       <div class="card-header">
         <div>
-          <h2 id="caption-zs-oral" class="card-title">Step 2A · [경구 탕제] 750처방 중 확률 순위 도출 (증소 정합 × Stage 1~9 전사체 역전 × 체질·약징)</h2>
-          <div class="text-[12px] text-muted">열 제목 버튼을 클릭하면 사후확률(<code>P%</code>), 전사체 역전(<code>TRS</code>), 영분포 특이도(<code>Z_spec</code>) 순으로 정렬됩니다.</div>
+          <h2 id="caption-zs-oral" class="card-title">Step 2A · [경구 탕제] 890처방 통합 사후확률 순위 (LPF Endotype 정합 &times; Stage 1~9 전사체 역전 &times; 체질·약징)</h2>
+          <div class="text-[12px] text-muted">열 제목 버튼을 클릭하면 사후확률(<code>P%</code>), LPF 정합도, 전사체 역전(<code>TRS</code>), 영분포 특이도(<code>Z_spec</code>) 순으로 정렬됩니다.</div>
         </div>
       </div>
       <div tabindex="0" role="region" aria-labelledby="caption-zs-oral" class="table-wrapper">
@@ -4992,23 +5171,23 @@ function renderZhengsuInferenceResult() {
           <thead>
             <tr>
               <th scope="col">순위 · 처방명</th>
-              <th scope="col" aria-sort="${sortAttr('posterior_prob_pct')}"><button type="button" onclick="sortZhengsuOralTable('posterior_prob_pct')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">사후확률 P(%)${sortArrow('posterior_prob_pct')}</button></th>
-              <th scope="col" aria-sort="${sortAttr('s_zhengsu')}"><button type="button" onclick="sortZhengsuOralTable('s_zhengsu')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">증소정합${sortArrow('s_zhengsu')}</button></th>
-              <th scope="col" aria-sort="${sortAttr('trs_patient')}"><button type="button" onclick="sortZhengsuOralTable('trs_patient')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">전사체 TRS${sortArrow('trs_patient')}</button></th>
-              <th scope="col" aria-sort="${sortAttr('z_spec')}"><button type="button" onclick="sortZhengsuOralTable('z_spec')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">특이도 Z${sortArrow('z_spec')}</button></th>
+              <th scope="col" aria-sort="${sortAttr('posterior_prob_pct')}"><button type="button" onclick="sortZhengsuOralTable('posterior_prob_pct')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">Posterior P(%)${sortArrow('posterior_prob_pct')}</button></th>
+              <th scope="col" aria-sort="${sortAttr('s_zhengsu')}"><button type="button" onclick="sortZhengsuOralTable('s_zhengsu')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">LPF Concordance${sortArrow('s_zhengsu')}</button></th>
+              <th scope="col" aria-sort="${sortAttr('trs_patient')}"><button type="button" onclick="sortZhengsuOralTable('trs_patient')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">Transcriptome TRS${sortArrow('trs_patient')}</button></th>
+              <th scope="col" aria-sort="${sortAttr('z_spec')}"><button type="button" onclick="sortZhengsuOralTable('z_spec')" class="bg-transparent border-0 p-0 font-bold text-ink cursor-pointer">Specificity Z${sortArrow('z_spec')}</button></th>
               <th scope="col">역전 표적 유전자</th>
               <th scope="col">구성 본초 (g) &amp; 워크스테이션 실행</th>
             </tr>
           </thead>
           <tbody>
-            ${oralRows.map((r, idx) => `
+            ${oralRows.map((r) => `
               <tr>
                 <th scope="row" class="text-[12px]">
                   <div class="font-bold text-ink">#${r.rank} ${escHtml(r.korean_name)}</div>
                   <div class="text-[11px] text-muted">${escHtml(r.category)} · ${escHtml(r.confidence_grade)}</div>
                 </th>
                 <td data-label="사후확률" class="font-mono-num font-bold text-gut text-[13px]">${Number(r.posterior_prob_pct).toFixed(2)}%</td>
-                <td data-label="증소정합" class="font-mono-num">${Number(r.s_zhengsu).toFixed(3)}</td>
+                <td data-label="LPF 정합도" class="font-mono-num">${Number(r.s_zhengsu).toFixed(3)}</td>
                 <td data-label="전사체 TRS" class="font-mono-num font-semibold text-sys">${Number(r.trs_patient).toFixed(4)}</td>
                 <td data-label="특이도 Z" class="font-mono-num">${Number(r.z_spec).toFixed(2)}</td>
                 <td data-label="역전 유전자" class="font-mono-num text-[11px]">${escHtml((r.reversed_genes || []).join(', ') || '-')}</td>
@@ -5028,7 +5207,7 @@ function renderZhengsuInferenceResult() {
       <div class="lg:col-span-6 surface-card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Step 2B · [경구] 1위 처방 내 가감(+가미/−거제) 및 용량 비율 최적화</h2>
+            <h2 class="card-title">Step 2B · [경구] 1위 처방 반사실적 가감(+가미/&minus;거제) 및 Hill 용량비율 최적화</h2>
             <div class="text-[12px] text-muted">기준: <b>${escHtml(mods.base_korean_name || '')}</b> (기본 TRS=${mods.base_trs ?? 0})</div>
           </div>
         </div>
@@ -5040,7 +5219,7 @@ function renderZhengsuInferenceResult() {
                 <span class="font-mono-num text-[12px] font-bold text-gut">&Delta;TRS ${m.delta_trs >= 0 ? '+' : ''}${Number(m.delta_trs).toFixed(4)} &rarr; ${Number(m.new_trs).toFixed(4)}</span>
               </div>
               <div class="text-[11.5px] text-muted">${escHtml(m.rationale_ko)}</div>
-              <button type="button" class="btn-ghost text-[11px] px-2.5 py-1" onclick='loadZhengsuHerbsIntoOralCart(${JSON.stringify(m.modified_herbs)}, "Zhengsu_Mod")'>이 가감·용량조정안으로 분석 &rarr;</button>
+              <button type="button" class="btn-ghost text-[11px] px-2.5 py-1" onclick='loadZhengsuHerbsIntoOralCart(${JSON.stringify(m.modified_herbs)}, "QTMIG_Mod")'>이 가감·용량조정안으로 분석 &rarr;</button>
             </div>
           `).join('') || '<div class="text-muted text-[12px]">원방 구성이 현재 전사체 수요에 이미 최적 수렴되어 있습니다.</div>'}
         </div>
@@ -5049,8 +5228,8 @@ function renderZhengsuInferenceResult() {
       <div class="lg:col-span-6 surface-card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Step 2C · [경구] 새로운 약재 자율 구성 도출 (군·신·좌·사 맞춤 신방)</h2>
-            <div class="text-[12px] text-muted">기존 고방에 얽매이지 않고 220종 본초에서 전사체 역전·양익 시너지·체질 안전성을 극대화한 조합</div>
+            <h2 class="card-title">Step 2C · [경구] QTMIG De Novo 5-Herb Oral Synthesis (신규 자율 구성)</h2>
+            <div class="text-[12px] text-muted">경구 유효 225종 소재에서 전사체 역전·양익 시너지·체질 안전성을 부분모듈 최적화한 맞춤 신방 (주사전용 펩타이드 자동 배제)</div>
           </div>
         </div>
         <div class="card-body space-y-3">
@@ -5068,21 +5247,21 @@ function renderZhengsuInferenceResult() {
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span class="font-mono-num text-[11px] text-muted">역전 유전자: ${escHtml((dn.reversed_genes || []).join(', '))}</span>
-            <button type="button" class="btn-obsidian text-[12px]" onclick='loadZhengsuHerbsIntoOralCart(${JSON.stringify(dn.herbs || [])}, "Zhengsu_DeNovo_5Herb")'>이 신방으로 10-Stage 실행 &rarr;</button>
+            <button type="button" class="btn-obsidian text-[12px]" onclick='loadZhengsuHerbsIntoOralCart(${JSON.stringify(dn.herbs || [])}, "QTMIG_DeNovo_5Herb")'>이 신방으로 10-Stage 실행 &rarr;</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 4. INDEPENDENT PARENTERAL / PHARMACOPUNCTURE (1-HERB SINGLE & 2~3 HERB FEW-HERB EXTRACTION COMPOSITIONS) -->
+    <!-- 4. INDEPENDENT ROUTE-SEPARATED PARENTERAL / PHARMACOPUNCTURE (BOTANICAL 1~3 HERB + PURIFIED VENOM & ANIMAL-CELL BIOLOGICS) -->
     <div class="surface-card">
       <div class="card-header flex-wrap gap-2">
         <div>
-          <h2 class="card-title">Step 3 · [주사제 · 약침 독립 추론 트랙] 처방 비의존 단방(1미) 및 소수 약재(2~3미) 다중용매 추출 구성 추론</h2>
+          <h2 class="card-title">Step 3 · [비경구 · 약침 독립 추론 트랙] 식물성 단방(1미)·소수복합(2~3미) 추출액 &amp; 정제 베놈·동물세포 생물의약 분획 추론</h2>
           <div class="text-[12.5px] font-bold mt-1 ${tierColor}">${escHtml(ph.feasibility_badge_ko || '')}</div>
         </div>
         <div class="font-mono-num text-[11px] px-2.5 py-1 rounded subtle-box">
-          스크리닝: <b>${ph.screened_botanical_herbs || 180}본초 &times; ${ph.screened_extraction_regimes || 8}추출법</b> · 비경구 커버리지 <b>${ph.parenteral_coverage_pct ?? 0}%</b>
+          스크리닝: <b>${ph.screened_botanical_herbs || 172}식물본초 &times; ${ph.screened_extraction_regimes || 8}추출법 + 7정제베놈·세포분획</b> · 커버리지 <b>${ph.parenteral_coverage_pct ?? 0}%</b>
         </div>
       </div>
       <div class="card-body space-y-5">
@@ -5094,20 +5273,20 @@ function renderZhengsuInferenceResult() {
           </ul>
         </div>
 
-        <!-- 3A. SINGLE-HERB (단방 1미) RANKED EXTRACTION COMPOSITIONS -->
+        <!-- 3A. SINGLE-HERB (단방 1미) BOTANICAL EXTRACTION RANKING -->
         <div class="space-y-2">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 id="caption-zs-inj-single" class="text-[13.5px] font-bold text-ink m-0">Step 3A · 단방(1미) 약침·주사 추출 구성 확률 순위 (본초별 최적 추출공법 &amp; 차선 공법 비교)</h3>
-            <span class="text-[11.5px] text-muted">단일 원약재 추출 (공침전 &Delta;HSP = 0 · 고순도 정제 유리)</span>
+            <h3 id="caption-zs-inj-single" class="text-[13.5px] font-bold text-ink m-0">Step 3A · 식물성 단방(1미) 다중용매 추출 약침 확률 순위</h3>
+            <span class="text-[11.5px] text-muted">단일 식물 원약재 추출 (공침전 &Delta;HSP = 0 · 0.22 &mu;m 제균여과 통과)</span>
           </div>
           <div tabindex="0" role="region" aria-labelledby="caption-zs-inj-single" class="table-wrapper">
             <table class="data-table">
               <thead>
                 <tr>
                   <th scope="col">순위 · 단방 본초</th>
-                  <th scope="col">사후확률 P(%)</th>
+                  <th scope="col">Posterior P(%)</th>
                   <th scope="col">최적 추출공법 · 대체공법</th>
-                  <th scope="col">0.22 &mu;m 통과 보존 유효성분</th>
+                  <th scope="col">0.22 &mu;m 보존 유효성분</th>
                   <th scope="col">비경구 TRS · Z</th>
                   <th scope="col">MRGPRX2 / 용혈</th>
                   <th scope="col">MODE 05 연동</th>
@@ -5148,10 +5327,10 @@ function renderZhengsuInferenceResult() {
           </div>
         </div>
 
-        <!-- 3B. FEW-HERB (2~3미 소수 복합) DE NOVO EXTRACTION COMPOSITIONS -->
+        <!-- 3B. FEW-HERB (2~3미 소수 복합) BOTANICAL EXTRACTION COMPOSITIONS -->
         <div class="space-y-2 pt-2">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 id="caption-zs-inj-few" class="text-[13.5px] font-bold text-ink m-0">Step 3B · 소수 약재(2~3미) 복합 추출 약침 구성 추론 (중량비율 최적화 · 동일용매 공추출 &amp; 증류+수침 이원배합)</h3>
+            <h3 id="caption-zs-inj-few" class="text-[13.5px] font-bold text-ink m-0">Step 3B · 식물성 소수 약재(2~3미) 복합 추출 약침 구성 추론 (동일용매 공추출 &amp; 증류+수침 이원배합)</h3>
             <span class="text-[11.5px] text-muted">단방 대비 미역전 표적 유전자 상보 결합 (&Delta;TRS 시너지 검증)</span>
           </div>
           <div tabindex="0" role="region" aria-labelledby="caption-zs-inj-few" class="table-wrapper">
@@ -5159,7 +5338,7 @@ function renderZhengsuInferenceResult() {
               <thead>
                 <tr>
                   <th scope="col">순위 · 2~3미 추출 배합 (g 비율)</th>
-                  <th scope="col">사후확률 P(%)</th>
+                  <th scope="col">Posterior P(%)</th>
                   <th scope="col">공추출 · 이원배합 공정 &amp; 호환도</th>
                   <th scope="col">0.22 &mu;m 통과 주요 성분</th>
                   <th scope="col">복합 TRS (&Delta;시너지)</th>
@@ -5201,6 +5380,54 @@ function renderZhengsuInferenceResult() {
             </table>
           </div>
         </div>
+
+        <!-- 3C. ROUTE-SEPARATED PURIFIED ANIMAL VENOM PEPTIDE & MAMMALIAN CELL/ECM BIOLOGICS -->
+        <div class="space-y-2 pt-2">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 id="caption-zs-inj-bio" class="text-[13.5px] font-bold text-ink m-0">Step 3C · [비경구 전용] 정제 동물 베놈 펩타이드 &amp; 동물세포/ECM 재생 생물의약 추론 (UniProt Tox-Prot · VenomKB v2.0 · DBAASP v3 · THPdb2 · MatrisomeDB 2.0)</h3>
+            <span class="text-[11.5px] text-gut font-semibold">경구 소화효소 분해(F_oral &lt; 2%)로 경구 트랙 원천 배제 · 비경구 정제 분획 전용</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="caption-zs-inj-bio" class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">순위 · 정제 베놈 / 동물세포 분획</th>
+                  <th scope="col">Posterior P(%)</th>
+                  <th scope="col">국제 검증 DB &amp; 정제 규격</th>
+                  <th scope="col">비경구 TRS · 역전 표적</th>
+                  <th scope="col">DBAASP 용혈 · MRGPRX2 프로토콜</th>
+                  <th scope="col">MODE 05 연동</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${bioRows.length ? bioRows.map((b, idx) => `
+                  <tr>
+                    <th scope="row" class="text-[12px]">
+                      <div class="font-bold text-ink">#${b.rank || (idx + 1)} ${escHtml(b.herbs_ko)}</div>
+                      <div class="text-[11px] text-muted">${escHtml(b.biologic_class)} · 경구흡수율 ${b.gi_oral_bioavailability_pct}%</div>
+                    </th>
+                    <td data-label="사후확률" class="font-mono-num font-bold text-gut text-[13px]">${Number(b.posterior_prob_pct ?? 0).toFixed(2)}%</td>
+                    <td data-label="검증 DB·정제" class="text-[11.5px]">
+                      <div class="font-semibold text-sys">${escHtml(b.source_db)}</div>
+                      <div class="text-muted">${escHtml(b.purification_process_ko)} (${b.standard_conc_mg_ml} mg/mL)</div>
+                    </td>
+                    <td data-label="비경구 TRS" class="font-mono-num font-bold text-gut">
+                      ${Number(b.trs_parenteral).toFixed(4)}
+                      <div class="text-[10.5px] font-normal text-muted">${escHtml((b.reversed_genes || []).join(', '))}</div>
+                    </td>
+                    <td data-label="안전성 프로토콜" class="text-[11.3px]">
+                      <div class="font-mono-num">MRGPRX2: <b>${b.mrgprx2_risk}</b> · 용혈: <b>${b.hemolysis_risk}</b></div>
+                      <div class="text-muted">${escHtml(b.safety_protocol_ko)}</div>
+                    </td>
+                    <td data-label="스튜디오 적재">
+                      <button type="button" class="btn-ghost text-[11.5px] px-2.5 py-1" onclick="loadZhengsuProposalIntoInjectable('biologic', ${idx})">MODE 05 생물의약 적재 &rarr;</button>
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="6" class="text-muted text-[12px]">현재 경로(예: 정맥 IV 등) 안전성 게이트에 의해 활성화된 베놈/세포 분획이 없습니다.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   `;
@@ -5223,6 +5450,14 @@ window.addEventListener('DOMContentLoaded', () => {
 @app.get("/", response_class=HTMLResponse)
 def index_page() -> HTMLResponse:
     return HTMLResponse(INDEX_HTML)
+
+
+@app.get("/seoldeokin-preview", response_class=HTMLResponse)
+def seoldeokin_clinic_homepage_preview() -> HTMLResponse:
+    preview_path = PROJECT_ROOT / "clinic_homepage_preview.html"
+    if not preview_path.is_file():
+        raise HTTPException(status_code=404, detail="Clinic homepage prototype not found")
+    return HTMLResponse(preview_path.read_text(encoding="utf-8"))
 
 
 def main() -> None:

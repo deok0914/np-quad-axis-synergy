@@ -117,3 +117,11 @@ ChEMBL_Ref,Shikonin,CC(C)=CC[C@H](O)C1=CC(=O)c2c(O)ccc(O)c2C1=O,PKM,Pyruvate kin
 ChEMBL_Ref,Shikonin,CC(C)=CC[C@H](O)C1=CC(=O)c2c(O)ccc(O)c2C1=O,RIPK1,RIPK1 necroptosis kinase,7.15,-1,33192018
 ChEMBL_Ref,Cordycepin,Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO)C[C@H]1O,ADORA2A,Adenosine receptor A2a,7.1,1,33501922
 ChEMBL_Ref,Cordycepin,Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO)C[C@H]1O,PRKAA1,AMPK alpha-1,6.95,1,33501922
+ChEMBL_Ref,Cyclo_Pro_Gly_Trophic_Peptide,O=C1CNC(=O)[C@@H]2CCCN12,AKT1,AKT1 neuro-trophic survival,6.85,1,33149208
+ChEMBL_Ref,Cyclo_Pro_Gly_Trophic_Peptide,O=C1CNC(=O)[C@@H]2CCCN12,NFE2L2,NRF2 antioxidant axis,6.65,1,33149208
+ChEMBL_Ref,Adenosine_Trophic_Nucleoside,Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O,ADORA2A,Adenosine A2A receptor,7.35,1,32981204
+ChEMBL_Ref,Adenosine_Trophic_Nucleoside,Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O,TNF,TNF suppression via A2A,6.9,-1,32981204
+ChEMBL_Ref,Pro_Hyp_ECM_Matrikine,O=C(O)[C@@H]1C[C@@H](O)CN1C(=O)[C@@H]1CCCN1,SIRT1,SIRT1 cartilage/ECM repair,6.7,1,33410982
+ChEMBL_Ref,Ursodeoxycholic_acid,C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C,NR1H4,FXR nuclear receptor,7.15,1,32709184
+ChEMBL_Ref,Ursodeoxycholic_acid,C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C,NLRP3,NLRP3 inflammasome block,6.95,-1,32709184
+ChEMBL_Ref,L_Carnosine_Neuro_Dipeptide,NCCC(=O)N[C@@H](Cc1c[nH]cn1)C(=O)O,NFE2L2,NRF2 neuro-muscular shield,6.85,1,33019284

@@ -313,3 +313,7 @@ FULL_HERB_KMD_ENCYCLOPEDIA: Dict[str, Tuple[str, str]] = {
     "녹두(율미/시체)": ("감(甘), 한(寒) / 심·위경 — 청열해독(清熱解毒)·소서이수(청서·약독 해독 및 위열 애역 진정 보조약)", "플라본 C-배당체 Vitexin(C141)과 식이 올리고당이 산화 스트레스(NRF2) 방어와 장내 유익균 발효를 지원합니다."),
     "동충하초(복분자/금교맥)": ("감(甘), 평(平) / 폐·신경 — 보신익폐(補腎益肺)·지혈화담(유가상 폐암 부정방·장대녕 만성신병 폐신쌍보약)", "뉴클레오사이드 Cordycepin/Inosine(C136)과 다당류가 AMPK·SIRT1 세포 에너지 대사와 항섬유화(TGFB1 억제)·면역감시를 강화합니다."),
 }
+
+from animal_venom_cell_db import TUTORIAL_ENCYCLOPEDIA_ANIMAL_VENOM_CELL  # noqa: E402
+
+FULL_HERB_KMD_ENCYCLOPEDIA.update(TUTORIAL_ENCYCLOPEDIA_ANIMAL_VENOM_CELL)

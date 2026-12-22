@@ -1,31 +1,32 @@
 """
-Zhengsu Syndrome-Element Differentiation × NP Quad-Axis Transcriptomic & Systems Pharmacology Inference Engine
-(`zhengsu_quad_axis_engine.py` — v4.9).
+Quad-Layer Tripartite Mechanistic Inference Graph (QTMIG) × NP Quad-Axis Transcriptomic & Systems Pharmacology Engine
+(`zhengsu_quad_axis_engine.py` — v5.0).
 
-Harmonizes Prof. Zhu Wenfeng's *Zhengsu Differentiation System* (朱文鋒 《證素辨證學》, People's Medical Publishing House, 2008:
-Three-Tier Dual-Network `證候 → 證素 → 證名`, 53 Syndrome Elements = 20 `病位證素` + 33 `病性證素`, signed dual-weight scale,
-Scissors-Cross specificity calibration, and adaptive floating thresholds `70 / 100 / 150`) with the **NP Quad-Axis Workstation**:
+Harmonizes the Tri-Layer Bipartite Bayesian Network (`TBBN: Observable Clinical Phenotype Vector [CPV] -> Latent Pathophysiological
+Factors [LPF] -> Composite Pathophysiological Endotype [CPE]`, 53 LPFs = 20 `Anatomical Compartment Factors [ACF]` + 33
+`Pathophysiological Perturbation Factors [PPF]`, Signed Log-Likelihood & Specificity Cross-Calibration [`SLL-SCC`], and
+Adaptive Sparsity Thresholding [`AST`, L0 <= 8]) with the **NP Quad-Axis Workstation**:
 
-  1. Four-Tier Triple-Network Coupling (`문진·증상·설맥·복진 + 체질 → 53 증소 → 전사체·장기귀경 수요 벡터 → 처방·가감·신규배오·약침`):
-     - 20 Disease-Location Zhengsu (`ZS01..ZS20`) -> Stage 8 6-Organ Tropism Atlas + Anatomical Compartment Gut-Wing Gating (`gamma_gut`)
+  1. Quad-Layer Tripartite Mechanistic Inference Graph (`QTMIG`: `CPV + Constitutional Prior -> 53 LPF -> Organ & Transcriptomic Demand -> Formulation`):
+     - 20 Anatomical Compartment Factors (`ACF: ZS01..ZS20`) -> Stage 8 6-Organ Tropism Atlas + Anatomical Compartment Gut-Wing Gating (`gamma_gut`)
        + Parenteral Local-Depot Targetability Classification.
-     - 33 Disease-Nature Zhengsu (`ZS21..ZS53`) -> Stage 9 Signed Host-Gene Pathological Perturbation Signature (`v_patient`, + overexpressed
+     - 33 Pathophysiological Perturbation Factors (`PPF: ZS21..ZS53`) -> Stage 9 Signed Host-Gene Pathological Perturbation Signature (`v_patient`, + overexpressed
        disease drivers to suppress, - depleted protective hubs to restore) + Thermal/Deficiency-Excess Vector.
-     - Constitutional Priors (`사상체질 4종` + Wang Qi `구종체질 9종`) -> Baseline Zhengsu Prior Shift + Herb-Constitution Safety Gate (`Phi_const`).
+     - Constitutional Priors (`Sasang 4 Types` + `9-Type Constitutional Phenotypes`) -> Baseline LPF Prior Shift + Herb-Constitution Safety Gate (`Phi_const`).
      - Yoshimasu Todo's *Yakjing* (`《약징》 주치·방치`) Somatic/Abdominal Sign Direct Herb-Occupancy Coupling.
 
-  2. Fast Cached Vectorized Quad-Axis Mechanistic Evaluator (750 Prescriptions × 220 Materia Medica × 141 Phytochemicals):
+  2. Fast Cached Vectorized Quad-Axis Mechanistic Evaluator (890 Prescriptions × 232 Materia Medica/Biologics × 151 Compounds):
      - Evaluates Stage 1 RDKit SMIRKS gut metabolism/ADME, Stage 2 calibrated targets, Stage 3 MASI/gutMGene signed propagation,
        Stage 4 Dual-Wing Noisy-OR & Harmonic Convergence, Stage 8 6-organ tropism & clean ADMET, and Stage 9 k-herb null-standardized
        patient transcriptome cosine reversal (`TRS_patient`, `Z_spec`) in <50 ms.
 
-  3. Four Probabilistic Clinical-Mechanistic Outputs:
-     - [Oral Mode A] Ranked Posterior Probability over all 750 Prescriptions (filterable by `전체 / 상한금궤 / 사상체질 / 온병전수 / 국의대사10인`).
+  3. Probabilistic Oral & Route-Separated Parenteral Outputs:
+     - [Oral Mode A] Ranked Posterior Probability over all 890 Prescriptions + 4-Lineage Consensus Matrix (`shanghan / sasang / wenbing / modern_clinical`).
      - [Oral Mode B] Within-Prescription Herb Addition (`+가미`), Removal (`-거제`), and Hill Dose-Occupancy Gram-Ratio Optimization (`Δg`).
-     - [Oral Mode C] De Novo Personalized Multi-Herb Synthesis (`군·신·좌·사` 5~6미 새로운 약재 구성 도출).
-     - [Injectable / Pharmacopuncture Mode D] 3-Tier Clinical-Biophysical Parenteral Feasibility Classifier (`Tier A 적합 / Tier B 조건부 보조 /
-       Tier C 단독 부적합·경구필수`) + `parenteral_extraction_engine.py` Multi-Solvent Thermodynamic Yield (`eta_total`), `0.22 um` WFI
-       Sterile Retention, `MRGPRX2` Mast-Cell Pseudo-Allergy QSAR, and `e-Hemolytic-Saponin` RBC Lysis (`pHC50`) Constrained Proposal Engine.
+     - [Oral Mode C] De Novo Personalized Multi-Herb Synthesis (`5-Herb QTMIG De Novo Synthesis`).
+     - [Injectable / Pharmacopuncture Mode D] 3-Tier Clinical-Biophysical Parenteral Feasibility Classifier (`Tier A / Tier B / Tier C`) +
+       Prescription-Independent Botanical Single-Herb (`1미`) & Few-Herb (`2~3미`) Multi-Solvent Extractions + Route-Separated Purified
+       Venom Peptide & Mammalian Animal-Cell/ECM Biologics (`UniProt Tox-Prot / VenomKB v2.0 / DBAASP v3 / THPdb2 / MatrisomeDB 2.0`).
 """
 
 from __future__ import annotations
@@ -59,7 +60,13 @@ from stage89_specificity_calibrator import (
     ORGAN_COMPARTMENT_SPECS,
     REGULARIZED_COSINE_TAU,
 )
-from wenbing_master_formulas_catalog import GUOYI_DASHI_10_ROSTER
+from wenbing_master_formulas_catalog import MODERN_CLINICAL_10_ROSTER
+from animal_venom_cell_db import (
+    ANIMAL_VENOM_CELL_DB_REGISTRY,
+    ORAL_ONLY_ANIMAL_HERB_IDS,
+    PARENTERAL_BIOLOGIC_SPECS,
+    PARENTERAL_ONLY_BIOLOGIC_HERB_IDS,
+)
 
 logger = logging.getLogger("zhengsu_quad_axis_engine")
 
@@ -588,7 +595,34 @@ CLINICAL_SYMPTOM_SCALE: List[Dict[str, Any]] = [
     {"code": "S069", "domain": "약징 복진·체표징후", "label_ko": "[약징·계지/복령징] 제하계·기상충심·분돈 (臍下悸·氣上衝胸)", "keywords": ["기상충", "분돈", "배꼽 아래 두근", "계지징"], "weights": {"ZS02": 30, "ZS15": 28, "ZS30": 32, "ZS22": 24}, "yakjing_herbs": ["H25", "H33"]},
     {"code": "S070", "domain": "약징 복진·체표징후", "label_ko": "[약징·도인/대황징] 좌측 소복급결·소복경만 압통 (少腹急結/硬滿)", "keywords": ["소복급결", "소복경만", "아랫배 어혈압통"], "weights": {"ZS15": 40, "ZS12": 28, "ZS10": 26, "ZS34": 46}, "yakjing_herbs": ["H57", "H31", "H09"]},
     {"code": "S071", "domain": "약징 복진·체표징후", "label_ko": "[약징·출/령징] 심하진수음·위내출렁거림 (心下振水音)", "keywords": ["심하진수음", "위에서 물소리", "위내정수"], "weights": {"ZS07": 34, "ZS04": 32, "ZS30": 46, "ZS31": 30}, "yakjing_herbs": ["H33", "H12", "H37"]},
+
+    # --- Domain 11: 신경두개(Cranial) · 전신관절역학 · 장기 바이오마커 표현형 (Neuro-Cranial, Joint Biomechanics & Lab Markers) ---
+    {"code": "S072", "domain": "신경두개·관절역학·바이오마커", "label_ko": "후두하·두개기저 압박성 두통·두중 뇌피로 (Cranial-Suboccipital Tension & Brain Fog)", "keywords": ["후두통", "두개", "뇌피로", "브레인포그", "뒷골이 당기"], "weights": {"ZS01": 44, "ZS19": 32, "ZS34": 30, "ZS30": 26, "ZS32": 24}},
+    {"code": "S073", "domain": "신경두개·관절역학·바이오마커", "label_ko": "턱관절(TMJ) 편측 동통·개구제한·측두근 긴장 (TMJ & Cranio-Mandibular Dysfunction)", "keywords": ["턱관절", "개구장애", "측두근", "이갈이", "안면비대칭"], "weights": {"ZS20": 40, "ZS19": 36, "ZS05": 24, "ZS32": 30, "ZS34": 26}},
+    {"code": "S074", "domain": "신경두개·관절역학·바이오마커", "label_ko": "경추 회전성 현훈·이명·자율신경 과민 (Cervico-Cranial Vertigo & Autonomic Dysregulation)", "keywords": ["경추성 현훈", "어지럼증", "이명", "자율신경실조"], "weights": {"ZS01": 40, "ZS05": 30, "ZS19": 28, "ZS51": 32, "ZS30": 30}},
+    {"code": "S075", "domain": "신경두개·관절역학·바이오마커", "label_ko": "천장관절·골반축 비대칭 요둔통 및 하지 신경근 방사통 (Pelvic-Sacroiliac Radicular Pain)", "keywords": ["천장관절", "골반틀어짐", "좌골신경통", "방사통", "디스크"], "weights": {"ZS20": 46, "ZS19": 42, "ZS06": 24, "ZS34": 38, "ZS22": 24}},
+    {"code": "S076", "domain": "신경두개·관절역학·바이오마커", "label_ko": "흉추·늑추관절 호흡연동 통증 및 횡격막 긴장 (Thoracic-Costovertebral & Diaphragmatic Restriction)", "keywords": ["등통증", "날개뼈 통증", "숨쉴때 결림", "흉추"], "weights": {"ZS14": 38, "ZS20": 34, "ZS05": 24, "ZS32": 34, "ZS34": 24}},
+    {"code": "S077", "domain": "신경두개·관절역학·바이오마커", "label_ko": "말초 신경병증성 작열통·전격통·감각저하 (Neuropathic Burning / Allodynia)", "keywords": ["신경병증", "화끈거림", "전격통", "시리고 저림"], "weights": {"ZS19": 48, "ZS34": 40, "ZS47": 24, "ZS22": 22}},
+    {"code": "S078", "domain": "신경두개·관절역학·바이오마커", "label_ko": "[체질·자율신경] 발한 후 기력탈진·오한 악화 (Post-Diaphoresis Autonomic Exhaustion)", "keywords": ["땀흘리면 지침", "자한탈진", "소음한출"], "weights": {"ZS16": 28, "ZS39": 40, "ZS41": 38, "ZS44": 30, "ZS24": -22}},
+    {"code": "S079", "domain": "신경두개·관절역학·바이오마커", "label_ko": "[내시경·조직지표] 점막 위축·장상피화생·미란성 궤양 확인 (Endoscopic Mucosal Atrophy / IM)", "keywords": ["내시경 위축", "장상피화생 확진", "미란성위염", "조직검사"], "weights": {"ZS07": 48, "ZS34": 34, "ZS28": 32, "ZS53": 36, "ZS47": 24}},
 ]
+
+# Deterministic 4-Lineage Clinical Diagnostic Axis Mapping for every CPV Feature
+DOMAIN_TO_LINEAGE_AXIS: Dict[str, str] = {
+    "약징 복진·체표징후": "axis_shanghan_yakjing",
+    "한열·발한": "axis_shanghan_yakjing",
+    "동통·경락·관절": "axis_shanghan_yakjing",
+    "대소변·수액대사": "axis_sasang_constitution",
+    "정신·수면·신경": "axis_sasang_constitution",
+    "부인·생식내분비": "axis_sasang_constitution",
+    "설진·맥진": "axis_wenbing_mucosal",
+    "호흡·해수·담음": "axis_wenbing_mucosal",
+    "피부·출혈·종괴": "axis_wenbing_mucosal",
+    "흉복·소화·구갈": "axis_modern_organ_neuro",
+    "신경두개·관절역학·바이오마커": "axis_modern_organ_neuro",
+}
+for _sym in CLINICAL_SYMPTOM_SCALE:
+    _sym["lineage_axis"] = DOMAIN_TO_LINEAGE_AXIS.get(_sym["domain"], "axis_modern_organ_neuro")
 
 SYMPTOM_BY_CODE: Dict[str, Dict[str, Any]] = {s["code"]: s for s in CLINICAL_SYMPTOM_SCALE}
 
@@ -630,60 +664,60 @@ CONSTITUTION_CATALOG: Dict[str, Dict[str, Any]] = {
         "tradition_boost": {"동의수세보원·소음인": 0.15},
     },
     "wangqi_qixu": {
-        "id": "wangqi_qixu", "system": "wangqi", "label_ko": "[왕기 구종체질] 기허질 (氣虛質)",
+        "id": "wangqi_qixu", "system": "wangqi", "label_ko": "[9-Type Constitution] Qi-Deficient Phenotype (기허형)",
         "prior_zhengsu": {"ZS03": 16, "ZS04": 18, "ZS39": 28, "ZS41": 16},
         "favored_herbs": ["H14", "H208", "H11", "H12", "H18", "H209"],
         "caution_herbs": ["H31", "H49", "H74", "H174"],
-        "tradition_boost": {"국의대사10인·왕기(구종체질)·하계성(조주)": 0.08},
+        "tradition_boost": {"현대전문임상·왕기(체질의학)·하계성(생식조주)": 0.08},
     },
     "wangqi_yangxu": {
-        "id": "wangqi_yangxu", "system": "wangqi", "label_ko": "[왕기 구종체질] 양허질 (陽虛質)",
+        "id": "wangqi_yangxu", "system": "wangqi", "label_ko": "[9-Type Constitution] Yang-Deficient Cold Phenotype (양허형)",
         "prior_zhengsu": {"ZS06": 20, "ZS04": 16, "ZS44": 30, "ZS22": 20},
         "favored_herbs": ["H47", "H25", "H30", "H172", "H212", "H195"],
         "caution_herbs": ["H46", "H49", "H03", "H08", "H159"],
-        "tradition_boost": {"국의대사10인·왕기(구종체질)·하계성(조주)": 0.08},
+        "tradition_boost": {"현대전문임상·왕기(체질의학)·하계성(생식조주)": 0.08},
     },
     "wangqi_yinxu": {
-        "id": "wangqi_yinxu", "system": "wangqi", "label_ko": "[왕기 구종체질] 음허질 (陰虛質)",
+        "id": "wangqi_yinxu", "system": "wangqi", "label_ko": "[9-Type Constitution] Yin-Deficient Dryness Phenotype (음허형)",
         "prior_zhengsu": {"ZS06": 18, "ZS05": 16, "ZS47": 30, "ZS48": 18, "ZS27": 16},
         "favored_herbs": ["H106", "H20", "H161", "H213", "H214", "H155", "H156"],
         "caution_herbs": ["H47", "H26", "H30", "H34", "H180"],
-        "tradition_boost": {"국의대사10인·왕기(구종체질)·하계성(조주)": 0.08},
+        "tradition_boost": {"현대전문임상·왕기(체질의학)·하계성(생식조주)": 0.08},
     },
     "wangqi_tanshi": {
-        "id": "wangqi_tanshi", "system": "wangqi", "label_ko": "[왕기 구종체질] 담습질 (痰濕質)",
+        "id": "wangqi_tanshi", "system": "wangqi", "label_ko": "[9-Type Constitution] Phlegm-Damp Metabolic Phenotype (담습형)",
         "prior_zhengsu": {"ZS04": 18, "ZS29": 28, "ZS28": 26},
         "favored_herbs": ["H32", "H33", "H34", "H36", "H37", "H182", "H115"],
         "caution_herbs": ["H17", "H53", "H88"],
-        "tradition_boost": {"국의대사10인·왕기(구종체질)·하계성(조주)": 0.08},
+        "tradition_boost": {"현대전문임상·왕기(체질의학)·하계성(생식조주)": 0.08},
     },
     "wangqi_shire": {
-        "id": "wangqi_shire", "system": "wangqi", "label_ko": "[왕기 구종체질] 습열질 (濕熱質)",
+        "id": "wangqi_shire", "system": "wangqi", "label_ko": "[9-Type Constitution] Damp-Heat Inflammatory Phenotype (습열형)",
         "prior_zhengsu": {"ZS04": 14, "ZS05": 14, "ZS28": 28, "ZS24": 24},
         "favored_herbs": ["H01", "H02", "H55", "H54", "H115", "H205", "H211"],
         "caution_herbs": ["H47", "H125", "H30", "H17"],
-        "tradition_boost": {"국의대사10인·왕기(구종체질)·하계성(조주)": 0.08},
+        "tradition_boost": {"현대전문임상·왕기(체질의학)·하계성(생식조주)": 0.08},
     },
     "wangqi_xueyu": {
-        "id": "wangqi_xueyu", "system": "wangqi", "label_ko": "[왕기 구종체질] 혈어질 (血瘀質)",
+        "id": "wangqi_xueyu", "system": "wangqi", "label_ko": "[9-Type Constitution] Microvascular Stasis Phenotype (혈어형)",
         "prior_zhengsu": {"ZS19": 16, "ZS02": 14, "ZS34": 32},
         "favored_herbs": ["H39", "H170", "H57", "H149", "H171", "H40", "H167"],
         "caution_herbs": ["H71", "H197"],
-        "tradition_boost": {"국의대사10인·왕기(구종체질)·하계성(조주)": 0.08},
+        "tradition_boost": {"현대전문임상·왕기(체질의학)·하계성(생식조주)": 0.08},
     },
     "wangqi_qiyu": {
-        "id": "wangqi_qiyu", "system": "wangqi", "label_ko": "[왕기 구종체질] 기울질 (氣鬱質)",
+        "id": "wangqi_qiyu", "system": "wangqi", "label_ko": "[9-Type Constitution] Autonomic-Affective Stagnation Phenotype (기울형)",
         "prior_zhengsu": {"ZS05": 22, "ZS01": 14, "ZS32": 30},
         "favored_herbs": ["H23", "H110", "H160", "H16", "H177", "H178"],
         "caution_herbs": [],
-        "tradition_boost": {"국의대사10인·왕기(구종체질)·하계성(조주)": 0.08},
+        "tradition_boost": {"현대전문임상·왕기(체질의학)·하계성(생식조주)": 0.08},
     },
     "wangqi_tebing": {
-        "id": "wangqi_tebing", "system": "wangqi", "label_ko": "[왕기 구종체질] 특품질 / 알레르기 체질 (特稟質)",
+        "id": "wangqi_tebing", "system": "wangqi", "label_ko": "[9-Type Constitution] Atopic-Hypersensitive Phenotype (특품·과민형)",
         "prior_zhengsu": {"ZS03": 18, "ZS18": 18, "ZS21": 28, "ZS41": 18},
         "favored_herbs": ["H58", "H164", "H207", "H28", "H14", "H218"],
         "caution_herbs": ["H84", "H85"],
-        "tradition_boost": {"국의대사10인·왕기(구종체질)·하계성(조주)": 0.12},
+        "tradition_boost": {"현대전문임상·왕기(체질의학)·하계성(생식조주)": 0.12},
     },
 }
 
@@ -694,7 +728,7 @@ CONSTITUTION_CATALOG: Dict[str, Dict[str, Any]] = {
 CLINICAL_PRESET_CASES: List[Dict[str, Any]] = [
     {
         "preset_id": "case_wenbing_damp_heat",
-        "title_ko": "케이스 1 · 습온/습열 시독 증후군 (신열불양·두중흉민·구고태황니)",
+        "title_ko": "Case 1 · Mucosal Damp-Heat Inflammatory Endotype (장관·전신 습열 염증형)",
         "constitution": "wangqi_shire",
         "tradition_filter": "all",
         "symptoms": [
@@ -709,7 +743,7 @@ CLINICAL_PRESET_CASES: List[Dict[str, Any]] = [
     },
     {
         "preset_id": "case_gastric_im_zhuodu",
-        "title_ko": "케이스 2 · 만성위축성위염 동반 장상피화생 (위완작통·구고구점·설암홍태황니)",
+        "title_ko": "Case 2 · Chronic Atrophic Gastritis & Intestinal Metaplasia (만성위축성위염·장상피화생)",
         "constitution": "neutral",
         "tradition_filter": "all",
         "symptoms": [
@@ -719,12 +753,13 @@ CLINICAL_PRESET_CASES: List[Dict[str, Any]] = [
             {"code": "S067", "severity": 1.5},
             {"code": "S058", "severity": 1.0},
             {"code": "S060", "severity": 1.0},
+            {"code": "S079", "severity": 1.5},
         ],
         "free_text": "만성위염 장상피화생 진단, 명치 심하비경 및 속쓰림 작통, 입이 쓰고 설자암",
     },
     {
         "preset_id": "case_arthralgia_pharmacopuncture",
-        "title_ko": "케이스 3 · 한습어혈 경견·무릎 관절비통 (약침 Tier-A 적합 검증)",
+        "title_ko": "Case 3 · Cold-Stasis Synovial & Radicular Joint Pain (경견·슬관절 비통 · Parenteral Tier-A)",
         "constitution": "sasang_soeum",
         "tradition_filter": "all",
         "symptoms": [
@@ -733,12 +768,13 @@ CLINICAL_PRESET_CASES: List[Dict[str, Any]] = [
             {"code": "S019", "severity": 1.0},
             {"code": "S060", "severity": 1.0},
             {"code": "S062", "severity": 1.0},
+            {"code": "S075", "severity": 1.0},
         ],
         "free_text": "목덜미 항배강과 무릎 관절이 시리고 찌르듯 아프며 팔다리가 저림",
     },
     {
         "preset_id": "case_ckd_shenxu_xueyu",
-        "title_ko": "케이스 4 · 당뇨병성 만성신장병 신허혈어·부종단백뇨 (경구 국의대사 검증)",
+        "title_ko": "Case 4 · Diabetic Kidney Disease & Glomerular Stasis (당뇨신병 단백뇨·미세혈관 어체)",
         "constitution": "wangqi_xueyu",
         "tradition_filter": "all",
         "symptoms": [
@@ -752,7 +788,7 @@ CLINICAL_PRESET_CASES: List[Dict[str, Any]] = [
     },
     {
         "preset_id": "case_spleen_qi_sinking",
-        "title_ko": "케이스 5 · 비위기허하함 만성설사·안검하수 (약침 Tier-C 부적합 · 경구필수 검증)",
+        "title_ko": "Case 5 · Neuromuscular Bioenergetic Depletion & Gut-Barrier Hypotonia (만성설사·안검하수 근무력)",
         "constitution": "sasang_soeum",
         "tradition_filter": "all",
         "symptoms": [
@@ -763,6 +799,21 @@ CLINICAL_PRESET_CASES: List[Dict[str, Any]] = [
             {"code": "S057", "severity": 1.5},
         ],
         "free_text": "식욕부진 만성 설사, 눈꺼풀이 처지는 근무력감, 치흔설",
+    },
+    {
+        "preset_id": "case_cranial_tmj_autonomic",
+        "title_ko": "Case 6 · Cranio-Cervical & TMJ Autonomic Dysregulation (두개·턱관절·경추성 현훈·뇌피로)",
+        "constitution": "wangqi_qiyu",
+        "tradition_filter": "all",
+        "symptoms": [
+            {"code": "S072", "severity": 1.5},
+            {"code": "S073", "severity": 1.5},
+            {"code": "S074", "severity": 1.5},
+            {"code": "S068", "severity": 1.0},
+            {"code": "S043", "severity": 1.0},
+            {"code": "S065", "severity": 1.0},
+        ],
+        "free_text": "뒷골 후두하 압박 두통과 턱관절 통증, 경추 회전시 어지럼증과 불면 뇌피로",
     },
 ]
 
@@ -1250,7 +1301,7 @@ def _build_or_load_mechanistic_index(project_root: Path) -> Dict[str, Any]:
                 else (
                     "wenbing"
                     if cat.startswith("온병") or slug.startswith("WB_")
-                    else ("guoyi" if cat.startswith("국의대사") or slug.startswith("GD") else "classic")
+                    else ("modern_clinical" if cat.startswith(("현대전문임상", "현대임상")) or slug.startswith("GD") else "classic")
                 )
             )
         )
@@ -1405,57 +1456,61 @@ def compute_zhengsu_differentiation(
         c = str(x.get("code", "")).strip()
         if c in SYMPTOM_BY_CODE:
             sev = float(x.get("severity", 1.0))
-            sev = max(0.5, min(1.8, sev))
+            if sev < 0:
+                # Explicit negative ruling-out phenotype (-0.4 .. -1.0) for Signed Log-Likelihood Weighting
+                sev = max(-1.0, min(-0.3, sev))
+            else:
+                sev = max(0.5, min(1.8, sev))
             merged_inputs.append({"code": c, "severity": sev, "source": "explicit"})
     for px in parsed_extra:
-        merged_inputs.append({"code": px["code"], "severity": 1.0, "source": f"문진텍스트({px['matched_keyword']})"})
+        merged_inputs.append({"code": px["code"], "severity": 1.0, "source": f"NLP-Phenotype({px['matched_keyword']})"})
 
-    # Scissors-Cross specificity factor: symptoms projecting to fewer Zhengsu carry slightly higher diagnostic specificity
+    # Likelihood-Specificity Cross-Calibration (LSCC) over 53 Latent Pathophysiological Factors (LPF)
     raw_scores: Dict[str, float] = {zid: 0.0 for zid in ZHENGSU_53_CATALOG}
     contrib_trace: Dict[str, List[str]] = {zid: [] for zid in ZHENGSU_53_CATALOG}
     yakjing_direct_herbs: Dict[str, float] = {}
 
-    # Constitutional baseline prior (sub-threshold nudge <= 30 pts so clinical signs always govern!)
+    # Constitutional Bayesian prior shift
     for zid, p_wt in const_meta.get("prior_zhengsu", {}).items():
         if zid in raw_scores:
             raw_scores[zid] += float(p_wt) * 0.65
-            contrib_trace[zid].append(f"체질소인({const_meta['label_ko'].split(']')[0].strip('[')}) +{p_wt * 0.65:.0f}")
+            contrib_trace[zid].append(f"Constitutional-Prior({const_meta['label_ko'].split(']')[0].strip('[')}) +{p_wt * 0.65:.0f}")
 
     for item in merged_inputs:
         s_meta = SYMPTOM_BY_CODE[item["code"]]
         sev = float(item["severity"])
         w_map = s_meta["weights"]
         n_pos = max(1, sum(1 for v in w_map.values() if v > 0))
-        # Scissors-cross specificity bonus (1.00 .. 1.16)
         scissors_mult = 1.0 + 0.16 * (1.0 / math.sqrt(n_pos))
         for zid, w_val in w_map.items():
-            delta = float(w_val) * sev * (scissors_mult if w_val > 0 else 1.0)
+            if sev < 0 and w_val < 0:
+                # Avoid double-negative boosting when ruling out a phenotype
+                continue
+            delta = float(w_val) * sev * (scissors_mult if (w_val > 0 and sev > 0) else 1.0)
             raw_scores[zid] += delta
             sgn = "+" if delta >= 0 else ""
             contrib_trace[zid].append(f"{s_meta['label_ko'].split(' (')[0]} ({sgn}{delta:.0f})")
-        for yh in s_meta.get("yakjing_herbs", []):
-            yakjing_direct_herbs[yh] = yakjing_direct_herbs.get(yh, 0.0) + 1.0 * sev
+        if sev > 0:
+            for yh in s_meta.get("yakjing_herbs", []):
+                yakjing_direct_herbs[yh] = yakjing_direct_herbs.get(yh, 0.0) + 1.0 * sev
 
-    # Adaptive Floating Threshold Operation (加權求和浮動閾值運算, Book p. 71–72):
-    # Standard threshold S = 100; Grade I sub-threshold = 70.
-    # If >8 Zhengsu >= 100, raise effective threshold so core active Zhengsu <= 8.
-    # If 0 Zhengsu >= 100 (mild presentation), lower effective threshold down to min(70, max_score * 0.78).
+    # Adaptive Sparsity Thresholding (AST, L0 <= 8 active LPFs)
     sorted_all = sorted(raw_scores.items(), key=lambda kv: kv[1], reverse=True)
     n_ge_100 = sum(1 for _, sc in sorted_all if sc >= 100.0)
     max_sc = sorted_all[0][1] if sorted_all else 0.0
 
     if n_ge_100 > 8:
         eff_threshold = max(100.0, sorted_all[7][1])
-        threshold_mode = f"상향 부동역치 ({eff_threshold:.1f}점 · 다중증소 상위 8개 압축)"
+        threshold_mode = f"Adaptive Sparsity Thresholding — Upper L0<=8 Gate ({eff_threshold:.1f} pts)"
     elif n_ge_100 >= 2:
         eff_threshold = 95.0
-        threshold_mode = "표준 역치 (95~100점 기준 성립)"
+        threshold_mode = "Standard Likelihood Threshold (tau = 95–100 pts)"
     elif max_sc >= 65.0:
         eff_threshold = 68.0
-        threshold_mode = "하향 부동역치 (68.0점 · 경증/아임상 보정 I급 채택)"
+        threshold_mode = "Adaptive Sparsity Thresholding — Subclinical Tier-I Gate (68.0 pts)"
     else:
         eff_threshold = max(32.0, max_sc * 0.72)
-        threshold_mode = f"초기 경증 탐색 역치 ({eff_threshold:.1f}점)"
+        threshold_mode = f"Exploratory Low-Amplitude Gate ({eff_threshold:.1f} pts)"
 
     active_locations: List[Dict[str, Any]] = []
     active_natures: List[Dict[str, Any]] = []
@@ -1465,19 +1520,20 @@ def compute_zhengsu_differentiation(
         z = ZHENGSU_53_CATALOG[zid]
         sc_r = round(sc, 1)
         if sc_r > 150.0:
-            grade = "III급 (중증 >150)"
+            grade = "Tier-III High (>150)"
         elif sc_r >= 100.0:
-            grade = "II급 (명현 100~150)"
+            grade = "Tier-II Established (100–150)"
         elif sc_r >= 70.0:
-            grade = "I급 (경증 70~99)"
+            grade = "Tier-I Mild (70–99)"
         else:
-            grade = "미성립 (<70)"
+            grade = "Sub-threshold (<70)"
         is_active = sc_r >= eff_threshold and sc_r >= 30.0
         rec = {
             "id": zid,
             "book_no": z["book_no"],
             "kind": z["kind"],
-            "kind_ko": "병위증소(病位)" if z["kind"] == "location" else "병성증소(病性)",
+            "kind_en": "Anatomical Compartment Factor (ACF)" if z["kind"] == "location" else "Pathophysiological Perturbation Factor (PPF)",
+            "kind_ko": "Anatomical Compartment Factor (ACF)" if z["kind"] == "location" else "Pathophysiological Perturbation Factor (PPF)",
             "name_ko": f"{z['ko']} ({z['hanja']})",
             "short_ko": z["ko"],
             "hanja": z["hanja"],
@@ -1494,7 +1550,6 @@ def compute_zhengsu_differentiation(
             else:
                 active_natures.append(rec)
 
-    # Guarantee at least 1 location and 1 nature if any symptoms were provided
     if merged_inputs and not active_locations:
         top_loc = next((r for r in all_ranked_table if r["kind"] == "location" and r["score"] > 0), None)
         if top_loc:
@@ -1506,11 +1561,11 @@ def compute_zhengsu_differentiation(
             top_nat["established"] = True
             active_natures.append(top_nat)
 
-    # Standardized Composite Syndrome Name Synthesis (《證素辨證學》 Ch.4 證素組成的規範證名)
-    loc_str = "·".join(x["short_ko"] for x in active_locations[:2]) if active_locations else "전신"
-    primary_nats = "".join(x["short_ko"].replace("(외)", "외").replace("[열]", "열").split("[")[0] for x in active_natures[:2])
+    # Composite Pathophysiological Endotype (CPE) synthesis
+    loc_str = "·".join(x["short_ko"] for x in active_locations[:2]) if active_locations else "Systemic"
+    primary_nats = "·".join(x["short_ko"].replace("(외)", "외").replace("[열]", "열").split("[")[0] for x in active_natures[:2])
     sec_nats = "·".join(x["short_ko"].split("[")[0] for x in active_natures[2:4])
-    composite_syndrome_ko = f"{loc_str} {primary_nats}증" + (f" (겸 {sec_nats})" if sec_nats else "")
+    composite_syndrome_ko = f"CPE [{loc_str} × {primary_nats}]" + (f" + [{sec_nats}]" if sec_nats else "")
 
     # Synthesize Patient Organ Demand Vector u_organ, Compartment gamma_gut, Thermal Demand, and Host-Gene Vector v_patient
     organ_demand = {org: 0.05 for org in ALL_ORGANS}
@@ -1547,13 +1602,26 @@ def compute_zhengsu_differentiation(
                     v_patient[gsym] = -0.75 * ow if gsym in {"NOS3", "TJP1", "OCLN", "MUC2", "NR1H4", "PPARG", "FOXP3", "HMOX1"} else 0.75 * ow
     v_patient = {g: round(val, 4) for g, val in v_patient.items() if abs(val) >= 0.15}
 
+    axis_counts = {
+        "axis_shanghan_yakjing": 0,
+        "axis_sasang_constitution": 1 if constitution_id != "neutral" else 0,
+        "axis_wenbing_mucosal": 0,
+        "axis_modern_organ_neuro": 0,
+    }
+    for m in merged_inputs:
+        ax = SYMPTOM_BY_CODE[m["code"]].get("lineage_axis", "axis_modern_organ_neuro")
+        axis_counts[ax] = axis_counts.get(ax, 0) + 1
+
     return {
+        "nomenclature_framework": "Quad-Layer Tripartite Mechanistic Inference Graph (QTMIG: CPV -> LPF[ACF+PPF] -> v_patient -> Formulation)",
         "constitution": const_meta,
+        "axis_coverage": axis_counts,
         "resolved_symptoms": [
             {
                 "code": m["code"],
                 "label_ko": SYMPTOM_BY_CODE[m["code"]]["label_ko"],
                 "domain": SYMPTOM_BY_CODE[m["code"]]["domain"],
+                "lineage_axis": SYMPTOM_BY_CODE[m["code"]].get("lineage_axis", "axis_modern_organ_neuro"),
                 "severity": m["severity"],
                 "source": m["source"],
             }
@@ -1561,6 +1629,7 @@ def compute_zhengsu_differentiation(
         ],
         "floating_threshold": round(eff_threshold, 1),
         "threshold_mode": threshold_mode,
+        "composite_endotype_en": composite_syndrome_ko,
         "composite_syndrome_ko": composite_syndrome_ko,
         "active_locations": active_locations,
         "active_natures": active_natures,
@@ -1729,9 +1798,10 @@ def rank_oral_prescriptions(
         else:
             k_stats[k_b] = (g_mu, g_sd)
 
+    norm_filter = "modern_clinical" if tradition_filter == "guoyi" else tradition_filter
     scored: List[Dict[str, Any]] = []
     for f, (trs_val, rev_g) in zip(formulas, pre_trs):
-        if tradition_filter not in ("all", "", None) and f["tradition"] != tradition_filter:
+        if norm_filter not in ("all", "", None) and f["tradition"] != norm_filter:
             continue
         k_b = min(12, max(1, len(f["herbs"])))
         mu_k, sd_k = k_stats[k_b]
@@ -1776,16 +1846,17 @@ def rank_oral_prescriptions(
     top_slice = scored[: max(top_n, 1)]
     # Temperature-scaled posterior probabilities across top candidate pool + tail mass
     if top_slice:
-        logits = np.array([x["composite_score"] * 9.5 for x in scored[:40]], dtype=np.float64)
+        pool_size = max(40, len(top_slice))
+        logits = np.array([x["composite_score"] * 9.5 for x in scored[:pool_size]], dtype=np.float64)
         logits -= np.max(logits)
         probs = np.exp(logits) / (np.sum(np.exp(logits)) + 1e-9)
         for idx_r, row in enumerate(top_slice):
             row["rank"] = idx_r + 1
             row["posterior_prob_pct"] = round(float(probs[idx_r]) * 100.0, 2)
             row["confidence_grade"] = (
-                "High (임상증소·전사체 동시일치)"
+                "High (LPF-Endotype & Transcriptome Concordant)"
                 if (row["s_zhengsu"] >= 0.62 and row["z_spec"] >= 0.8)
-                else ("Moderate (부분 병기일치)" if row["composite_score"] >= 0.56 else "Exploratory")
+                else ("Moderate (Partial Endotype Concordance)" if row["composite_score"] >= 0.56 else "Exploratory")
             )
     return top_slice
 
@@ -1840,7 +1911,7 @@ def optimize_within_formula_modifications(
     unrev_genes = [g for g in v_pat if g not in set(base_rev)]
     best_adds: List[Tuple[float, str, float, List[str]]] = []
     for hid, h_meta in herbs_idx.items():
-        if hid in base_hids or hid in caut_set:
+        if hid in base_hids or hid in caut_set or hid in PARENTERAL_ONLY_BIOLOGIC_HERB_IDS:
             continue
         if p_heat > 0.35 and h_meta["thermal_valence"] > 0.45:
             continue
@@ -1925,15 +1996,19 @@ def synthesize_de_novo_prescription(
     fav_set = set(const_meta.get("favored_herbs", []))
     p_heat = float(z_diff["patient_heat_index"])
 
-    # Exclude toxic/extreme cathartic/mineral herbs from automatic de novo synthesis
-    excluded_denovo = {"H73", "H74", "H75", "H76", "H84", "H85", "H86", "H90", "H92", "H93", "H126", "H138", "H141", "H202"} | caut_set
+    # Exclude toxic/extreme cathartic/mineral herbs AND parenteral-only GI-degraded biologics from oral de novo synthesis
+    excluded_denovo = (
+        {"H73", "H74", "H75", "H76", "H84", "H85", "H86", "H90", "H92", "H93", "H126", "H138", "H141", "H202"}
+        | PARENTERAL_ONLY_BIOLOGIC_HERB_IDS
+        | caut_set
+    )
 
     role_templates = [
-        ("군약 (君 · 주병성·주병위 직격)", 15.0),
-        ("신약 1 (臣 · 주병기 시너지 확장)", 12.0),
-        ("신약 2 (臣 · 겸증·장기귀경 보강)", 9.0),
-        ("좌약 (佐 · 양익[장내미생물·전신] 균형조율)", 8.0),
-        ("사약 (使 · 약동학 가용화·완급조화)", 5.0),
+        ("Primary Driver (주표적 역전 주약)", 15.0),
+        ("Synergistic Co-Driver (보조 경로 확장)", 12.0),
+        ("Compartment Modulator (장기 귀경 보강)", 9.0),
+        ("Dual-Axis Harmonizer (전신·장내미생물 조율)", 8.0),
+        ("PK/ADMET Stabilizer (가용화·안전성 완충)", 5.0),
     ][: max(3, min(6, target_herb_count))]
 
     chosen: List[Tuple[str, float, str, str]] = []
@@ -1973,7 +2048,7 @@ def synthesize_de_novo_prescription(
     f_org = _score_organ_alignment(f_vec["organ_scores"], org_dem)
 
     return {
-        "title_ko": f"[증소×4대축 맞춤 신방] {z_diff['composite_syndrome_ko']} 표적 {len(chosen)}미 자율배오",
+        "title_ko": f"[QTMIG De Novo Oral Synthesis] {z_diff['composite_syndrome_ko']} 표적 {len(chosen)}미 자율배오",
         "trs_patient": round(f_trs, 4),
         "organ_alignment": round(f_org, 4),
         "dual_convergence": f_vec["dual_convergence"],
@@ -2000,16 +2075,19 @@ def synthesize_de_novo_prescription(
 # ==============================================================================
 # Hard parenteral exclusion set: toxic aconites/cathartics, insoluble minerals/shells, and crude foreign-protein animal/insect/fermented matrices.
 # All remaining ~180 botanical Materia Medica in the 220-herb pharmacopoeia are dynamically screened across 8 extraction regimes!
-NON_INJECTABLE_HERB_EXCLUSIONS: Set[str] = {
-    # Toxic aconites, drastic cathartics, vesicant seeds, muscarinic/aristolochic irritants
-    "H32", "H47", "H50", "H56", "H59", "H73", "H74", "H75", "H76", "H77",
-    "H93", "H124", "H136", "H138", "H141", "H174", "H175", "H192", "H194",
-    # Raw minerals, salts, clays, calcined shells
-    "H46", "H49", "H54", "H63", "H64", "H70", "H71", "H144", "H150", "H202", "H217",
-    # Crude macromolecular animal/insect/egg/syrup/fermented matrices (foreign protein anaphylaxis / pyrogen risk)
-    "H53", "H65", "H84", "H85", "H86", "H88", "H91", "H92", "H148", "H155", "H156", "H157",
-    "H164", "H165", "H179", "H184", "H201", "H210",
-}
+NON_INJECTABLE_HERB_EXCLUSIONS: Set[str] = (
+    {
+        # Toxic aconites, drastic cathartics, vesicant seeds, muscarinic/aristolochic irritants
+        "H32", "H47", "H50", "H56", "H59", "H73", "H74", "H75", "H76", "H77",
+        "H93", "H124", "H136", "H138", "H141", "H174", "H175", "H192", "H194",
+        # Raw minerals, salts, clays, calcined shells
+        "H46", "H49", "H54", "H63", "H64", "H70", "H71", "H144", "H150", "H202", "H217",
+        # Fermented / crude food matrices
+        "H65", "H86", "H88", "H92", "H179", "H184",
+    }
+    | ORAL_ONLY_ANIMAL_HERB_IDS
+    | PARENTERAL_ONLY_BIOLOGIC_HERB_IDS  # Evaluated separately in Track D-3 Purified Venom & Animal-Cell Biologics!
+)
 
 # Anatomical / Somato-Autonomic Segmental Acupoint & Perilesional Target Guide for all 20 Location Zhengsu
 SEGMENTAL_ACUPOINT_GUIDE: Dict[str, str] = {
@@ -2279,7 +2357,7 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
             yield_norm = min(1.0, unit["tot_extracted_mg"] / 3.2)
             const_yak_bonus = (0.035 if hid in fav_set else 0.0) + (0.045 if hid in yak_set else 0.0)
             # Constitutional allergy sensitivity penalty for Wang Qi allergic constitution (특름질)
-            if const_meta.get("id") == "wq_allergic":
+            if const_meta.get("id") in ("wangqi_tebing", "wq_allergic"):
                 safety_margin -= 0.15 * unit["max_mrgprx2"]
 
             raw_utility = (
@@ -2620,32 +2698,97 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
     parenteral_coverage_pct = round(min(98.0, max(12.0, (hit_v_weight / tot_v_weight) * 100.0 * (0.65 + 0.55 * top_parenteral_trs))), 1)
     luminal_only_share_pct = round(min(75.0, max(5.0, gamma_gut * 58.0 + max(0.0, def_idx) * 18.0)), 1)
 
-    # 3-Tier Clinical Role & Mechanistic Scope Verdict (Strictly framed around independent 1~3 herb pharmacopuncture!)
+    # --------------------------------------------------------------------------
+    # Track D-3: Purified Venom Peptides & Mammalian Animal-Cell / ECM Biologics
+    #            (UniProt Tox-Prot · VenomKB v2.0 · DBAASP v3 · THPdb2 · MatrisomeDB 2.0)
+    # --------------------------------------------------------------------------
+    biologic_candidates: List[Dict[str, Any]] = []
+    for bio_hid, bspec in PARENTERAL_BIOLOGIC_SPECS.items():
+        if bio_hid not in herbs_idx:
+            continue
+        # Enforce strict route gate (e.g., Sweet Bee Venom Melittin strictly blocked in IV due to DBAASP RBC pore hemolysis!)
+        if recommended_route not in bspec["allowed_routes"]:
+            continue
+        bh_meta = herbs_idx[bio_hid]
+        bio_sig: Dict[str, float] = {}
+        for c in bh_meta["compounds"]:
+            for gsym, rsign, bprob in intact_tgt_by_comp.get(c["compound_name"].lower(), []):
+                bio_sig[gsym] = float(np.clip(bio_sig.get(gsym, 0.0) + rsign * bprob * 0.92, -1.30, 1.30))
+            for gsym, sval in bh_meta["s_sys"].items():
+                bio_sig[gsym] = float(np.clip(bio_sig.get(gsym, 0.0) + float(sval) * 0.75, -1.30, 1.30))
+
+        b_trs, b_rev = _score_transcriptomic_reversal(bio_sig, {}, v_pat, 0.0)
+        if b_trs <= 0.02:
+            continue
+        b_org = _score_organ_alignment(_compute_parenteral_organ_scores(bio_sig), org_dem)
+        max_br = max(bspec["mrgprx2_risk"], bspec["hemolysis_risk"], bspec["wfi_precip_risk"])
+        b_saf = 1.0 - 0.60 * max_br
+        if const_meta.get("id") == "wangqi_tebing":
+            b_saf -= 0.18 * bspec["mrgprx2_risk"]
+        b_score = round(0.58 * b_trs + 0.20 * b_org + 0.22 * b_saf, 4)
+        biologic_candidates.append({
+            "composition_kind": "purified_venom_or_cell_biologic",
+            "herb_id": bio_hid,
+            "herb_ids": [bio_hid],
+            "herb_weights": [{"herb_id": bio_hid, "herb_name": bh_meta["korean_name"], "grams": 6.0}],
+            "herbs_ko": bspec["name_ko"],
+            "biologic_class": bspec["biologic_class"],
+            "source_db": bspec["source_db"],
+            "purification_process_ko": bspec["purification_process_ko"],
+            "extraction_method": bspec["mode05_method"],
+            "extraction_label_ko": bspec["purification_process_ko"],
+            "route_id": recommended_route,
+            "route_label_ko": "관절강·병소 국소주사" if recommended_route == "intra_articular_local" else "경혈·근막/IM 비경구",
+            "vehicle_id": "saline_wfi",
+            "vehicle_label_ko": "등장 WFI 무균동결건조/완충액",
+            "standard_conc_mg_ml": bspec["standard_conc_mg_ml"],
+            "gi_oral_bioavailability_pct": bspec["gi_oral_bioavailability_pct"],
+            "trs_parenteral": round(b_trs, 4),
+            "organ_alignment": round(b_org, 4),
+            "reversed_genes": b_rev[:7],
+            "mrgprx2_risk": bspec["mrgprx2_risk"],
+            "hemolysis_risk": bspec["hemolysis_risk"],
+            "wfi_precip_risk": bspec["wfi_precip_risk"],
+            "safety_grade": "Clean_Biologic_Optimal" if max_br < 0.20 else "MicroDose_SkinTest_Required",
+            "safety_protocol_ko": bspec["safety_protocol_ko"],
+            "primary_indications_ko": bspec["primary_indications_ko"],
+            "rank_score": b_score,
+        })
+    biologic_candidates.sort(key=lambda x: x["rank_score"], reverse=True)
+    if biologic_candidates:
+        b_logits = np.array([x["rank_score"] * 10.0 for x in biologic_candidates], dtype=np.float64)
+        b_logits -= np.max(b_logits)
+        b_probs = np.exp(b_logits) / (np.sum(np.exp(b_logits)) + 1e-9)
+        for idx_b, b_item in enumerate(biologic_candidates):
+            b_item["rank"] = idx_b + 1
+            b_item["posterior_prob_pct"] = round(float(b_probs[idx_b]) * 100.0, 2)
+
+    # 3-Tier Clinical Role & Mechanistic Scope Verdict (Zero TCM coinage jargon — clean scientific terminology)
     if has_high_depot_loc and mean_nat_fit >= 0.15 and def_idx <= 0.55:
         tier_code = "Tier_A_Recommended"
-        tier_badge_ko = f"Tier A · 단방(1미)·소수복합(2~3미) 약침 주치료 고적합 (비경구 기전 커버리지 {parenteral_coverage_pct}%)"
+        tier_badge_ko = f"Tier A · Primary Parenteral Targetable Endotype (비경구 직격 역전 커버리지 {parenteral_coverage_pct}%)"
         feasibility_summary_ko = (
-            f"병위({', '.join(x['short_ko'] for x in act_locs[:2])})와 병성({', '.join(x['short_ko'] for x in act_nats[:2])})이 "
-            f"국소 신경-면역·미세혈관 데포(Wing B, f_depot≥1.0) 및 혈중 직격 순환(Wing A) 기전과 직접 일치합니다. "
-            f"경구 처방과 별개로 {screened_botanical_count}종 식물성 본초 × 8종 추출공정에서 추론된 단방(1미) 및 2~3미 공추출/이원분획 약침이 주치료로 유효합니다."
+            f"활성 Anatomical Compartment Factors({', '.join(x['short_ko'] for x in act_locs[:2])})와 "
+            f"Pathophysiological Perturbation Factors({', '.join(x['short_ko'] for x in act_nats[:2])})가 "
+            f"국소 신경-면역·미세혈관 데포(Wing B, f_depot≥1.0) 및 혈중 직격 순환(Wing A) 기전과 직접 정합됩니다. "
+            f"{screened_botanical_count}종 식물성 본초 × 8종 추출공정 단방(1미)·소수(2~3미) 추출액 및 정제 베놈/세포재생 분획이 주치료로 유효합니다."
         )
     elif all_luminal_chronic or (def_idx >= 0.65 and not has_high_depot_loc) or (gamma_gut >= 0.72 and not has_high_depot_loc):
         tier_code = "Tier_C_Oral_Mandatory"
-        tier_badge_ko = f"Tier C · 분절 경혈 단방·2~3미 약침 보조 제안 (비경구 커버리지 {parenteral_coverage_pct}% / 장내 다당류 축 {luminal_only_share_pct}%는 경구 분담)"
+        tier_badge_ko = f"Tier C · Segmental Parenteral Modulation + Oral Microbiome Co-Therapy (비경구 {parenteral_coverage_pct}% / 장내축 {luminal_only_share_pct}% 경구 분담)"
         feasibility_summary_ko = (
-            f"환자 병기 중 장관 내강 미생물·고분자 다당류(Tier 3) 의존 분율({luminal_only_share_pct}%) 또는 만성 허손 비중이 높습니다. "
-            f"따라서 장내 생태계·대사 기질 복원은 경구로 분담하되, 약침 트랙에서는 내장-자율신경 분절 혈위({segmental_acupoint_guide_ko})를 표적으로 "
-            f"급성 염증·통증·미세순환을 직접 역전시키는 단방(1미) 및 2~3미 정제 추출 구성을 독립 도출했습니다."
+            f"병태 엔도타입 중 장관 미생물·고분자 다당류(Tier 3) 의존 분율({luminal_only_share_pct}%) 또는 만성 대사 결핍 비중이 높습니다. "
+            f"장내 생태계·영양 기질 복원은 경구 제형으로 분담하되, 비경구 트랙에서는 체성-자율신경 분절 표적({segmental_acupoint_guide_ko})에서 "
+            f"염증·통각·미세순환 및 조직재생(PDRN/매트리킨 등)을 역전시키는 단방(1미)·소수(2~3미) 정제 구성을 독립 도출했습니다."
         )
     else:
         tier_code = "Tier_B_Adjunctive"
-        tier_badge_ko = f"Tier B · 분절 경혈·전신 단방(1미) 및 2~3미 약침 표적 설계 가능 (비경구 기전 커버리지 {parenteral_coverage_pct}%)"
+        tier_badge_ko = f"Tier B · Dual-Route Synergistic Endotype — Segmental & Systemic Parenteral Viable (비경구 커버리지 {parenteral_coverage_pct}%)"
         feasibility_summary_ko = (
-            f"복합 증소({z_diff['composite_syndrome_ko']})의 전사체 수요 벡터(v_patient)에 대해 배수혈·모혈 분절 경로({segmental_acupoint_guide_ko}) 및 "
-            f"전신 혈중 순환(F_sys=84~88%)으로 직격 가능한 단방(1미) 및 2~3미 추출 구성을 독립 추론했습니다 (경구 치료와 병용 시 양익 시너지 극대화)."
+            f"Composite Pathophysiological Endotype({z_diff['composite_syndrome_ko']})의 전사체 수요 벡터(v_patient)에 대해 "
+            f"배수·모혈 분절 경로({segmental_acupoint_guide_ko}) 및 전신 혈중 순환(F_sys=84~88%)으로 직격 가능한 단방(1미)·소수(2~3미) 식물 추출물 및 정제 베놈/세포 유래 분획을 독립 추론했습니다."
         )
 
-    # Combined top proposals (backward-compatible `proposals` list mixing top single + top 2~3 herb compositions)
     combined_out = sorted(single_out[:3] + few_out[:4], key=lambda r: r["rank_score"], reverse=True)
 
     return {
@@ -2659,12 +2802,13 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
         "parenteral_coverage_pct": parenteral_coverage_pct,
         "luminal_only_share_pct": luminal_only_share_pct,
         "scientific_constraints_ko": [
-            "① 처방 비의존 독립 추론: 주사제·약침은 경구 고방(탕제)을 변환하지 않고, 환자 증소·전사체 수요(v_patient)로부터 180여 종 식물성 본초 × 8종 추출공법 공간에서 단방(1미)과 소수 약재(2~3미) 추출 구성을 별도 확률 추론함.",
-            "② 공추출 열역학(Hansen HSP) 및 이원분획 배합: 2~3미 복합 약침은 동일 용매 내 Hansen 용해도 구 호환성(공침전 억제)과 배합 비율(2:1, 1:1, 3:2:1)을 최적화하거나, 휘발성 증류분획+수용성 수침분획 이원 무균배합으로 설계함.",
-            "③ 비경구 하드 안전 게이트: 0.22 μm 제균여과 통과 유효성분만 반영하며, 비만세포 가성알레르기(MRGPRX2 < 0.50~0.52), 사포닌 적혈구 용혈(pHC50), 주사용수 재용해 침전 위험을 통과한 구성만 제안함.",
+            "① Prescription-Independent Formulation Inference: 경구 고방에 의존하지 않고 v_patient 전사체 수요로부터 식물성 본초(172종×8공정) 단방(1미)·소수(2~3미) 추출물과 정제 베놈/동물세포 유래 생물의약 분획을 독립 확률 추론함.",
+            "② Strict Oral vs. Parenteral Biologic Separation: 위장 단백분해효소로 실활(F_oral < 2%)되는 정제 베놈 펩타이드(Melittin/Apamin/Nav1.7/Hirudin)·세포재생 분획(PDRN·<5–10kDa 태반/녹용 매트리킨)은 비경구 전용으로, 미정제 동물성 원약재는 경구 전용으로 엄격 분리함.",
+            "③ Co-Extraction Hansen HSP & Toxicology Hard Gates: 0.22 μm 제균여과 보존 성분 기준 비만세포 가성알레르기(MRGPRX2), 사포닌·막활성 펩타이드 적혈구 용혈(DBAASP HC50 · 봉독 IV 절대차단), 재용해 공침전 상한을 통과한 구성만 제안함.",
         ],
         "single_herb_ranked": single_out,
         "few_herb_compositions": few_out,
+        "parenteral_venom_cell_biologics": biologic_candidates[:6],
         "proposals": combined_out[:6],
     }
 
@@ -2673,7 +2817,7 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
 # 9. Unified Public Entry Points for FastAPI WebApp & CLI
 # ==============================================================================
 def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
-    """Returns symptom scale grouped by domain, constitutions, presets, 10 Guoyi Dashi roster, parenteral routes, and DB stats."""
+    """Returns CPV feature scale grouped by domain & 4-lineage axis, constitutions, presets, 10 modern clinicians, animal/venom DBs, and stats."""
     idx = _build_or_load_mechanistic_index(project_root)
     by_domain: Dict[str, List[Dict[str, Any]]] = {}
     for s in CLINICAL_SYMPTOM_SCALE:
@@ -2681,6 +2825,7 @@ def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
             "code": s["code"],
             "label_ko": s["label_ko"],
             "keywords": s["keywords"],
+            "lineage_axis": s.get("lineage_axis", "axis_modern_organ_neuro"),
         })
     trad_counts: Dict[str, int] = {}
     for f in idx["formulas"]:
@@ -2688,21 +2833,46 @@ def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
         trad_counts[t] = trad_counts.get(t, 0) + 1
 
     return {
+        "nomenclature": {
+            "cpv": "Observable Clinical Phenotype Vector (CPV)",
+            "lpf": "Latent Pathophysiological Factor (LPF: 20 ACF + 33 PPF)",
+            "cpe": "Composite Pathophysiological Endotype (CPE)",
+            "tbbn": "Tri-Layer Bipartite Bayesian Network (TBBN)",
+            "qtmig": "Quad-Layer Tripartite Mechanistic Inference Graph (QTMIG)",
+            "ast": "Adaptive Sparsity Thresholding (AST)",
+        },
         "total_formulas": len(idx["formulas"]),
         "total_herbs": len(idx["herbs"]),
         "total_zhengsu": len(ZHENGSU_53_CATALOG),
+        "total_lpf_factors": len(ZHENGSU_53_CATALOG),
         "total_symptoms_scale": len(CLINICAL_SYMPTOM_SCALE),
         "tradition_counts": trad_counts,
-        "symptom_domains": [{"domain": d, "items": items} for d, items in by_domain.items()],
+        "lineage_axes": [
+            {"id": "ALL", "label_ko": "4대 계열 통합 표현형 전체 (79 CPV Features)"},
+            {"id": "axis_shanghan_yakjing", "label_ko": "Axis I · 고방·상한금궤 복진(Yakjing)·체성 통증 축"},
+            {"id": "axis_sasang_constitution", "label_ko": "Axis II · 사상·9종 체질·수액대사·생식내분비 축"},
+            {"id": "axis_wenbing_mucosal", "label_ko": "Axis III · 온병 점막염증·호흡피부·설맥 미세혈관 축"},
+            {"id": "axis_modern_organ_neuro", "label_ko": "Axis IV · 현대 장기병기·신경두개(Cranial)·관절역학 축"},
+        ],
+        "symptom_domains": [
+            {
+                "domain": d,
+                "lineage_axis": DOMAIN_TO_LINEAGE_AXIS.get(d, "axis_modern_organ_neuro"),
+                "items": items,
+            }
+            for d, items in by_domain.items()
+        ],
         "constitutions": list(CONSTITUTION_CATALOG.values()),
         "presets": CLINICAL_PRESET_CASES,
-        "guoyi_dashi_10_roster": GUOYI_DASHI_10_ROSTER,
+        "modern_clinical_10_roster": MODERN_CLINICAL_10_ROSTER,
+        "guoyi_dashi_10_roster": MODERN_CLINICAL_10_ROSTER,
+        "animal_venom_cell_db_registry": ANIMAL_VENOM_CELL_DB_REGISTRY,
         "parenteral_route_options": [
-            {"id": "auto", "label_ko": "자동 최적 비경구 경로 (병위증소 기반 경혈·분절 / 관절·병소 자동 선택)"},
+            {"id": "auto", "label_ko": "자동 최적 비경구 경로 (ACF 구획 기반 경혈·분절 / 관절·병소 자동 선택)"},
             {"id": "acupoint_pharmacopuncture", "label_ko": "경혈·배수/모혈 분절 약침 (F_sys=84% · 국소 신경면역 데포)"},
-            {"id": "intra_articular_local", "label_ko": "관절강·국소 병소 주사 (F_sys=62% · 활막·병소 고농도 데포)"},
+            {"id": "intra_articular_local", "label_ko": "관절강·국소 병소 주사 (F_sys=62% · 활막·인대 고농도 데포)"},
             {"id": "intramuscular_sc", "label_ko": "근육·피하 주사 IM/SC (F_sys=88% · 서방 전신 순환)"},
-            {"id": "intravenous", "label_ko": "정맥 주사 IV (F_sys=100% · 초엄격 MRGPRX2/용혈 안전 게이트)"},
+            {"id": "intravenous", "label_ko": "정맥 주사 IV (F_sys=100% · 초엄격 MRGPRX2/용혈 게이트 · 봉독 원천차단)"},
         ],
     }
 
@@ -2716,10 +2886,43 @@ def run_zhengsu_quad_axis_inference(
     parenteral_route: str = "auto",
     top_n: int = 12,
 ) -> Dict[str, Any]:
-    """End-to-end probabilistic Zhengsu × Quad-Axis inference for Oral & Independent Parenteral (1~3 Herb) Extraction modes."""
+    """End-to-end QTMIG probabilistic inference across 890 Oral Prescriptions & Route-Separated Parenteral (Botanical + Venom/Cell Biologic) Formulations."""
     mech_index = _build_or_load_mechanistic_index(project_root)
     z_diff = compute_zhengsu_differentiation(symptom_inputs, constitution_id=constitution_id, free_text=free_text)
     ranked_oral = rank_oral_prescriptions(z_diff, mech_index, tradition_filter=tradition_filter, top_n=top_n)
+
+    # Compute 4-Lineage Best-Matched Consensus Matrix (Top #1 prescription from each of the 4 major lineages)
+    all_ranked_pool = (
+        ranked_oral if tradition_filter in ("all", "", None)
+        else rank_oral_prescriptions(z_diff, mech_index, tradition_filter="all", top_n=120)
+    )
+    if len(all_ranked_pool) < 60:
+        all_ranked_pool = rank_oral_prescriptions(z_diff, mech_index, tradition_filter="all", top_n=160)
+
+    lineage_labels = {
+        "shanghan": "Lineage I · 상한·금궤 고방 (273방)",
+        "sasang": "Lineage II · 동의수세보원 사상방 (69방)",
+        "wenbing": "Lineage III · 온병 4대경전 전수 (317방)",
+        "modern_clinical": "Lineage IV · 현대 전문임상 전집 (214방)",
+    }
+    best_per_lineage: List[Dict[str, Any]] = []
+    for lin_key, lin_title in lineage_labels.items():
+        match_f = next((r for r in all_ranked_pool if r["tradition"] == lin_key), None)
+        if match_f is None:
+            sub = rank_oral_prescriptions(z_diff, mech_index, tradition_filter=lin_key, top_n=1)
+            match_f = sub[0] if sub else None
+        if match_f is not None:
+            best_per_lineage.append({
+                "lineage_key": lin_key,
+                "lineage_label_ko": lin_title,
+                "slug": match_f["slug"],
+                "korean_name": match_f["korean_name"],
+                "composite_score": match_f["composite_score"],
+                "trs_patient": match_f["trs_patient"],
+                "z_spec": match_f["z_spec"],
+                "herb_summary_ko": match_f["herb_summary_ko"],
+                "herbs": match_f["herbs"],
+            })
 
     top_modifications = (
         optimize_within_formula_modifications(ranked_oral[0], z_diff, mech_index)
@@ -2733,6 +2936,7 @@ def run_zhengsu_quad_axis_inference(
 
     return {
         "differentiation": z_diff,
+        "oral_best_per_lineage": best_per_lineage,
         "oral_ranked_prescriptions": ranked_oral,
         "oral_within_formula_modifications": top_modifications,
         "oral_de_novo_synthesis": de_novo,

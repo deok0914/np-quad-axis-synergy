@@ -292,6 +292,10 @@ PARENTERAL_INTACT_CURATED_TARGETS: List[Tuple[str, str, str, str, str, float, in
     ("HERB2.0", "Icariin", "COc1ccc(-c2oc3c(CC=C(C)C)c(O[C@@H]4O[C@H](CO)[C@@H](O)[C@H](O)[C@H]4O)cc(O)c3c(=O)c2O[C@@H]2O[C@@H](C)[C@H](O)[C@@H](O)[C@H]2O)cc1", "NOS3", "Endothelial nitric oxide synthase", 6.55, 1, "33440192"),
 ]
 
+from animal_venom_cell_db import PARENTERAL_VENOM_CELL_INTACT_TARGETS  # noqa: E402
+
+PARENTERAL_INTACT_CURATED_TARGETS = PARENTERAL_INTACT_CURATED_TARGETS + PARENTERAL_VENOM_CELL_INTACT_TARGETS
+
 
 # ---------------------------------------------------------------------------
 # 3. Multi-Solvent Thermodynamics (`FastSolv / BigSolDB 2.0` + 3D HSP + Volatility)

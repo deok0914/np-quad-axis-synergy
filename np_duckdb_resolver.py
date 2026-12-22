@@ -1023,6 +1023,26 @@ def resolve_prescription(
                 [processing_override, fid],
             ).df()
 
+        # Enforce strict biopharmaceutical route separation for Animal / Venom / Cell-Derived Therapeutics
+        if not matched_herbs.empty:
+            from animal_venom_cell_db import ORAL_ONLY_ANIMAL_HERB_IDS, PARENTERAL_ONLY_BIOLOGIC_HERB_IDS
+
+            selected_hids = {str(r["herb_id"]) for _, r in matched_herbs.iterrows()}
+            if route_mode == "oral":
+                bad_oral = selected_hids & PARENTERAL_ONLY_BIOLOGIC_HERB_IDS
+                if bad_oral:
+                    bad_names = [str(r["korean_name"]) for _, r in matched_herbs.iterrows() if str(r["herb_id"]) in bad_oral]
+                    raise ValueError(
+                        f"주사·약침 전용 정제 펩타이드/폴리뉴클레오타이드({', '.join(bad_names)})는 경구 투여 시 위장관 단백질·핵산 분해효소로 실활(F_oral < 2%)되므로 MODE 05 비경구 주사제 모드에서만 연산 가능합니다."
+                    )
+            else:
+                bad_inj = selected_hids & ORAL_ONLY_ANIMAL_HERB_IDS
+                if bad_inj:
+                    bad_names = [str(r["korean_name"]) for _, r in matched_herbs.iterrows() if str(r["herb_id"]) in bad_inj]
+                    raise ValueError(
+                        f"경구 전용 동물성 원약재({', '.join(bad_names)})는 이종 고분자 단백 아나필락시스 및 용혈 위험 때문에 비경구 주사제로 투여할 수 없습니다. 정제 펩타이드·가수분해·한외여과 분획(H221~H227, H232)을 선택하십시오."
+                    )
+
         # Normalize gram weights relative to standard 6g reference unit so effective_mg_g scales realistically
         for _, hrow in matched_herbs.iterrows():
             proc = str(hrow["processing_method"] or "raw").lower()
