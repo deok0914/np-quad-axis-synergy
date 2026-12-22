@@ -7,8 +7,7 @@ Automated Verification Suite for v5.0:
   with zero legacy TCM coinage strings (`증소`, `삼계쌍망`, `사계삼망`, `증명`, `병위증소`, `병성증소`, `부동역치`)
 - Strict biopharmaceutical route separation (`oral` vs `injectable`) for verified Animal, Venom Peptide, and Mammalian Cell/ECM DBs
   (`UniProt Tox-Prot`, `VenomKB v2.0`, `DBAASP v3`, `THPdb2`, `MatrisomeDB 2.0`)
-- 4-Lineage Precision Diagnostic Board, 4-Lineage Consensus Matrix, negative ruling-out CPV evidence, `/api/federation/toxprot`,
-  and `/seoldeokin-preview` clinic protocol & homepage prototype
+- 4-Lineage Precision Diagnostic Board, Bayesian active differential questions, 4-Lineage Consensus Matrix, negative ruling-out CPV evidence, and `/api/federation/toxprot` (strictly decoupled from any standalone clinic homepage files)
 """
 
 from __future__ import annotations
@@ -236,13 +235,13 @@ def test_qtmig_53_lpf_nomenclature_4lineage_consensus_and_negative_cpv() -> None
     forbidden_re = re.compile(r"증소|삼계쌍망|사계삼망|증후(?!군)|증명|국의대사|國醫大師|병위증소|병성증소|부동역치")
     assert not forbidden_re.search(json.dumps(schema, ensure_ascii=False))
 
-    preset_cranial = next(p for p in CLINICAL_PRESET_CASES if "Cranial" in p["title_ko"] or "두개" in p["title_ko"])
-    sym_with_negative = list(preset_cranial["symptoms"]) + [{"code": "S004", "severity": -0.8}]
+    preset_neuro = next(p for p in CLINICAL_PRESET_CASES if "Neuropathic" in p["title_ko"] or "두중" in p["title_ko"])
+    sym_with_negative = list(preset_neuro["symptoms"]) + [{"code": "S004", "severity": -0.8}]
     res = run_zhengsu_quad_axis_inference(
         PROJECT_ROOT,
         symptom_inputs=sym_with_negative,
-        constitution_id=preset_cranial["constitution"],
-        free_text=preset_cranial.get("free_text", ""),
+        constitution_id=preset_neuro["constitution"],
+        free_text=preset_neuro.get("free_text", ""),
         tradition_filter="all",
         top_n=10,
     )
@@ -250,6 +249,7 @@ def test_qtmig_53_lpf_nomenclature_4lineage_consensus_and_negative_cpv() -> None
 
     diff = res["differentiation"]
     assert "QTMIG" in diff["nomenclature_framework"]
+    assert len(diff["active_differential_questions"]) >= 3
     total_active = len(diff["active_locations"]) + len(diff["active_natures"])
     assert 1 <= total_active <= 8
 
@@ -319,7 +319,7 @@ def test_parenteral_botanical_and_venom_cell_biologics_with_iv_blockade() -> Non
         assert max(item["mrgprx2_risk"], item["hemolysis_risk"], item["wfi_precip_risk"]) < 0.36
 
 
-def test_fastapi_qtmig_toxprot_and_seoldeokin_preview_endpoints() -> None:
+def test_fastapi_qtmig_toxprot_and_non_invasive_workstation_harmony() -> None:
     forbidden_re = re.compile(r"증소|삼계쌍망|사계삼망|증후(?!군)|증명|국의대사|國醫大師|병위증소|병성증소|부동역치")
 
     c_home, b_home = asyncio.run(_asgi_call(webapp_main.app, "GET", "/"))
@@ -327,14 +327,11 @@ def test_fastapi_qtmig_toxprot_and_seoldeokin_preview_endpoints() -> None:
     home_html = b_home.decode("utf-8")
     assert "QTMIG" in home_html
     assert not forbidden_re.search(home_html)
-
-    c_prev, b_prev = asyncio.run(_asgi_call(webapp_main.app, "GET", "/seoldeokin-preview"))
-    assert c_prev == 200
-    prev_html = b_prev.decode("utf-8")
-    assert "설덕인한의원" in prev_html
-    assert "전신관절역학 추나" in prev_html
-    assert "Cranial Technique" in prev_html
-    assert not forbidden_re.search(prev_html)
+    # Existing workstation buttons & presets remain 100% preserved
+    assert "pushCurrentToCytoscapeDesktop()" in home_html
+    assert "single_paeonia_etoh70" in home_html
+    route_paths = {getattr(r, "path", "") for r in webapp_main.app.routes}
+    assert "/" in route_paths and "/api/zhengsu/infer" in route_paths and "/api/federation/toxprot" in route_paths
 
     c_tox, b_tox = asyncio.run(_asgi_call(webapp_main.app, "GET", "/api/federation/toxprot", query_string="q=Apis"))
     assert c_tox == 200

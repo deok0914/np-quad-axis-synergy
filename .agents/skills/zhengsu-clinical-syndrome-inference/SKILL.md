@@ -8,7 +8,7 @@ description: Executes the Quad-Layer Tripartite Mechanistic Inference Graph (QTM
 Executes the mathematical & systems-biology **Quad-Layer Tripartite Mechanistic Inference Graph (`QTMIG`)** coupling `Observable Clinical Phenotype Vector (CPV)` intake across all 4 clinical lineages with **NP Quad-Axis Stages 1–9** (`zhengsu_quad_axis_engine.py`, `animal_venom_cell_db.py`, WebApp `#tab-zhengsu`, `/api/zhengsu/schema`, `/api/zhengsu/infer`).
 
 ## Standardized Mathematical & Systems-Biology Nomenclature (Zero TCM Coinage Jargon)
-- **Observable Clinical Phenotype Vector (`CPV`)**: 79 quantitative clinical, abdominal (*Yakjing*), tongue/pulse, neuro-cranial (`Cranial`/`TMJ`), and biomechanical features with positive severity (`0.7 / 1.0 / 1.5`) and explicit negative ruling-out evidence (`-0.8`).
+- **Observable Clinical Phenotype Vector (`CPV`)**: 79 quantitative clinical, abdominal (*Yakjing*), tongue/pulse, neurovascular, and specialized organ-pathology features with positive severity (`0.7 / 1.0 / 1.5`) and explicit negative ruling-out evidence (`-0.8`), plus Bayesian information-gain active differential prompts (`active_differential_questions`).
 - **Latent Pathophysiological Factors (`LPF`, 53 total)**:
   - **20 Anatomical Compartment Factors (`ACF`, `ZS01..ZS20`)**: Project onto Stage 8 6-organ tropism demand and luminal gut-wing gating $\gamma_{\text{gut}} \in [0, 1]$.
   - **33 Pathophysiological Perturbation Factors (`PPF`, `ZS21..ZS53`)**: Project onto Stage 9 signed host-gene perturbation vector $\mathbf{v}_{\text{patient}}$ (+ overexpressed pathological drivers, − depleted protective hubs).
@@ -19,7 +19,7 @@ Executes the mathematical & systems-biology **Quad-Layer Tripartite Mechanistic 
 ## Core Capabilities
 
 1. **4-Lineage Clinical Diagnostic Intake (`79 CPV` across 4 Axes)**:
-   - `axis_shanghan_yakjing` (고방·복진·체성 통증 축), `axis_sasang_constitution` (사상·9종 체질·수액·생식내분비 축), `axis_wenbing_mucosal` (온병 점막염증·호흡피부·설맥 축), `axis_modern_organ_neuro` (현대 장기병기·신경두개[`Cranial`]·관절역학 축).
+   - `axis_shanghan_yakjing` (상한·금궤 체성·복진 축), `axis_sasang_constitution` (동의수세보원 사상·체질·수액·내분비 축), `axis_wenbing_mucosal` (온병 위기영혈·점막염증·설맥 축), `axis_modern_organ_neuro` (현대 전문임상 장기병기·신경혈관·대사면역 축).
 2. **Oral Probabilistic Formulation Track (`890` Prescriptions & `225` Oral-Valid Materia Medica)**:
    - **4-Lineage Consensus Matrix (`oral_best_per_lineage`)**: Independently identifies the #1 top-matched prescription from each lineage (`shanghan`, `sasang`, `wenbing`, `modern_clinical`).
    - **Global 890-Prescription Posterior Ranking**, **Counterfactual `+Add / -Remove / Hill Dose-Occupancy` Optimization**, and **QTMIG 5-Herb De Novo Oral Synthesis** (strictly excluding `PARENTERAL_ONLY_BIOLOGIC_HERB_IDS`).

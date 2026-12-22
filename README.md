@@ -26,7 +26,6 @@
    * **엄격한 생물약제학 경로 거버넌스**: 크로마토그래피·한외여과 정제 베놈(`PLA2` 제거 스위트비베놈, 아파민, `Nav1.7` 진통 펩타이드, 히루딘 유사체) 및 세포재생 분획(`PDRN`, `<5 kDa` 태반 가수분해액, `<10 kDa` 녹용 매트리킨)은 `parenteral_only`로 지정해 경구 탕제 추론에서 배제하고(봉독은 `DBAASP` 적혈구 막공 용혈 기준 정맥 `IV` 투여까지 자동 원천 차단), 미정제 동물성 원약재(수질·오공·전갈·아교·별갑 등)는 이종 거대단백 아나필락시스 방지를 위해 `oral_only`로 지정해 주사 경로 진입을 차단.
 4. **4대 축 · 10단계 정량 검증 (`Stage 1–10`), NVIDIA BioNeMo 3D 포켓/Stage 11 유도화 (`#tab-bionemo`), Nature Radar 2026 517편 보정 감사 (`#tab-nature-radar`)**
    * `RDKit SMIRKS` 장내 대사, `MASI + gutMGene` 부호 전파(`SCI`), `KEGG PCSI`, `STRING v12.0` 분리도($s_{AB}$), 완전 비순환 `Visium NNLS` 공간 부트스트랩($\theta_{\text{syn}}$), `Standard vs --strict` 감사 및 한의학/생명과학 분리형 2-트랙 튜토리얼 자동 생성.
-   * 임상 적용을 위한 한의원 표준 5단계 진단-치료 프로토콜 및 웹 홈페이지 프로토타입(`/seoldeokin-preview`, `clinic_homepage_preview.html`) 내장.
 
 ---
 
@@ -41,7 +40,7 @@ uv run pytest -q
 uv run python webapp_main.py --host 127.0.0.1 --port 8000
 ```
 * Windows에서는 `1_Install_Windows.bat` → `2_Start_WebApp_Windows.bat`, macOS에서는 `./1_Install_Mac.command` → `./2_Start_WebApp_Mac.command`로 터미널 명령 없이 즉시 구동할 수 있습니다.
-* 브라우저에서 **http://127.0.0.1:8000** (연구 워크스테이션) 및 **http://127.0.0.1:8000/seoldeokin-preview** (임상 프로토콜·홈페이지 시안)을 열어 바로 확인하세요.
+* 브라우저에서 **http://127.0.0.1:8000**을 열어 바로 사용하세요.
 
 ---
 

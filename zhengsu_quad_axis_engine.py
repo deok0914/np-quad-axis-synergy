@@ -596,15 +596,15 @@ CLINICAL_SYMPTOM_SCALE: List[Dict[str, Any]] = [
     {"code": "S070", "domain": "약징 복진·체표징후", "label_ko": "[약징·도인/대황징] 좌측 소복급결·소복경만 압통 (少腹急結/硬滿)", "keywords": ["소복급결", "소복경만", "아랫배 어혈압통"], "weights": {"ZS15": 40, "ZS12": 28, "ZS10": 26, "ZS34": 46}, "yakjing_herbs": ["H57", "H31", "H09"]},
     {"code": "S071", "domain": "약징 복진·체표징후", "label_ko": "[약징·출/령징] 심하진수음·위내출렁거림 (心下振水音)", "keywords": ["심하진수음", "위에서 물소리", "위내정수"], "weights": {"ZS07": 34, "ZS04": 32, "ZS30": 46, "ZS31": 30}, "yakjing_herbs": ["H33", "H12", "H37"]},
 
-    # --- Domain 11: 신경두개(Cranial) · 전신관절역학 · 장기 바이오마커 표현형 (Neuro-Cranial, Joint Biomechanics & Lab Markers) ---
-    {"code": "S072", "domain": "신경두개·관절역학·바이오마커", "label_ko": "후두하·두개기저 압박성 두통·두중 뇌피로 (Cranial-Suboccipital Tension & Brain Fog)", "keywords": ["후두통", "두개", "뇌피로", "브레인포그", "뒷골이 당기"], "weights": {"ZS01": 44, "ZS19": 32, "ZS34": 30, "ZS30": 26, "ZS32": 24}},
-    {"code": "S073", "domain": "신경두개·관절역학·바이오마커", "label_ko": "턱관절(TMJ) 편측 동통·개구제한·측두근 긴장 (TMJ & Cranio-Mandibular Dysfunction)", "keywords": ["턱관절", "개구장애", "측두근", "이갈이", "안면비대칭"], "weights": {"ZS20": 40, "ZS19": 36, "ZS05": 24, "ZS32": 30, "ZS34": 26}},
-    {"code": "S074", "domain": "신경두개·관절역학·바이오마커", "label_ko": "경추 회전성 현훈·이명·자율신경 과민 (Cervico-Cranial Vertigo & Autonomic Dysregulation)", "keywords": ["경추성 현훈", "어지럼증", "이명", "자율신경실조"], "weights": {"ZS01": 40, "ZS05": 30, "ZS19": 28, "ZS51": 32, "ZS30": 30}},
-    {"code": "S075", "domain": "신경두개·관절역학·바이오마커", "label_ko": "천장관절·골반축 비대칭 요둔통 및 하지 신경근 방사통 (Pelvic-Sacroiliac Radicular Pain)", "keywords": ["천장관절", "골반틀어짐", "좌골신경통", "방사통", "디스크"], "weights": {"ZS20": 46, "ZS19": 42, "ZS06": 24, "ZS34": 38, "ZS22": 24}},
-    {"code": "S076", "domain": "신경두개·관절역학·바이오마커", "label_ko": "흉추·늑추관절 호흡연동 통증 및 횡격막 긴장 (Thoracic-Costovertebral & Diaphragmatic Restriction)", "keywords": ["등통증", "날개뼈 통증", "숨쉴때 결림", "흉추"], "weights": {"ZS14": 38, "ZS20": 34, "ZS05": 24, "ZS32": 34, "ZS34": 24}},
-    {"code": "S077", "domain": "신경두개·관절역학·바이오마커", "label_ko": "말초 신경병증성 작열통·전격통·감각저하 (Neuropathic Burning / Allodynia)", "keywords": ["신경병증", "화끈거림", "전격통", "시리고 저림"], "weights": {"ZS19": 48, "ZS34": 40, "ZS47": 24, "ZS22": 22}},
-    {"code": "S078", "domain": "신경두개·관절역학·바이오마커", "label_ko": "[체질·자율신경] 발한 후 기력탈진·오한 악화 (Post-Diaphoresis Autonomic Exhaustion)", "keywords": ["땀흘리면 지침", "자한탈진", "소음한출"], "weights": {"ZS16": 28, "ZS39": 40, "ZS41": 38, "ZS44": 30, "ZS24": -22}},
-    {"code": "S079", "domain": "신경두개·관절역학·바이오마커", "label_ko": "[내시경·조직지표] 점막 위축·장상피화생·미란성 궤양 확인 (Endoscopic Mucosal Atrophy / IM)", "keywords": ["내시경 위축", "장상피화생 확진", "미란성위염", "조직검사"], "weights": {"ZS07": 48, "ZS34": 34, "ZS28": 32, "ZS53": 36, "ZS47": 24}},
+    # --- Domain 11: 현대 전문임상 장기병기 · 신경혈관 · 조직지표 표현형 (Modern Specialized Organ Pathology, Neurovascular & Clinical Biomarkers) ---
+    {"code": "S072", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "만성 두중·뇌혈류 저하성 두통·인지피로 (Cerebrovascular Hypoperfusion Headache & Cognitive Fatigue)", "keywords": ["후두통", "두중", "뇌피로", "브레인포그", "머리가 무겁"], "weights": {"ZS01": 44, "ZS19": 32, "ZS34": 32, "ZS30": 26, "ZS32": 22}},
+    {"code": "S073", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "안면·악안면 근막동통 및 삼차·안면신경 분지 과민 (Craniofacial Myofascial & Trigeminal Sensitivity)", "keywords": ["안면통", "삼차신경", "측두통", "저작통"], "weights": {"ZS20": 36, "ZS19": 38, "ZS05": 24, "ZS32": 28, "ZS34": 26}},
+    {"code": "S074", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "체위성·회전성 현훈 및 이명·자율신경 불균형 (Vestibular-Autonomic Vertigo & Tinnitus)", "keywords": ["현훈", "어지럼증", "이명", "자율신경실조"], "weights": {"ZS01": 40, "ZS05": 30, "ZS19": 28, "ZS51": 32, "ZS30": 30}},
+    {"code": "S075", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "요천추 신경근 방사통 및 만성 완비 관절변형통 (Lumbosacral Radiculopathy & Refractory Bi-Arthralgia)", "keywords": ["좌골신경통", "방사통", "완비", "류마티스 관절", "척추통"], "weights": {"ZS20": 46, "ZS19": 42, "ZS06": 24, "ZS34": 38, "ZS22": 24}},
+    {"code": "S076", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "흉곽·배부 결림 및 호흡연동 흉협 긴장통 (Thoracic-Dorsal Oppression & Pleuritic Tension)", "keywords": ["등통증", "배부통", "숨쉴때 결림", "흉배통"], "weights": {"ZS14": 38, "ZS20": 34, "ZS05": 24, "ZS32": 34, "ZS34": 24}},
+    {"code": "S077", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "말초 신경병증성 작열통·전격통·감각저하 (Peripheral Neuropathic Burning / Allodynia)", "keywords": ["신경병증", "당뇨신경병증", "화끈거림", "전격통", "시리고 저림"], "weights": {"ZS19": 48, "ZS34": 40, "ZS47": 24, "ZS22": 22}},
+    {"code": "S078", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "[체질·자율신경] 발한 후 기력탈진·오한 악화 (Post-Diaphoresis Autonomic Exhaustion)", "keywords": ["땀흘리면 지침", "자한탈진", "소음한출"], "weights": {"ZS16": 28, "ZS39": 40, "ZS41": 38, "ZS44": 30, "ZS24": -22}},
+    {"code": "S079", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "[내시경·조직지표] 점막 위축·장상피화생·미란성 궤양 확인 (Endoscopic Mucosal Atrophy / IM)", "keywords": ["내시경 위축", "장상피화생 확진", "미란성위염", "조직검사"], "weights": {"ZS07": 48, "ZS34": 34, "ZS28": 32, "ZS53": 36, "ZS47": 24}},
 ]
 
 # Deterministic 4-Lineage Clinical Diagnostic Axis Mapping for every CPV Feature
@@ -619,7 +619,7 @@ DOMAIN_TO_LINEAGE_AXIS: Dict[str, str] = {
     "호흡·해수·담음": "axis_wenbing_mucosal",
     "피부·출혈·종괴": "axis_wenbing_mucosal",
     "흉복·소화·구갈": "axis_modern_organ_neuro",
-    "신경두개·관절역학·바이오마커": "axis_modern_organ_neuro",
+    "현대 장기병기·신경혈관·임상지표": "axis_modern_organ_neuro",
 }
 for _sym in CLINICAL_SYMPTOM_SCALE:
     _sym["lineage_axis"] = DOMAIN_TO_LINEAGE_AXIS.get(_sym["domain"], "axis_modern_organ_neuro")
@@ -801,19 +801,19 @@ CLINICAL_PRESET_CASES: List[Dict[str, Any]] = [
         "free_text": "식욕부진 만성 설사, 눈꺼풀이 처지는 근무력감, 치흔설",
     },
     {
-        "preset_id": "case_cranial_tmj_autonomic",
-        "title_ko": "Case 6 · Cranio-Cervical & TMJ Autonomic Dysregulation (두개·턱관절·경추성 현훈·뇌피로)",
+        "preset_id": "case_neurovascular_stasis_vertigo",
+        "title_ko": "Case 6 · Cerebrovascular & Neuropathic Microvascular Stasis (만성 두중·현훈·말초신경병증 어체형)",
         "constitution": "wangqi_qiyu",
         "tradition_filter": "all",
         "symptoms": [
             {"code": "S072", "severity": 1.5},
-            {"code": "S073", "severity": 1.5},
             {"code": "S074", "severity": 1.5},
+            {"code": "S077", "severity": 1.5},
             {"code": "S068", "severity": 1.0},
             {"code": "S043", "severity": 1.0},
             {"code": "S065", "severity": 1.0},
         ],
-        "free_text": "뒷골 후두하 압박 두통과 턱관절 통증, 경추 회전시 어지럼증과 불면 뇌피로",
+        "free_text": "만성 두중 두통과 회전성 어지럼증 이명, 말초 신경병증 저림과 불면",
     },
 ]
 
@@ -1612,10 +1612,53 @@ def compute_zhengsu_differentiation(
         ax = SYMPTOM_BY_CODE[m["code"]].get("lineage_axis", "axis_modern_organ_neuro")
         axis_counts[ax] = axis_counts.get(ax, 0) + 1
 
+    # Bayesian Active Differential Questions (Information-Gain / Discriminative Variance across top competing LPFs)
+    already_codes = {m["code"] for m in merged_inputs}
+    competing_lpfs = [zid for zid, sc in sorted_all[:10] if sc > 15.0]
+    if len(competing_lpfs) < 4:
+        competing_lpfs = [zid for zid, _ in sorted_all[:6]]
+    unasked_Axes = {k for k, v in axis_counts.items() if v == 0}
+
+    diff_question_candidates: List[Tuple[float, Dict[str, Any]]] = []
+    for s_item in CLINICAL_SYMPTOM_SCALE:
+        scode = s_item["code"]
+        if scode in already_codes:
+            continue
+        w_vec = [float(s_item["weights"].get(zid, 0.0)) for zid in competing_lpfs]
+        max_pos = max(w_vec) if w_vec else 0.0
+        min_val = min(w_vec) if w_vec else 0.0
+        if max_pos <= 0:
+            continue
+        # Discriminative spread + standard deviation across competing LPFs + bonus for uncovered diagnostic axes
+        spread = max_pos - min_val
+        std_w = float(np.std(w_vec)) if len(w_vec) > 1 else max_pos
+        s_axis = s_item.get("lineage_axis", "axis_modern_organ_neuro")
+        axis_bonus = 14.0 if s_axis in unasked_Axes else 0.0
+        ig_score = 0.55 * spread + 0.85 * std_w + axis_bonus
+        target_lpfs = [
+            ZHENGSU_53_CATALOG[zid]["ko"]
+            for zid in competing_lpfs
+            if abs(float(s_item["weights"].get(zid, 0.0))) >= 22.0
+        ][:3]
+        diff_question_candidates.append((
+            ig_score,
+            {
+                "code": scode,
+                "label_ko": s_item["label_ko"],
+                "domain": s_item["domain"],
+                "lineage_axis": s_axis,
+                "info_gain_score": round(ig_score, 1),
+                "discriminates_lpfs": target_lpfs,
+            },
+        ))
+    diff_question_candidates.sort(key=lambda x: x[0], reverse=True)
+    active_differential_questions = [x[1] for x in diff_question_candidates[:5]]
+
     return {
         "nomenclature_framework": "Quad-Layer Tripartite Mechanistic Inference Graph (QTMIG: CPV -> LPF[ACF+PPF] -> v_patient -> Formulation)",
         "constitution": const_meta,
         "axis_coverage": axis_counts,
+        "active_differential_questions": active_differential_questions,
         "resolved_symptoms": [
             {
                 "code": m["code"],
@@ -2849,10 +2892,10 @@ def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
         "tradition_counts": trad_counts,
         "lineage_axes": [
             {"id": "ALL", "label_ko": "4대 계열 통합 표현형 전체 (79 CPV Features)"},
-            {"id": "axis_shanghan_yakjing", "label_ko": "Axis I · 고방·상한금궤 복진(Yakjing)·체성 통증 축"},
-            {"id": "axis_sasang_constitution", "label_ko": "Axis II · 사상·9종 체질·수액대사·생식내분비 축"},
-            {"id": "axis_wenbing_mucosal", "label_ko": "Axis III · 온병 점막염증·호흡피부·설맥 미세혈관 축"},
-            {"id": "axis_modern_organ_neuro", "label_ko": "Axis IV · 현대 장기병기·신경두개(Cranial)·관절역학 축"},
+            {"id": "axis_shanghan_yakjing", "label_ko": "Axis I · 상한·금궤 체성·복진(Yakjing) 축"},
+            {"id": "axis_sasang_constitution", "label_ko": "Axis II · 동의수세보원 사상·체질·수액·내분비 축"},
+            {"id": "axis_wenbing_mucosal", "label_ko": "Axis III · 온병 위기영혈·점막염증·설맥 축"},
+            {"id": "axis_modern_organ_neuro", "label_ko": "Axis IV · 현대 전문임상 장기병기·신경혈관·대사면역 축"},
         ],
         "symptom_domains": [
             {
@@ -2918,8 +2961,11 @@ def run_zhengsu_quad_axis_inference(
                 "slug": match_f["slug"],
                 "korean_name": match_f["korean_name"],
                 "composite_score": match_f["composite_score"],
+                "s_zhengsu": match_f["s_zhengsu"],
                 "trs_patient": match_f["trs_patient"],
                 "z_spec": match_f["z_spec"],
+                "s_organ_wing": match_f["s_organ_wing"],
+                "s_constitution": match_f["s_constitution"],
                 "herb_summary_ko": match_f["herb_summary_ko"],
                 "herbs": match_f["herbs"],
             })
