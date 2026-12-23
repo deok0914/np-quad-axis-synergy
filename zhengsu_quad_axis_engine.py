@@ -67,6 +67,10 @@ from animal_venom_cell_db import (
     PARENTERAL_BIOLOGIC_SPECS,
     PARENTERAL_ONLY_BIOLOGIC_HERB_IDS,
 )
+from human_organoid_transcriptome_registry import (
+    load_organoid_transcriptome_corpus,
+    match_organoid_transcriptome_evidence,
+)
 
 logger = logging.getLogger("zhengsu_quad_axis_engine")
 
@@ -605,32 +609,137 @@ CLINICAL_SYMPTOM_SCALE: List[Dict[str, Any]] = [
     {"code": "S077", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "말초 신경병증성 작열통·전격통·감각저하 (Peripheral Neuropathic Burning / Allodynia)", "keywords": ["신경병증", "당뇨신경병증", "화끈거림", "전격통", "시리고 저림"], "weights": {"ZS19": 48, "ZS34": 40, "ZS47": 24, "ZS22": 22}},
     {"code": "S078", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "[체질·자율신경] 발한 후 기력탈진·오한 악화 (Post-Diaphoresis Autonomic Exhaustion)", "keywords": ["땀흘리면 지침", "자한탈진", "소음한출"], "weights": {"ZS16": 28, "ZS39": 40, "ZS41": 38, "ZS44": 30, "ZS24": -22}},
     {"code": "S079", "domain": "현대 장기병기·신경혈관·임상지표", "label_ko": "[내시경·조직지표] 점막 위축·장상피화생·미란성 궤양 확인 (Endoscopic Mucosal Atrophy / IM)", "keywords": ["내시경 위축", "장상피화생 확진", "미란성위염", "조직검사"], "weights": {"ZS07": 48, "ZS34": 34, "ZS28": 32, "ZS53": 36, "ZS47": 24}},
+
+    # --- Domain 12: 사상 체형 · 소증(素證) 정밀 설문 (KS-15 / SSCQ-P / QSCC II / 동의수세보원 소증) ---
+    {"code": "S080", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·체형계측] 흉곽·견갑 상체 발달 우세 및 상부 열감 (Upper-Thoracic Somatotype Dominance)", "keywords": ["상체발달", "어깨넓음", "흉곽발달", "골반좁음"], "weights": {"ZS14": 30, "ZS07": 22, "ZS24": 24, "ZS38": 20}, "const_hints": {"sasang_soyang": 2.2, "sasang_taeyang": 1.8, "sasang_soeum": -1.5}},
+    {"code": "S081", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·체형계측] 복부·요위 비만 경향 및 골격 장대함 (Abdominal-Waist Dominance & High BMI)", "keywords": ["복부비만", "허리굵음", "체격장대", "체중증가"], "weights": {"ZS04": 24, "ZS05": 24, "ZS28": 32, "ZS29": 32}, "const_hints": {"sasang_taeeum": 2.6, "wangqi_tanshi": 2.2, "sasang_soeum": -1.8}},
+    {"code": "S082", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·체형계측] 체격 세장·소식 경향 및 기초 체력 예비력 저하 (Slender Hyposthenic Somatotype)", "keywords": ["마른체형", "저체중", "체격왜소", "기초체력약함"], "weights": {"ZS04": 28, "ZS39": 34, "ZS43": 24, "ZS44": 22}, "const_hints": {"sasang_soeum": 2.5, "wangqi_qixu": 1.9, "sasang_taeeum": -1.8}},
+    {"code": "S083", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·한출소증] 평소 땀 배출 원활 및 발한 후 신체 개운함·쾌적감 (Refreshing Post-Perspiration Response)", "keywords": ["땀나면 개운", "운동후 상쾌", "태음한출"], "weights": {"ZS05": 22, "ZS18": 20, "ZS28": 22, "ZS24": 18, "ZS41": -24}, "const_hints": {"sasang_taeeum": 2.8, "sasang_soeum": -2.2}},
+    {"code": "S084", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·한출소증] 두면부·흉격 국소 다한 및 조급·상열감 (Cranio-Thoracic Focal Hyperhidrosis & Agitation)", "keywords": ["머리땀", "얼굴땀", "가슴열감", "조급함"], "weights": {"ZS14": 30, "ZS07": 26, "ZS24": 34, "ZS38": 24, "ZS44": -20}, "const_hints": {"sasang_soyang": 2.4, "wangqi_shire": 1.5}},
+    {"code": "S085", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·음수소증] 사계절 온수·미온수 선호 및 냉수 섭취 시 복통·설사 (Warm-Water Preference & Cold Intolerance)", "keywords": ["따뜻한물 선호", "찬물배탈", "냉수설사", "속이참"], "weights": {"ZS04": 36, "ZS07": 32, "ZS22": 36, "ZS44": 34, "ZS24": -26}, "const_hints": {"sasang_soeum": 2.7, "wangqi_yangxu": 2.4, "sasang_soyang": -2.0}},
+    {"code": "S086", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·소화소증] 식사 속도 빠름·식욕 왕성 및 공복 시 위산 조잡감 (Rapid Eating & Strong Gastric Appetite)", "keywords": ["식사빠름", "식욕왕성", "공복속쓰림", "소화잘됨"], "weights": {"ZS07": 34, "ZS24": 28, "ZS37": 20, "ZS39": -16}, "const_hints": {"sasang_soyang": 2.2, "sasang_taeeum": 1.4, "sasang_soeum": -2.0}},
+    {"code": "S087", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·소화소증] 소식·조기 포만감 및 밀가루·지방식 후 명치 정체 (Early Satiety & Rich-Food Dyspepsia)", "keywords": ["조기포만감", "밀가루소화불량", "소식가", "위무력"], "weights": {"ZS04": 40, "ZS07": 36, "ZS39": 34, "ZS32": 22}, "const_hints": {"sasang_soeum": 2.5, "wangqi_qixu": 1.8}},
+    {"code": "S088", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·대변소증] 2~3일 1회 배변이나 복만·불쾌감 없는 완만 배변 (Non-Distressing Infrequent Stool)", "keywords": ["무불편 변비", "이삼일배변", "소음배변"], "weights": {"ZS10": 22, "ZS04": 24, "ZS39": 26, "ZS44": 22, "ZS24": -20}, "const_hints": {"sasang_soeum": 2.1}},
+    {"code": "S089", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·대변소증] 변의 시 참기 힘든 급박감 또는 하루만 못 봐도 흉격 답답함 (Defecation Urgency or Thoracic Oppression on Retention)", "keywords": ["변의급박", "변비시 가슴답답", "소양대변"], "weights": {"ZS10": 34, "ZS14": 26, "ZS07": 24, "ZS24": 30}, "const_hints": {"sasang_soyang": 2.5}},
+    {"code": "S090", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·대변소증] 배변 후 잔변감·무른 점액변 및 복부 중압감 (Incomplete Sticky Stool & Abdominal Heaviness)", "keywords": ["잔변감", "배변불상쾌", "점액무른변"], "weights": {"ZS10": 38, "ZS04": 28, "ZS28": 38, "ZS24": 20}, "const_hints": {"sasang_taeeum": 2.0, "wangqi_shire": 2.2}},
+    {"code": "S091", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·소변소증] 야간뇨 2회 이상 및 하복 냉감 동반 청장뇨 (Nocturia ≥2x with Pale Copious Urine)", "keywords": ["야간뇨", "밤소변", "소변맑고많음", "빈뇨냉증"], "weights": {"ZS06": 40, "ZS11": 34, "ZS44": 38, "ZS41": 28, "ZS24": -22}, "const_hints": {"wangqi_yangxu": 2.2, "sasang_soeum": 1.6}},
+    {"code": "S092", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·수면성정] 입면 지연·작은 소음에도 쉽게 깨는 예민 천면 (Hypervigilant Light Sleep & Latency)", "keywords": ["잠들기어려움", "예민수면", "작은소리에깸", "천면"], "weights": {"ZS01": 38, "ZS02": 28, "ZS08": 24, "ZS43": 24, "ZS47": 24}, "const_hints": {"sasang_soeum": 1.5, "wangqi_qiyu": 1.8}},
+    {"code": "S093", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·상초표징] 배부·목덜미 열감 및 갑작스러운 하지 힘빠짐·구역 경향 (Dorsal Heat & Sudden Lower-Limb Weakness)", "keywords": ["등열감", "다리힘빠짐", "해역", "열격구역"], "weights": {"ZS14": 32, "ZS05": 28, "ZS20": 26, "ZS27": 28, "ZS47": 28}, "const_hints": {"sasang_taeyang": 3.0, "sasang_soyang": 1.2}},
+    {"code": "S094", "domain": "사상 체형·소증(KS-15·QSCC)", "label_ko": "[사상·자율신경] 정신 긴장 시 심계·손발 축축한 냉한 및 위장 운동 정지 (Stress-Induced Clammy Cold Hands & Gastric Stasis)", "keywords": ["긴장시소화불량", "손발찬땀", "신경성위장"], "weights": {"ZS04": 30, "ZS05": 30, "ZS02": 24, "ZS32": 36, "ZS22": 22}, "const_hints": {"sasang_soeum": 2.0, "wangqi_qiyu": 2.2}},
+
+    # --- Domain 13: 상한 · 금궤 육경 · 복진(腹診) · 수독 · 어혈 정밀 문진 (Classical Shanghan-Jingui Fukushin & Pattern Scale) ---
+    {"code": "S095", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·영위불화] 유한오풍·피부 축축한 미한 지속 및 발한 후에도 오풍 미해소 (Perspiring Wind-Aversion · 계지탕증)", "keywords": ["유한오풍", "식은땀오풍", "계지탕증"], "weights": {"ZS16": 42, "ZS21": 30, "ZS41": 26, "ZS22": 20}, "yakjing_herbs": ["H25", "H16"]},
+    {"code": "S096", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·수역지표] 갈증으로 물을 마시나 마신 직후 위 정체·구토(수역) 및 소변불리 (Water-Regurgitation Thirst & Oliguria · 오령산증)", "keywords": ["수역", "물마시면토함", "오령산증", "갈증과 소변불리"], "weights": {"ZS11": 42, "ZS07": 32, "ZS31": 46, "ZS30": 38}, "yakjing_herbs": ["H37", "H33", "H12", "H25"]},
+    {"code": "S097", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·복진] 배꼽 아래 하복부 연약·감각둔마(소복불인) 및 야간 빈뇨 (Infra-Umbilical Hypotonia & Numbness · 팔미환 복진)", "keywords": ["소복불인", "제하무력", "아랫배힘없음", "팔미환복증"], "weights": {"ZS06": 46, "ZS15": 36, "ZS44": 42, "ZS50": 30}, "yakjing_herbs": ["H20", "H47", "H25"]},
+    {"code": "S098", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·복진] 하복부 팽만·압통이 뚜렷하나 소변은 정상으로 시원함(소변자리·축혈) (Lower-Abdominal Fullness with Normal Diuresis · 축혈 감별)", "keywords": ["소변자리", "축혈증", "하복압통소변정상", "저당탕증"], "weights": {"ZS15": 44, "ZS12": 30, "ZS34": 48, "ZS31": -24}, "yakjing_herbs": ["H57", "H31", "H169"]},
+    {"code": "S099", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·복진] 양측 늑골하~명치 단단한 저항압통(심하급만)과 변비·구토 동반 (Severe Costal-Epigastric Hardness & Constipation · 대시호탕 복진)", "keywords": ["심하급만", "대시호탕복증", "명치단단변비"], "weights": {"ZS08": 38, "ZS05": 34, "ZS07": 34, "ZS10": 30, "ZS24": 34, "ZS32": 34}, "yakjing_herbs": ["H23", "H31", "H111", "H01"]},
+    {"code": "S100", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·복진] 복벽이 얇고 차가우며 장 연동 파동이 촉지되고 복통(복피박·장연동 항진) (Thin Cold Abdominal Wall with Visible Peristalsis · 대건중탕 복진)", "keywords": ["장연동항진", "대건중탕복증", "배가얇고차며통증"], "weights": {"ZS04": 42, "ZS09": 36, "ZS22": 44, "ZS44": 36}, "yakjing_herbs": ["H30", "H11"]},
+    {"code": "S101", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·복진] 배꼽 주위 복부 대동맥 박동 항진 촉지 및 이경·수면 각성 (Palpable Para-Umbilical Aortic Pulsation · 용골모려제 복진)", "keywords": ["복부동계", "배꼽박동", "용골모려증", "잘놀람"], "weights": {"ZS01": 36, "ZS02": 36, "ZS05": 26, "ZS38": 30, "ZS46": 28}, "yakjing_herbs": ["H70", "H71", "H25", "H33"]},
+    {"code": "S102", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·수음] 기립 시 아찔한 현훈(기립성 어지럼) 및 신체가 흔들리는 균형감 저하 (Orthostatic Vertigo & Postural Unsteadiness · 영계출감/진무탕 지표)", "keywords": ["기립성현훈", "일어설때어지럼", "몸이흔들림", "영계출감탕증", "진무탕증"], "weights": {"ZS01": 34, "ZS04": 32, "ZS06": 28, "ZS30": 46, "ZS44": 28}, "yakjing_herbs": ["H33", "H12", "H25", "H47"]},
+    {"code": "S103", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·궐역감별] 손발 끝만 차가우나 흉협은 답답하고 복직근이 긴장됨(기울 사역) (Autonomic Distal Coldness with Costal-Rectus Tension · 사역산 감별)", "keywords": ["기울사역", "손발만차고답답", "사역산복증"], "weights": {"ZS05": 38, "ZS14": 26, "ZS32": 46, "ZS44": -18}, "yakjing_herbs": ["H23", "H16", "H111"]},
+    {"code": "S104", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·기역해수] 발작적으로 치밀어 오르는 경련성 마른기침·인후 건조불리 (Paroxysmal Spasmodic Dry Cough · 맥문동탕 지표)", "keywords": ["발작성마른기침", "기역해수", "맥문동탕증", "목이칼칼기침"], "weights": {"ZS03": 44, "ZS07": 28, "ZS27": 38, "ZS47": 36, "ZS48": 30}, "yakjing_herbs": ["H61", "H32", "H11"]},
+    {"code": "S105", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·허번] 흉격 중앙이 타듯 답답해 잠 못 이루나 복부 경만은 없음(흉중오뇌) (Retrosternal Restless Vexation without Abdominal Hardness · 치자시탕 지표)", "keywords": ["흉중오뇌", "가슴답답불면", "치자시탕증"], "weights": {"ZS14": 42, "ZS02": 30, "ZS24": 36, "ZS32": 18}, "yakjing_herbs": ["H03"]},
+    {"code": "S106", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[금궤·풍습] 비·습한 날씨에 악화되는 다발 관절 부종·몸 무거움·다한 (Weather-Sensitive Edematous Polyarthralgia · 방기황기탕 지표)", "keywords": ["비오면관절통", "물살부종관절", "방기황기탕증"], "weights": {"ZS20": 42, "ZS18": 28, "ZS28": 40, "ZS31": 32, "ZS39": 30}, "yakjing_herbs": ["H14", "H12"]},
+    {"code": "S107", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·건중] 과로·공복 시 복직근 당김 복통이 온열 찜질·단맛 섭취로 완화됨 (Crampy Abdominal Pain Relieved by Warmth · 소건중탕 지표)", "keywords": ["따뜻하면복통완화", "소건중탕증", "허로복통"], "weights": {"ZS04": 40, "ZS07": 28, "ZS39": 34, "ZS43": 32, "ZS22": 28}, "yakjing_herbs": ["H16", "H25", "H13"]},
+    {"code": "S108", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·사심] 명치 막힘(심하비)과 꾸르륵거리는 장명(복중뇌명)·설사 동시 발현 (Epigastric Stuffiness with Borborygmi & Diarrhea · 사심탕 지표)", "keywords": ["복중뇌명", "배에서꾸르륵설사", "반하사심탕증", "생강사심탕증"], "weights": {"ZS07": 40, "ZS09": 32, "ZS10": 28, "ZS28": 34, "ZS24": 22, "ZS22": 20}, "yakjing_herbs": ["H32", "H02", "H01", "H30"]},
+    {"code": "S109", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[금궤·담음] 등 한가운데가 손바닥 크기만큼 시리고 차가움(배한여장대) (Palm-Sized Interscapular Coldness · 한음 지표)", "keywords": ["등이시림", "배한여장대", "날개뼈사이시림"], "weights": {"ZS14": 32, "ZS03": 26, "ZS30": 44, "ZS22": 36, "ZS44": 30}, "yakjing_herbs": ["H30", "H47", "H33"]},
+    {"code": "S110", "domain": "상한·금궤 육경·복진·수독", "label_ko": "[상한·혈실] 월경 시작·종료 시점마다 감기양 한열왕래·흉협 불편 반복(열입혈실) (Catamenial Fever-Chills & Costal Discomfort · 소시호탕 혈실 지표)", "keywords": ["생리때감기", "열입혈실", "월경한열왕래"], "weights": {"ZS12": 40, "ZS17": 40, "ZS05": 32, "ZS24": 24}, "yakjing_herbs": ["H23", "H01"]},
+
+    # --- Domain 14: 온병 점막열증 · 위기영혈 정밀 문진 (Wenbing Four-Level, Triple-Burner & Mucosal Damp-Heat Scale) ---
+    {"code": "S111", "domain": "온병 점막열증·위기영혈", "label_ko": "[온병·습온] 끈적한 땀이 나도 발열·신체 중압감이 전혀 풀리지 않음 (Sticky Non-Relieving Sweat & Heaviness · 삼인탕/감로소독단 지표)", "keywords": ["끈적한땀", "땀나도열안내림", "습온발한"], "weights": {"ZS04": 30, "ZS14": 24, "ZS28": 46, "ZS24": 28}},
+    {"code": "S112", "domain": "온병 점막열증·위기영혈", "label_ko": "[온병·영혈분] 야간 구건이 심하나 물로 입만 헹구고 삼키지 않음(수수불욕연) (Mouth-Rinsing without Swallowing · 영혈분 어열 특이 지표)", "keywords": ["수수불욕연", "입만축임", "영혈어열"], "weights": {"ZS02": 26, "ZS12": 22, "ZS25": 42, "ZS34": 44, "ZS47": 24}},
+    {"code": "S113", "domain": "온병 점막열증·위기영혈", "label_ko": "[온병·점막] 구강·설첨 반복성 아프타 궤양·미란 및 작열통 (Recurrent Painful Oral/Lingual Aphthous Ulceration)", "keywords": ["구내염", "혀궤양", "구설생창", "입안헐음"], "weights": {"ZS02": 36, "ZS07": 32, "ZS09": 24, "ZS24": 38, "ZS47": 24}},
+
+    # --- Domain 15: 현대 9종체질(CCMQ) · 10대 전문임상 분과 정밀 문진 (Modern 9-Type CCMQ & 10-Specialty Clinical Scales) ---
+    {"code": "S114", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[9종체질·담습] 안면·두피 피지 과다, 상검 미세 부종 및 인후 점담 상시 정체 (Facial Seborrhea, Eyelid Puffiness & Phlegm · CCMQ 담습형)", "keywords": ["얼굴기름", "피지과다", "가래상시", "담습체질"], "weights": {"ZS04": 28, "ZS18": 22, "ZS29": 44, "ZS28": 34}, "const_hints": {"wangqi_tanshi": 2.8, "sasang_taeeum": 1.4}},
+    {"code": "S115", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[9종체질·습열] 화농성 여드름·모낭염 반복, 구취 및 회음/외음부 습열 소양 (Recurrent Acneiform Folliculitis, Halitosis & Perineal Damp-Heat · CCMQ 습열형)", "keywords": ["화농성여드름", "모낭염", "음낭습진", "습열체질"], "weights": {"ZS18": 34, "ZS15": 26, "ZS05": 22, "ZS28": 40, "ZS24": 36}, "const_hints": {"wangqi_shire": 2.8, "sasang_soyang": 1.2}},
+    {"code": "S116", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[9종체질·혈어] 가벼운 충격에도 쉽게 멍이 들며 안색·입술·안주위 색소 침착 (Easy Bruising, Periorbital Darkening & Dusky Lips · CCMQ 혈어형)", "keywords": ["멍이잘듦", "입술검푸름", "다크서클어혈", "혈어체질"], "weights": {"ZS18": 24, "ZS19": 28, "ZS34": 48}, "const_hints": {"wangqi_xueyu": 2.9}},
+    {"code": "S117", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[9종체질·과민] 꽃가루·음식·약물·온도차에 즉각 비염·천명·묘기증 발현 (Multi-Trigger Atopic & Dermographic Hypersensitivity · CCMQ 특품형)", "keywords": ["피부묘기증", "약물알레르기", "꽃가루알레르기", "과민체질"], "weights": {"ZS03": 32, "ZS18": 34, "ZS21": 40, "ZS41": 28}, "const_hints": {"wangqi_tebing": 3.0}},
+    {"code": "S118", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[소화기·탁독] 대변이 변기에 끈적하게 달라붙고 악취·심한 구취 및 황후니태 동반 (Toilet-Adherent Foul Sticky Stool & Halitosis · 소화기 탁독 핵심)", "keywords": ["변기에붙는변", "끈적한대변", "심한구취", "탁독"], "weights": {"ZS07": 34, "ZS10": 38, "ZS28": 42, "ZS53": 38, "ZS24": 26}, "const_hints": {"wangqi_shire": 1.8}},
+    {"code": "S119", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[소화기·역류] 만성 인후두 역류 작열감·쓴물 역류 및 내시경 담즙역류/바렛점막 소견 (Chronic Laryngopharyngeal Acid/Bile Reflux & Mucosal Erosion)", "keywords": ["역류성인후두염", "담즙역류", "쓴물역류", "식도염"], "weights": {"ZS07": 44, "ZS08": 34, "ZS14": 24, "ZS24": 30, "ZS32": 28, "ZS53": 24}},
+    {"code": "S120", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[간담·대사] 우상복부 둔통·지방간/간효소(ALT·GGT) 상승 및 식후 극심한 피로 (Hepatic Steatosis, Elevated Transaminases & RUQ Heaviness)", "keywords": ["지방간", "간수치상승", "우상복부불편", "담즙정체"], "weights": {"ZS05": 46, "ZS08": 32, "ZS28": 34, "ZS29": 34, "ZS34": 22}, "const_hints": {"sasang_taeeum": 1.6, "wangqi_tanshi": 1.8}},
+    {"code": "S121", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[신장·사구체] 오래 꺼지지 않는 미세 거품뇨 지속, 아침 눈꺼풀 부종 및 요부 산통 (Persistent Fine Foamy Urine & Morning Periorbital Edema · 신병 혈어탁독)", "keywords": ["거품뇨", "아침눈부종", "사구체염", "신기능저하"], "weights": {"ZS06": 48, "ZS11": 28, "ZS31": 34, "ZS34": 38, "ZS39": 28, "ZS53": 28}},
+    {"code": "S122", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[대사·요산] 혈청 요산 상승·통풍 관절 발작력 및 고퓨린 식후 관절 열감 (Hyperuricemia & Urate Crystal Joint Flare)", "keywords": ["고요산혈증", "요산수치", "통풍발작", "엄지발가락부종"], "weights": {"ZS05": 30, "ZS06": 32, "ZS20": 40, "ZS28": 38, "ZS24": 30, "ZS34": 26}},
+    {"code": "S123", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[당뇨·미세혈관] 당화혈색소(HbA1c) 상승, 식후 심한 졸음 및 시야 침침함·망막 미세혈관 변화 (Glycemic Dysregulation & Retinal/Microvascular Stasis)", "keywords": ["당화혈색소", "당뇨망막", "식후급격한졸음", "혈당상승"], "weights": {"ZS04": 34, "ZS06": 36, "ZS05": 24, "ZS47": 34, "ZS39": 30, "ZS34": 38}},
+    {"code": "S124", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[당뇨·신경장관] 발바닥 모래 밟는 듯한 이상감각 또는 당뇨성 변비·설사 교대 (Plantar Foreign-Body Neuropathy or Autonomic Enteropathy)", "keywords": ["발바닥감각이상", "모래밟는느낌", "당뇨자율신경"], "weights": {"ZS19": 44, "ZS10": 28, "ZS06": 30, "ZS34": 38, "ZS43": 26, "ZS44": 24}},
+    {"code": "S125", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[생식주기·경후기] 월경 직후(난포기) 현훈·건조·극심한 피로 및 내막 회복 지연 (Post-Menstrual Follicular Yin-Blood Depletion · 생식주기 경후기)", "keywords": ["생리후어지럼", "생리후피로", "내막얇음", "난포기건조"], "weights": {"ZS12": 44, "ZS06": 38, "ZS43": 38, "ZS47": 36, "ZS50": 32}},
+    {"code": "S126", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[생식주기·배란기] 배란기 경관점액 감소 또는 배란통·배란기 소량 출혈 (Ovulatory Mucus Deficiency or Mittelschmerz Spotting · 생식주기 배란기)", "keywords": ["배란통", "배란혈", "배란점액부족"], "weights": {"ZS12": 46, "ZS05": 30, "ZS06": 32, "ZS34": 30, "ZS32": 28}},
+    {"code": "S127", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[생식주기·경전기] 월경 1주 전 유방 팽창통·하복 냉감/부종 및 기초체온 황체기 불안정 (Luteal Mastalgia, Edema & Thermal Instability · 생식주기 경전기)", "keywords": ["황체기부종", "생리전유방통", "생리전하복냉", "황체기불안"], "weights": {"ZS12": 42, "ZS05": 36, "ZS02": 22, "ZS32": 38, "ZS44": 24, "ZS31": 22}, "const_hints": {"wangqi_qiyu": 1.8}},
+    {"code": "S128", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[생식·경부점막] 만성 대하·골반 울혈통 또는 자궁경부 점막 이형성/HPV 지속 감염 관리 (Cervical Mucosal Dysplasia / Persistent HPV & Pelvic Stasis-Toxin)", "keywords": ["자궁경부이형성", "HPV", "자궁경부염", "만성대하", "골반울혈"], "weights": {"ZS12": 48, "ZS15": 36, "ZS28": 32, "ZS34": 36, "ZS53": 42, "ZS23": 20}},
+    {"code": "S129", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[관절·완비] 기상 후 30분 이상 수지·관절 조조강직 및 대칭성 활막 부종 (Morning Joint Stiffness ≥30 min & Symmetric Synovitis)", "keywords": ["조조강직", "손가락강직", "활막부종", "류마티스강직"], "weights": {"ZS20": 48, "ZS19": 36, "ZS28": 34, "ZS29": 30, "ZS34": 36, "ZS53": 26}},
+    {"code": "S130", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[관절·척추] 야간·안정 시 악화되고 활동 후 완화되는 척추·천장관절 강직통 (Nocturnal/Rest Inflammatory Axial Spine Stiffness)", "keywords": ["새벽허리강직", "천장관절통", "강직성척추", "움직이면완화"], "weights": {"ZS20": 46, "ZS06": 36, "ZS19": 34, "ZS34": 36, "ZS22": 26}},
+    {"code": "S131", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[뇌신경·혈관] 머리에 무거운 모자를 쓴 듯한 두중혼몽·기억저하 및 뇌혈류 저하 (Helmet-Like Cephalic Heaviness, Brain Fog & Cerebral Hypoperfusion)", "keywords": ["두중혼몽", "머리모자쓴듯", "뇌혈류저하", "뇌안개"], "weights": {"ZS01": 48, "ZS19": 30, "ZS34": 38, "ZS31": 32, "ZS29": 30}},
+    {"code": "S132", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[뇌신경·수면호흡] 수면 중 코골이·무호흡 후 기상 시 후두부 두통 및 주간 졸림 (Post-Apneic Morning Occipital Headache & Daytime Somnolence)", "keywords": ["수면무호흡", "코골이두통", "아침후두통", "주간졸림"], "weights": {"ZS01": 38, "ZS03": 32, "ZS14": 28, "ZS29": 40, "ZS34": 30}},
+    {"code": "S133", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[심폐·오장상관] 노작성 흉부 압박·숨참과 하지 함요부종·소화불량 동반 (Exertional Chest Oppression, Dyspnea & Pitting Edema · 심비신 상관)", "keywords": ["계단숨참부종", "심부전피로", "함요부종", "가슴답답부종"], "weights": {"ZS02": 44, "ZS04": 30, "ZS06": 28, "ZS39": 40, "ZS31": 36, "ZS34": 32}},
+    {"code": "S134", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[종양·면역회복] 수술·항암·방사선 치료 후 혈구감소·구강건조·극심한 피로 및 식욕소실 (Post-Chemo/Radiotherapy Cytopenia, Xerostomia & Anorexia)", "keywords": ["항암후유증", "방사선구강건조", "백혈구감소", "암수술후회복"], "weights": {"ZS04": 36, "ZS06": 34, "ZS39": 44, "ZS47": 40, "ZS43": 34, "ZS53": 28}},
+    {"code": "S135", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[복합병기·자가면역] 안구·구강 심한 건조(쇼그렌 양상)와 수족 한랭 청자색 변화(레이노) 동반 (Sicca Mucosal Dryness with Raynaud Acral Vasospasm)", "keywords": ["안구구강건조", "쇼그렌", "레이노", "손끝창백청색"], "weights": {"ZS18": 32, "ZS19": 34, "ZS27": 40, "ZS47": 38, "ZS34": 36, "ZS23": 30}},
+    {"code": "S136", "domain": "현대 9체질(CCMQ)·전공임상 문진", "label_ko": "[장내생태·점막] 항생제 투여·감염성 장염 이후 지속되는 복부 가스팽만·점액변·식이과민 (Post-Antibiotic Dysbiosis Bloating & Mucosal Intolerance)", "keywords": ["항생제후설사", "장내세균불균형", "과민성장증후군", "가스팽만"], "weights": {"ZS10": 44, "ZS04": 40, "ZS09": 30, "ZS28": 34, "ZS32": 30, "ZS39": 28}},
 ]
 
 # Deterministic 4-Lineage Clinical Diagnostic Axis Mapping for every CPV Feature
 DOMAIN_TO_LINEAGE_AXIS: Dict[str, str] = {
     "약징 복진·체표징후": "axis_shanghan_yakjing",
-    "한열·발한": "axis_shanghan_yakjing",
-    "동통·경락·관절": "axis_shanghan_yakjing",
+    "상한·금궤 육경·복진·수독": "axis_shanghan_yakjing",
+    "한열·한출·외감": "axis_shanghan_yakjing",
+    "두신·흉협·근골통증": "axis_shanghan_yakjing",
+    "사상 체형·소증(KS-15·QSCC)": "axis_sasang_constitution",
     "대소변·수액대사": "axis_sasang_constitution",
     "정신·수면·신경": "axis_sasang_constitution",
     "부인·생식내분비": "axis_sasang_constitution",
+    "온병 점막열증·위기영혈": "axis_wenbing_mucosal",
     "설진·맥진": "axis_wenbing_mucosal",
     "호흡·해수·담음": "axis_wenbing_mucosal",
     "피부·출혈·종괴": "axis_wenbing_mucosal",
-    "흉복·소화·구갈": "axis_modern_organ_neuro",
+    "구갈·인후·비위소화": "axis_modern_organ_neuro",
     "현대 장기병기·신경혈관·임상지표": "axis_modern_organ_neuro",
+    "현대 9체질(CCMQ)·전공임상 문진": "axis_modern_organ_neuro",
 }
+
+CORE_TRIAGE_CPV_CODES: Set[str] = {
+    "S001", "S004", "S007", "S008", "S009", "S012", "S014", "S017",
+    "S020", "S021", "S025", "S026", "S027", "S030", "S032", "S034",
+    "S038", "S042", "S043", "S045", "S054", "S057", "S058", "S060",
+    "S066", "S067", "S068", "S070", "S071", "S078", "S083", "S085",
+    "S096", "S118", "S121", "S128",
+}
+
+QUESTIONNAIRE_TEMPLATES_CATALOG: List[Dict[str, str]] = [
+    {"id": "ALL", "label_ko": "전체 통합 정밀 문진 (136 CPV 전수)"},
+    {"id": "core_triage", "label_ko": "1단계 핵심 선별 설문 (36 Anchor CPV)"},
+    {"id": "sasang_ks15_sojeung", "label_ko": "사상체질·소증 정밀 설문 (KS-15·QSCC·동의수세보원)"},
+    {"id": "shanghan_fukushin", "label_ko": "상한·금궤 육경·복진·수독 설문 (고방 복진·약징)"},
+    {"id": "wenbing_mucosal", "label_ko": "온병 위기영혈·설맥·점막열증 설문"},
+    {"id": "modern_specialty_ccmq", "label_ko": "현대 9체질(CCMQ)·10분과 전문임상 설문"},
+]
+
 for _sym in CLINICAL_SYMPTOM_SCALE:
-    _sym["lineage_axis"] = DOMAIN_TO_LINEAGE_AXIS.get(_sym["domain"], "axis_modern_organ_neuro")
+    _dom = _sym["domain"]
+    _ax = DOMAIN_TO_LINEAGE_AXIS.get(_dom, "axis_modern_organ_neuro")
+    _sym["lineage_axis"] = _ax
+    _tmpls: List[str] = ["ALL"]
+    if _sym["code"] in CORE_TRIAGE_CPV_CODES:
+        _tmpls.append("core_triage")
+    if _dom in ("사상 체형·소증(KS-15·QSCC)", "대소변·수액대사", "정신·수면·신경") or _sym["code"] in ("S009", "S021", "S026", "S078"):
+        _tmpls.append("sasang_ks15_sojeung")
+    if _dom in ("약징 복진·체표징후", "상한·금궤 육경·복진·수독", "한열·한출·외감", "두신·흉협·근골통증"):
+        _tmpls.append("shanghan_fukushin")
+    if _dom in ("온병 점막열증·위기영혈", "설진·맥진", "호흡·해수·담음", "피부·출혈·종괴") or _sym["code"] in ("S002", "S003", "S004", "S005", "S006"):
+        _tmpls.append("wenbing_mucosal")
+    if _dom in ("현대 9체질(CCMQ)·전공임상 문진", "현대 장기병기·신경혈관·임상지표", "구갈·인후·비위소화", "부인·생식내분비"):
+        _tmpls.append("modern_specialty_ccmq")
+    _sym["templates"] = _tmpls
 
 SYMPTOM_BY_CODE: Dict[str, Dict[str, Any]] = {s["code"]: s for s in CLINICAL_SYMPTOM_SCALE}
 
 
 # ==============================================================================
-# 3. Constitutional Priors (사상체질 4종 + 왕기 구종체질 9종)
+# 3. Constitutional Priors (사상체질 4종 + 9-Type Phenotypes + Auto-Inference)
 # ==============================================================================
 CONSTITUTION_CATALOG: Dict[str, Dict[str, Any]] = {
+    "auto": {
+        "id": "auto", "system": "auto", "label_ko": "[문진 자동 판별] 선택된 소증·체형 CPV 기반 체질 자동 추정 (Auto-Inferred Prior)",
+        "prior_zhengsu": {}, "favored_herbs": [], "caution_herbs": [], "tradition_boost": {},
+    },
     "neutral": {
         "id": "neutral", "system": "common", "label_ko": "체질 미지정 / 평화질 (中立·平和質)",
         "prior_zhengsu": {}, "favored_herbs": [], "caution_herbs": [], "tradition_boost": {},
@@ -814,6 +923,37 @@ CLINICAL_PRESET_CASES: List[Dict[str, Any]] = [
             {"code": "S065", "severity": 1.0},
         ],
         "free_text": "만성 두중 두통과 회전성 어지럼증 이명, 말초 신경병증 저림과 불면",
+    },
+    {
+        "preset_id": "case_sasang_shanghan_water_regurg",
+        "title_ko": "Case 7 · Sasang Soeum & Shanghan Fukushin Fluid-Dysregulation (소음 소증 + 심하진수음·수역·기립현훈)",
+        "constitution": "auto",
+        "tradition_filter": "all",
+        "symptoms": [
+            {"code": "S082", "severity": 1.0},
+            {"code": "S085", "severity": 1.5},
+            {"code": "S087", "severity": 1.0},
+            {"code": "S071", "severity": 1.5},
+            {"code": "S096", "severity": 1.5},
+            {"code": "S102", "severity": 1.5},
+            {"code": "S078", "severity": 1.0},
+        ],
+        "free_text": "따뜻한 물만 선호하고 위에서 물소리가 나며 일어설 때 어지럽고 소변이 시원치 않음",
+    },
+    {
+        "preset_id": "case_cervical_mucosal_reproductive_cycle",
+        "title_ko": "Case 8 · Cervical Mucosal HPV/Dysplasia & Reproductive Cycle Stasis (경부점막 HPV·생식주기 울체 · GSE311189 연동)",
+        "constitution": "wangqi_xueyu",
+        "tradition_filter": "all",
+        "symptoms": [
+            {"code": "S128", "severity": 1.5},
+            {"code": "S054", "severity": 1.5},
+            {"code": "S070", "severity": 1.0},
+            {"code": "S127", "severity": 1.0},
+            {"code": "S009", "severity": 1.0},
+            {"code": "S060", "severity": 1.0},
+        ],
+        "free_text": "자궁경부 점막 염증 및 HPV 지속 관리, 소복급결 생리통과 골반 한응어혈",
     },
 ]
 
@@ -1438,16 +1578,146 @@ def parse_free_text_to_symptoms(free_text: str, already_selected: Set[str]) -> L
     return matched
 
 
+def estimate_constitution_from_cpv(
+    merged_inputs: List[Dict[str, Any]],
+    anthropometrics: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """
+    Infers quantitative Sasang 4-Type (KS-15 / SSCQ-P / QSCC II logic) and 9-Type (CCMQ logic)
+    constitutional probabilities directly from selected CPV features + optional BMI/body-frame inputs.
+    """
+    sasang_logits: Dict[str, float] = {
+        "sasang_taeyang": -0.55,
+        "sasang_soyang": 0.05,
+        "sasang_taeeum": 0.12,
+        "sasang_soeum": 0.08,
+    }
+    ccmq_logits: Dict[str, float] = {
+        "neutral": 0.25,
+        "wangqi_qixu": 0.0,
+        "wangqi_yangxu": 0.0,
+        "wangqi_yinxu": 0.0,
+        "wangqi_tanshi": 0.0,
+        "wangqi_shire": 0.0,
+        "wangqi_xueyu": 0.0,
+        "wangqi_qiyu": 0.0,
+        "wangqi_tebing": -0.15,
+    }
+    traces: List[str] = []
+    anth = anthropometrics or {}
+    bmi_raw = anth.get("bmi")
+    if bmi_raw not in (None, "", 0):
+        try:
+            bmi = float(bmi_raw)
+            if bmi >= 25.5:
+                sasang_logits["sasang_taeeum"] += 1.65
+                ccmq_logits["wangqi_tanshi"] += 1.35
+                sasang_logits["sasang_soeum"] -= 1.10
+                traces.append(f"BMI {bmi:.1f} (≥25.5 복부·체격 실증 경향 → 태음·담습 가중)")
+            elif 14.0 <= bmi <= 20.2:
+                sasang_logits["sasang_soeum"] += 1.45
+                ccmq_logits["wangqi_qixu"] += 0.95
+                sasang_logits["sasang_taeeum"] -= 1.15
+                traces.append(f"BMI {bmi:.1f} (≤20.2 세장 체형 → 소음·기허 가중)")
+            elif 20.2 < bmi < 25.5:
+                sasang_logits["sasang_soyang"] += 0.45
+        except Exception:
+            pass
+
+    b_frame = str(anth.get("body_frame") or "").strip()
+    if b_frame == "upper_thoracic":
+        sasang_logits["sasang_soyang"] += 1.35
+        sasang_logits["sasang_taeyang"] += 1.05
+        traces.append("흉곽·상체 발달 우세 체형 반영")
+    elif b_frame == "abdominal_robust":
+        sasang_logits["sasang_taeeum"] += 1.55
+        ccmq_logits["wangqi_tanshi"] += 1.10
+        traces.append("복부·요위 장대 체형 반영")
+    elif b_frame == "slender_lower":
+        sasang_logits["sasang_soeum"] += 1.45
+        ccmq_logits["wangqi_yangxu"] += 0.75
+        traces.append("세장·하체 중심 체형 반영")
+
+    # Implicit mapping from general CPV weights + explicit const_hints on KS-15 / CCMQ items
+    for item in merged_inputs:
+        s_meta = SYMPTOM_BY_CODE.get(item["code"])
+        if not s_meta:
+            continue
+        sev = float(item["severity"])
+        for cid, h_wt in s_meta.get("const_hints", {}).items():
+            if cid in sasang_logits:
+                sasang_logits[cid] += float(h_wt) * sev * 0.72
+            if cid in ccmq_logits:
+                ccmq_logits[cid] += float(h_wt) * sev * 0.72
+
+        w = s_meta["weights"]
+        if w.get("ZS44", 0) >= 30 or w.get("ZS22", 0) >= 32:
+            sasang_logits["sasang_soeum"] += 0.48 * sev
+            ccmq_logits["wangqi_yangxu"] += 0.68 * sev
+        if w.get("ZS39", 0) >= 34 or w.get("ZS41", 0) >= 32:
+            sasang_logits["sasang_soeum"] += 0.35 * sev
+            ccmq_logits["wangqi_qixu"] += 0.72 * sev
+        if w.get("ZS47", 0) >= 34 or w.get("ZS48", 0) >= 34:
+            sasang_logits["sasang_soyang"] += 0.46 * sev
+            ccmq_logits["wangqi_yinxu"] += 0.75 * sev
+        if w.get("ZS24", 0) >= 34 and w.get("ZS07", 0) >= 24:
+            sasang_logits["sasang_soyang"] += 0.50 * sev
+        if w.get("ZS28", 0) >= 34 and w.get("ZS29", 0) >= 28:
+            sasang_logits["sasang_taeeum"] += 0.55 * sev
+            ccmq_logits["wangqi_tanshi"] += 0.74 * sev
+        if w.get("ZS28", 0) >= 34 and w.get("ZS24", 0) >= 26:
+            sasang_logits["sasang_taeeum"] += 0.32 * sev
+            ccmq_logits["wangqi_shire"] += 0.78 * sev
+        if w.get("ZS34", 0) >= 38:
+            ccmq_logits["wangqi_xueyu"] += 0.82 * sev
+        if w.get("ZS32", 0) >= 38:
+            ccmq_logits["wangqi_qiyu"] += 0.80 * sev
+        if w.get("ZS21", 0) >= 36 and (w.get("ZS03", 0) >= 20 or w.get("ZS18", 0) >= 20):
+            ccmq_logits["wangqi_tebing"] += 0.85 * sev
+
+    def _softmax_dict(d: Dict[str, float]) -> List[Dict[str, Any]]:
+        keys = list(d.keys())
+        arr = np.array([d[k] for k in keys], dtype=np.float64)
+        arr -= np.max(arr)
+        probs = np.exp(arr) / (np.sum(np.exp(arr)) + 1e-9)
+        ranked = sorted(zip(keys, probs), key=lambda kv: kv[1], reverse=True)
+        return [
+            {
+                "constitution_id": k,
+                "label_ko": CONSTITUTION_CATALOG[k]["label_ko"],
+                "probability_pct": round(float(p) * 100.0, 1),
+            }
+            for k, p in ranked
+        ]
+
+    sasang_ranked = _softmax_dict(sasang_logits)
+    ccmq_ranked = _softmax_dict(ccmq_logits)
+    top_s = sasang_ranked[0]
+    top_c = ccmq_ranked[0]
+    rec_id = (
+        top_c["constitution_id"]
+        if (top_c["constitution_id"] != "neutral" and top_c["probability_pct"] >= top_s["probability_pct"] + 6.0)
+        else (top_s["constitution_id"] if top_s["probability_pct"] >= 34.0 else "neutral")
+    )
+    return {
+        "recommended_constitution_id": rec_id,
+        "recommended_label_ko": CONSTITUTION_CATALOG[rec_id]["label_ko"],
+        "sasang_probabilities": sasang_ranked,
+        "nine_type_probabilities": ccmq_ranked[:5],
+        "evidence_notes_ko": traces[:4],
+    }
+
+
 def compute_zhengsu_differentiation(
     symptom_inputs: List[Dict[str, Any]],
     constitution_id: str = "neutral",
     free_text: str = "",
+    anthropometrics: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
-    Executes Prof. Zhu Wenfeng's 《證素辨證學》 Signed Weighted Sum + Scissors-Cross Specificity
-    + Adaptive Floating-Threshold Operation (p. 68–72, 89–90).
+    Executes TBBN Signed Log-Likelihood & Specificity Cross-Calibration (SLL-SCC)
+    + Adaptive Sparsity Thresholding (AST, L0 <= 8) + Multi-Lineage Constitutional Auto-Estimation.
     """
-    const_meta = CONSTITUTION_CATALOG.get(constitution_id, CONSTITUTION_CATALOG["neutral"])
     selected_codes = {str(x.get("code", "")).strip() for x in symptom_inputs if x.get("code") in SYMPTOM_BY_CODE}
     parsed_extra = parse_free_text_to_symptoms(free_text, selected_codes)
 
@@ -1464,6 +1734,14 @@ def compute_zhengsu_differentiation(
             merged_inputs.append({"code": c, "severity": sev, "source": "explicit"})
     for px in parsed_extra:
         merged_inputs.append({"code": px["code"], "severity": 1.0, "source": f"NLP-Phenotype({px['matched_keyword']})"})
+
+    const_assessment = estimate_constitution_from_cpv(merged_inputs, anthropometrics=anthropometrics)
+    effective_const_id = (
+        const_assessment["recommended_constitution_id"]
+        if constitution_id == "auto"
+        else (constitution_id if constitution_id in CONSTITUTION_CATALOG else "neutral")
+    )
+    const_meta = CONSTITUTION_CATALOG.get(effective_const_id, CONSTITUTION_CATALOG["neutral"])
 
     # Likelihood-Specificity Cross-Calibration (LSCC) over 53 Latent Pathophysiological Factors (LPF)
     raw_scores: Dict[str, float] = {zid: 0.0 for zid in ZHENGSU_53_CATALOG}
@@ -1652,11 +1930,13 @@ def compute_zhengsu_differentiation(
             },
         ))
     diff_question_candidates.sort(key=lambda x: x[0], reverse=True)
-    active_differential_questions = [x[1] for x in diff_question_candidates[:5]]
+    active_differential_questions = [x[1] for x in diff_question_candidates[:6]]
 
     return {
         "nomenclature_framework": "Quad-Layer Tripartite Mechanistic Inference Graph (QTMIG: CPV -> LPF[ACF+PPF] -> v_patient -> Formulation)",
+        "requested_constitution_mode": constitution_id,
         "constitution": const_meta,
+        "constitutional_assessment": const_assessment,
         "axis_coverage": axis_counts,
         "active_differential_questions": active_differential_questions,
         "resolved_symptoms": [
@@ -2860,8 +3140,9 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
 # 9. Unified Public Entry Points for FastAPI WebApp & CLI
 # ==============================================================================
 def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
-    """Returns CPV feature scale grouped by domain & 4-lineage axis, constitutions, presets, 10 modern clinicians, animal/venom DBs, and stats."""
+    """Returns CPV feature scale grouped by domain & 4-lineage axis, questionnaire templates, organoid registry summary, constitutions, presets, 10 modern clinicians, animal/venom DBs, and stats."""
     idx = _build_or_load_mechanistic_index(project_root)
+    org_corpus = load_organoid_transcriptome_corpus(project_root)
     by_domain: Dict[str, List[Dict[str, Any]]] = {}
     for s in CLINICAL_SYMPTOM_SCALE:
         by_domain.setdefault(s["domain"], []).append({
@@ -2869,6 +3150,7 @@ def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
             "label_ko": s["label_ko"],
             "keywords": s["keywords"],
             "lineage_axis": s.get("lineage_axis", "axis_modern_organ_neuro"),
+            "templates": s.get("templates", ["ALL"]),
         })
     trad_counts: Dict[str, int] = {}
     for f in idx["formulas"]:
@@ -2883,19 +3165,26 @@ def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
             "tbbn": "Tri-Layer Bipartite Bayesian Network (TBBN)",
             "qtmig": "Quad-Layer Tripartite Mechanistic Inference Graph (QTMIG)",
             "ast": "Adaptive Sparsity Thresholding (AST)",
+            "hotcs": "Human Organoid Transcriptome Concordance Score (HOTCS)",
         },
         "total_formulas": len(idx["formulas"]),
         "total_herbs": len(idx["herbs"]),
         "total_zhengsu": len(ZHENGSU_53_CATALOG),
         "total_lpf_factors": len(ZHENGSU_53_CATALOG),
         "total_symptoms_scale": len(CLINICAL_SYMPTOM_SCALE),
+        "organoid_corpus_summary": {
+            "total_studies": org_corpus["total_studies"],
+            "last_routine_sync_utc": org_corpus["last_routine_sync_utc"],
+            "tier_counts": org_corpus["tier_counts"],
+        },
         "tradition_counts": trad_counts,
+        "questionnaire_templates": QUESTIONNAIRE_TEMPLATES_CATALOG,
         "lineage_axes": [
-            {"id": "ALL", "label_ko": "4대 계열 통합 표현형 전체 (79 CPV Features)"},
-            {"id": "axis_shanghan_yakjing", "label_ko": "Axis I · 상한·금궤 체성·복진(Yakjing) 축"},
-            {"id": "axis_sasang_constitution", "label_ko": "Axis II · 동의수세보원 사상·체질·수액·내분비 축"},
+            {"id": "ALL", "label_ko": f"4대 계열 통합 표현형 전체 ({len(CLINICAL_SYMPTOM_SCALE)} CPV Features)"},
+            {"id": "axis_shanghan_yakjing", "label_ko": "Axis I · 상한·금궤 육경·복진(Yakjing)·수독 축"},
+            {"id": "axis_sasang_constitution", "label_ko": "Axis II · 동의수세보원 사상·소증(KS-15·QSCC) 축"},
             {"id": "axis_wenbing_mucosal", "label_ko": "Axis III · 온병 위기영혈·점막염증·설맥 축"},
-            {"id": "axis_modern_organ_neuro", "label_ko": "Axis IV · 현대 전문임상 장기병기·신경혈관·대사면역 축"},
+            {"id": "axis_modern_organ_neuro", "label_ko": "Axis IV · 현대 9체질(CCMQ)·10분과 장기병기 축"},
         ],
         "symptom_domains": [
             {
@@ -2928,10 +3217,16 @@ def run_zhengsu_quad_axis_inference(
     tradition_filter: str = "all",
     parenteral_route: str = "auto",
     top_n: int = 12,
+    anthropometrics: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """End-to-end QTMIG probabilistic inference across 890 Oral Prescriptions & Route-Separated Parenteral (Botanical + Venom/Cell Biologic) Formulations."""
+    """End-to-end QTMIG probabilistic inference across 890 Oral Prescriptions, Route-Separated Parenteral Formulations, and Empirical Human Organoid Raw-Transcriptome Evidence."""
     mech_index = _build_or_load_mechanistic_index(project_root)
-    z_diff = compute_zhengsu_differentiation(symptom_inputs, constitution_id=constitution_id, free_text=free_text)
+    z_diff = compute_zhengsu_differentiation(
+        symptom_inputs,
+        constitution_id=constitution_id,
+        free_text=free_text,
+        anthropometrics=anthropometrics,
+    )
     ranked_oral = rank_oral_prescriptions(z_diff, mech_index, tradition_filter=tradition_filter, top_n=top_n)
 
     # Compute 4-Lineage Best-Matched Consensus Matrix (Top #1 prescription from each of the 4 major lineages)
@@ -2980,6 +3275,51 @@ def run_zhengsu_quad_axis_inference(
         z_diff, mech_index, preferred_route=parenteral_route
     )
 
+    # Match Empirical Human Organoid & Mucosal Raw-Transcriptome Reference Evidence (GEO / SRA / GSA)
+    herbs_idx = mech_index["herbs"]
+    cand_herb_names: List[str] = []
+    cand_comp_names: List[str] = []
+    for r in ranked_oral[:4]:
+        for h in r.get("herbs", []):
+            cand_herb_names.append(h["herb_name"])
+            for c in herbs_idx.get(h["herb_id"], {}).get("compounds", []):
+                cand_comp_names.append(c["compound_name"])
+    for p in pharmacopuncture.get("single_herb_ranked", [])[:3]:
+        for hid in p.get("herb_ids", []):
+            hm = herbs_idx.get(hid)
+            if hm:
+                cand_herb_names.append(hm["korean_name"])
+                for c in hm.get("compounds", []):
+                    cand_comp_names.append(c["compound_name"])
+
+    active_lpfs = [x["id"] for x in (z_diff.get("active_locations", []) + z_diff.get("active_natures", []))]
+    organoid_evidence = match_organoid_transcriptome_evidence(
+        project_root=project_root,
+        herb_names_ko=list(dict.fromkeys(cand_herb_names)),
+        compound_names=list(dict.fromkeys(cand_comp_names)),
+        active_lpf_ids=active_lpfs,
+        organ_demand=z_diff.get("organ_demand", {}),
+        patient_demand_genes=z_diff.get("v_patient_signature", {}),
+        top_k=6,
+    )
+
+    # Attach direct study accession badges onto top oral & parenteral recommendations
+    for r in ranked_oral[:8]:
+        r_herbs = {h["herb_name"] for h in r.get("herbs", [])}
+        badges = []
+        for ev in organoid_evidence:
+            if any(mh in r_herbs for mh in ev.get("matched_herbs_ko", [])):
+                badges.append(f"{ev['primary_accession']} ({ev['matched_herbs_ko'][0]})")
+        r["organoid_evidence_badges"] = badges[:3]
+
+    for p in pharmacopuncture.get("single_herb_ranked", [])[:6]:
+        p_herbs = {w["herb_name"] for w in p.get("herb_weights", [])}
+        badges = []
+        for ev in organoid_evidence:
+            if any(mh in p_herbs for mh in ev.get("matched_herbs_ko", [])):
+                badges.append(f"{ev['primary_accession']} ({ev['matched_herbs_ko'][0]})")
+        p["organoid_evidence_badges"] = badges[:2]
+
     return {
         "differentiation": z_diff,
         "oral_best_per_lineage": best_per_lineage,
@@ -2987,8 +3327,10 @@ def run_zhengsu_quad_axis_inference(
         "oral_within_formula_modifications": top_modifications,
         "oral_de_novo_synthesis": de_novo,
         "pharmacopuncture_analysis": pharmacopuncture,
+        "human_organoid_evidence": organoid_evidence,
         "catalog_scope": {
             "total_evaluated_formulas": len(mech_index["formulas"]),
+            "total_cpv_features": len(CLINICAL_SYMPTOM_SCALE),
             "tradition_filter": tradition_filter,
             "parenteral_route": pharmacopuncture["recommended_route"],
         },

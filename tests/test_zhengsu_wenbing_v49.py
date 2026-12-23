@@ -218,7 +218,7 @@ def test_four_lineage_atlas_and_pairwise_comparator() -> None:
 
 def test_qtmig_53_lpf_nomenclature_4lineage_consensus_and_negative_cpv() -> None:
     assert len(ZHENGSU_53_CATALOG) == 53
-    assert len(CLINICAL_SYMPTOM_SCALE) == 79
+    assert len(CLINICAL_SYMPTOM_SCALE) >= 136
     n_loc = sum(1 for v in ZHENGSU_53_CATALOG.values() if v["kind"] == "location")
     n_nat = sum(1 for v in ZHENGSU_53_CATALOG.values() if v["kind"] == "nature")
     assert n_loc == 20

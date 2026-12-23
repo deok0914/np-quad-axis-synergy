@@ -69,6 +69,11 @@ from nature_radar_2026_engine import (
 )
 from shanghan_jingui_yakjing_catalog import YAKJING_NAME_ALIASES, YAKJING_SUMMARY_DB, get_book_formula_metadata_map
 from zhengsu_quad_axis_engine import get_zhengsu_studio_schema, run_zhengsu_quad_axis_inference
+from human_organoid_transcriptome_registry import (
+    load_organoid_transcriptome_corpus,
+    match_organoid_transcriptome_evidence,
+    refresh_human_organoid_transcriptome_registry,
+)
 from animal_venom_cell_db import (
     ANIMAL_VENOM_CELL_DB_REGISTRY,
     DUAL_ROUTE_ANIMAL_HERB_IDS,
@@ -180,6 +185,7 @@ def api_zhengsu_infer(payload: Dict[str, Any] = Body(...)) -> JSONResponse:
         free_text = str(payload.get("free_text") or "")
         tradition_filter = str(payload.get("tradition_filter") or "all")
         parenteral_route = str(payload.get("parenteral_route") or "auto")
+        anthropometrics = payload.get("anthropometrics") if isinstance(payload.get("anthropometrics"), dict) else None
         top_n = int(payload.get("top_n") or 12)
         res = run_zhengsu_quad_axis_inference(
             PROJECT_ROOT,
@@ -189,10 +195,60 @@ def api_zhengsu_infer(payload: Dict[str, Any] = Body(...)) -> JSONResponse:
             tradition_filter=tradition_filter,
             parenteral_route=parenteral_route,
             top_n=max(3, min(30, top_n)),
+            anthropometrics=anthropometrics,
         )
         return JSONResponse({"ok": True, **res})
     except Exception as exc:
         return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
+
+
+@app.get("/api/organoid-transcriptomes")
+def api_organoid_transcriptomes(
+    q: str = Query(""),
+    tier: str = Query("ALL"),
+    organ: str = Query("ALL"),
+) -> JSONResponse:
+    corpus = load_organoid_transcriptome_corpus(PROJECT_ROOT)
+    ql = q.strip().lower()
+    filtered: List[Dict[str, Any]] = []
+    for st in corpus["studies"]:
+        if tier != "ALL" and st.get("model_tier") != tier:
+            continue
+        if organ != "ALL" and organ not in str(st.get("stage8_organ", "")):
+            continue
+        if ql:
+            hay = " ".join([
+                str(st.get("title", "")),
+                str(st.get("primary_accession", "")),
+                " ".join(st.get("raw_accessions", [])),
+                str(st.get("formula_or_agent_ko", "")),
+                " ".join(st.get("matched_herbs_ko", [])),
+                " ".join(st.get("matched_compounds", [])),
+                str(st.get("organ_system_ko", "")),
+                str(st.get("key_finding_ko", "")),
+            ]).lower()
+            if ql not in hay:
+                continue
+        filtered.append(st)
+    return JSONResponse({
+        "ok": True,
+        "total_corpus_studies": corpus["total_studies"],
+        "curated_core_count": corpus["curated_core_count"],
+        "live_discovered_count": corpus["live_discovered_count"],
+        "last_routine_sync_utc": corpus["last_routine_sync_utc"],
+        "tier_counts": corpus["tier_counts"],
+        "count": len(filtered),
+        "studies": filtered,
+    })
+
+
+@app.post("/api/organoid-transcriptomes/refresh")
+def api_organoid_transcriptomes_refresh() -> JSONResponse:
+    try:
+        res = refresh_human_organoid_transcriptome_registry(PROJECT_ROOT)
+        return JSONResponse(res)
+    except Exception as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=500)
 
 
 @app.get("/api/formulas/compare")
@@ -472,6 +528,27 @@ def api_report_summary(slug: str) -> JSONResponse:
     audit_js = rep_dir / "pmid_integrity_audit.json"
     bundle["manuscript_md_text"] = ms_md.read_text(encoding="utf-8") if ms_md.is_file() else ""
     bundle["pmid_audit"] = json.loads(audit_js.read_text(encoding="utf-8")) if audit_js.is_file() else {}
+
+    # Match active cohort against Human Organoid & Mucosal Raw-Transcriptome Reference Corpus
+    s1_rows = bundle["tables"]["stage1_compounds"]
+    l4_rows = bundle["tables"]["stage4_l4_genes"]
+    herb_sources = [str(r.get("herb_source", "")).split("(")[0].strip() for r in s1_rows if r.get("herb_source")]
+    comp_names = [str(r.get("compound_name", "")).strip() for r in s1_rows if r.get("compound_name")]
+    drug_gene_vec = {}
+    for r in l4_rows:
+        gs = str(r.get("gene_symbol", "")).strip().upper()
+        if gs:
+            val = float(r.get("s_sys", 0.0) or 0.0) + float(r.get("s_gut", 0.0) or 0.0)
+            drug_gene_vec[gs] = val
+    s8_org = (bundle.get("standard", {}).get("stage8_pk_admet") or {}).get("organ_scores", {})
+    bundle["human_organoid_evidence"] = match_organoid_transcriptome_evidence(
+        project_root=PROJECT_ROOT,
+        herb_names_ko=herb_sources,
+        compound_names=comp_names,
+        organ_demand=s8_org if isinstance(s8_org, dict) else {},
+        drug_gene_vector=drug_gene_vec,
+        top_k=6,
+    )
     return JSONResponse(bundle)
 
 
@@ -1271,7 +1348,7 @@ try {
       <div class="flex items-center gap-2">
         <span class="ms-icon text-[#2DD4BF]" aria-hidden="true">biotech</span>
         <span class="font-display font-bold text-white text-[15px] tracking-tight">NP QUAD-AXIS</span>
-        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v5.0</span>
+        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v5.1</span>
       </div>
       <div class="text-[11.5px] text-[#8A92A0] mt-1">10-Stage Translational Systems Pharmacology</div>
     </div>
@@ -1482,69 +1559,99 @@ try {
         <div class="surface-card mb-6">
           <div class="card-header">
             <div>
-              <div class="font-mono-num text-[11px] uppercase tracking-wider text-gut">QTMIG · Quad-Layer Tripartite Mechanistic Inference Graph (CPV &rarr; 53 LPF [20 ACF + 33 PPF] &rarr; CPE &amp; v_patient &rarr; Formulation)</div>
-              <h1 id="heading-zhengsu" tabindex="-1" class="card-title panel-focus-heading mt-0.5">4대 계열 통합 정밀 표현형 문진보드 (79 CPV) &times; 53 잠재 병태생리 인자(LPF) &times; 4대축 전사체·약침 확률 추론 스튜디오</h1>
-              <div class="text-[12px] text-muted mt-0.5">Tri-Layer Bipartite Bayesian Network(<code>TBBN</code> · <code>SLL-SCC</code> 부호화 우도 교차보정 · <code>AST L0&le;8</code> 적응 희소 게이팅)와 4대 임상 계열(상한금궤 복진·사상체질·온병 점막설맥·현대 전문임상 장기병기), Stage 1~9 전사체 역전 코사인(<code>TRS</code> · <code>Z_spec</code>)을 기존 워크스테이션과 비침습적으로 결합하여 <b>[경구]</b> 890처방 순위·4계열 합의 매트릭스·가감비율·자율 신방과 <b>[비경구 독립 트랙]</b> 식물성 단방(1미)·소수복합(2~3미) 추출액 및 <b>정제 베놈 펩타이드·동물세포/ECM 재생 분획</b>을 도출하고 기존 <code>MODE 01/03/05</code> 및 <code>4대 계보도(#tab-atlas)</code>로 직결합니다.</div>
+              <div class="font-mono-num text-[11px] uppercase tracking-wider text-gut">QTMIG · Quad-Layer Tripartite Mechanistic Inference Graph (136 CPV &rarr; 53 LPF [20 ACF + 33 PPF] &rarr; CPE &amp; v_patient &rarr; Formulation + Human Organoid Raw-Transcriptome Radar)</div>
+              <h1 id="heading-zhengsu" tabindex="-1" class="card-title panel-focus-heading mt-0.5">4대 계열 다층 정밀 문진보드 (136 CPV · 사상 KS-15/QSCC · 상한 복진 · 온병 설맥 · 현대 9체질/10분과) &times; 인간 오르가노이드 생데이터 근거 추론</h1>
+              <div class="text-[12px] text-muted mt-0.5">사상의학 표준 소증·체형 문진(<code>KS-15 / SSCQ-P / QSCC II</code>), 상한·금궤 고방 복진·수독·축혈 감별(<code>심하비경·흉협고만·소복급결·소복불인·심하진수음·복부동계</code>), 온병 위기영혈·점막 설진, 현대 9종체질(<code>CCMQ</code>) 및 10대 전문분과(탁독·신병·당뇨미세혈관·생식주기4기·경부점막·완비·뇌신경) 문진표 136항목을 통합하여 <b>[경구]</b> 890처방 순위·가감·신방, <b>[비경구]</b> 식물 추출·정제 베놈/세포 분획, 그리고 <b>[실증 생데이터 근거]</b> 인간 환자/건강인 유래 오르가노이드·점막 생검 전사체(<code>GEO GSE / SRA PRJNA / GSA</code>) 정합도를 동시에 제시합니다.</div>
             </div>
-            <div id="zhengsuDbStatsBadge" class="font-mono-num text-[11.5px] px-3 py-1.5 rounded subtle-box font-semibold">890처방 · 232소재 · 53 LPF 활성</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="btn-ghost text-[11.5px]" onclick="openOrganoidCorpusModal()">
+                <span class="ms-icon" aria-hidden="true">biotech</span><span>인간 오르가노이드 생데이터 레퍼런스</span>
+              </button>
+              <button type="button" id="btnRefreshOrganoidRadarTop" class="btn-ghost text-[11.5px]" onclick="triggerOrganoidRadarRefresh()">
+                <span class="ms-icon" aria-hidden="true">sync</span><span>정기 생데이터 수집</span>
+              </button>
+              <div id="zhengsuDbStatsBadge" class="font-mono-num text-[11.5px] px-3 py-1.5 rounded subtle-box font-semibold">890처방 · 136 CPV · 53 LPF 활성</div>
+            </div>
           </div>
 
           <div class="card-body space-y-4">
             <div>
-              <div class="text-[11.5px] font-semibold text-muted mb-1.5">원클릭 정밀 임상 시나리오 프리셋 (클릭 시 4계열 CPV·체질 자동 입력 및 즉시 추론)</div>
+              <div class="text-[11.5px] font-semibold text-muted mb-1.5">원클릭 정밀 임상 시나리오 프리셋 (클릭 시 다계보 CPV·체질 자동 입력 및 인간 오르가노이드 생데이터 근거 즉시 매칭)</div>
               <div id="zhengsuPresetStrip" class="flex flex-wrap gap-2"></div>
             </div>
 
             <form id="zhengsuInferForm" aria-labelledby="heading-zhengsu" onsubmit="event.preventDefault(); submitZhengsuInference();" class="space-y-4">
               <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                 <div class="md:col-span-3 flex flex-col gap-1">
-                  <label for="zsConstitutionSelect" class="text-[12px] font-semibold text-ink">체질 사전분포 (Sasang 4종 · 9-Type Phenotype)</label>
+                  <label for="zsConstitutionSelect" class="text-[12px] font-semibold text-ink">체질 사전분포 (문진 자동추정 · 사상4종 · 9종체질)</label>
                   <select id="zsConstitutionSelect" name="constitution" onchange="updateAxisCoverageMeter()" class="ui-input px-2.5 py-1.5 text-[12.5px] font-semibold"></select>
                 </div>
-                <div class="md:col-span-3 flex flex-col gap-1">
-                  <label for="zsTraditionFilter" class="text-[12px] font-semibold text-ink">경구 처방 추론 범위</label>
-                  <select id="zsTraditionFilter" name="tradition_filter" class="ui-input px-2.5 py-1.5 text-[12.5px]">
-                    <option value="all" selected>전체 통합 방제 (890방)</option>
-                    <option value="shanghan">Lineage I · 상한금궤 고방 전수 (273방)</option>
-                    <option value="sasang">Lineage II · 동의수세보원 사상방 (69방)</option>
-                    <option value="wenbing">Lineage III · 온병 4대경전 전수 (317방)</option>
-                    <option value="modern_clinical">Lineage IV · 현대 전문임상 전집 (214방)</option>
+                <div class="md:col-span-2 flex flex-col gap-1">
+                  <label for="zsBmiInput" class="text-[12px] font-semibold text-ink">BMI (kg/m², 선택)</label>
+                  <input id="zsBmiInput" name="bmi" type="number" min="13" max="48" step="0.1" placeholder="예: 21.5" class="ui-input px-2.5 py-1.5 text-[12.5px] font-mono-num" />
+                </div>
+                <div class="md:col-span-2 flex flex-col gap-1">
+                  <label for="zsBodyFrameSelect" class="text-[12px] font-semibold text-ink">체형 발달 비율 (KS-15)</label>
+                  <select id="zsBodyFrameSelect" name="body_frame" class="ui-input px-2 py-1.5 text-[12px]">
+                    <option value="">미지정 / 균형</option>
+                    <option value="upper_thoracic">상체·흉곽 발달 우세</option>
+                    <option value="abdominal_robust">복부·요위 장대 우세</option>
+                    <option value="slender_lower">세장형·하체 비중</option>
+                  </select>
+                </div>
+                <div class="md:col-span-2 flex flex-col gap-1">
+                  <label for="zsTraditionFilter" class="text-[12px] font-semibold text-ink">경구 추론 범위</label>
+                  <select id="zsTraditionFilter" name="tradition_filter" class="ui-input px-2 py-1.5 text-[12px]">
+                    <option value="all" selected>전체 통합 (890방)</option>
+                    <option value="shanghan">상한금궤 (273방)</option>
+                    <option value="sasang">사상의학 (69방)</option>
+                    <option value="wenbing">온병전수 (317방)</option>
+                    <option value="modern_clinical">현대임상 (214방)</option>
                   </select>
                 </div>
                 <div class="md:col-span-3 flex flex-col gap-1">
-                  <label for="zsParenteralRoute" class="text-[12px] font-semibold text-ink">비경구·약침 추론 표적 경로</label>
-                  <select id="zsParenteralRoute" name="parenteral_route" class="ui-input px-2.5 py-1.5 text-[12.5px]">
-                    <option value="auto" selected>자동 최적 비경구 경로 (ACF 구획 연동)</option>
+                  <label for="zsParenteralRoute" class="text-[12px] font-semibold text-ink">비경구·약침 표적 경로</label>
+                  <select id="zsParenteralRoute" name="parenteral_route" class="ui-input px-2.5 py-1.5 text-[12px]">
+                    <option value="auto" selected>자동 최적 비경구 경로 (ACF 연동)</option>
                     <option value="acupoint_pharmacopuncture">경혈·배수/모혈 분절 약침 (F_sys=84%)</option>
                     <option value="intra_articular_local">관절강·국소 병소 주사 (f_depot=1.18)</option>
                     <option value="intramuscular_sc">근육·피하 주사 IM/SC (F_sys=88%)</option>
-                    <option value="intravenous">정맥 주사 IV (F_sys=100% · 봉독 원천차단)</option>
+                    <option value="intravenous">정맥 주사 IV (F_sys=100% · 봉독 차단)</option>
                   </select>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-1">
-                  <label for="zsFreeTextInput" class="text-[12px] font-semibold text-ink">자유 임상 표현형 서술 (NLP CPV 파싱)</label>
-                  <input id="zsFreeTextInput" name="free_text" type="text" placeholder="예: 오후발열, 심하비경, 무릎 관절냉통, 장상피화생, 단백뇨..." class="ui-input px-3 py-1.5 text-[12.5px]" />
                 </div>
               </div>
 
-              <!-- 4-LINEAGE DIAGNOSTIC COMPLETENESS & AXIS FILTER BAR -->
+              <div class="flex flex-col gap-1">
+                <label for="zsFreeTextInput" class="text-[12px] font-semibold text-ink">자유 임상 표현형 서술 (NLP CPV 자동 매핑 — 복진·소증·내시경·검사소견 자유 입력)</label>
+                <input id="zsFreeTextInput" name="free_text" type="text" placeholder="예: 따뜻한물 선호, 심하진수음, 기립성현훈, 소복불인, 변기에붙는변, 거품뇨, 조조강직, 자궁경부 HPV..." class="ui-input px-3 py-1.5 text-[12.5px]" />
+              </div>
+
+              <!-- STRUCTURED MULTI-LINEAGE QUESTIONNAIRE TEMPLATE BAR + 4-AXIS FILTER -->
               <div class="subtle-box p-3 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="text-[12px] font-bold text-ink">4대 계열 통합 진단 축 필터 &amp; 실시간 문진 균형도 (4-Lineage CPV Coverage)</div>
+                  <div class="text-[12px] font-bold text-ink">표준 임상 문진표 템플릿 선택 (사상 KS-15/QSCC · 상한 복진 · 온병 설맥 · 현대 9체질/전공분과)</div>
                   <div id="zsAxisBalanceSummary" class="font-mono-num text-[11.5px] text-gut font-semibold">Axis I: 0 · Axis II: 0 · Axis III: 0 · Axis IV: 0</div>
                 </div>
-                <div id="zsAxisFilterBar" role="tablist" aria-label="4대 진단 계열 표현형 필터" class="flex flex-wrap gap-1.5">
-                  <button type="button" role="tab" aria-selected="true" data-axis="ALL" onclick="setZhengsuAxisFilter('ALL')" class="btn-obsidian text-[11.5px] px-2.5 py-1">전체 통합 (79 CPV)</button>
-                  <button type="button" role="tab" aria-selected="false" data-axis="axis_shanghan_yakjing" onclick="setZhengsuAxisFilter('axis_shanghan_yakjing')" class="btn-ghost text-[11.5px] px-2.5 py-1">Axis I · 상한·금궤 체성·복진[Yakjing]</button>
-                  <button type="button" role="tab" aria-selected="false" data-axis="axis_sasang_constitution" onclick="setZhengsuAxisFilter('axis_sasang_constitution')" class="btn-ghost text-[11.5px] px-2.5 py-1">Axis II · 사상·체질·수액·내분비</button>
-                  <button type="button" role="tab" aria-selected="false" data-axis="axis_wenbing_mucosal" onclick="setZhengsuAxisFilter('axis_wenbing_mucosal')" class="btn-ghost text-[11.5px] px-2.5 py-1">Axis III · 온병 위기영혈·점막·설맥</button>
-                  <button type="button" role="tab" aria-selected="false" data-axis="axis_modern_organ_neuro" onclick="setZhengsuAxisFilter('axis_modern_organ_neuro')" class="btn-ghost text-[11.5px] px-2.5 py-1">Axis IV · 현대 전문임상 장기병기·신경혈관</button>
+                <div id="zsTemplateFilterBar" role="tablist" aria-label="임상 문진표 템플릿 선택" class="flex gap-1.5 overflow-x-auto pb-1">
+                  <button type="button" role="tab" aria-selected="true" data-template="ALL" onclick="setZhengsuTemplateFilter('ALL')" class="btn-obsidian text-[11.5px] px-2.5 py-1 flex-none">전체 통합 문진 (136)</button>
+                  <button type="button" role="tab" aria-selected="false" data-template="core_triage" onclick="setZhengsuTemplateFilter('core_triage')" class="btn-ghost text-[11.5px] px-2.5 py-1 flex-none">1단계 핵심 선별 (36)</button>
+                  <button type="button" role="tab" aria-selected="false" data-template="sasang_ks15_sojeung" onclick="setZhengsuTemplateFilter('sasang_ks15_sojeung')" class="btn-ghost text-[11.5px] px-2.5 py-1 flex-none">사상 체형·소증 (KS-15·QSCC)</button>
+                  <button type="button" role="tab" aria-selected="false" data-template="shanghan_fukushin" onclick="setZhengsuTemplateFilter('shanghan_fukushin')" class="btn-ghost text-[11.5px] px-2.5 py-1 flex-none">상한·금궤 복진·수독·어혈</button>
+                  <button type="button" role="tab" aria-selected="false" data-template="wenbing_mucosal" onclick="setZhengsuTemplateFilter('wenbing_mucosal')" class="btn-ghost text-[11.5px] px-2.5 py-1 flex-none">온병 위기영혈·설맥·점막</button>
+                  <button type="button" role="tab" aria-selected="false" data-template="modern_specialty_ccmq" onclick="setZhengsuTemplateFilter('modern_specialty_ccmq')" class="btn-ghost text-[11.5px] px-2.5 py-1 flex-none">현대 9체질(CCMQ)·10분과 전문문진</button>
+                </div>
+                <div id="zsAxisFilterBar" role="tablist" aria-label="4대 진단 계열 표현형 필터" class="flex gap-1.5 overflow-x-auto pb-0.5">
+                  <button type="button" role="tab" aria-selected="true" data-axis="ALL" onclick="setZhengsuAxisFilter('ALL')" class="btn-obsidian text-[11px] px-2 py-0.5 flex-none">4계열 전체 축</button>
+                  <button type="button" role="tab" aria-selected="false" data-axis="axis_shanghan_yakjing" onclick="setZhengsuAxisFilter('axis_shanghan_yakjing')" class="btn-ghost text-[11px] px-2 py-0.5 flex-none">Axis I · 상한·복진[Yakjing]</button>
+                  <button type="button" role="tab" aria-selected="false" data-axis="axis_sasang_constitution" onclick="setZhengsuAxisFilter('axis_sasang_constitution')" class="btn-ghost text-[11px] px-2 py-0.5 flex-none">Axis II · 사상·소증·수액</button>
+                  <button type="button" role="tab" aria-selected="false" data-axis="axis_wenbing_mucosal" onclick="setZhengsuAxisFilter('axis_wenbing_mucosal')" class="btn-ghost text-[11px] px-2 py-0.5 flex-none">Axis III · 온병·점막·설맥</button>
+                  <button type="button" role="tab" aria-selected="false" data-axis="axis_modern_organ_neuro" onclick="setZhengsuAxisFilter('axis_modern_organ_neuro')" class="btn-ghost text-[11px] px-2 py-0.5 flex-none">Axis IV · 현대 9체질·장기분과</button>
                 </div>
                 <div id="zsSelectedTray" class="flex flex-wrap items-center gap-1.5 pt-1 text-[11.5px]"></div>
               </div>
 
               <fieldset class="subtle-box p-3.5 space-y-3 border border-hairline rounded-lg">
-                <legend class="px-2 text-[12px] font-bold text-ink">Observable Clinical Phenotype Vector (CPV · 79항목) 정량 입력 — 양성 중증도(경×0.7 / 중×1.0 / 주×1.5) 및 음성 배제(배제 −0.8)</legend>
+                <legend class="px-2 text-[12px] font-bold text-ink">Observable Clinical Phenotype Vector (CPV · 136항목) 정량 입력 — 양성 중증도(경×0.7 / 중×1.0 / 주×1.5) 및 음성 배제(배제 −0.8)</legend>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <search class="flex-1 min-w-[220px]">
                     <label for="zsSymptomSearch" class="sr-only">임상 표현형 CPV 필터</label>
@@ -2113,6 +2220,33 @@ try {
             </div>
           </div>
         </div>
+
+        <div class="surface-card mt-6">
+          <div class="card-header flex-wrap gap-2">
+            <div>
+              <h2 id="caption-s9-organoid" class="card-title">Stage 9B — 인간 환자/건강인 유래 오르가노이드 &amp; 점막 생검 전사체 생데이터(GEO / SRA / GSA) 실증 근거 매칭</h2>
+              <div class="text-[12px] text-muted">현재 분석 처방·소재의 본초·활성 성분·대사체 및 숙주 표적 유전자 방향이 공개된 인간 오르가노이드·점막 전사체 생데이터(<code>HOTCS</code>)와 정합되는 실증 연구 목록입니다.</div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="btn-ghost text-[12px]" onclick="openOrganoidCorpusModal()">전체 생데이터 탐색</button>
+              <button type="button" class="btn-obsidian text-[12px]" onclick="triggerOrganoidRadarRefresh()">정기 생데이터 갱신</button>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="caption-s9-organoid" class="table-wrapper" style="max-block-size: 360px;">
+            <table class="data-table" id="s9OrganoidTable">
+              <thead>
+                <tr>
+                  <th scope="col">생데이터 번호</th>
+                  <th scope="col">인간 모델 · 기증자 유래</th>
+                  <th scope="col">검증 한약 · 천연물 · 대사체</th>
+                  <th scope="col">정합 본초/유전자 (HOTCS)</th>
+                  <th scope="col">핵심 전사체 실증 결과 &amp; 해석 경계</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- PANEL 7B: NVIDIA BIONEMO 3D POCKET VIEWER (STAGE 2/3) & STAGE 11 DERIVATIVE STUDIO -->
@@ -2545,6 +2679,43 @@ try {
       </div>
     </div>
   </form>
+</dialog>
+
+<!-- HUMAN ORGANOID & MUCOSAL RAW-TRANSCRIPTOME REFERENCE CORPUS MODAL -->
+<dialog id="organoidCorpusDialog" class="app-dialog" closedby="any" aria-labelledby="organoidDialogTitle" style="max-inline-size: min(1080px, 95vw); inline-size: 100%;">
+  <div class="card-header flex-wrap gap-2">
+    <div>
+      <h2 id="organoidDialogTitle" class="card-title">인간 환자/건강인 유래 오르가노이드 &amp; 점막 전사체 생데이터(GEO · SRA · GSA) 레퍼런스 코퍼스</h2>
+      <div id="organoidCorpusStatsLine" class="text-[11.5px] text-muted">NCBI GEO DataSets &amp; Europe PMC 정기 수집 연동</div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <input id="organoidModalSearch" type="search" placeholder="본초·성분·장기·GSE/PRJNA 검색..." oninput="loadOrganoidCorpusTable()" class="ui-input px-2.5 py-1 text-[12px] w-56" />
+      <select id="organoidModalTier" onchange="loadOrganoidCorpusTable()" class="ui-input px-2 py-1 text-[12px]">
+        <option value="ALL">전체 모델 등급</option>
+        <option value="human_3d_organoid">Tier 1 · 인간 3D 오르가노이드</option>
+        <option value="human_patient_mucosal_biopsy">Tier 1B · 인간 환자 점막 생검</option>
+        <option value="human_mucosal_epithelial_model">Tier 2 · 인간 점막 상피·선택성</option>
+      </select>
+      <button type="button" class="btn-ghost text-[12px]" onclick="triggerOrganoidRadarRefresh()">NCBI GEO 정기 갱신</button>
+      <button type="button" class="btn-obsidian text-[12px]" onclick="document.getElementById('organoidCorpusDialog').close()">닫기</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div tabindex="0" role="region" aria-labelledby="organoidDialogTitle" class="table-wrapper" style="max-block-size: 62vh;">
+      <table class="data-table" id="organoidCorpusModalTable">
+        <thead>
+          <tr>
+            <th scope="col">생데이터 번호</th>
+            <th scope="col">장기 · 인간 모델</th>
+            <th scope="col">처방 · 천연물 · 대사체</th>
+            <th scope="col">연관 본초 · 표적 DEG</th>
+            <th scope="col">전사체 핵심 규명 및 임상 번역 가드레일</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
 </dialog>
 
 <script>
@@ -3390,6 +3561,35 @@ async function loadReportData(slug) {
   document.querySelector('#s9Table tbody').innerHTML = (d.tables.stage9_koremap || []).map(r =>
     `<tr><th scope="row" class="font-semibold">${r.indication_cohort}</th><td data-label="역전점수(TRS)" class="font-mono-num font-bold">${Number(r.reversal_score_trs).toFixed(4)}</td><td data-label="Z" class="font-mono-num">${r.z_score}</td><td data-label="BH-FDR" class="font-mono-num">${r.fdr_bh}</td><td data-label="역전 유전자" class="font-mono-num text-[11px]">${r.reversed_genes}</td></tr>`
   ).join('');
+
+  const s9OrgBody = document.querySelector('#s9OrganoidTable tbody');
+  if (s9OrgBody) {
+    const orgEv = d.human_organoid_evidence || [];
+    s9OrgBody.innerHTML = orgEv.length ? orgEv.map(ev => `
+      <tr>
+        <th scope="row" class="font-mono-num text-[11.5px] whitespace-nowrap">
+          <a href="${escHtml(ev.raw_data_url)}" target="_blank" rel="noopener noreferrer" class="text-sys underline font-bold">${escHtml(ev.primary_accession)}</a>
+          <div class="text-[10px] text-muted">${escHtml((ev.raw_accessions || []).slice(1, 3).join(', '))}${ev.n_samples ? ` · n=${ev.n_samples}` : ''}</div>
+        </th>
+        <td data-label="인간 모델" class="text-[11.5px]">
+          <div class="font-semibold text-ink">${escHtml(ev.organ_system_ko)}</div>
+          <div class="text-[10.5px] text-gut font-semibold">${escHtml(ev.donor_origin)}</div>
+        </td>
+        <td data-label="검증 소재" class="text-[11.5px]">
+          <div class="font-semibold">${escHtml(ev.formula_or_agent_ko)}</div>
+          <div class="text-[10.5px] text-muted">${escHtml(ev.assay_type)} (${ev.year})</div>
+        </td>
+        <td data-label="정합도" class="font-mono-num text-[11px]">
+          <div class="font-bold text-gut">HOTCS ${Number(ev.hotcs_direction_concordance || 0).toFixed(2)} · Score ${Number(ev.relevance_score || 0).toFixed(2)}</div>
+          <div class="text-[10.5px] text-ink">${escHtml(ev.match_rationale_ko || '')}</div>
+        </td>
+        <td data-label="실증 결과" class="text-[11.5px] max-w-[380px]">
+          <div class="text-ink">${escHtml(ev.key_finding_ko)}</div>
+          <div class="text-[10.5px] text-muted mt-0.5">가드레일: ${escHtml(ev.translational_guardrail_ko)}</div>
+        </td>
+      </tr>
+    `).join('') : `<tr><td colspan="5" class="text-muted text-[12px]">현재 코호트와 직접 매칭되는 오르가노이드 생데이터가 없습니다. '전체 생데이터 탐색'에서 28+ 코퍼스를 조회할 수 있습니다.</td></tr>`;
+  }
 
   const ts = Date.now();
   const rMeta = CATALOG.completed_reports.find(x => x.slug === slug) || {};
@@ -4778,8 +4978,74 @@ async function filterNatureRadarCorpus() {
 let ZHENGSU_SCHEMA = null;
 let ZHENGSU_SELECTED = {}; // code -> severity (0.7 | 1.0 | 1.5 | -0.8)
 let ZHENGSU_AXIS_FILTER = 'ALL';
+let ZHENGSU_TEMPLATE_FILTER = 'ALL';
 let ZHENGSU_LAST_RESULT = null;
 let ZHENGSU_SORT = { col: 'posterior_prob_pct', dir: 'desc' };
+
+async function openOrganoidCorpusModal() {
+  const dlg = document.getElementById('organoidCorpusDialog');
+  if (!dlg) return;
+  await loadOrganoidCorpusTable();
+  if (!dlg.open) dlg.showModal();
+}
+
+async function loadOrganoidCorpusTable() {
+  const q = document.getElementById('organoidModalSearch')?.value || '';
+  const tier = document.getElementById('organoidModalTier')?.value || 'ALL';
+  const res = await fetch(`/api/organoid-transcriptomes?q=${encodeURIComponent(q)}&tier=${encodeURIComponent(tier)}`);
+  const js = await res.json();
+  if (!js.ok) return;
+  const stLine = document.getElementById('organoidCorpusStatsLine');
+  if (stLine) {
+    stLine.textContent = `총 ${js.total_corpus_studies}편 (검증 코어 ${js.curated_core_count}편 + 실시간 정기수집 ${js.live_discovered_count}편) · 최근 정기 스캔: ${js.last_routine_sync_utc || '-'}`;
+  }
+  const tbody = document.querySelector('#organoidCorpusModalTable tbody');
+  if (!tbody) return;
+  tbody.innerHTML = (js.studies || []).map(st => `
+    <tr>
+      <th scope="row" class="font-mono-num text-[11.5px] whitespace-nowrap">
+        <a href="${escHtml(st.raw_data_url)}" target="_blank" rel="noopener noreferrer" class="text-sys underline font-bold">${escHtml(st.primary_accession)}</a>
+        <div class="text-[10px] text-muted">${escHtml((st.raw_accessions || []).slice(1, 3).join(', '))}${st.pmid ? ` · PMID:${escHtml(st.pmid)}` : ''}</div>
+      </th>
+      <td data-label="장기·모델" class="text-[11.5px]">
+        <div class="font-semibold text-ink">${escHtml(st.organ_system_ko)}</div>
+        <div class="text-[10.5px] text-gut font-semibold">${escHtml(st.donor_origin)}</div>
+      </td>
+      <td data-label="처방·천연물" class="text-[11.5px]">
+        <div class="font-bold text-ink">${escHtml(st.formula_or_agent_ko)}</div>
+        <div class="text-[10.5px] text-muted">${escHtml(st.assay_type)} (${st.year}${st.n_samples ? ` · n=${st.n_samples}` : ''})</div>
+      </td>
+      <td data-label="연관 본초·DEG" class="font-mono-num text-[11px]">
+        <div class="text-ink">${escHtml((st.matched_herbs_ko || []).join(', ') || '-')}</div>
+        <div class="text-[10.5px] text-gut">↑${escHtml((st.up_genes || []).slice(0, 4).join(','))} / ↓${escHtml((st.down_genes || []).slice(0, 4).join(','))}</div>
+      </td>
+      <td data-label="핵심 결과" class="text-[11.5px] max-w-[380px]">
+        <div class="text-ink">${escHtml(st.key_finding_ko)}</div>
+        <div class="text-[10.5px] text-muted mt-0.5">가드레일: ${escHtml(st.translational_guardrail_ko)}</div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function triggerOrganoidRadarRefresh() {
+  try {
+    const res = await fetch('/api/organoid-transcriptomes/refresh', { method: 'POST' });
+    const js = await res.json();
+    if (!js.ok) {
+      showNoticeDialog('생데이터 레이더 갱신 오류', js.error || '갱신 실패', 'warning');
+      return;
+    }
+    showNoticeDialog(
+      '인간 오르가노이드 전사체 생데이터 정기 스캔 완료',
+      `모드: ${js.sync_mode}\n조회 엔드포인트: ${js.queried_endpoints}개 (NCBI GEO DataSets & Europe PMC)\n신규 추가 생데이터: ${js.newly_discovered_count}건\n현재 보유 레퍼런스 총계: ${js.total_studies}편\n최근 동기화(UTC): ${js.last_routine_sync_utc}`,
+      'biotech'
+    );
+    const dlg = document.getElementById('organoidCorpusDialog');
+    if (dlg && dlg.open) await loadOrganoidCorpusTable();
+  } catch (e) {
+    showNoticeDialog('생데이터 갱신 실패', e.message, 'warning');
+  }
+}
 
 async function ensureZhengsuStudioReady() {
   if (ZHENGSU_SCHEMA) return;
@@ -4790,7 +5056,8 @@ async function ensureZhengsuStudioReady() {
     ZHENGSU_SCHEMA = js;
     const badge = document.getElementById('zhengsuDbStatsBadge');
     if (badge) {
-      badge.textContent = `${js.total_formulas}처방 · ${js.total_herbs}소재 · ${js.total_lpf_factors || js.total_zhengsu} LPF 활성`;
+      const orgCnt = ((js.organoid_corpus_summary || {}).total_studies) || 28;
+      badge.textContent = `${js.total_formulas}처방 · ${js.total_symptoms_scale} CPV · ${orgCnt} 오르가노이드 생데이터`;
     }
     const cSel = document.getElementById('zsConstitutionSelect');
     if (cSel) {
@@ -4844,9 +5111,30 @@ function setZhengsuAxisFilter(axisId) {
   document.querySelectorAll('#zsAxisFilterBar [role="tab"]').forEach(btn => {
     const active = btn.dataset.axis === ZHENGSU_AXIS_FILTER;
     btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    btn.className = (active ? 'btn-obsidian' : 'btn-ghost') + ' text-[11.5px] px-2.5 py-1';
+    btn.className = (active ? 'btn-obsidian' : 'btn-ghost') + ' text-[11px] px-2 py-0.5 flex-none';
+    if (active) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
   renderZhengsuSymptomDomains(document.getElementById('zsSymptomSearch')?.value || '');
+}
+
+function setZhengsuTemplateFilter(tmplId) {
+  ZHENGSU_TEMPLATE_FILTER = tmplId || 'ALL';
+  document.querySelectorAll('#zsTemplateFilterBar [role="tab"]').forEach(btn => {
+    const active = btn.dataset.template === ZHENGSU_TEMPLATE_FILTER;
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    btn.className = (active ? 'btn-obsidian' : 'btn-ghost') + ' text-[11.5px] px-2.5 py-1 flex-none';
+    if (active) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  renderZhengsuSymptomDomains(document.getElementById('zsSymptomSearch')?.value || '');
+}
+
+async function applyInferredConstitution(constId) {
+  const cSel = document.getElementById('zsConstitutionSelect');
+  if (cSel && constId) {
+    cSel.value = constId;
+    updateAxisCoverageMeter();
+    await submitZhengsuInference();
+  }
 }
 
 function updateAxisCoverageMeter() {
@@ -4908,6 +5196,8 @@ function renderZhengsuSymptomDomains(filterQuery = '') {
     const items = (dom.items || []).filter(it => {
       const itAxis = it.lineage_axis || dom.lineage_axis || 'axis_modern_organ_neuro';
       if (ZHENGSU_AXIS_FILTER !== 'ALL' && itAxis !== ZHENGSU_AXIS_FILTER) return false;
+      const itTemplates = it.templates || ['ALL'];
+      if (ZHENGSU_TEMPLATE_FILTER !== 'ALL' && !itTemplates.includes(ZHENGSU_TEMPLATE_FILTER)) return false;
       return !q || it.label_ko.toLowerCase().includes(q) || (it.keywords || []).some(k => k.toLowerCase().includes(q));
     });
     if (!items.length) return '';
@@ -5006,14 +5296,20 @@ async function submitZhengsuInference() {
   const tradition_filter = document.getElementById('zsTraditionFilter')?.value || 'all';
   const parenteral_route = document.getElementById('zsParenteralRoute')?.value || 'auto';
   const free_text = document.getElementById('zsFreeTextInput')?.value || '';
+  const bmiVal = document.getElementById('zsBmiInput')?.value || '';
+  const frameVal = document.getElementById('zsBodyFrameSelect')?.value || '';
+  const anthropometrics = {
+    bmi: bmiVal ? Number(bmiVal) : null,
+    body_frame: frameVal || null,
+  };
 
   if (btn) btn.disabled = true;
-  out.innerHTML = `<div class="surface-card p-5 text-[13px] text-muted">QTMIG 53-LPF (20 ACF + 33 PPF) AST 게이팅 · 890 경구처방 4계열 합의 및 비경구(식물 다중용매 + 정제 베놈·세포재생) 확률 추론 중...</div>`;
+  out.innerHTML = `<div class="surface-card p-5 text-[13px] text-muted">QTMIG 136-CPV &rarr; 53-LPF (AST L0&le;8) · 체질 자동 판별 · 890 경구처방 · 비경구 약침 · 인간 오르가노이드 전사체 생데이터(HOTCS) 정합 추론 중...</div>`;
   try {
     const res = await fetch('/api/zhengsu/infer', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ symptoms, constitution, tradition_filter, parenteral_route, free_text, top_n: 12 }),
+      body: JSON.stringify({ symptoms, constitution, tradition_filter, parenteral_route, free_text, anthropometrics, top_n: 12 }),
     });
     const js = await res.json();
     if (!js.ok) {
@@ -5137,6 +5433,8 @@ function renderZhengsuInferenceResult() {
   const dn = js.oral_de_novo_synthesis || {};
   const ph = js.pharmacopuncture_analysis || {};
   const bioRows = ph.parenteral_venom_cell_biologics || [];
+  const orgEvidence = js.human_organoid_evidence || [];
+  const constAssess = diff.constitutional_assessment || {};
 
   const vEntries = Object.entries(diff.v_patient_signature || {})
     .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
@@ -5190,6 +5488,18 @@ function renderZhengsuInferenceResult() {
         </div>
         <div class="font-mono-num text-[11.5px] px-2.5 py-1 rounded subtle-box">${escHtml((diff.constitution || {}).label_ko || '')}</div>
       </div>
+      ${(constAssess.sasang_probabilities || []).length ? `
+        <div class="px-5 py-2.5 border-b border-hairline subtle-box flex flex-wrap items-center justify-between gap-2 text-[11.8px]">
+          <div>
+            <b class="text-ink">문진(소증·체형·CCMQ) 기반 체질 확률 추정:</b>
+            <span class="font-mono-num text-sys font-semibold ml-1">사상 1위: ${escHtml(constAssess.sasang_probabilities[0].label_ko.split(' (')[0])} (${constAssess.sasang_probabilities[0].probability_pct}%)</span>
+            ${(constAssess.nine_type_probabilities || []).length ? `<span class="font-mono-num text-gut font-semibold ml-2">· 9종체질 1위: ${escHtml(constAssess.nine_type_probabilities[0].label_ko.split('] ')[1] || constAssess.nine_type_probabilities[0].label_ko)} (${constAssess.nine_type_probabilities[0].probability_pct}%)</span>` : ''}
+          </div>
+          ${constAssess.recommended_constitution_id && constAssess.recommended_constitution_id !== ((diff.constitution || {}).id) ? `
+            <button type="button" class="btn-ghost text-[11px] px-2.5 py-0.5" onclick="applyInferredConstitution('${escHtml(constAssess.recommended_constitution_id)}')">추정 체질(${escHtml(constAssess.recommended_label_ko.split(' (')[0])}) 사전분포로 즉시 재적용 &rarr;</button>
+          ` : '<span class="font-mono-num text-[11px] text-gut font-semibold">현재 체질 사전분포 반영됨</span>'}
+        </div>
+      ` : ''}
       <div class="card-body grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-3 subtle-box p-3.5 space-y-2">
           <div class="text-[12px] font-bold text-sys">Anatomical Compartment Factors (ACF · #01~#20)</div>
@@ -5293,6 +5603,7 @@ function renderZhengsuInferenceResult() {
                 <th scope="row" class="text-[12px]">
                   <div class="font-bold text-ink">#${r.rank} ${escHtml(r.korean_name)}</div>
                   <div class="text-[11px] text-muted">${escHtml(r.category)} · ${escHtml(r.confidence_grade)}</div>
+                  ${(r.organoid_evidence_badges || []).length ? `<div class="flex flex-wrap gap-1 mt-1">${r.organoid_evidence_badges.map(b => `<span class="font-mono-num text-[10px] px-1.5 py-0.5 rounded bg-[#0F766E]/12 text-gut font-semibold">Organoid ${escHtml(b)}</span>`).join('')}</div>` : ''}
                 </th>
                 <td data-label="사후확률" class="font-mono-num font-bold text-gut text-[13px]">${Number(r.posterior_prob_pct).toFixed(2)}%</td>
                 <td data-label="LPF 정합도" class="font-mono-num">${Number(r.s_zhengsu).toFixed(3)}</td>
@@ -5363,6 +5674,39 @@ function renderZhengsuInferenceResult() {
             <button type="button" class="btn-obsidian text-[12px]" onclick='loadZhengsuHerbsIntoOralCart(${JSON.stringify(dn.herbs || [])}, "QTMIG_DeNovo_5Herb")'>이 신방으로 10-Stage 실행 &rarr;</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- 3B. HUMAN PATIENT/DONOR ORGANOID & MUCOSAL RAW-TRANSCRIPTOME EVIDENCE GROUNDING -->
+    <div class="surface-card">
+      <div class="card-header flex-wrap gap-2">
+        <div>
+          <h2 class="card-title">Step 2D · 인간 환자/건강인 유래 오르가노이드 &amp; 점막 생검 전사체 생데이터(GEO / SRA / GSA) 실증 근거</h2>
+          <div class="text-[12px] text-muted">현재 문진에서 도출된 병태 엔도타입(<code>CPE</code>)·표적 장기 점막 및 상위 추천 처방/본초를 실제 인간 오르가노이드·점막 전사체 생데이터(<code>HOTCS</code> 유전자 방향 정합도)와 자동 교차 검증한 근거입니다.</div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" class="btn-ghost text-[11.5px]" onclick="openOrganoidCorpusModal()">전체 생데이터 레퍼런스 보기</button>
+          <button type="button" class="btn-obsidian text-[11.5px]" onclick="triggerOrganoidRadarRefresh()">정기 생데이터 스캔 갱신</button>
+        </div>
+      </div>
+      <div class="card-body grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+        ${orgEvidence.length ? orgEvidence.map(ev => `
+          <div class="subtle-box p-3.5 flex flex-col justify-between space-y-2">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <a href="${escHtml(ev.raw_data_url)}" target="_blank" rel="noopener noreferrer" class="font-mono-num text-[11.5px] font-bold text-sys underline">${escHtml(ev.primary_accession)}${ev.n_samples ? ` (n=${ev.n_samples})` : ''} &nearr;</a>
+                <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded surface-card text-gut font-bold">HOTCS ${Number(ev.hotcs_direction_concordance || 0).toFixed(2)}</span>
+              </div>
+              <div class="text-[11px] font-semibold text-gut">${escHtml(ev.donor_origin)}</div>
+              <div class="font-bold text-[12.5px] text-ink leading-snug">${escHtml(ev.formula_or_agent_ko)}</div>
+              <div class="text-[11.5px] text-ink leading-relaxed">${escHtml(ev.key_finding_ko)}</div>
+            </div>
+            <div class="pt-1.5 border-t border-hairline space-y-1 text-[10.8px]">
+              <div class="font-semibold text-sys">${escHtml(ev.match_rationale_ko)}</div>
+              <div class="text-muted">번역 한계 가드레일: ${escHtml(ev.translational_guardrail_ko)}</div>
+            </div>
+          </div>
+        `).join('') : '<div class="text-muted text-[12px] col-span-full">직접 매칭되는 인간 오르가노이드 생데이터 항목이 없습니다. 우측 상단 버튼에서 전체 레퍼런스를 조회할 수 있습니다.</div>'}
       </div>
     </div>
 
