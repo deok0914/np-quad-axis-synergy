@@ -89,7 +89,7 @@ HERBS_ANIMAL_VENOM_CELL_EXTRA: List[Tuple[str, str, str, str, str, str, str]] = 
         "정제봉독(스위트비베놈·효소제거)",
         "Purified Sweet Bee Venom (PLA2-Depleted Melittin)",
         "Apis mellifera Purified Melittin Fraction",
-        "주사전용·정제베놈펩타이드(VenomKB/Tox-Prot)",
+        "주사전용·동물성정제베놈(VenomKB/Tox-Prot)",
         "raw",
     ),
     (
@@ -98,7 +98,7 @@ HERBS_ANIMAL_VENOM_CELL_EXTRA: List[Tuple[str, str, str, str, str, str, str]] = 
         "아파민분획(봉독신경펩타이드)",
         "Purified Apamin Neuro-Peptide Fraction",
         "Apis mellifera Apamin (UniProt P01500)",
-        "주사전용·정제베놈펩타이드(Tox-Prot/THPdb2)",
+        "주사전용·동물성정제베놈(Tox-Prot/THPdb2)",
         "raw",
     ),
     (
@@ -107,7 +107,7 @@ HERBS_ANIMAL_VENOM_CELL_EXTRA: List[Tuple[str, str, str, str, str, str, str]] = 
         "자하거가수분해추출액(세포영양약침)",
         "Depyrogenated Placental Trophic Hydrolysate (<5 kDa)",
         "Mammalian Placental Trophic Oligopeptide Fraction",
-        "주사전용·동물세포조직재생(THPdb2/MatrisomeDB)",
+        "주사전용·동물성조직세포재생(THPdb2/MatrisomeDB)",
         "raw",
     ),
     (
@@ -116,7 +116,7 @@ HERBS_ANIMAL_VENOM_CELL_EXTRA: List[Tuple[str, str, str, str, str, str, str]] = 
         "PDRN(연어세포DNA재생분획)",
         "Polydeoxyribonucleotide (Purified Germ-Cell DNA Salvage Fraction)",
         "Oncorhynchus keta Purified PDRN Fraction",
-        "주사전용·동물세포조직재생(THPdb2/ChEMBL)",
+        "주사전용·동물성조직세포재생(THPdb2/ChEMBL)",
         "raw",
     ),
     (
@@ -125,7 +125,7 @@ HERBS_ANIMAL_VENOM_CELL_EXTRA: List[Tuple[str, str, str, str, str, str, str]] = 
         "녹용10kDa한외여과분획(정제녹용약침)",
         "Ultrafiltered Velvet Antler Matrikine Peptide (<10 kDa)",
         "Cervus nippon Depyrogenated Matrisome Fraction",
-        "주사전용·동물세포조직재생(MatrisomeDB2)",
+        "주사전용·동물성조직세포재생(MatrisomeDB2)",
         "raw",
     ),
     (
@@ -134,7 +134,7 @@ HERBS_ANIMAL_VENOM_CELL_EXTRA: List[Tuple[str, str, str, str, str, str, str]] = 
         "수질정제히루딘분획(항혈전펩타이드)",
         "Affinity-Purified Hirudin-Mimetic Peptide Fraction",
         "Hirudo nipponia Purified Thrombin-Inhibitor Fraction",
-        "주사전용·정제베놈펩타이드(Tox-Prot/THPdb2)",
+        "주사전용·동물성정제베놈(Tox-Prot/THPdb2)",
         "raw",
     ),
     (
@@ -143,7 +143,25 @@ HERBS_ANIMAL_VENOM_CELL_EXTRA: List[Tuple[str, str, str, str, str, str, str]] = 
         "오공전갈정제진통펩타이드(Nav1.7분획)",
         "Chromatographic Nav1.7-Selective Venom Peptide (Ssm6a Class)",
         "Scolopendra subspinipes Purified Peptide (UniProt D2Y1X8)",
-        "주사전용·정제베놈펩타이드(VenomKB/DBAASP)",
+        "주사전용·동물성정제베놈(VenomKB/DBAASP)",
+        "raw",
+    ),
+    (
+        "H233",
+        "snake_venom_cobrotoxin_salmosin_inj",
+        "정제사독(살모사·코브라무출혈진통분획)",
+        "Purified Snake Venom Analgesic/Disintegrin Fraction (SVMP-Depleted)",
+        "Gloydius brevicaudus / Naja atra Purified Cobrotoxin-Salmosin",
+        "주사전용·동물성정제베놈(Tox-Prot/VenomKB)",
+        "raw",
+    ),
+    (
+        "H234",
+        "atelocollagen_matrikine_scaffold_inj",
+        "아텔로콜라겐(텔로펩타이드제거조직수복분획)",
+        "Telopeptide-Cleaved Atelocollagen & ECM Matrikine Fraction",
+        "Porcine/Bovine Telopeptide-Depleted Type-I Atelocollagen",
+        "주사전용·동물성조직세포재생(MatrisomeDB2)",
         "raw",
     ),
     # --- B. ORAL-ONLY ANIMAL NATURAL PRODUCTS (H228..H231) ---
@@ -196,7 +214,7 @@ HERBS_ANIMAL_VENOM_CELL_EXTRA: List[Tuple[str, str, str, str, str, str, str]] = 
 ]
 
 # Route Governance Sets
-PARENTERAL_ONLY_BIOLOGIC_HERB_IDS: Set[str] = {"H221", "H222", "H223", "H224", "H225", "H226", "H227"}
+PARENTERAL_ONLY_BIOLOGIC_HERB_IDS: Set[str] = {"H221", "H222", "H223", "H224", "H225", "H226", "H227", "H233", "H234"}
 ORAL_ONLY_ANIMAL_HERB_IDS: Set[str] = {
     "H53", "H84", "H85", "H90", "H91", "H125", "H148", "H155", "H156",
     "H157", "H164", "H165", "H201", "H210", "H217", "H228", "H229", "H230", "H231",
@@ -336,6 +354,10 @@ HERB_COMPOUNDS_ANIMAL_VENOM_CELL_EXTRA: List[Tuple[str, str, float, float, float
     ("H225", "C136", 10.0, 1.0, 1.0, 0.5, True),
     ("H226", "C148", 6.5, 1.0, 1.0, 0.3, False),
     ("H227", "C149", 4.5, 1.0, 1.0, 0.3, False),
+    ("H233", "C149", 3.2, 1.0, 1.0, 0.25, False),
+    ("H233", "C143", 1.8, 1.0, 1.0, 0.25, False),
+    ("H234", "C147", 24.0, 1.0, 1.0, 0.4, True),
+    ("H234", "C144", 12.0, 1.0, 1.0, 0.4, True),
     # Oral-Only Animal Natural Products (digested into absorbable small peptides/nucleosides/catecholamides)
     ("H228", "C147", 18.0, 1.0, 1.1, 0.9, True),
     ("H228", "C136", 12.0, 1.0, 1.0, 0.8, True),
@@ -540,6 +562,38 @@ PARENTERAL_BIOLOGIC_SPECS: Dict[str, Dict[str, Any]] = {
         "safety_protocol_ko": "경구(장간순환 FXR/TGR5) 및 약침(신경염증·간담 분절) 양용 가능 · 주사 시 임계미셀농도(CMC) 이하 희석 완충 필수",
         "primary_indications_ko": "미세아교세포 신경염증, 두개·경추성 뇌피로, 간담 습열·담즙정체, 소포체 스트레스",
     },
+    "H233": {
+        "herb_id": "H233",
+        "name_ko": "정제 사독 약침 분획 (살모사 Salmosin·디스인테그린 / 코브라 단쇄 Cobrotoxin 무출혈 정제분획)",
+        "source_db": "UniProt Tox-Prot (P60770/O93516) · VenomKB v2.0 · DBAASP v3",
+        "biologic_class": "Animal_Venom_Analgesic_Disintegrin_Peptide",
+        "purification_process_ko": "이온교환·겔여과 크로마토그래피 (출혈성 금속단백분해효소 SVMP·거대 응고독소 >99.5% 제거 + 초미세용량 동결건조)",
+        "mode05_method": "water_ultrafiltered",
+        "allowed_routes": {"acupoint_pharmacopuncture", "intra_articular_local"},  # Strictly blocked in IV!
+        "standard_conc_mg_ml": 0.02,
+        "mrgprx2_risk": 0.27,
+        "hemolysis_risk": 0.16,
+        "wfi_precip_risk": 0.04,
+        "gi_oral_bioavailability_pct": 0.3,
+        "safety_protocol_ko": "미정제 원사독(SVMP 출혈독·조직괴사) 주사 절대 금기 · 크로마토그래피 정제 미세용량(μg 단위) 피내 스킨테스트 필수 · 정맥(IV) 금기",
+        "primary_indications_ko": "난치성 만성 신경병증성 통증, 중추감작 척추·관절 동통, 삼차신경통, 활막 혈관신생 억제",
+    },
+    "H234": {
+        "herb_id": "H234",
+        "name_ko": "아텔로콜라겐 · 매트리킨 스캐폴드 분획 (텔로펩타이드 항원 제거 Type I 조직수복 제제)",
+        "source_db": "MatrisomeDB 2.0 · THPdb2",
+        "biologic_class": "Animal_ECM_Atelocollagen_Scaffold",
+        "purification_process_ko": "펩신 효소 처리로 양 말단 항원성 텔로펩타이드(Telopeptide) 선택 절단 + 무균 탈내독소 등장 재구성",
+        "mode05_method": "water_ultrafiltered",
+        "allowed_routes": {"acupoint_pharmacopuncture", "intra_articular_local", "intramuscular_sc"},  # Strictly blocked in IV (embolism risk)!
+        "standard_conc_mg_ml": 6.00,
+        "mrgprx2_risk": 0.08,
+        "hemolysis_risk": 0.03,
+        "wfi_precip_risk": 0.07,
+        "gi_oral_bioavailability_pct": 6.0,
+        "safety_protocol_ko": "경구용 조아교(젤라틴) 주사 전환 절대 금지 · 말단 텔로펩타이드 제거 GMP 아텔로콜라겐만 건·인대·관절 주위 국소 주입(혈관 내 IV 주입 금기)",
+        "primary_indications_ko": "회전근개·아킬레스·외측상과 힘줄 부분파열, 인대 이완·만성 건병증 구조 수복, 연골하 기질 보강",
+    },
 }
 
 TUTORIAL_ENCYCLOPEDIA_ANIMAL_VENOM_CELL: Dict[str, Tuple[str, str]] = {
@@ -590,6 +644,14 @@ TUTORIAL_ENCYCLOPEDIA_ANIMAL_VENOM_CELL: Dict[str, Tuple[str, str]] = {
     "정제웅담우황분획(TUDCA·타우린)": (
         "고·감(苦甘), 량(涼) / 간·담·심·뇌 [경구·주사 겸용 정제 저분자] — 청열해독·이담호간·식풍개규",
         "고순도 포합담즙산 TUDCA/UDCA와 타우린이 경구 장간순환(FXR/TGR5)과 비경구 분절 투여 양쪽에서 미세아교세포 NLRP3 신경염증과 소포체 스트레스를 억제합니다.",
+    ),
+    "정제사독(살모사·코브라무출혈진통분획)": (
+        "신·미온(辛微溫), 정제미량 / 경락·근골·신경근 분절 [주사·약침 전용] — 수풍통락(搜風通絡)·진경지통 (출혈독 SVMP 제거 정제분획)",
+        "크로마토그래피로 출혈성 금속단백분해효소(SVMP)를 제거한 살모사 디스인테그린(Salmosin)·코브라 단쇄 신경독(Cobrotoxin) 미세용량 분획이 α7-nAChR/무스카린성 하행 진통 경로와 통각 이온채널을 조율합니다(정맥 IV 절대 금기).",
+    ),
+    "아텔로콜라겐(텔로펩타이드제거조직수복분획)": (
+        "감·평(甘平) / 근건·인대·관절주위 기질 [주사·약침 전용] — 보익근건(補益筋腱)·전충기질 (텔로펩타이드 항원 제거 ECM 스캐폴드)",
+        "펩신 처리로 면역원성 말단 텔로펩타이드를 제거한 제1형 아텔로콜라겐과 Pro-Hyp 매트리킨(MatrisomeDB 2.0)이 부분 파열된 건·인대 결손부에서 섬유아세포 정렬과 건-골 접합부 기질 재생을 유도합니다(혈관 내 IV 금기).",
     ),
 }
 

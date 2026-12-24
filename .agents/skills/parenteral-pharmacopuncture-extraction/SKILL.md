@@ -3,9 +3,9 @@ name: parenteral-pharmacopuncture-extraction
 description: Executes and audits non-oral Parenteral / Injectable & Pharmacopuncture (약침·한약 주사제) formulations across 10 multi-solvent extraction methods (steam distillation, water+80% EtOH precipitation 수침법, 10 kDa ultrafiltration, continuous 5-99% ethanol gradient, supercritical CO2, SC-CO2+EtOH, ethyl acetate, n-butanol, NaDES, cosolvent/HP-beta-CD) and 4 parenteral routes (acupoint pharmacopuncture, IM/SC, IV, intra-articular) using FastSolv/BigSolDB 3D Hansen solubility thermodynamics, MRGPRX2 mast-cell anaphylactoid QSAR, and e-Hemolytic-Saponin RBC lysis safety screening.
 ---
 
-# Parenteral / Pharmacopuncture Multi-Solvent Extraction & Safety Skill (`v4.8`)
+# Parenteral / Pharmacopuncture Multi-Solvent Extraction, Animal Tissue/Cell Regenerative & Purified Animal Venom Safety Skill (`v5.3`)
 
-Extends the `NP Quad-Axis` platform to non-oral **Injectable / Pharmacopuncture (`administration_route="injectable"`)** formulations while keeping the existing **Oral (`administration_route="oral"`)** model 100% intact.
+Extends the `NP Quad-Axis` platform to non-oral **Injectable / Pharmacopuncture (`administration_route="injectable"`)** formulations across both **botanical multi-solvent extractions (`10` solvent regimes)** and **parenteral-only animal pharmacopunctures (`동물 조직·세포 재생 분획`: 녹용 `10 kDa`, 자하거 `<5 kDa`, `PDRN`, 아텔로콜라겐; `정제 동물독 펩타이드`: 스위트비베놈, 아파민, 정제사독[`Salmosin/Cobrotoxin`], 오공 `Nav1.7`, 히루딘; strict `IV` blockade for 봉독·사독·아텔로콜라겐)** while keeping the existing **Oral (`administration_route="oral"`)** model 100% intact.
 
 ## Core Design Principles
 

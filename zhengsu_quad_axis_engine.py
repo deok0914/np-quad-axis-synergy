@@ -71,6 +71,10 @@ from human_organoid_transcriptome_registry import (
     load_organoid_transcriptome_corpus,
     match_organoid_transcriptome_evidence,
 )
+from clinical_intake_questionnaire import (
+    compile_intake_questionnaire,
+    get_clinical_intake_schema,
+)
 
 logger = logging.getLogger("zhengsu_quad_axis_engine")
 
@@ -1638,6 +1642,16 @@ def estimate_constitution_from_cpv(
         ccmq_logits["wangqi_yangxu"] += 0.75
         traces.append("세장·하체 중심 체형 반영")
 
+    # Direct behavioral/physiological constitutional log-odds from structured patient intake answers
+    c_priors = anth.get("const_priors") if isinstance(anth.get("const_priors"), dict) else {}
+    for cid, c_delta in c_priors.items():
+        if cid in sasang_logits:
+            sasang_logits[cid] += float(c_delta) * 0.58
+        if cid in ccmq_logits:
+            ccmq_logits[cid] += float(c_delta) * 0.58
+    if c_priors:
+        traces.append("환자 문진(한출반응·음수온도·배변민감도·수면·기질) 체질 우도 직접 반영")
+
     # Implicit mapping from general CPV weights + explicit const_hints on KS-15 / CCMQ items
     for item in merged_inputs:
         s_meta = SYMPTOM_BY_CODE.get(item["code"])
@@ -3027,7 +3041,7 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
     # --------------------------------------------------------------------------
     biologic_candidates: List[Dict[str, Any]] = []
     for bio_hid, bspec in PARENTERAL_BIOLOGIC_SPECS.items():
-        if bio_hid not in herbs_idx:
+        if bio_hid not in herbs_idx or bio_hid not in PARENTERAL_ONLY_BIOLOGIC_HERB_IDS:
             continue
         # Enforce strict route gate (e.g., Sweet Bee Venom Melittin strictly blocked in IV due to DBAASP RBC pore hemolysis!)
         if recommended_route not in bspec["allowed_routes"]:
@@ -3094,7 +3108,7 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
             f"활성 Anatomical Compartment Factors({', '.join(x['short_ko'] for x in act_locs[:2])})와 "
             f"Pathophysiological Perturbation Factors({', '.join(x['short_ko'] for x in act_nats[:2])})가 "
             f"국소 신경-면역·미세혈관 데포(Wing B, f_depot≥1.0) 및 혈중 직격 순환(Wing A) 기전과 직접 정합됩니다. "
-            f"{screened_botanical_count}종 식물성 본초 × 8종 추출공정 단방(1미)·소수(2~3미) 추출액 및 정제 베놈/세포재생 분획이 주치료로 유효합니다."
+            f"{screened_botanical_count}종 식물성 본초 × 8종 추출공정 단방(1미)·소수(2~3미) 추출액 및 비경구 전용 동물성 약침(동물 조직·세포 재생 & 정제 동물독[베놈] 분획)이 주치료로 유효합니다."
         )
     elif all_luminal_chronic or (def_idx >= 0.65 and not has_high_depot_loc) or (gamma_gut >= 0.72 and not has_high_depot_loc):
         tier_code = "Tier_C_Oral_Mandatory"
@@ -3109,7 +3123,7 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
         tier_badge_ko = f"Tier B · Dual-Route Synergistic Endotype — Segmental & Systemic Parenteral Viable (비경구 커버리지 {parenteral_coverage_pct}%)"
         feasibility_summary_ko = (
             f"Composite Pathophysiological Endotype({z_diff['composite_syndrome_ko']})의 전사체 수요 벡터(v_patient)에 대해 "
-            f"배수·모혈 분절 경로({segmental_acupoint_guide_ko}) 및 전신 혈중 순환(F_sys=84~88%)으로 직격 가능한 단방(1미)·소수(2~3미) 식물 추출물 및 정제 베놈/세포 유래 분획을 독립 추론했습니다."
+            f"배수·모혈 분절 경로({segmental_acupoint_guide_ko}) 및 전신 혈중 순환(F_sys=84~88%)으로 직격 가능한 단방(1미)·소수(2~3미) 식물 추출물 및 비경구 전용 동물성 약침(조직·세포 재생 & 정제 동물독 분획)을 독립 추론했습니다."
         )
 
     combined_out = sorted(single_out[:3] + few_out[:4], key=lambda r: r["rank_score"], reverse=True)
@@ -3122,16 +3136,17 @@ def evaluate_pharmacopuncture_feasibility_and_proposals(
         "segmental_acupoint_guide_ko": segmental_acupoint_guide_ko,
         "screened_botanical_herbs": screened_botanical_count,
         "screened_extraction_regimes": len(CANDIDATE_PARENTERAL_EXTRACTION_REGIMES),
+        "screened_animal_biologics": len(PARENTERAL_ONLY_BIOLOGIC_HERB_IDS),
         "parenteral_coverage_pct": parenteral_coverage_pct,
         "luminal_only_share_pct": luminal_only_share_pct,
         "scientific_constraints_ko": [
-            "① Prescription-Independent Formulation Inference: 경구 고방에 의존하지 않고 v_patient 전사체 수요로부터 식물성 본초(172종×8공정) 단방(1미)·소수(2~3미) 추출물과 정제 베놈/동물세포 유래 생물의약 분획을 독립 확률 추론함.",
-            "② Strict Oral vs. Parenteral Biologic Separation: 위장 단백분해효소로 실활(F_oral < 2%)되는 정제 베놈 펩타이드(Melittin/Apamin/Nav1.7/Hirudin)·세포재생 분획(PDRN·<5–10kDa 태반/녹용 매트리킨)은 비경구 전용으로, 미정제 동물성 원약재는 경구 전용으로 엄격 분리함.",
-            "③ Co-Extraction Hansen HSP & Toxicology Hard Gates: 0.22 μm 제균여과 보존 성분 기준 비만세포 가성알레르기(MRGPRX2), 사포닌·막활성 펩타이드 적혈구 용혈(DBAASP HC50 · 봉독 IV 절대차단), 재용해 공침전 상한을 통과한 구성만 제안함.",
+            "① Prescription-Independent Formulation Inference: 경구 고방에 의존하지 않고 v_patient 전사체 수요로부터 식물성 본초(172종×8공정) 단방(1미)·소수(2~3미) 추출물과 비경구 전용 동물성 약침(동물 조직·세포 재생 & 정제 동물독[베놈] 분획)을 독립 확률 추론함.",
+            "② Strict Oral vs. Parenteral Animal Biologic Separation: 위장 단백분해효소로 실활(F_oral < 2%)되는 동물성 조직·세포 재생 분획(PDRN·아텔로콜라겐·<5–10kDa 태반/녹용 매트리킨) 및 정제 동물독 펩타이드(봉독·사독·오공·히루딘)는 비경구 전용으로, 미정제 동물성 원약재는 경구 전용으로 엄격 분리함.",
+            "③ Co-Extraction Hansen HSP & Toxicology Hard Gates: 0.22 μm 제균여과 보존 성분 기준 비만세포 가성알레르기(MRGPRX2), 사포닌·막활성 펩타이드 적혈구 용혈(DBAASP HC50 · 봉독/사독/아텔로콜라겐 IV 절대차단), 재용해 공침전 상한을 통과한 구성만 제안함.",
         ],
         "single_herb_ranked": single_out,
         "few_herb_compositions": few_out,
-        "parenteral_venom_cell_biologics": biologic_candidates[:6],
+        "parenteral_venom_cell_biologics": biologic_candidates[:9],
         "proposals": combined_out[:6],
     }
 
@@ -3199,6 +3214,7 @@ def get_zhengsu_studio_schema(project_root: Path) -> Dict[str, Any]:
         "modern_clinical_10_roster": MODERN_CLINICAL_10_ROSTER,
         "guoyi_dashi_10_roster": MODERN_CLINICAL_10_ROSTER,
         "animal_venom_cell_db_registry": ANIMAL_VENOM_CELL_DB_REGISTRY,
+        "clinical_intake_questionnaire": get_clinical_intake_schema(),
         "parenteral_route_options": [
             {"id": "auto", "label_ko": "자동 최적 비경구 경로 (ACF 구획 기반 경혈·분절 / 관절·병소 자동 선택)"},
             {"id": "acupoint_pharmacopuncture", "label_ko": "경혈·배수/모혈 분절 약침 (F_sys=84% · 국소 신경면역 데포)"},
@@ -3218,14 +3234,37 @@ def run_zhengsu_quad_axis_inference(
     parenteral_route: str = "auto",
     top_n: int = 12,
     anthropometrics: Optional[Dict[str, Any]] = None,
+    intake_payload: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """End-to-end QTMIG probabilistic inference across 890 Oral Prescriptions, Route-Separated Parenteral Formulations, and Empirical Human Organoid Raw-Transcriptome Evidence."""
     mech_index = _build_or_load_mechanistic_index(project_root)
+
+    compiled_intake: Optional[Dict[str, Any]] = None
+    eff_symptoms = list(symptom_inputs or [])
+    eff_free_text = str(free_text or "")
+    eff_anth = dict(anthropometrics or {})
+
+    if isinstance(intake_payload, dict) and (intake_payload.get("answers") or intake_payload.get("header")):
+        compiled_intake = compile_intake_questionnaire(intake_payload)
+        explicit_codes = {str(x.get("code", "")).strip() for x in eff_symptoms if x.get("code")}
+        for c_item in compiled_intake["symptom_inputs"]:
+            if c_item["code"] not in explicit_codes:
+                eff_symptoms.append(c_item)
+        c_anth = compiled_intake.get("anthropometrics") or {}
+        if not eff_anth.get("bmi") and c_anth.get("bmi") is not None:
+            eff_anth["bmi"] = c_anth["bmi"]
+        if not eff_anth.get("body_frame") and c_anth.get("body_frame"):
+            eff_anth["body_frame"] = c_anth["body_frame"]
+        if c_anth.get("const_priors"):
+            eff_anth["const_priors"] = c_anth["const_priors"]
+        if compiled_intake.get("synthesized_free_text"):
+            eff_free_text = (eff_free_text + " " + compiled_intake["synthesized_free_text"]).strip()
+
     z_diff = compute_zhengsu_differentiation(
-        symptom_inputs,
+        eff_symptoms,
         constitution_id=constitution_id,
-        free_text=free_text,
-        anthropometrics=anthropometrics,
+        free_text=eff_free_text,
+        anthropometrics=eff_anth or None,
     )
     ranked_oral = rank_oral_prescriptions(z_diff, mech_index, tradition_filter=tradition_filter, top_n=top_n)
 
@@ -3322,6 +3361,7 @@ def run_zhengsu_quad_axis_inference(
 
     return {
         "differentiation": z_diff,
+        "intake_compilation": compiled_intake,
         "oral_best_per_lineage": best_per_lineage,
         "oral_ranked_prescriptions": ranked_oral,
         "oral_within_formula_modifications": top_modifications,

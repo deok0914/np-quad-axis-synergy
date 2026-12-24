@@ -115,7 +115,7 @@ DB_REGISTRY_SPEC: List[Dict[str, str]] = [
         "mode": "Stage9_Connectivity_Engine + DEG_CSV_Importer",
         "join_key": "HGNC Gene Symbol x Log2FC Perturbation Vector",
         "endpoint_or_file": "data/external_imports/koremap_perturbation_ signatures.csv",
-        "role": "Stage 9 질환 전사체 역전 연결성 점수(KORE-Map Reversal Connectivity) 정량 검증",
+        "role": "Quad-Axis Stage 9 질환 전사체 역전 엔진(Q-TRS) 참조 한약 섭동 시그니처 공급",
     },
     {
         "db_code": "UNIPROT_TOXPROT",

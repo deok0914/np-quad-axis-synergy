@@ -252,7 +252,7 @@ def test_shanghan_photo_dosages_yakjing_and_lineage_atlas() -> None:
 
     db_path = init_and_seed_duckdb(PROJECT_ROOT)
     cat = list_catalog(db_path)
-    assert cat["counts"]["herbs"] == 232
+    assert cat["counts"]["herbs"] == 234
     assert cat["counts"]["formulas"] == 890
 
     bmap = get_book_formula_metadata_map()

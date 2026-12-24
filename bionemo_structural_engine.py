@@ -728,7 +728,7 @@ def predict_target_ligand_3d_complex(
             out = {
                 "ok": True,
                 "execution_mode": f"live_{mode}_boltz2_nim",
-                "execution_badge": "LIVE NVIDIA BioNeMo Boltz-2 NIM (3D Co-Folding + Affinity)",
+                "execution_badge": "Quad-Axis 3D Hybrid Engine — Live Boltz-2 Cloud Co-Folding + Affinity",
                 "is_live_nim": True,
                 "cache_hit": False,
                 "elapsed_seconds": elapsed_s,

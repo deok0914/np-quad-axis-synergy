@@ -99,7 +99,7 @@ def test_duckdb_890_pharmacopoeia_zero_guoyi_and_rdkit_smiles_integrity() -> Non
         n_herbs = con.execute("SELECT COUNT(*) FROM herbs").fetchone()[0]
         n_compounds = con.execute("SELECT COUNT(*) FROM compounds").fetchone()[0]
         assert n_formulas == 890
-        assert n_herbs == 232
+        assert n_herbs == 234
         assert n_compounds == 151
         assert len(DB_REGISTRY_SPEC) == 14
         assert len(ANIMAL_VENOM_CELL_DB_REGISTRY) == 5
@@ -226,7 +226,7 @@ def test_qtmig_53_lpf_nomenclature_4lineage_consensus_and_negative_cpv() -> None
 
     schema = get_zhengsu_studio_schema(PROJECT_ROOT)
     assert schema["total_formulas"] == 890
-    assert schema["total_herbs"] == 232
+    assert schema["total_herbs"] == 234
     assert schema["total_lpf_factors"] == 53
     assert len(schema["modern_clinical_10_roster"]) == 10
     assert len(schema["lineage_axes"]) == 5

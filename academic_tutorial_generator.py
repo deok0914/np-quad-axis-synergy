@@ -1120,7 +1120,7 @@ def _build_kmd_track_body(
     img_s7a_html = f'<div class="fig-img-wrap"><img src="{imgs["s7a"]}" alt="Stage 7A Visium Spatial"/></div>' if imgs["s7a"] else ""
     img_s7b_html = f'<div class="fig-img-wrap"><img src="{imgs["s7b"]}" alt="Stage 7B Non-Circular Deconv"/></div>' if imgs["s7b"] else ""
     img_s8_html = f'<div class="fig-img-wrap"><img src="{imgs["s8"]}" alt="Stage 8 Organ Tropism and PK"/></div>' if imgs["s8"] else ""
-    img_s9_html = f'<div class="fig-img-wrap"><img src="{imgs["s9"]}" alt="Stage 9 KORE-Map Disease Reversal"/></div>' if imgs["s9"] else ""
+    img_s9_html = f'<div class="fig-img-wrap"><img src="{imgs["s9"]}" alt="Stage 9 Quad-Axis Disease Transcriptome Reversal"/></div>' if imgs["s9"] else ""
 
     return f"""
   <div class="eyebrow kmd">Track I &middot; Case-Driven Traditional Korean Medicine &amp; Formula Systems Reasoning (v5.0)</div>
@@ -1230,7 +1230,7 @@ def _build_kmd_track_body(
         <tbody>{trop_rows_html}</tbody>
       </table>
 
-      <p style="margin-top:16px;"><b>Stage 9 (KORE-Map 8대 질환 전사체 역전 및 대장염 기저율 편향 제거 검증)</b>: {ibd_contrast_kmd}</p>
+      <p style="margin-top:16px;"><b>Stage 9 (Quad-Axis 8대 질환 전사체 역전 Q-TRS 및 대장염 기저율 편향 제거 검증)</b>: {ibd_contrast_kmd}</p>
       <table class="clean-tbl">
         <thead><tr><th>순위 · 질환 코호트</th><th>보정 역전 점수 (원시 코사인)</th><th>특이도 Z_spec · Dual-Hurdle FDR</th><th>본 처방이 병리 반대 방향으로 역전시킨 유전자</th></tr></thead>
         <tbody>{s9_rows_html}</tbody>
@@ -1395,7 +1395,7 @@ def _build_bioscience_track_body(
     b_img_s7a = f'<div class="fig-img-wrap"><img src="{imgs["s7a"]}" alt="Stage 7A Visium Hexagonal Map and Hop Gradient"/></div>' if imgs["s7a"] else ""
     b_img_s7b = f'<div class="fig-img-wrap"><img src="{imgs["s7b"]}" alt="Stage 7B Non-Circular NNLS and Block Bootstrap"/></div>' if imgs["s7b"] else ""
     b_img_s8 = f'<div class="fig-img-wrap"><img src="{imgs["s8"]}" alt="Stage 8 Decomposed Tropism and PK ADMET"/></div>' if imgs["s8"] else ""
-    b_img_s9 = f'<div class="fig-img-wrap"><img src="{imgs["s9"]}" alt="Stage 9 KORE-Map Cosine Reversal"/></div>' if imgs["s9"] else ""
+    b_img_s9 = f'<div class="fig-img-wrap"><img src="{imgs["s9"]}" alt="Stage 9 Quad-Axis Cosine Reversal"/></div>' if imgs["s9"] else ""
 
     return f"""
   <div class="eyebrow bio">Track II &middot; Case-Driven Molecular Pathophysiology, Chemoinformatics &amp; Systems Bioinformatics (v5.0)</div>
@@ -1497,7 +1497,7 @@ Menche Interactome Separation s_AB = &lt;d_AB&gt; - 0.5 * (&lt;d_AA&gt; + &lt;d_
   PK Bioenhancement: Composite = {float(s8.get('pk_synergy_composite', 0)):.3f} (Solubilization = {float(s8.get('micellar_solubilization_index', 0)):.3f}, P-gp/CYP = {float(s8.get('pgp_cyp_shielding_index', 0)):.3f}, Supramolecular = {float(s8.get('supramolecular_coassembly_index', 0)):.3f})
   BBB-Penetrant CNS MPO Pass ({len(ca['bbb_compounds'])}) = {', '.join(ca['bbb_compounds'][:6]) or 'None (Peripheral-restricted)'}
 
-[Stage 9 Compartment-Gated &amp; Dual-Hurdle Null-Calibrated KORE-Map Reversal]
+[Stage 9 Compartment-Gated &amp; Dual-Hurdle Null-Calibrated Quad-Axis Transcriptome Reversal (Q-TRS)]
   Top-1 Repositioned Cohort: {html.escape(ca['top_disease'])} (TRS_cal = {float(s9.get('top_reversal_trs', 0)):+.4f}, Raw Cosine = {float(s9.get('top_compartment_cosine_trs', 0)):+.3f}, Z_spec = {float(s9.get('top_reversal_z', 0)):+.2f}, FDR = {float(s9.get('top_reversal_fdr', 1)):.3g})
   Significant Cohorts (Dual-Hurdle BH-FDR &lt; 0.05): {int(s9.get('n_significant_indications_fdr05', 0))} / {len(s9.get('records', []))}
   </div>

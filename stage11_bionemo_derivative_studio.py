@@ -525,9 +525,9 @@ def run_stage11_derivative_optimization(
         "ok": True,
         "execution_mode": f"live_{mode}_molmim_nim" if is_live_nim else "local_rdkit_bioisostere_cpu",
         "execution_badge": (
-            "LIVE NVIDIA BioNeMo MolMIM/GenMol NIM (CMA-ES 잠재공간 유도화)"
+            "Quad-Axis Stage 11 Lead Studio — Live MolMIM/GenMol 잠재공간 유도화"
             if is_live_nim
-            else "로컬 RDKit 천연물 의약화학 생체등가체(Bioisostere) 엔진 (NVIDIA_API_KEY 입력 시 MolMIM NIM 전환)"
+            else "Quad-Axis Stage 11 로컬 RDKit 천연물 의약화학 생체등가체(Bioisostere) 엔진"
         ),
         "is_live_nim": is_live_nim,
         "nim_note": nim_note,

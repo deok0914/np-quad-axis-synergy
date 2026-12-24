@@ -194,7 +194,11 @@ def run_stage9_koremap_reversal(
         ax.barh([top_y], [top_v], color=NPG["hub"], height=0.40, edgecolor="none", zorder=4)
 
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(p_df["indication_cohort"], fontsize=8.2, fontweight="medium")
+    ax.set_yticklabels(
+        [str(lbl).replace("KORE-Map", "Quad-Axis") for lbl in p_df["indication_cohort"]],
+        fontsize=8.2,
+        fontweight="medium",
+    )
     max_v = max(0.65, float(p_df["reversal_score_trs"].max()))
     min_v = min(-0.08, float(p_df["reversal_score_trs"].min()) - 0.04)
     ax.set_xlim(min_v, max_v + 0.54)

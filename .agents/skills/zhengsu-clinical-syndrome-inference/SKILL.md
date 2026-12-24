@@ -1,11 +1,11 @@
 ---
 name: zhengsu-clinical-syndrome-inference
-description: Executes the Quad-Layer Tripartite Mechanistic Inference Graph (QTMIG) and Tri-Layer Bipartite Bayesian Network (TBBN: 136 multi-lineage Observable Clinical Phenotype Vector [CPV] across Sasang KS-15/QSCC, Shanghan Fukushin/Yakjing, Wenbing Mucosal, and Modern 9-Type CCMQ/10-Specialty scales -> 53 Latent Pathophysiological Factors [LPF: 20 ACF + 33 PPF] -> Composite Pathophysiological Endotype [CPE]) harmonized with NP Quad-Axis Stages 1-9, auto-inferred constitutional priors, and Human Organoid Raw-Transcriptome Evidence (HOTCS) to probabilistically rank 890 oral prescriptions and route-separated parenteral formulations.
+description: Executes the 16-Section True Clinical Patient Intake Questionnaire (215+ patient-askable items including Psychology, Emotion, Sleep Architecture, Personality/Temperament, ✓ confirmed 1.0x vs ? uncertain 0.42x, and Western medication safety alerts) -> Quad-Layer Tripartite Mechanistic Inference Graph (QTMIG) and Tri-Layer Bipartite Bayesian Network (TBBN: 136 CPV -> 53 LPF [20 ACF + 33 PPF] -> CPE) harmonized with NP Quad-Axis Stages 1-9, auto-inferred constitutional priors, and Human Organoid Raw-Transcriptome Evidence (HOTCS) to probabilistically rank 890 oral prescriptions and route-separated parenteral botanical & animal pharmacopuncture formulations.
 ---
 
-# QTMIG 136-CPV × 53-LPF Probabilistic Endotype Inference, Multi-Lineage Questionnaire & Human Organoid Grounding (`v5.1`)
+# 16-Section Clinical Patient Intake × QTMIG 136-CPV × 53-LPF Probabilistic Inference & Human Organoid Grounding (`v5.3`)
 
-Executes the mathematical & systems-biology **Quad-Layer Tripartite Mechanistic Inference Graph (`QTMIG`)** coupling **136 multi-lineage clinical questionnaire items (`CPV`)** with **NP Quad-Axis Stages 1–9** and **Human Organoid Raw-Transcriptome Concordance (`HOTCS`)** (`zhengsu_quad_axis_engine.py`, `human_organoid_transcriptome_registry.py`, `animal_venom_cell_db.py`, WebApp `#tab-zhengsu`, `/api/zhengsu/schema`, `/api/zhengsu/infer`).
+Executes the **16-Section Structured Clinical Patient Intake Questionnaire** (`clinical_intake_questionnaire.py`) and **Quad-Layer Tripartite Mechanistic Inference Graph (`QTMIG`)** coupling **215+ patient-askable questions (`✓` / `?` / numeric) → 136 `CPV` → 53 `LPF`** with **NP Quad-Axis Stages 1–9**, **9 parenteral-only Animal Pharmacopuncture fractions (`동물 조직·세포 재생 분획` & `정제 동물독 펩타이드`)**, and **Human Organoid Raw-Transcriptome Concordance (`HOTCS`)** (`zhengsu_quad_axis_engine.py`, `human_organoid_transcriptome_registry.py`, `animal_venom_cell_db.py`, WebApp `#tab-zhengsu`, `/api/zhengsu/schema`, `/api/zhengsu/infer`).
 
 ## Standardized Mathematical & Systems-Biology Nomenclature (Zero TCM Coinage Jargon)
 - **Observable Clinical Phenotype Vector (`CPV`, 136 features across 6 templates)**:

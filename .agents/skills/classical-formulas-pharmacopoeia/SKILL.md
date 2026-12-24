@@ -1,11 +1,11 @@
 ---
 name: classical-formulas-pharmacopoeia
-description: Resolves 890 classical and modern specialized East Asian prescriptions (all 273 photo-standardized Shanghan-Jingui clinical dosage formulas, all 69 Donguisusebowon Sasang constitutional formulas, all 317 unabridged Warm-Disease [Wenbing] formulas, all 214 complete published monograph prescriptions across 10 modern specialized clinicians, and 17 core formulas), Yoshimasu Todo's Yakjing (약징 본편·속편), 4-Lineage Interactive Formula Lineage & Differential Atlas (shanghan, sasang, wenbing, modern_clinical), 232 route-separated Materia Medica & purified venom/animal-cell biologics, 151 RDKit-validated compounds, Hill molar dose-occupancy scaling, and 14-database natural product & venom/biologics federation.
+description: Resolves 890 classical and modern specialized East Asian prescriptions (all 273 photo-standardized Shanghan-Jingui clinical dosage formulas, all 69 Donguisusebowon Sasang constitutional formulas, all 317 unabridged Warm-Disease [Wenbing] formulas, all 214 complete published monograph prescriptions across 10 modern specialized clinicians, and 17 core formulas), Yoshimasu Todo's Yakjing (약징 본편·속편), 4-Lineage Overlapping Multi-Cluster Formula Lineage & Differential Atlas (shanghan, sasang, wenbing, modern_clinical), 234 route-separated Materia Medica & parenteral animal pharmacopunctures (tissue/cell regenerative & purified animal venoms), 151 RDKit-validated compounds, Hill molar dose-occupancy scaling, and 14-database natural product & animal biologics federation.
 ---
 
-# Classical & Modern Specialized Formulas Pharmacopoeia, Route-Separated Biologics & 4-Lineage Atlas Skill (`v5.0`)
+# Classical & Modern Specialized Formulas Pharmacopoeia, Route-Separated Animal Pharmacopunctures & 4-Lineage Atlas Skill (`v5.3`)
 
-Manages the unified DuckDB pharmacopoeia covering **890** classical, Warm-Disease, and modern specialized clinical prescriptions (with zero `'국의대사'` labels), **232** route-separated Materia Medica and purified venom/animal-cell biologics (`H01..H232`), **151** RDKit-validated canonical SMILES constituents (`C01..C151`), *Yakjing* (`약징 요약`) herb indications, 4-lineage responsive zoomable Formula Lineage Atlases, and **14** federated external natural product & venom/cell-therapeutic databases.
+Manages the unified DuckDB pharmacopoeia covering **890** classical, Warm-Disease, and modern specialized clinical prescriptions (with zero `'국의대사'` labels), **234** route-separated Materia Medica and parenteral animal pharmacopuncture fractions (`H01..H234`: `H221..H227`, `H233` 정제사독, `H234` 아텔로콜라겐), **151** RDKit-validated canonical SMILES constituents (`C01..C151`), *Yakjing* (`약징 요약`) herb indications, 4-lineage overlapping multi-cluster Formula Lineage Atlases, and **14** federated external natural product & animal biologics databases.
 
 ## Core Architecture
 
