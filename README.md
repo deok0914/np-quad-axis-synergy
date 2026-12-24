@@ -14,9 +14,9 @@
 
 ## 주요 기능 (v5.2 Highlights)
 
-1. **원전 실측 용량 기반 890처방 · 232소재 · 151분자 통합 DuckDB 약전 & 4대 임상 계열 무충돌 DAG 계보 지도 (`Stage 0` + `#tab-atlas`)**
+1. **원전 실측 용량 기반 890처방 · 232소재 · 151분자 통합 DuckDB 약전 & 4대 임상 계열 다중군집 중첩 관계지도 (`Stage 0` + `#tab-atlas`)**
    * 상한·금궤 상용 용량 273방(`1兩 = 2g`), 동의수세보원 사상처방 69방, **온병 4대 경전 전수 317방**(`《온병조변》` 193방 · `《온역론》` 15방 · `《상한온역조변·치온십오방》` 15방 · `《온열경위·습열병편·역진일득》` 94방), **현대 전문임상 10인 출간 전집 214방**(왕기 24 · 이전규 22 · 여인화 22 · 하계성 22 · 유가상 20 · 장대녕 20 · 주중영 22 · 등철도 20 · 주양춘 22 · 장학문 20: 독자 병기 처방 및 상한·온병 융합 임상처방 전집), 《약징》 본편·속편 원문 수록.
-   * **4대 계열 완전 비순환(DAG) & 라벨 무충돌 방사형 계보 지도 (`shanghan 14계보 · sasang 5계보 · wenbing 12계보 · modern_clinical 10계보`)**: 부모-자식 각도 정렬 부채꼴 배치 및 64단계 비등방성 라벨 충돌 해소기로 고립 노드 0개·순환 엣지 0개·라벨 중첩 0건을 보장하며, 두 처방 간 약재 가감 및 그램(`g`) 배량 변화에 따른 `Hill` 몰 용량-수용체 점유율($\phi_{\text{dose}}$) 이동을 실시간 비교.
+   * **4대 계열 다중군집 중첩 관계지도 (`shanghan 14계보 · sasang 5계보 · wenbing 12계보 · modern_clinical 10계보`, `2440 × 1720`)**: 친화도가 높은 계보 군집들을 인접·중첩 배치하고 복수 계보에 걸친 합방·교차 처방(`시호계지탕`, `계마각반탕`, `시령탕`, `후박칠물탕`, `우황승기탕`, `화반탕` 등)을 군집 중첩 경계에 배치하여 모든 부모 계보와 다중 연결하며(사상 4체질 간 교차선은 0개 유지), 두 처방 간 약재 가감 및 그램(`g`) 배량 변화에 따른 `Hill` 몰 용량-수용체 점유율($\phi_{\text{dose}}$) 이동을 실시간 비교.
 2. **4대 계열 다층 정밀 표현형 문진보드 (`136 CPV` · 6대 문진 템플릿 · 체질 자동 판별) & `QTMIG` 53-LPF 베이지안 확률 추론 스튜디오 (`#tab-zhengsu` + `zhengsu_quad_axis_engine.py`)**
    * 사상의학 표준 설문(`KS-15 / SSCQ-P / QSCC II` 체형·BMI·한출·음수·소화·대소변 소증), 상한·금궤 육경·복진(`심하비경·흉협고만·소복급결·소복불인·심하진수음·복부동계·수역·소변자리 축혈`), 온병 위기영혈·설맥·점막열증, 현대 9종체질(`CCMQ`) 및 10대 전문분과(탁독·신병 거품뇨·당뇨 미세혈관·생식주기 4기·경부점막 HPV·완비 조조강직·뇌혈류) 문진표 136항목 통합 및 문진 기반 체질 자동 판별(`constitution="auto"`).
    * 수리·생명과학 표준 명칭 체계: `Observable Clinical Phenotype Vector (CPV, 136항목 · 양성 중증도 + 음성 배제 −0.8)` → `Tri-Layer Bipartite Bayesian Network (TBBN)` / `Signed Log-Likelihood & Specificity Cross-Calibration (SLL-SCC)` → `53 Latent Pathophysiological Factors (LPF = 20 Anatomical Compartment Factors [ACF] + 33 Pathophysiological Perturbation Factors [PPF])` (`Adaptive Sparsity Thresholding [AST, L0 ≤ 8]`) → `Composite Pathophysiological Endotype (CPE)` 및 숙주 유전자 교란 벡터($\mathbf{v}_{\text{patient}}$) 도출.

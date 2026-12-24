@@ -1533,7 +1533,7 @@ try {
               <!-- LEFT: 2D ZOOM & PAN VECTOR SVG VIEWPORT -->
               <div class="space-y-2">
                 <div id="atlasMapViewport" class="atlas-viewport" role="region" tabindex="0" aria-label="상한·사상·온병·현대전문임상 4대 처방 계보 인터랙티브 줌 팬 지도 (화살표 키로 이동, +/- 키로 확대·축소)">
-                  <svg id="atlasSvg" role="img" aria-labelledby="atlasSvgTitle" viewBox="0 0 3760 2460" style="width:100%;height:100%;display:block;">
+                  <svg id="atlasSvg" role="img" aria-labelledby="atlasSvgTitle" viewBox="0 0 2440 1720" style="width:100%;height:100%;display:block;">
                     <title id="atlasSvgTitle">4대 학술 계열 처방 가감·용량 계보 지도</title>
                     <defs>
                       <marker id="atlasArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
@@ -3694,7 +3694,7 @@ async function ensureAtlasLoaded() {
 
 function getAtlasCanvasSize() {
   const c = (ATLAS_DATA && ATLAS_DATA.canvas) || {};
-  return { w: Number(c.width || 3760), h: Number(c.height || 2460) };
+  return { w: Number(c.width || 2440), h: Number(c.height || 1720) };
 }
 
 async function loadFormulaAtlas(tradition) {
@@ -3856,78 +3856,36 @@ function renderAtlasSvg() {
   const tSlug = document.getElementById('cmpTargetSelect').value;
   const nMap = Object.fromEntries(ATLAS_DATA.nodes.map(n => [n.slug, n]));
 
-  // 1. Sector territorial halos
+  // 1. Sector territorial halos (overlapping Venn-like relationship clouds)
   secLayer.innerHTML = (ATLAS_DATA.sectors || []).map(s => `
     <g>
-      <ellipse cx="${s.cx}" cy="${s.cy}" rx="${s.rx}" ry="${s.ry}" fill="${s.color}" fill-opacity="0.048" stroke="${s.color}" stroke-opacity="0.26" stroke-width="1.8" stroke-dasharray="7,5"/>
-      <text x="${s.cx}" y="${(s.cy - s.ry + 24).toFixed(1)}" text-anchor="middle" font-size="15.5" font-weight="800" fill="${s.color}" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">${escHtml(s.family)} (${s.count}방)</text>
+      <ellipse cx="${s.cx}" cy="${s.cy}" rx="${s.rx}" ry="${s.ry}" fill="${s.color}" fill-opacity="0.045" stroke="${s.color}" stroke-opacity="0.24" stroke-width="1.6" stroke-dasharray="6,5"/>
+      <text x="${s.cx}" y="${Math.max(26, s.cy - s.ry + 22).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${s.color}" opacity="0.90" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round">${escHtml(s.family)} (${s.count}방)</text>
     </g>
   `).join('');
 
-  // 2. Directed lineage edges (solid = intra-sector derivation, dotted = parallel sub-root spoke, dashed = cross-sector bridge)
-  const placedBadges = [];
-  const orderedEdges = [...(ATLAS_DATA.edges || [])].sort((a, b) => {
-    const aSel = ((a.source === bSlug && a.target === tSlug) || (a.source === tSlug && a.target === bSlug)) ? 1 : 0;
-    const bSel = ((b.source === bSlug && b.target === tSlug) || (b.source === tSlug && b.target === bSlug)) ? 1 : 0;
-    return aSel - bSel; // draw selected edge last on top, check its badge first below
-  });
-  // Pre-reserve active selected edge badge box so incident pills never overlap it
-  orderedEdges.forEach((e) => {
-    const isSel = (e.source === bSlug && e.target === tSlug) || (e.source === tSlug && e.target === bSlug);
-    if (!isSel) return;
-    const u = nMap[e.source], v = nMap[e.target];
-    if (!u || !v) return;
-    const dx = v.x - u.x, dy = v.y - u.y;
-    const curveK = (u.family !== v.family) ? 0.05 : 0.075;
-    const mx = (u.x + v.x) / 2 - dy * curveK;
-    const my = (u.y + v.y) / 2 + dx * curveK;
-    const bw = Math.max(70, String(e.label || '').slice(0, 24).length * 8.8 + 18);
-    placedBadges.push({ x: mx, y: my, hw: bw / 2 + 4, hh: 12, sel: true });
-  });
-
-  edgeLayer.innerHTML = orderedEdges.map((e, eIdx) => {
+  // 2. Directed lineage & cross-cluster hybrid relationship edges (restored pre-v5.2 organic network style)
+  edgeLayer.innerHTML = (ATLAS_DATA.edges || []).map((e) => {
     const u = nMap[e.source], v = nMap[e.target];
     if (!u || !v) return '';
     const isSelectedEdge = (e.source === bSlug && e.target === tSlug) || (e.source === tSlug && e.target === bSlug);
     const isIncident = (e.source === bSlug || e.target === bSlug || e.source === tSlug || e.target === tSlug);
     const isCrossSector = u.family !== v.family;
-    const isSublineage = e.edge_type === 'sublineage';
     const dx = v.x - u.x, dy = v.y - u.y;
-    const curveK = isCrossSector ? 0.05 : 0.075;
-    const cx = (u.x + v.x) / 2 - dy * curveK;
-    const cy = (u.y + v.y) / 2 + dx * curveK;
-    const stroke = isSelectedEdge ? '#C84B31' : (isIncident ? '#3C5488' : (e.curated && !isCrossSector ? '#64748B' : '#94A3B8'));
-    const sw = isSelectedEdge ? 3.6 : (isIncident ? 2.3 : (e.curated && !isCrossSector ? 1.45 : 1.15));
-    const op = isSelectedEdge ? 1.0 : (isIncident ? 0.90 : (isCrossSector ? 0.24 : (isSublineage ? 0.34 : (e.curated ? 0.56 : 0.42))));
-    const dash = isSelectedEdge ? '' : (isCrossSector ? 'stroke-dasharray="7,5"' : (isSublineage ? 'stroke-dasharray="3,4"' : ''));
+    const mx = (u.x + v.x) / 2 - dy * 0.08;
+    const my = (u.y + v.y) / 2 + dx * 0.08;
+    const stroke = isSelectedEdge ? '#C84B31' : (isIncident ? '#3C5488' : (isCrossSector ? '#64748B' : '#94A3B8'));
+    const sw = isSelectedEdge ? 3.4 : (isIncident ? 2.15 : (isCrossSector ? 1.25 : 1.15));
+    const op = isSelectedEdge ? 1.0 : (isIncident ? 0.90 : (isCrossSector ? 0.46 : 0.42));
     const marker = isSelectedEdge ? 'url(#atlasArrowActive)' : 'url(#atlasArrow)';
-    const lbl = escHtml((e.label || '').slice(0, 24));
-    const bw = Math.max(70, lbl.length * 8.8 + 18);
-    let badgeHtml = '';
-    if (isSelectedEdge) {
-      const bx = 0.25 * u.x + 0.5 * cx + 0.25 * v.x;
-      const by = 0.25 * u.y + 0.5 * cy + 0.25 * v.y;
-      badgeHtml = `<rect x="${(bx - bw/2).toFixed(1)}" y="${(by - 10.5).toFixed(1)}" width="${bw.toFixed(1)}" height="20" rx="10" fill="#FFFFFF" stroke="${stroke}" stroke-width="1.5"/><text x="${bx.toFixed(1)}" y="${(by + 3.4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${stroke}">${lbl}</text>`;
-    } else if (isIncident && (e.curated || !isSublineage)) {
-      const tCandidates = [0.54, 0.38, 0.68];
-      for (let k = 0; k < tCandidates.length; k++) {
-        const t = tCandidates[(eIdx + k) % tCandidates.length];
-        const omt = 1 - t;
-        const bx = omt * omt * u.x + 2 * omt * t * cx + t * t * v.x;
-        const by = omt * omt * u.y + 2 * omt * t * cy + t * t * v.y;
-        const collides = placedBadges.some(pb => Math.abs(pb.x - bx) < (pb.hw + bw / 2 + 4) && Math.abs(pb.y - by) < (pb.hh + 12));
-        if (!collides) {
-          placedBadges.push({ x: bx, y: by, hw: bw / 2 + 4, hh: 12, sel: false });
-          badgeHtml = `<rect x="${(bx - bw/2).toFixed(1)}" y="${(by - 10.5).toFixed(1)}" width="${bw.toFixed(1)}" height="20" rx="10" fill="#FFFFFF" stroke="${stroke}" stroke-width="1.3"/><text x="${bx.toFixed(1)}" y="${(by + 3.4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${stroke}">${lbl}</text>`;
-          break;
-        }
-      }
-    }
+    const showBadge = isSelectedEdge || (isIncident && (e.curated || isCrossSector));
+    const lbl = escHtml((e.label || '').slice(0, 22));
+    const bw = Math.max(66, lbl.length * 8.6 + 16);
     return `
       <g class="cursor-pointer" onclick="onAtlasEdgeClick('${e.source}', '${e.target}', event)">
-        <path d="M ${u.x} ${u.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${v.x} ${v.y}" fill="none" stroke="transparent" stroke-width="14"/>
-        <path d="M ${u.x} ${u.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${v.x} ${v.y}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${op}" ${dash} marker-end="${marker}"/>
-        ${badgeHtml}
+        <path d="M ${u.x} ${u.y} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${v.x} ${v.y}" fill="none" stroke="transparent" stroke-width="14"/>
+        <path d="M ${u.x} ${u.y} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${v.x} ${v.y}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${op}" marker-end="${marker}"/>
+        ${showBadge ? `<rect x="${(mx - bw/2).toFixed(1)}" y="${(my - 10).toFixed(1)}" width="${bw.toFixed(1)}" height="19" rx="9.5" fill="#FFFFFF" stroke="${stroke}" stroke-width="1.3"/><text x="${mx.toFixed(1)}" y="${(my + 3.2).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${stroke}">${lbl}</text>` : ''}
       </g>
     `;
   }).join('');
@@ -3936,30 +3894,26 @@ function renderAtlasSvg() {
   nodeLayer.innerHTML = (ATLAS_DATA.nodes || []).map(n => {
     const isBase = n.slug === bSlug;
     const isTarget = n.slug === tSlug;
-    const r = n.is_root ? 13.0 : (isBase || isTarget ? 11.5 : 7.6);
+    const r = n.is_root ? 12.5 : (isBase || isTarget ? 11.0 : 7.2);
     const fill = isBase ? '#3C5488' : (isTarget ? '#C84B31' : (n.is_root ? '#1F242D' : '#FFFFFF'));
     const stroke = isBase ? '#1E3A8A' : (isTarget ? '#9B2C2C' : n.color);
-    const sw = (isBase || isTarget || n.is_root) ? 2.8 : 1.9;
+    const sw = (isBase || isTarget || n.is_root) ? 2.8 : 1.8;
     const lblWeight = (isBase || isTarget || n.is_root) ? '800' : '600';
-    const lblSize = (isBase || isTarget) ? '13' : (n.is_root ? '12.2' : '10.2');
+    const lblSize = (isBase || isTarget) ? '12.5' : (n.is_root ? '12' : '9.8');
     const lblColor = isBase ? '#1E3A8A' : (isTarget ? '#9B2C2C' : '#1F242D');
-    const rootRing = (n.is_root && !isBase && !isTarget)
-      ? `<circle cx="0" cy="0" r="${r + 4.2}" fill="none" stroke="${n.color}" stroke-width="1.5" stroke-opacity="0.65"/>`
-      : '';
     const halo = (isBase || isTarget)
-      ? `<circle cx="0" cy="0" r="${r + 6.5}" fill="none" stroke="${isBase ? '#3C5488' : '#C84B31'}" stroke-width="2.2" stroke-dasharray="3,2"/>`
+      ? `<circle cx="0" cy="0" r="${r + 6}" fill="none" stroke="${isBase ? '#3C5488' : '#C84B31'}" stroke-width="2" stroke-dasharray="3,2"/>`
       : '';
     const repDot = n.has_report
-      ? `<circle cx="${(r - 1).toFixed(1)}" cy="${(-r + 1).toFixed(1)}" r="3.6" fill="#1F7A6E" stroke="#FFFFFF" stroke-width="1"/>`
+      ? `<circle cx="${(r - 1).toFixed(1)}" cy="${(-r + 1).toFixed(1)}" r="3.4" fill="#1F7A6E" stroke="#FFFFFF" stroke-width="1"/>`
       : '';
     return `
       <g transform="translate(${n.x}, ${n.y})" class="cursor-pointer" onclick="onAtlasNodeClick('${n.slug}', event)">
         <title>${escHtml(n.short_name)} (${escHtml(n.family)}) — ${escHtml(n.book_dosage_raw || n.dose_summary)}</title>
-        ${rootRing}
         ${halo}
         <circle cx="0" cy="0" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
         ${repDot}
-        <text x="0" y="${(r + 13.2).toFixed(1)}" text-anchor="middle" font-size="${lblSize}" font-weight="${lblWeight}" fill="${lblColor}" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round">${escHtml(n.short_name)}</text>
+        <text x="0" y="${(r + 12.5).toFixed(1)}" text-anchor="middle" font-size="${lblSize}" font-weight="${lblWeight}" fill="${lblColor}" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">${escHtml(n.short_name)}</text>
       </g>
     `;
   }).join('');

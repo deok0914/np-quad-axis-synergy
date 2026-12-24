@@ -19,12 +19,12 @@ Manages the unified DuckDB pharmacopoeia covering **890** classical, Warm-Diseas
    - **232 Route-Separated Materia Medica / Biologics (`H01..H232`) & 151 Canonical Compounds (`C01..C151`)**:
      - Integrates 5 international peer-reviewed animal/venom/cell databases (`UniProtKB Tox-Prot & VenomZone`, `VenomKB v2.0`, `DBAASP v3`, `THPdb2`, `MatrisomeDB 2.0 & ExoCarta`).
      - Enforces hard route separation in `np_duckdb_resolver.py`: `PARENTERAL_ONLY_BIOLOGIC_HERB_IDS` (`H221..H227`: PLA2-depleted Sweet Bee Venom, Apamin, `<5 kDa` Placental Hydrolysate, Salmon `PDRN`, `<10 kDa` Velvet Antler Matrikine, Purified Hirudin-Mimetic, `Ssm6a Nav1.7` Analgesic Peptide) are blocked in `oral` mode; `ORAL_ONLY_ANIMAL_HERB_IDS` (`H228..H231` + crude animal/insect matrices) are blocked in `injectable` mode.
-2. **4-Lineage Formula Lineage Graph & Pairwise Differential Engine (`formula_lineage_atlas.py`, `v5.2`)**:
-   - `build_formula_atlas_graph(db_path, tradition="shanghan"|"sasang"|"wenbing"|"modern_clinical")`: Builds strict-DAG (0 directed cycles), 0-orphan, parent-angle-aligned, anisotropic label-collision-free 2D radial phylogenetic lineage maps across all 4 lineages:
-     - `shanghan`: 273 prescriptions across 14 Gofang lineage sectors (`3760 x 2460` canvas).
-     - `sasang`: 69 Donguisusebowon prescriptions + 6 classical anchors across 5 constitutional sectors (`2680 x 1840` canvas).
-     - `wenbing`: 317 Warm-Disease prescriptions decomposed into 12 specialized academic sectors (`은교·상국`, `상행·사삼맥동`, `백호·청서`, `승기·증액`, `사심·치자`, `삼인·선비`, `정기산 1~5가감·방향화습`, `감로소독·설씨습열·분소이수`, `한습온양·화위강역`, `청영·개규삼보·서각량혈`, `복맥 일·이·삼갑·정풍주·청호별갑`, `온역막원 달원음·승강산 치온15방`, `3760 x 2480` canvas).
-     - `modern_clinical`: 214 complete monograph prescriptions separated into 10 dedicated clinician sectors (`GD01..GD10`, zero cross-clinician edges, `3920 x 1860` canvas; accepts `"guoyi"` only as a backward-compatible API alias).
+2. **4-Lineage Overlapping Multi-Cluster Relationship Graph & Pairwise Differential Engine (`formula_lineage_atlas.py`, `v5.2`)**:
+   - `build_formula_atlas_graph(db_path, tradition="shanghan"|"sasang"|"wenbing"|"modern_clinical")`: Builds 0-orphan, cycle-free overlapping relationship networks on a unified `2440 x 1720` canvas where pharmacologically coupled clusters overlap directly and multi-cluster hybrid prescriptions (`시호계지탕`, `계마각반탕`, `계2마1탕`, `계2월1탕`, `시령탕`, `대시호탕`, `후박칠물탕`, `도인승기탕`, `진무탕`, `복령사역탕`, `화반탕`, `우황승기탕`, `승기합소함흉탕`, `위령탕`, `사령합금작탕`, etc.) connect to all of their parent clusters and sit in the overlapping border zone:
+     - `shanghan`: 273 prescriptions across 14 overlapping Gofang lineage sectors (`185+` cross-cluster edges).
+     - `sasang`: 69 Donguisusebowon prescriptions + 6 classical anchors across 5 constitutional sectors (`0` cross-constitutional edges among 태양인/소양인/태음인/소음인).
+     - `wenbing`: 317 Warm-Disease prescriptions across 12 overlapping Warm-Disease sectors (`50+` cross-cluster edges).
+     - `modern_clinical`: 214 complete monograph prescriptions across 10 overlapping clinician sectors (`GD01..GD10`; accepts `"guoyi"` only as a backward-compatible API alias).
 3. **14-DB Live & Drop-In Federation (`external_db_federation.py` + `animal_venom_cell_db.py`)**:
    - Live REST resolvers (`LOTUS`, `KNApSAcK`, `PubChem/ChEMBL`, `UniProt Tox-Prot` via `query_uniprot_toxprot_live()`) + bulk drop-in `InChIKey-14` ETL (`data/external_imports/`).
 4. **Concurrency-Safe DuckDB Seeding (`np_duckdb_resolver.py`)**:
