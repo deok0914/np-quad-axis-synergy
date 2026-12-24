@@ -730,7 +730,8 @@ def init_and_seed_duckdb(project_root: Path, force_reseed: bool = False) -> Path
             try:
                 n_h = int(ro_con.execute("SELECT COUNT(*) FROM herbs").fetchone()[0])
                 n_f = int(ro_con.execute("SELECT COUNT(*) FROM formulas").fetchone()[0])
-                if n_h == len(HERBS_SEED_V2) and n_f == len(FORMULAS_SEED_V2):
+                n_fh = int(ro_con.execute("SELECT COUNT(*) FROM formula_herbs").fetchone()[0])
+                if n_h == len(HERBS_SEED_V2) and n_f == len(FORMULAS_SEED_V2) and n_fh == len(FORMULA_HERBS_SEED_V2):
                     return db_path
             finally:
                 ro_con.close()

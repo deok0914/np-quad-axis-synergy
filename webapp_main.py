@@ -87,8 +87,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 DB_PATH = init_and_seed_duckdb(PROJECT_ROOT)
 
 app = FastAPI(
-    title="NP Quad-Axis Systems Pharmacology Workstation v3.0",
-    version="3.0.0",
+    title="NP Quad-Axis Systems Pharmacology Workstation v5.2",
+    version="5.2.0",
     description="4-Axis 10-Stage Translational Natural Product & Traditional Medicine Systems Pharmacology Platform",
 )
 
@@ -105,10 +105,12 @@ def _list_completed_reports() -> List[Dict[str, Any]]:
                 data = json.loads(mfile.read_text(encoding="utf-8"))
                 mf = data.get("manifest", {})
                 std = data.get("standard", {})
+                raw_title = str(mf.get("title_ko", sub.name)).replace("국의대사", "현대임상").replace("國醫大師", "現代臨床")
+                raw_ind = str(mf.get("indication", "")).replace("국의대사", "현대임상").replace("國醫大師", "現代臨床")
                 items.append({
                     "slug": sub.name,
-                    "title_ko": mf.get("title_ko", sub.name),
-                    "indication": mf.get("indication", ""),
+                    "title_ko": raw_title,
+                    "indication": raw_ind,
                     "administration_route": mf.get("administration_route", "oral"),
                     "has_manuscript": (sub / "manuscript_draft.md").is_file(),
                     "has_pub_figs": (sub / "cytoscape_web_studio.html").is_file(),
@@ -834,7 +836,7 @@ try {
   document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
 } catch (_) {}
 </script>
-<title>NP Quad-Axis Systems Pharmacology — v3.1 Research Workstation</title>
+<title>NP Quad-Axis v5.2 — 4-Lineage Formula Atlas &amp; Translational Systems Pharmacology Workstation</title>
 <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1338,6 +1340,40 @@ try {
   }
   .preset-chip:hover { background: var(--surface-hover); border-color: var(--accent-primary); }
   .preset-chip.active { background: #1F242D; color: #FFFFFF; border-color: #1F242D; }
+  .atlas-trad-tablist {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-block-end: 2px;
+    scrollbar-width: thin;
+  }
+  .atlas-trad-tab {
+    position: relative;
+    flex: none;
+    min-block-size: max(36px, var(--target-size));
+    padding: 6px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .atlas-trad-tab:hover { background: var(--surface-hover); }
+  .atlas-trad-tab[aria-selected="true"] {
+    background: #1F242D;
+    color: #FFFFFF;
+    border-color: #1F242D;
+  }
+  .atlas-trad-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 8px -3px 8px;
+    border-block-end: 3px solid #2DD4BF;
+  }
 </style>
 </head>
 <body>
@@ -1348,7 +1384,7 @@ try {
       <div class="flex items-center gap-2">
         <span class="ms-icon text-[#2DD4BF]" aria-hidden="true">biotech</span>
         <span class="font-display font-bold text-white text-[15px] tracking-tight">NP QUAD-AXIS</span>
-        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v5.1</span>
+        <span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded bg-[#1E2229] text-[#9CA3AF]">v5.2</span>
       </div>
       <div class="text-[11.5px] text-[#8A92A0] mt-1">10-Stage Translational Systems Pharmacology</div>
     </div>
@@ -1463,11 +1499,11 @@ try {
               <h1 id="heading-atlas" tabindex="-1" class="card-title panel-focus-heading">상한금궤(273방) · 동의수세보원 사상(69방) · 온병 4대경전 전수(317방) · 현대 전문임상 10인 전집(214방) 처방 계보 지도</h1>
               <div class="text-[12px] text-muted mt-0.5">특정 약재의 가미(+加)·거제(−去) 및 그램 용량 증감(Δg)에 따라 《약징(藥徵)》 주치·방치와 4대 축(전신 흡수·장내 미생물·L4 수렴 유전자·6대 장기 귀경)이 어떻게 달라지는지 시각적·수리적으로 대비합니다. (모바일 핀치 줌·드래그 팬 지원)</div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="btnTradShanghan" class="btn-obsidian" onclick="loadFormulaAtlas('shanghan')">상한금궤 (273방)</button>
-              <button type="button" id="btnTradSasang" class="btn-ghost" onclick="loadFormulaAtlas('sasang')">사상의학 (69방)</button>
-              <button type="button" id="btnTradWenbing" class="btn-ghost" onclick="loadFormulaAtlas('wenbing')">온병 전수 (317방)</button>
-              <button type="button" id="btnTradGuoyi" class="btn-ghost" onclick="loadFormulaAtlas('modern_clinical')">현대 전문임상 전집 (214방)</button>
+            <div id="atlasTraditionTablist" class="atlas-trad-tablist" role="tablist" aria-label="4대 학술 계열 처방 계보 지도 선택">
+              <button type="button" role="tab" aria-selected="true" tabindex="0" data-trad="shanghan" id="btnTradShanghan" class="atlas-trad-tab" onclick="loadFormulaAtlas('shanghan')">상한금궤 (273방 · 14계보)</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-trad="sasang" id="btnTradSasang" class="atlas-trad-tab" onclick="loadFormulaAtlas('sasang')">사상의학 (69+6방 · 5계보)</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-trad="wenbing" id="btnTradWenbing" class="atlas-trad-tab" onclick="loadFormulaAtlas('wenbing')">온병 전수 (317방 · 12계보)</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-trad="modern_clinical" id="btnTradModern" class="atlas-trad-tab" onclick="loadFormulaAtlas('modern_clinical')">현대 전문임상 (214방 · 10인전집)</button>
             </div>
           </div>
 
@@ -1482,7 +1518,7 @@ try {
                   </select>
                 </div>
                 <div class="sm:col-span-5">
-                  <input type="text" id="atlasSearchInput" aria-label="처방 지도 내 검색" oninput="searchAtlasNode(this.value)" placeholder="지도 내 처방 검색 및 자동 줌 이동 (예: 계지거작약탕, 황기계지오물탕, 오령산, 청폐사간탕...)" class="ui-input w-full px-3 py-1.5 text-[12.5px]"/>
+                  <input type="text" id="atlasSearchInput" aria-label="처방 지도 내 검색" oninput="searchAtlasNode(this.value)" placeholder="지도 내 처방 검색 및 자동 줌 이동 (예: 은교산, 삼갑복맥탕, 일가감정기산, 승강산, 계지거작약탕, 청폐사간탕...)" class="ui-input w-full px-3 py-1.5 text-[12.5px]"/>
                 </div>
                 <div class="sm:col-span-3 flex items-center justify-end gap-1.5 text-[11.5px] text-muted">
                   <span class="inline-block w-3 h-3 rounded-full bg-[#3C5488]"></span><span>기준(A)</span>
@@ -1496,8 +1532,9 @@ try {
             <div class="atlas-split-grid">
               <!-- LEFT: 2D ZOOM & PAN VECTOR SVG VIEWPORT -->
               <div class="space-y-2">
-                <div id="atlasMapViewport" class="atlas-viewport" role="region" tabindex="0" aria-label="상한 및 사상 처방 계보 인터랙티브 줌 팬 지도 (화살표 키로 이동, +/- 키로 확대·축소)">
-                  <svg id="atlasSvg" viewBox="0 0 2440 1720" style="width:100%;height:100%;display:block;">
+                <div id="atlasMapViewport" class="atlas-viewport" role="region" tabindex="0" aria-label="상한·사상·온병·현대전문임상 4대 처방 계보 인터랙티브 줌 팬 지도 (화살표 키로 이동, +/- 키로 확대·축소)">
+                  <svg id="atlasSvg" role="img" aria-labelledby="atlasSvgTitle" viewBox="0 0 3760 2460" style="width:100%;height:100%;display:block;">
+                    <title id="atlasSvgTitle">4대 학술 계열 처방 가감·용량 계보 지도</title>
                     <defs>
                       <marker id="atlasArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
                         <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#64748B"/>
@@ -3643,6 +3680,7 @@ let ATLAS_DATA = null;
 let ATLAS_TRADITION = 'shanghan';
 let ATLAS_TRANSFORM = { scale: 1.0, tx: 0.0, ty: 0.0 };
 let ATLAS_PANZOOM_BOUND = false;
+let ATLAS_REQ_SEQ = 0;
 
 function escHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -3654,27 +3692,37 @@ async function ensureAtlasLoaded() {
   }
 }
 
+function getAtlasCanvasSize() {
+  const c = (ATLAS_DATA && ATLAS_DATA.canvas) || {};
+  return { w: Number(c.width || 3760), h: Number(c.height || 2460) };
+}
+
 async function loadFormulaAtlas(tradition) {
-  ATLAS_TRADITION = tradition;
-  const btnMap = {
-    shanghan: document.getElementById('btnTradShanghan'),
-    sasang: document.getElementById('btnTradSasang'),
-    wenbing: document.getElementById('btnTradWenbing'),
-    modern_clinical: document.getElementById('btnTradGuoyi'),
-    guoyi: document.getElementById('btnTradGuoyi'),
-  };
   const normTrad = tradition === 'guoyi' ? 'modern_clinical' : tradition;
-  Object.entries(btnMap).forEach(([k, el]) => {
-    if (el && k !== 'guoyi') el.className = (k === normTrad) ? 'btn-obsidian' : 'btn-ghost';
+  const reqSeq = ++ATLAS_REQ_SEQ;
+  ATLAS_TRADITION = normTrad;
+  const tabBtns = document.querySelectorAll('#atlasTraditionTablist [role="tab"]');
+  tabBtns.forEach(btn => {
+    const active = btn.getAttribute('data-trad') === normTrad;
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    btn.setAttribute('tabindex', active ? '0' : '-1');
+    if (active && typeof btn.scrollIntoView === 'function') {
+      try { btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+    }
   });
-  const res = await fetch('/api/formulas/atlas?tradition=' + encodeURIComponent(tradition));
+  const res = await fetch('/api/formulas/atlas?tradition=' + encodeURIComponent(normTrad));
   const js = await res.json();
-  if (!js.ok) return;
+  if (reqSeq !== ATLAS_REQ_SEQ || !js.ok) return;
   ATLAS_DATA = js;
+
+  const { w: cw, h: ch } = getAtlasCanvasSize();
+  const svgEl = document.getElementById('atlasSvg');
+  if (svgEl) svgEl.setAttribute('viewBox', `0 0 ${cw} ${ch}`);
+  resetAtlasView();
 
   // Populate family filter
   const famSel = document.getElementById('atlasFamilyFilter');
-  famSel.innerHTML = `<option value="ALL">전체 계보 군집 보기 (${js.node_count}방)</option>` +
+  famSel.innerHTML = `<option value="ALL">전체 계보 군집 보기 (${js.node_count}방 · ${(js.sectors || []).length}군집)</option>` +
     (js.sectors || []).map(s => `<option value="${escHtml(s.family)}">${escHtml(s.family)} (${s.count}방)</option>`).join('');
 
   // Populate preset comparison strip
@@ -3693,7 +3741,7 @@ async function loadFormulaAtlas(tradition) {
 
   const tradLabelMap = { shanghan: '상한금궤', sasang: '동의수세보원 사상', wenbing: '온병 4대경전 전수', modern_clinical: '현대 전문임상 10인 전집', guoyi: '현대 전문임상 10인 전집' };
   document.getElementById('atlasStatsBadge').textContent =
-    `${tradLabelMap[tradition] || tradition} ${js.node_count}개 처방 · ${js.edge_count}개 가감·용량 계보선`;
+    `${tradLabelMap[normTrad] || normTrad} ${js.node_count}개 처방 · ${(js.sectors || []).length}개 계보 군집 · ${js.edge_count}개 무순환 계보선`;
 
   const fp0 = (js.featured_pairs && js.featured_pairs[0]) || null;
   if (fp0) {
@@ -3703,7 +3751,7 @@ async function loadFormulaAtlas(tradition) {
 
   renderAtlasSvg();
   initAtlasPanZoom();
-  await runPairComparison(true);
+  await runPairComparison(false);
 }
 
 function applyAtlasTransform() {
@@ -3719,25 +3767,29 @@ function resetAtlasView() {
   applyAtlasTransform();
 }
 
-function zoomAtlasBy(factor, cxVb = 1220, cyVb = 860) {
+function zoomAtlasBy(factor, cxVb = null, cyVb = null) {
+  const { w: cw, h: ch } = getAtlasCanvasSize();
+  const cx = cxVb === null ? cw / 2 : cxVb;
+  const cy = cyVb === null ? ch / 2 : cyVb;
   const oldS = ATLAS_TRANSFORM.scale;
-  const newS = Math.min(4.2, Math.max(0.48, oldS * factor));
+  const newS = Math.min(4.8, Math.max(0.45, oldS * factor));
   const ratio = newS / oldS;
-  ATLAS_TRANSFORM.tx = cxVb - ratio * (cxVb - ATLAS_TRANSFORM.tx);
-  ATLAS_TRANSFORM.ty = cyVb - ratio * (cyVb - ATLAS_TRANSFORM.ty);
+  ATLAS_TRANSFORM.tx = cx - ratio * (cx - ATLAS_TRANSFORM.tx);
+  ATLAS_TRANSFORM.ty = cy - ratio * (cy - ATLAS_TRANSFORM.ty);
   ATLAS_TRANSFORM.scale = newS;
   applyAtlasTransform();
 }
 
 function focusViewBoxRect(minX, minY, maxX, maxY) {
-  const w = Math.max(280, (maxX - minX) + 260);
-  const h = Math.max(220, (maxY - minY) + 200);
-  const sc = Math.min(2.9, Math.max(0.65, Math.min(2440 / w, 1720 / h)));
+  const { w: cw, h: ch } = getAtlasCanvasSize();
+  const w = Math.max(320, (maxX - minX) + 300);
+  const h = Math.max(240, (maxY - minY) + 230);
+  const sc = Math.min(3.4, Math.max(0.65, Math.min(cw / w, ch / h)));
   const midX = (minX + maxX) / 2;
   const midY = (minY + maxY) / 2;
   ATLAS_TRANSFORM.scale = sc;
-  ATLAS_TRANSFORM.tx = 1220 - midX * sc;
-  ATLAS_TRANSFORM.ty = 860 - midY * sc;
+  ATLAS_TRANSFORM.tx = (cw / 2) - midX * sc;
+  ATLAS_TRANSFORM.ty = (ch / 2) - midY * sc;
   applyAtlasTransform();
 }
 
@@ -3807,32 +3859,75 @@ function renderAtlasSvg() {
   // 1. Sector territorial halos
   secLayer.innerHTML = (ATLAS_DATA.sectors || []).map(s => `
     <g>
-      <ellipse cx="${s.cx}" cy="${s.cy}" rx="${s.rx}" ry="${s.ry}" fill="${s.color}" fill-opacity="0.045" stroke="${s.color}" stroke-opacity="0.22" stroke-width="1.6" stroke-dasharray="6,5"/>
-      <text x="${s.cx}" y="${(s.cy - s.ry + 22).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${s.color}" opacity="0.88">${escHtml(s.family)} (${s.count}방)</text>
+      <ellipse cx="${s.cx}" cy="${s.cy}" rx="${s.rx}" ry="${s.ry}" fill="${s.color}" fill-opacity="0.048" stroke="${s.color}" stroke-opacity="0.26" stroke-width="1.8" stroke-dasharray="7,5"/>
+      <text x="${s.cx}" y="${(s.cy - s.ry + 24).toFixed(1)}" text-anchor="middle" font-size="15.5" font-weight="800" fill="${s.color}" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">${escHtml(s.family)} (${s.count}방)</text>
     </g>
   `).join('');
 
-  // 2. Directed lineage edges
-  edgeLayer.innerHTML = (ATLAS_DATA.edges || []).map((e, idx) => {
+  // 2. Directed lineage edges (solid = intra-sector derivation, dotted = parallel sub-root spoke, dashed = cross-sector bridge)
+  const placedBadges = [];
+  const orderedEdges = [...(ATLAS_DATA.edges || [])].sort((a, b) => {
+    const aSel = ((a.source === bSlug && a.target === tSlug) || (a.source === tSlug && a.target === bSlug)) ? 1 : 0;
+    const bSel = ((b.source === bSlug && b.target === tSlug) || (b.source === tSlug && b.target === bSlug)) ? 1 : 0;
+    return aSel - bSel; // draw selected edge last on top, check its badge first below
+  });
+  // Pre-reserve active selected edge badge box so incident pills never overlap it
+  orderedEdges.forEach((e) => {
+    const isSel = (e.source === bSlug && e.target === tSlug) || (e.source === tSlug && e.target === bSlug);
+    if (!isSel) return;
+    const u = nMap[e.source], v = nMap[e.target];
+    if (!u || !v) return;
+    const dx = v.x - u.x, dy = v.y - u.y;
+    const curveK = (u.family !== v.family) ? 0.05 : 0.075;
+    const mx = (u.x + v.x) / 2 - dy * curveK;
+    const my = (u.y + v.y) / 2 + dx * curveK;
+    const bw = Math.max(70, String(e.label || '').slice(0, 24).length * 8.8 + 18);
+    placedBadges.push({ x: mx, y: my, hw: bw / 2 + 4, hh: 12, sel: true });
+  });
+
+  edgeLayer.innerHTML = orderedEdges.map((e, eIdx) => {
     const u = nMap[e.source], v = nMap[e.target];
     if (!u || !v) return '';
     const isSelectedEdge = (e.source === bSlug && e.target === tSlug) || (e.source === tSlug && e.target === bSlug);
     const isIncident = (e.source === bSlug || e.target === bSlug || e.source === tSlug || e.target === tSlug);
+    const isCrossSector = u.family !== v.family;
+    const isSublineage = e.edge_type === 'sublineage';
     const dx = v.x - u.x, dy = v.y - u.y;
-    const mx = (u.x + v.x) / 2 - dy * 0.08;
-    const my = (u.y + v.y) / 2 + dx * 0.08;
-    const stroke = isSelectedEdge ? '#C84B31' : (isIncident ? '#3C5488' : '#94A3B8');
-    const sw = isSelectedEdge ? 3.4 : (isIncident ? 2.1 : 1.15);
-    const op = isSelectedEdge ? 1.0 : (isIncident ? 0.88 : 0.42);
+    const curveK = isCrossSector ? 0.05 : 0.075;
+    const cx = (u.x + v.x) / 2 - dy * curveK;
+    const cy = (u.y + v.y) / 2 + dx * curveK;
+    const stroke = isSelectedEdge ? '#C84B31' : (isIncident ? '#3C5488' : (e.curated && !isCrossSector ? '#64748B' : '#94A3B8'));
+    const sw = isSelectedEdge ? 3.6 : (isIncident ? 2.3 : (e.curated && !isCrossSector ? 1.45 : 1.15));
+    const op = isSelectedEdge ? 1.0 : (isIncident ? 0.90 : (isCrossSector ? 0.24 : (isSublineage ? 0.34 : (e.curated ? 0.56 : 0.42))));
+    const dash = isSelectedEdge ? '' : (isCrossSector ? 'stroke-dasharray="7,5"' : (isSublineage ? 'stroke-dasharray="3,4"' : ''));
     const marker = isSelectedEdge ? 'url(#atlasArrowActive)' : 'url(#atlasArrow)';
-    const showBadge = isSelectedEdge || (isIncident && e.curated);
-    const lbl = escHtml((e.label || '').slice(0, 22));
-    const bw = Math.max(66, lbl.length * 8.6 + 16);
+    const lbl = escHtml((e.label || '').slice(0, 24));
+    const bw = Math.max(70, lbl.length * 8.8 + 18);
+    let badgeHtml = '';
+    if (isSelectedEdge) {
+      const bx = 0.25 * u.x + 0.5 * cx + 0.25 * v.x;
+      const by = 0.25 * u.y + 0.5 * cy + 0.25 * v.y;
+      badgeHtml = `<rect x="${(bx - bw/2).toFixed(1)}" y="${(by - 10.5).toFixed(1)}" width="${bw.toFixed(1)}" height="20" rx="10" fill="#FFFFFF" stroke="${stroke}" stroke-width="1.5"/><text x="${bx.toFixed(1)}" y="${(by + 3.4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${stroke}">${lbl}</text>`;
+    } else if (isIncident && (e.curated || !isSublineage)) {
+      const tCandidates = [0.54, 0.38, 0.68];
+      for (let k = 0; k < tCandidates.length; k++) {
+        const t = tCandidates[(eIdx + k) % tCandidates.length];
+        const omt = 1 - t;
+        const bx = omt * omt * u.x + 2 * omt * t * cx + t * t * v.x;
+        const by = omt * omt * u.y + 2 * omt * t * cy + t * t * v.y;
+        const collides = placedBadges.some(pb => Math.abs(pb.x - bx) < (pb.hw + bw / 2 + 4) && Math.abs(pb.y - by) < (pb.hh + 12));
+        if (!collides) {
+          placedBadges.push({ x: bx, y: by, hw: bw / 2 + 4, hh: 12, sel: false });
+          badgeHtml = `<rect x="${(bx - bw/2).toFixed(1)}" y="${(by - 10.5).toFixed(1)}" width="${bw.toFixed(1)}" height="20" rx="10" fill="#FFFFFF" stroke="${stroke}" stroke-width="1.3"/><text x="${bx.toFixed(1)}" y="${(by + 3.4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${stroke}">${lbl}</text>`;
+          break;
+        }
+      }
+    }
     return `
       <g class="cursor-pointer" onclick="onAtlasEdgeClick('${e.source}', '${e.target}', event)">
-        <path d="M ${u.x} ${u.y} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${v.x} ${v.y}" fill="none" stroke="transparent" stroke-width="14"/>
-        <path d="M ${u.x} ${u.y} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${v.x} ${v.y}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${op}" marker-end="${marker}"/>
-        ${showBadge ? `<rect x="${(mx - bw/2).toFixed(1)}" y="${(my - 10).toFixed(1)}" width="${bw.toFixed(1)}" height="19" rx="9.5" fill="#FFFFFF" stroke="${stroke}" stroke-width="1.3"/><text x="${mx.toFixed(1)}" y="${(my + 3.2).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${stroke}">${lbl}</text>` : ''}
+        <path d="M ${u.x} ${u.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${v.x} ${v.y}" fill="none" stroke="transparent" stroke-width="14"/>
+        <path d="M ${u.x} ${u.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${v.x} ${v.y}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${op}" ${dash} marker-end="${marker}"/>
+        ${badgeHtml}
       </g>
     `;
   }).join('');
@@ -3841,26 +3936,30 @@ function renderAtlasSvg() {
   nodeLayer.innerHTML = (ATLAS_DATA.nodes || []).map(n => {
     const isBase = n.slug === bSlug;
     const isTarget = n.slug === tSlug;
-    const r = n.is_root ? 12.5 : (isBase || isTarget ? 11.0 : 7.2);
+    const r = n.is_root ? 13.0 : (isBase || isTarget ? 11.5 : 7.6);
     const fill = isBase ? '#3C5488' : (isTarget ? '#C84B31' : (n.is_root ? '#1F242D' : '#FFFFFF'));
     const stroke = isBase ? '#1E3A8A' : (isTarget ? '#9B2C2C' : n.color);
-    const sw = (isBase || isTarget || n.is_root) ? 2.8 : 1.8;
+    const sw = (isBase || isTarget || n.is_root) ? 2.8 : 1.9;
     const lblWeight = (isBase || isTarget || n.is_root) ? '800' : '600';
-    const lblSize = (isBase || isTarget) ? '12.5' : (n.is_root ? '12' : '9.8');
+    const lblSize = (isBase || isTarget) ? '13' : (n.is_root ? '12.2' : '10.2');
     const lblColor = isBase ? '#1E3A8A' : (isTarget ? '#9B2C2C' : '#1F242D');
+    const rootRing = (n.is_root && !isBase && !isTarget)
+      ? `<circle cx="0" cy="0" r="${r + 4.2}" fill="none" stroke="${n.color}" stroke-width="1.5" stroke-opacity="0.65"/>`
+      : '';
     const halo = (isBase || isTarget)
-      ? `<circle cx="0" cy="0" r="${r + 6}" fill="none" stroke="${isBase ? '#3C5488' : '#C84B31'}" stroke-width="2" stroke-dasharray="3,2"/>`
+      ? `<circle cx="0" cy="0" r="${r + 6.5}" fill="none" stroke="${isBase ? '#3C5488' : '#C84B31'}" stroke-width="2.2" stroke-dasharray="3,2"/>`
       : '';
     const repDot = n.has_report
-      ? `<circle cx="${(r - 1).toFixed(1)}" cy="${(-r + 1).toFixed(1)}" r="3.4" fill="#1F7A6E" stroke="#FFFFFF" stroke-width="1"/>`
+      ? `<circle cx="${(r - 1).toFixed(1)}" cy="${(-r + 1).toFixed(1)}" r="3.6" fill="#1F7A6E" stroke="#FFFFFF" stroke-width="1"/>`
       : '';
     return `
       <g transform="translate(${n.x}, ${n.y})" class="cursor-pointer" onclick="onAtlasNodeClick('${n.slug}', event)">
-        <title>${escHtml(n.short_name)} — ${escHtml(n.book_dosage_raw || n.dose_summary)}</title>
+        <title>${escHtml(n.short_name)} (${escHtml(n.family)}) — ${escHtml(n.book_dosage_raw || n.dose_summary)}</title>
+        ${rootRing}
         ${halo}
         <circle cx="0" cy="0" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
         ${repDot}
-        <text x="0" y="${(r + 12.5).toFixed(1)}" text-anchor="middle" font-size="${lblSize}" font-weight="${lblWeight}" fill="${lblColor}" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">${escHtml(n.short_name)}</text>
+        <text x="0" y="${(r + 13.2).toFixed(1)}" text-anchor="middle" font-size="${lblSize}" font-weight="${lblWeight}" fill="${lblColor}" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round">${escHtml(n.short_name)}</text>
       </g>
     `;
   }).join('');
@@ -4057,10 +4156,29 @@ function initAtlasPanZoom() {
 
   function clientToViewBox(clientX, clientY) {
     const r = svg.getBoundingClientRect();
+    const { w: cw, h: ch } = getAtlasCanvasSize();
     return {
-      x: ((clientX - r.left) / Math.max(1, r.width)) * 2440,
-      y: ((clientY - r.top) / Math.max(1, r.height)) * 1720
+      x: ((clientX - r.left) / Math.max(1, r.width)) * cw,
+      y: ((clientY - r.top) / Math.max(1, r.height)) * ch
     };
+  }
+
+  const tradList = document.getElementById('atlasTraditionTablist');
+  if (tradList) {
+    tradList.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      const tabs = Array.from(tradList.querySelectorAll('[role="tab"]'));
+      const curIdx = tabs.indexOf(document.activeElement);
+      if (curIdx < 0) return;
+      e.preventDefault();
+      let nextIdx = curIdx;
+      if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+      tabs[nextIdx].focus();
+      tabs[nextIdx].click();
+    });
   }
 
   vp.addEventListener('wheel', (e) => {
@@ -4081,8 +4199,9 @@ function initAtlasPanZoom() {
     pointers.set(e.pointerId, cur);
 
     const r = svg.getBoundingClientRect();
-    const sx = 2440 / Math.max(1, r.width);
-    const sy = 1720 / Math.max(1, r.height);
+    const { w: cw, h: ch } = getAtlasCanvasSize();
+    const sx = cw / Math.max(1, r.width);
+    const sy = ch / Math.max(1, r.height);
 
     if (pointers.size === 1) {
       ATLAS_TRANSFORM.tx += (cur.x - prev.x) * sx;
@@ -5910,11 +6029,15 @@ def index_page() -> HTMLResponse:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="NP Quad-Axis Systems Pharmacology Workstation v3.0")
+    parser = argparse.ArgumentParser(description="NP Quad-Axis Systems Pharmacology Workstation v5.2")
     parser.add_argument("--host", type=str, default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--reload", action="store_true", help="Enable Uvicorn auto-reload on code changes")
     args = parser.parse_args()
-    uvicorn.run(app, host=args.host, port=args.port, log_level="info")
+    if args.reload:
+        uvicorn.run("webapp_main:app", host=args.host, port=args.port, reload=True, log_level="info")
+    else:
+        uvicorn.run(app, host=args.host, port=args.port, log_level="info")
 
 
 if __name__ == "__main__":

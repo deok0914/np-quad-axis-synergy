@@ -1,4 +1,4 @@
-# NP Quad-Axis v5.1 — Dual-Border Natural Product, QTMIG 136-CPV × 53-LPF Precision Diagnostic Engine, Human Organoid Raw-Transcriptome Radar & Route-Separated Biologics Workstation
+# NP Quad-Axis v5.2 — Dual-Border Natural Product, 4-Lineage Collision-Free DAG Formula Atlas, QTMIG 136-CPV × 53-LPF Precision Diagnostic Engine & Human Organoid Transcriptome Workstation
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-1F7A6E.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3C5488.svg)](pyproject.toml)
@@ -6,17 +6,17 @@
 [![QTMIG Inference](https://img.shields.io/badge/QTMIG_53--LPF-4--Lineage_Oral_%26_Route--Separated_Parenteral-1D4ED8.svg)](zhengsu_quad_axis_engine.py)
 [![BioNeMo Hybrid](https://img.shields.io/badge/NVIDIA_BioNeMo-Boltz--2_%7C_MolMIM_%7C_RDKit_3D_CPU-0F766E.svg)](bionemo_structural_engine.py)
 
-**`NP Quad-Axis v5.1`**는 복합 천연물·동아시아 의학 통합 약전(`상한금궤 273방` + `동의수세보원 사상 69방` + `온병 4대경전 전수 317방` + `현대 전문임상 10인 전집 214방` + `대표 연구처방 17방` + `길익동동 약징 64항목` = **총 890처방 · 232종 식물/동물/정제베놈/세포재생 치료소재 · 151개 RDKit 검증 분자 · 14대 국제 DB**)과 비경구 약침·생물의약 분획을 **① 전신 혈중 흡수 축(Systemic Blood Wing)** 및 **② 비흡수 배당체·다당류의 장내 미생물 생태 대사 축(Gut Microbiome Wing: $L_1 \to L_2 \to L_3 \to L_4$)**의 이중 국경(Dual-Border)으로 분기하고, **인터랙톰 위상 분리도(`STRING v12.0` $s_{AB}$)**, **단일세포 `Pseudobulk` $2\times 2$ Bliss 시너지(`EoB`)**, **완전 비순환 `10x Visium` 공간 역합성($\theta_{\text{syn}}$)**, **$k$-본초 영가설 보정 6대 장기 귀경($Z_{\text{spec}}$) 및 `KORE-Map` 질환 역전(`TRS`)**, **`QTMIG` (`136 CPV → 53 LPF [20 ACF + 33 PPF] → CPE & v_patient`) 다계보 정밀 병태 추론**, **인간 환자/건강인 유래 오르가노이드·점막 생검 전사체 생데이터(`GEO / SRA / GSA`, `HOTCS`) 정기 수집·근거 매칭**, 그리고 **`NVIDIA BioNeMo` 하이브리드 3D 결합 포켓 & 반합성 유도화(`Stage 11`)**까지 통합 검증하는 오픈소스 연구·설계 워크스테이션입니다.
+**`NP Quad-Axis v5.2`**는 복합 천연물·동아시아 의학 통합 약전(`상한금궤 273방` + `동의수세보원 사상 69방` + `온병 4대경전 전수 317방` + `현대 전문임상 10인 전집 214방` + `대표 연구처방 17방` + `길익동동 약징 64항목` = **총 890처방 · 232종 식물/동물/정제베놈/세포재생 치료소재 · 151개 RDKit 검증 분자 · 14대 국제 DB**)과 비경구 약침·생물의약 분획을 **① 전신 혈중 흡수 축(Systemic Blood Wing)** 및 **② 비흡수 배당체·다당류의 장내 미생물 생태 대사 축(Gut Microbiome Wing: $L_1 \to L_2 \to L_3 \to L_4$)**의 이중 국경(Dual-Border)으로 분기하고, **인터랙톰 위상 분리도(`STRING v12.0` $s_{AB}$)**, **단일세포 `Pseudobulk` $2\times 2$ Bliss 시너지(`EoB`)**, **완전 비순환 `10x Visium` 공간 역합성($\theta_{\text{syn}}$)**, **$k$-본초 영가설 보정 6대 장기 귀경($Z_{\text{spec}}$) 및 `KORE-Map` 질환 역전(`TRS`)**, **`QTMIG` (`136 CPV → 53 LPF [20 ACF + 33 PPF] → CPE & v_patient`) 다계보 정밀 병태 추론**, **인간 환자/건강인 유래 오르가노이드·점막 생검 전사체 생데이터(`GEO / SRA / GSA`, `HOTCS`) 정기 수집·근거 매칭**, 그리고 **`NVIDIA BioNeMo` 하이브리드 3D 결합 포켓 & 반합성 유도화(`Stage 11`)**까지 통합 검증하는 오픈소스 연구·설계 워크스테이션입니다.
 
 > **일반 8 GB RAM · 내장 그래픽 노트북(Windows PC)부터 현행 Apple Silicon Mac(MacBook Pro M5/M6 · Mac Studio Ultra 포함 macOS)까지 100% 네이티브 구동 가능**하며, `NVIDIA_API_KEY` 입력 시 클라우드 `Boltz-2` / `MolMIM` NIM으로, `Mac + DGX Spark (GB10)` 클러스터 및 `H100 × 8` 서버에서는 로컬 Docker NIM으로 코드 변경 없이 확장됩니다.
 
 ---
 
-## 주요 기능 (v5.1 Highlights)
+## 주요 기능 (v5.2 Highlights)
 
-1. **원전 실측 용량 기반 890처방 · 232소재 · 151분자 통합 DuckDB 약전 & 4대 임상 계열 계보 지도 (`Stage 0` + `#tab-atlas`)**
+1. **원전 실측 용량 기반 890처방 · 232소재 · 151분자 통합 DuckDB 약전 & 4대 임상 계열 무충돌 DAG 계보 지도 (`Stage 0` + `#tab-atlas`)**
    * 상한·금궤 상용 용량 273방(`1兩 = 2g`), 동의수세보원 사상처방 69방, **온병 4대 경전 전수 317방**(`《온병조변》` 193방 · `《온역론》` 15방 · `《상한온역조변·치온십오방》` 15방 · `《온열경위·습열병편·역진일득》` 94방), **현대 전문임상 10인 출간 전집 214방**(왕기 24 · 이전규 22 · 여인화 22 · 하계성 22 · 유가상 20 · 장대녕 20 · 주중영 22 · 등철도 20 · 주양춘 22 · 장학문 20: 독자 병기 처방 및 상한·온병 융합 임상처방 전집), 《약징》 본편·속편 원문 수록.
-   * 마우스 휠·모바일 핀치 줌/팬 4대 계열(`shanghan · sasang · wenbing · modern_clinical`) 계보 지도에서 두 처방 간 약재 가감 및 그램(`g`) 배량 변화에 따른 `Hill` 몰 용량-수용체 점유율($\phi_{\text{dose}}$) 이동 실시간 비교.
+   * **4대 계열 완전 비순환(DAG) & 라벨 무충돌 방사형 계보 지도 (`shanghan 14계보 · sasang 5계보 · wenbing 12계보 · modern_clinical 10계보`)**: 부모-자식 각도 정렬 부채꼴 배치 및 64단계 비등방성 라벨 충돌 해소기로 고립 노드 0개·순환 엣지 0개·라벨 중첩 0건을 보장하며, 두 처방 간 약재 가감 및 그램(`g`) 배량 변화에 따른 `Hill` 몰 용량-수용체 점유율($\phi_{\text{dose}}$) 이동을 실시간 비교.
 2. **4대 계열 다층 정밀 표현형 문진보드 (`136 CPV` · 6대 문진 템플릿 · 체질 자동 판별) & `QTMIG` 53-LPF 베이지안 확률 추론 스튜디오 (`#tab-zhengsu` + `zhengsu_quad_axis_engine.py`)**
    * 사상의학 표준 설문(`KS-15 / SSCQ-P / QSCC II` 체형·BMI·한출·음수·소화·대소변 소증), 상한·금궤 육경·복진(`심하비경·흉협고만·소복급결·소복불인·심하진수음·복부동계·수역·소변자리 축혈`), 온병 위기영혈·설맥·점막열증, 현대 9종체질(`CCMQ`) 및 10대 전문분과(탁독·신병 거품뇨·당뇨 미세혈관·생식주기 4기·경부점막 HPV·완비 조조강직·뇌혈류) 문진표 136항목 통합 및 문진 기반 체질 자동 판별(`constitution="auto"`).
    * 수리·생명과학 표준 명칭 체계: `Observable Clinical Phenotype Vector (CPV, 136항목 · 양성 중증도 + 음성 배제 −0.8)` → `Tri-Layer Bipartite Bayesian Network (TBBN)` / `Signed Log-Likelihood & Specificity Cross-Calibration (SLL-SCC)` → `53 Latent Pathophysiological Factors (LPF = 20 Anatomical Compartment Factors [ACF] + 33 Pathophysiological Perturbation Factors [PPF])` (`Adaptive Sparsity Thresholding [AST, L0 ≤ 8]`) → `Composite Pathophysiological Endotype (CPE)` 및 숙주 유전자 교란 벡터($\mathbf{v}_{\text{patient}}$) 도출.

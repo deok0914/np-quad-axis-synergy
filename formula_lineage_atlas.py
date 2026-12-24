@@ -267,6 +267,47 @@ CURATED_PAIR_COMMENTARIES: Dict[Tuple[str, str], Dict[str, str]] = {
             "작약·목단피(Paeonol·Gallic acid·Paeoniflorin) 유입으로 혈관내피 ICAM1·PTGS2 염증 유착 및 미세혈전 억제 신호가 혈관내피 축(Vascular_Endothelium)에서 급상승합니다."
         ),
     },
+    ("WB_TB138", "WB_TB145"): {
+        "headline": "[온병조변·하초복맥] 가감복맥탕 → 삼갑복맥탕: 자감초·생지황·백작약·맥문동·아교 자음 기질 위에 모려·별갑·귀판 3갑(三甲)을 순차 적층해 열심궐심·허풍내동을 진잠",
+        "kmd_fangyi": (
+            "오국통 《온병조변·하초편》 자음식풍법의 핵심 계보입니다. 가감복맥탕 6미가 하초 간신 진음을 복구한 뒤, "
+            "모려를 더하면 일갑복맥탕, 별갑을 더하면 이갑복맥탕, 귀판까지 3갑을 모두 갖추면 삼갑복맥탕이 되어 진음 고갈로 손가락이 떨리고 심중대동하는 허풍내동을 잠재웁니다."
+        ),
+        "bio_mech": (
+            "생지황·백작약·맥문동(Catalpol·Paeoniflorin·다당류)의 점막·신경항산화 축 위에 모려·별갑·귀판 유래 생리활성 콜라겐 펩타이드와 미네랄 보조인자가 결합하여 "
+            "자율신경 흥분(Brain_Neuro_Vagal) 안정화 및 상피·내피 복구 프로파일이 단계적으로 증폭됩니다."
+        ),
+    },
+    ("WB_TB145", "WB_TB147"): {
+        "headline": "[온병조변·정풍주] 삼갑복맥탕 → 대정풍주: 계자황(+1.5g)·오미자(+2.3g) 추가로 삼갑 잠양에 산수렴음(酸收斂陰)·혈육유정 진액 봉합을 완성",
+        "kmd_fangyi": (
+            "삼갑복맥탕의 자음잠양 골격에 계자황과 오미자를 더하고 전체 약량을 허탈 환자가 감당할 수 있도록 세밀히 감량 조율한 처방이 대정풍주입니다. "
+            "열사구기(熱邪久羈)로 진음이 마르고 맥기허약·시시욕탈하는 말기 허풍을 거두어 봉합합니다."
+        ),
+        "bio_mech": (
+            "오미자 Schisandrin A(NFE2L2/SIRT1 신경·간세포 보호)가 삼갑복맥탕 기질에 합류하면서 과도한 용량 부하를 낮추고 신경보호·항산화 수렴 효율을 높입니다."
+        ),
+    },
+    ("WB_JW069", "WB_TB096"): {
+        "headline": "[온병·정기산 가감] 곽향정기산 → 일가감정기산: 표발산약(소엽·백지·길경·감초)을 덜고 행인·인진호·신곡·맥아를 넣어 삼초 기분 습열 분소로 전환",
+        "kmd_fangyi": (
+            "오국통은 고방 곽향정기산의 백지·소엽·자감초가 습온병에서는 표기를 지나치게 흩거나 중초 습열을 감완(甘緩) 정체시킨다고 보고, "
+            "《온병조변·중초편》에서 곽향·후박·진피·복령·대복피 핵심만 남긴 뒤 일가감~오가감정기산 5단계 변방을 설계했습니다. 일가감정기산은 행인·인진·신곡으로 삼초 기기를 열고 습체 담열을 나눕니다."
+        ),
+        "bio_mech": (
+            "감초 제거로 습열 체류 완충이 줄어들고 인진호(Scoparone/Chlorogenic acid → NR1H4·담즙배설)와 행인·산사·신곡 플라보노이드가 유입되어 간담도-장관(Liver_Hepatobiliary · Colon_Mucosal_Barrier) 대사 소통이 강화됩니다."
+        ),
+    },
+    ("WB_YL01", "WB_YLS01"): {
+        "headline": "[온역 막원 ↔ 승강해독] 달원음 ↔ 승강산: 빈랑·후박·초과의 '막원 파결(開達膜原)'에서 백강잠·선퇴·강황·대황의 '표리삼초 승청강탁(升清降濁)'으로 전환",
+        "kmd_fangyi": (
+            "오유성 《온역론》 달원음이 반표반리 막원에 숨은 습열예탁을 빈랑·초과·후박으로 쪼개어 끌어낸다면, "
+            "양율산 《상한온역조변》 승강산은 백강잠·선퇴로 청양을 위로 올리고 강황·대황으로 울화탁독을 아래로 사하하여 온역 삼초 기기울폐를 위아래로 관통시킵니다."
+        ),
+        "bio_mech": (
+            "Arecoline/Magnolol·Honokiol(장관 운동·막원 항염) 중심에서 Curcumin(강황)+Emodin(대황)+N-Acetyldopamine(선퇴)의 강력한 NF-κB/NLRP3/STAT3 다중 염증 폭풍 차단 축으로 전환됩니다."
+        ),
+    },
     ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_02_Nizhuan_Changhua"): {
         "headline": "[현대전문임상·이전규 탁독론] 화탁해독기본방 → 역전장화방: 삼릉·아출·현호색·지룡·인삼 가미로 단순 위습열탁독에서 위암전병변(장상피화생) 미세환경 역전으로 심화",
         "kmd_fangyi": (
@@ -483,6 +524,50 @@ CURATED_LINEAGE_EDGES: List[Tuple[str, str, str]] = [
     ("SJ_P3_Baenong_Tang", "SJ_P3_Baenong_San_Geup_Tang", "+지실·작약·계자황 합방"),
     ("SJ_P3_Baenong_San", "SJ_P3_Baenong_San_Geup_Tang", "+대조·생강·감초 합방"),
 
+    # --- 상한금궤 추가 완명·약칭 및 고립 방지 정밀 계보 ---
+    ("SH009_Gyeji_Singa_Tang", "SJ_P5_Singa_Tang", "동일방 임상약칭 (신가탕)"),
+    ("SH015_Gyeji_Geo_Jakyak_Ga_Chokchil_Moryeo_Yonggol_Gunyeok_Tang", "SJ_P1_Gyeji_Geo_Jakyak_Ga_Chokchil_Yonggol_Moryeo_Tang", "동일방 완명"),
+    ("SJ_P2_Danggwi_San", "SJ_P2_Geumgwe_Danggwi_San", "동일방 금궤원명"),
+    ("SH082_Danggwi_Sayeok_Ga_Osuyu_Saenggang_Tang", "SJ_P2_Dangsao", "동일방 임상약칭 (당사오)"),
+    ("SJ_P4_Socheongryong_Geoma_Ga_Haengin_Tang", "SJ_P4_Socheongryong_Geoma_Haengin_Tang", "동일방 이명"),
+    ("SJ_P5_Siho_Geosam_Ga_Gyeji_Tang", "SJ_P5_Siho_Geoinsam_Ga_Gyeji_Tang", "동일방 완명"),
+    ("SH063_Hubak_Saenggang_Banha_Gamcho_Insam_Tang", "SJ_P7_Husaeng_Bangamin_Tang", "동일방 임상약칭"),
+    ("SH105_Gamcho_Tang", "SH106_Gilgyeong_Tang", "+길경14 (소음인통)"),
+    ("SH105_Gamcho_Tang", "SJ_P1_Gamcho_Bunmil_Tang", "+갱미2·봉밀8 (회충복통)"),
+    ("SH105_Gamcho_Tang", "SJ_P1_Gammaek_Daejo_Tang", "+소맥32·대조7 (장조)"),
+    ("SH008_Sogeonjung_Tang", "SH096_Jagamcho_Tang", "-교이·작약 +생지황32·맥동16·인삼·아교·마인"),
+    ("SH008_Sogeonjung_Tang", "SJ_P2_Daegeonjung_Tang", "교이32 +건강8·인삼4·촉초3"),
+    ("SH049_Daehamhyung_Tang", "SH048_Sipjo_Tang", "-대황·망초 +대극·원화·대조 (현음준하)"),
+    ("SH049_Daehamhyung_Tang", "SJ_P1_Gamsu_Banha_Tang", "-대황·망초 +반하·작약·감초·밀 (유음)"),
+    ("SH049_Daehamhyung_Tang", "SJ_P2_Daehwang_Gamsu_Tang", "-망초 +아교4 (수혈구결)"),
+    ("SH045_Dohaek_Seunggi_Tang", "SH046_Jeodang_Tang", "-망초·계지·감초 +수질4·맹충4 (중증축혈)"),
+    ("SH045_Dohaek_Seunggi_Tang", "SJ_P7_Haeohyeol_Tang", "-망초·계지·감초 +지충12·밀10"),
+    ("SH045_Dohaek_Seunggi_Tang", "SJ_P2_Daehwang_Mokdanpi_Tang", "-계지·감초 +동과자12·목단피6 (장옹)"),
+    ("SJ_P2_Daeodujeon", "SJ_P5_Odu_Tang", "+마황6·작약6·황기6·감초6 (역절한통)"),
+    ("SJ_P2_Daeodujeon", "SJ_P6_Jeokhwan", "+복령8·반하8·세신2 (한기궐역)"),
+    ("SH021_Mahwang_Haengin_Gamcho_Seokgo_Tang", "SJ_P6_Jeongnyeok_Daejo_Sapye_Tang", "정력4·대조9 (사폐행수)"),
+    ("SH090_Bokryeong_Gyeji_Baekchul_Gamcho_Tang", "SJ_P4_Bokryeong_Haengin_Gamcho_Tang", "-계지·백출 +행인4 (흉비단기)"),
+    ("SH090_Bokryeong_Gyeji_Baekchul_Gamcho_Tang", "SJ_P4_Bokryeong_Yungyeom_Tang", "-계지·감초 +융염2 (소변불리)"),
+    ("SH068_Oryeong_San_SH", "SJ_P2_Gwaru_Gumaek_Hwan", "-저령·백출·계지 +과루근·산약·구맥·부자"),
+    ("SH068_Oryeong_San_SH", "SJ_P7_Palmi_Hwan", "-저령·백출 +건지황16·산약·산수유·목단피·부자"),
+    ("SH068_Oryeong_San_SH", "SH110_Moryeo_Taeksa_San", "택사6 +모려·촉칠·정력·상륙·해조·과루근"),
+    ("SH072_Sayeok_Tang", "SJ_P4_Sayeok_Ga_Insam_Yonggol_Tang", "+인삼5·용골4 (망양동계)"),
+    ("SH072_Sayeok_Tang", "SJ_P4_Buja_Gaengmi_Tang", "-건강 +갱미21·반하12·대조7 (복중뢰명)"),
+    ("SH102_Dohwa_Tang", "SH095_Jeokseokji_Uyeoryang_Tang", "적석지32·우여량32 (하초활탈)"),
+    ("SH102_Dohwa_Tang", "SJ_P7_Hwangto_Tang", "황토16 +백출·부자·아교·지황·황금·감초 (원혈)"),
+    ("SH102_Dohwa_Tang", "SJ_P3_Baekyeop_Tang", "건강6 +측백엽6·애엽6 (토혈부지)"),
+    ("SH084_Ijung_Hwan", "SJ_P1_Geongang_Insam_Banha_Tang", "-백출·감초 +반하12·생강6 (임신오조)"),
+    ("SJ_P1_Geongang_Insam_Banha_Tang", "SJ_P1_Geongang_Insam_Banha_Hwan", "생강즙 환제 전환"),
+    ("SH084_Ijung_Hwan", "SJ_P4_Bokryeong_Eum", "-건강·감초 +복령6·생강8·진피5·지실4"),
+    ("SH084_Ijung_Hwan", "SJ_P4_Saenggang_Gamcho_Tang", "-백출·건강 +생강10·대조10"),
+    ("SJ_P1_Gyeji_Bokryeong_Hwan", "SJ_P2_Danggwi_Jakyak_San", "-계지·목단피·도인 +당귀·천궁·백출·택사"),
+    ("SJ_P2_Danggwi_Jakyak_San", "SJ_P2_Danggwi_San", "-복령·택사 +황금12 (임신상복)"),
+    ("SJ_P2_Danggwi_Jakyak_San", "SJ_P2_Gunggwi_Gyoae_Tang", "-복령·백출·택사 +생지황·아교·애엽·감초"),
+    ("SJ_P2_Danggwi_Jakyak_San", "SJ_P5_Ongyeong_Tang", "-복령·백출·택사 +오수유·계지·인삼·맥동·반하·단피·아교"),
+    ("SJ_P1_Gyeji_Bokryeong_Hwan", "SJ_P7_Togwageun_San", "-복령·목단피·도인 +토과근6·지충6"),
+    ("SJ_P1_Gyeji_Bokryeong_Hwan", "SJ_P7_Hongnamhwaju", "홍화+청주 단방 활혈지통"),
+    ("SJ_P1_Gyeji_Bokryeong_Hwan", "SJ_P4_Sanjoin_Tang", "복령10 +산조인36·천궁6·지모6·감초2 (허번불면)"),
+
     # --- 동의수세보원 사상처방: 1. 태양인 계보 ---
     ("SS_TY01_Ogapi_Jangcheok_Tang", "SS_TY02_Mihudeung_Sikjang_Tang", "군약 오가피15→미후등15, 포도근4→8"),
 
@@ -554,103 +639,495 @@ CURATED_LINEAGE_EDGES: List[Tuple[str, str, str]] = [
     ("SS_SE05_Gunggwi_Hyangso_San", "SS_SE17_Hyangbuja_Palmul_Tang", "-소엽·창출·총백 +작약8·백출4·백하수오4"),
     ("SS_SE05_Gunggwi_Hyangso_San", "SS_SE16_Gwakhyang_Jeonggi_San", "+곽향8·백출·반하·후박·계지·건강 (곽란)"),
     ("SS_SE16_Gwakhyang_Jeonggi_San", "SS_SE18_Hyangsa_Yangwi_Tang", "-소엽·창출·계지 +인삼4·사인4·향부자4·작약4"),
-    # --- 온병 방제 전수 (317방) 핵심 골격 계보 & 현대 전문임상 10인 전집 (214방) 계보 ---
-    ("WB_TB002", "WB_TB003", "-은화·우방자 +상엽·국화·행인 (풍온폐해)"),
-    ("WB_TB003", "WB_TB042", "+북사삼·패모·치자 (온조상폐)"),
-    ("WB_TB042", "WB_TB045", "+석고·맥동·아교·인삼·비파엽 (중증온조)"),
-    ("WB_TB003", "WB_TB046", "소엽·반하·전호·진피 전환 (양조외감)"),
-    ("WB_TB004", "WB_TB005", "+인삼9 (기진대갈)"),
-    ("WB_TB004", "WB_TB062", "+대황·행인·과루피 (담열폐위통부)"),
-    ("WB_TB004", "WB_TB011", "+수우각·현삼 (기혈양번발반)"),
-    ("WB_TB011", "WB_JW005", "+황련·황금·치자·연교·적작약·단피 (온역기혈양번)"),
-    ("WB_TB056", "WB_TB065", "+대황·망초 (증수행주 통변)"),
-    ("WB_TB065", "WB_TB061", "+인삼·당귀·아교·감초 (기음양허열결)"),
-    ("WB_TB065", "WB_TB063", "+황련·황백·적작약 (심소장열결)"),
-    ("WB_TB056", "WB_TB057", "-현삼 +북사삼·옥죽 (위음복구)"),
-    ("WB_TB056", "WB_TB138", "+백작약·아교·마인·자감초 (하초복맥)"),
-    ("WB_TB138", "WB_TB147", "+귀판·별갑·모려·계자황·오미자 (허풍내동)"),
-    ("WB_TB138", "WB_TB121", "청호·별갑·생지황·지모·목단피 (야열조량)"),
-    ("WB_TB026", "WB_TB013", "-생지황·단삼·황련 (청심포액열)"),
-    ("WB_TB026", "WB_TB148", "수우각·생지황·작약·목단피 (열입혈분)"),
-    ("WB_TB013", "WB_TB014", "+우황·사향·울금·황련·황금·치자 (량개심포)"),
-    ("WB_TB032", "WB_JW003", "+곽향·복령·택사·저령·향시 (습중열경)"),
-    ("WB_TB032", "WB_TB101", "+황금·복령·저령·대복피 (중초습열)"),
-    ("WB_TB101", "WB_JW084", "+인진호·석창포·사간·연교·박하 (습열시독)"),
-    ("WB_TB101", "WB_JW002", "황련·후박·석창포·향시·치자·노근 (습열곽란)"),
-    ("WB_TB032", "WB_YL01", "빈랑·후박·초과·황금·지모·작약 (온역막원)"),
-    ("WB_YL01", "WB_YL02", "+대황·갈근·강활·시호 (표리삼소)"),
-    ("WB_YL01", "WB_YLS01", "백강잠·선퇴·강황·대황 (승청강탁총방)"),
-    ("WB_YLS01", "WB_YLS02", "+은화·연교·황금·황련·지모·생지황 (경즉청지)"),
-    ("WB_YLS01", "WB_YLS13", "+지실·후박·망초·삼황·치자 (중자사지)"),
-    ("WB_TB057", "WB_JW001", "+서양삼·석곡·황련·죽엽·하엽·서과취의 (왕씨청서익기)"),
-    # --- 현대 전문임상 10인 전집 내부 진화 계보 ---
+    # --- 온병 4대 경전 방제 전수 (317방 · 12대 전문 계보) 정밀 계보선 ---
+    # 1) 은교·상국 신량해표 계보
+    ("WB_TB002", "WB_TB041", "-우방자·형개·박하·길경 +현삼·맥동·수우각"),
+    ("WB_TB002", "WB_TB058", "-박하·형개·우방자·길경·향시 +생지황·맥동"),
+    ("WB_TB002", "WB_TB012", "-향시 +생지황12·단피9·대청엽9, 현삼30"),
+    ("WB_TB002", "WB_TB028", "-우방자 +활석·의이인·행인·반하·복령·목통"),
+    ("WB_TB002", "WB_TB029", "+생지황18·맥동18·적작약12·목단피12 (영혈겸청)"),
+    ("WB_TB002", "WB_TB030", "-우방자·형개 +석고36·행인18·황금15 (기분겸청)"),
+    ("WB_TB002", "WB_TB034", "연교30·우방자18·은화15 +사간9·마발6 (인후종통)"),
+    ("WB_TB002", "WB_TB044", "연교·박하·길경·감초 +치자·녹두피 (두목청리)"),
+    ("WB_TB002", "WB_JW051", "향시15·총백4.5 경한 신량투표"),
+    ("WB_TB002", "WB_TB001", "태음풍온 맥완유한 고방 계지탕 대조"),
+    ("WB_TB002", "WB_TB003", "-은화·우방자·형개·향시 +상엽·국화·행인·노근"),
+    ("WB_TB003", "WB_TB040", "+활석·복령·황금·백두구·수리 (습열겸폐)"),
+    ("WB_TB003", "WB_JW054", "상백피30·지골피30·감초15 (사백청폐)"),
+    ("WB_TB003", "WB_JW053", "노근31.7 +의이인·동과자·도인 (폐옹배농)"),
+    ("WB_JW053", "WB_TB036", "+활석9·행인9 (습온폐비)"),
+
+    # 2) 상행·사삼맥동 추조윤폐 계보
+    ("WB_TB003", "WB_TB042", "+북사삼·패모·치자·이피 (온조상폐)"),
+    ("WB_TB042", "WB_TB045", "+석고·맥동·아교·인삼·비파엽·마인 (중증온조)"),
+    ("WB_TB042", "WB_TB046", "소엽·반하·복령·전호·진피·지각 (양조외감)"),
+    ("WB_TB042", "WB_TB043", "북사삼9·맥동9 +옥죽·편두·천화분 (폐위음상)"),
+    ("WB_TB043", "WB_TB137", "옥죽9·맥동9·북사삼6·감초3 (추조위음)"),
+    ("WB_TB043", "WB_TB057", "+생지황15·빙당 (양명위음복구)"),
+    ("WB_TB043", "WB_TB008", "이즙·노근즙·맥동즙·연근즙 (오즙감한생진)"),
+    ("WB_TB008", "WB_TB007", "설리장 단방 청윤생진"),
+    ("WB_TB043", "WB_TB022", "인삼9·맥동6·오미자3 (기음양탈 생맥)"),
+    ("WB_TB022", "WB_TB031", "-인삼 +북사삼9·생지황9·목단피6 (여열미청)"),
+    ("WB_TB022", "WB_TB167", "-맥동·오미자 +생지황15·천문동6 (삼재탕)"),
+    ("WB_TB043", "WB_JW095", "맥동30·감초36·죽엽6·대조4"),
+    ("WB_TB154", "WB_TB155", "+길경24 (소음온병 인통)"),
+    ("WB_TB154", "WB_TB153", "아교36 자윤인후 (저부탕)"),
+    ("WB_TB155", "WB_TB156", "반하6·계자황3 (인창성불출)"),
+
+    # 3) 백호·청서 기분청열 계보
+    ("WB_TB004", "WB_TB005", "+인삼9 (한출기진 번갈)"),
+    ("WB_TB004", "WB_TB021", "+창출9 (습온한출 신중)"),
+    ("WB_TB021", "WB_TB113", "+초과6 (습열태탁 학질양)"),
+    ("WB_TB004", "WB_TB039", "+계지9 (온학골절동통)"),
+    ("WB_TB004", "WB_TB052", "-지모·갱미 +맥문동18·죽엽15"),
+    ("WB_TB052", "WB_JW055", "+반하8.5·인삼3.2·갱미 (여열기역)"),
+    ("WB_TB004", "WB_TB074", "+활석9·한수석9·행인·금은화·죽여·목통"),
+    ("WB_TB004", "WB_JW052", "+연교12·황금·치자·박하·길경·죽엽"),
+    ("WB_JW052", "WB_JW044", "-석고·길경·죽엽 +대황·망초 (상중초양격)"),
+    ("WB_TB005", "WB_JW001", "+서과취의·석곡·맥동·하엽·죽엽·황련 (왕씨청서익기)"),
+    ("WB_TB005", "WB_TB019", "+황기·백출·창출·맥동·오미자·황백·승마·갈근"),
+    ("WB_JW086", "WB_TB175", "석고9·마황9·행인9·감초6 (담열폐옹)"),
+    ("WB_JW086", "WB_TB110", "+반하15·치자9·황백9·지실·생강"),
+    ("WB_JW086", "WB_JW059", "-행인 +생강7.4·대조 (월비선폐)"),
+    ("WB_JW059", "WB_JW025", "+문합12·행인 (풍수갈음)"),
+    ("WB_JW024", "WB_JW025", "+석고·마황·생강·감초·행인·대조"),
+    ("WB_JW086", "WB_TB176", "정력자9·대조10 (사폐축음)"),
+
+    # 4) 승기·증액 자음통부 계보
+    ("WB_TB056", "WB_TB065", "+대황9·망초4.5 (증수행주 자음통변)"),
+    ("WB_TB065", "WB_TB061", "+인삼·당귀·아교·생강·감초 (기음양허 열결)"),
+    ("WB_TB061", "WB_YL11", "-현삼·맥동·아교 +지실·후박 (온역황룡탕)"),
+    ("WB_TB065", "WB_TB060", "-망초 +목단피6·지모6 (호위승기)"),
+    ("WB_TB065", "WB_TB063", "-현삼·맥동 +적작약9·황련6·황백6 (소장열결)"),
+    ("WB_TB056", "WB_TB059", "+지모6·판람근4.5 (양명온조)"),
+    ("WB_TB056", "WB_TB071", "+노근·금은화·삼황·감초 (열결음상 소변불리)"),
+    ("WB_TB056", "WB_TB116", "-현삼·생지황 +마자인·백작약·하수오·오매·지모"),
+    ("WB_JW048", "WB_TB006", "-숙지황·우슬 +생지황18·현삼12 (기혈양청)"),
+    ("WB_JW048", "WB_TB157", "숙지→생지12 +죽엽9 (열입혈실 기분겸청)"),
+    ("WB_TB053", "WB_TB051", "+망초9, 대황18·후박9·지실9 (양명부실)"),
+    ("WB_TB051", "WB_TB062", "-망초·후박·지실 +석고15·행인6·과루피4.5 (폐위동치)"),
+    ("WB_TB051", "WB_TB064", "안궁우황환 +대황9 (열폐심포 겸 양명부실)"),
+    ("WB_TB053", "WB_TB055", "+반하9·과루실9·황련6 (결흉겸부실)"),
+    ("WB_TB054", "WB_JW080", "+도인2.3·계지9.1 (하초축혈)"),
+    ("WB_JW080", "WB_TB149", "-계지·감초 +당귀9·백작약9·목단피9"),
+    ("WB_TB149", "WB_TB160", "-망초·당귀·작약 +생지황18·택란6"),
+    ("WB_TB149", "WB_TB150", "대황15·도인15 +수질·맹충 (축혈중증)"),
+
+    # 5) 사심·치자 고신통강 계보
+    ("WB_TB009", "WB_TB066", "+감초6 (허번겸소기)"),
+    ("WB_TB009", "WB_TB067", "+생강즙4.5 (허번겸구토)"),
+    ("WB_TB009", "WB_TB069", "-향시 +황백15·감초6 (습열발황)"),
+    ("WB_TB037", "WB_TB010", "+적소두6·치자6 (상초담화용토)"),
+    ("WB_JW026", "WB_TB072", "+지실6 (담열심하비결)"),
+    ("WB_JW039", "WB_JW038", "+생강14.5 (수기비장명)"),
+    ("WB_JW039", "WB_JW035", "감초12.8 증량 (위허객기상역)"),
+    ("WB_JW039", "WB_TB073", "-인삼·건강·대조·감초 +지실6·행인9 (서습탁담비)"),
+    ("WB_JW039", "WB_TB103", "-인삼·건강·대조·감초 +지실9·생강9 (습열심하비)"),
+    ("WB_JW039", "WB_TB092", "-반하·대조·감초 +백작약6·지실3"),
+    ("WB_TB092", "WB_TB115", "-황금·작약 +생강6·모려6 (하리허활)"),
+    ("WB_JW039", "WB_TB117", "-인삼·건강·대조·감초 +백작약9·지실·생강"),
+    ("WB_JW040", "WB_JW083", "+황금6 (삼초실화)"),
+    ("WB_JW083", "WB_JW041", "+포부자3 (열비겸양허)"),
+    ("WB_JW083", "WB_TB018", "-황금 +황백12·유향6·몰약6 (온독외부종통)"),
+    ("WB_JW040", "WB_TB068", "-대황 +황금6·향시6·울금4.5 (기분울화개울)"),
+    ("WB_JW020", "WB_JW021", "+반하9·생강9 (열리겸구)"),
+    ("WB_JW020", "WB_TB127", "-대조·감초 +황련·후박·진피·목향 (습열체하)"),
+    ("WB_JW087", "WB_TB136", "+황금9·백작약6 (열리하중복통)"),
+
+    # 6) 삼인·선비 삼초습온 계보
+    ("WB_TB032", "WB_JW003", "-죽엽·목통 +곽향·복령·저령·택사·향시 (표습우세)"),
+    ("WB_TB032", "WB_TB094", "-행인·백두구·반하·후박 +복령피·저령·대복피"),
+    ("WB_TB032", "WB_TB105", "-반하·후박·행인 +복령15·연교9 (기분습열투표)"),
+    ("WB_TB032", "WB_TB076", "-의이인·백두구·죽엽 +황금·황련·울금·진피"),
+    ("WB_TB032", "WB_TB101", "-행인·의이인·반하·후박·죽엽 +황금·복령·저령·대복피"),
+    ("WB_TB032", "WB_TB128", "-행인·의이인·반하·죽엽 +곽향·복령·저령·진피"),
+    ("WB_TB032", "WB_TB035", "비파엽·울금·향시·사간·통초 (상초태음습비)"),
+    ("WB_TB035", "WB_TB104", "+방기·행인·활석·의이인·치자·반하·백강잠·적소두"),
+    ("WB_TB104", "WB_TB106", "의이인·행인·방기·반하 +신이·후박·생강·계지"),
+    ("WB_TB035", "WB_TB093", "+과루피·길경·치자·지각·강향 (삼초기울선통)"),
+    ("WB_JW068", "WB_TB107", "-인삼 +활석12·행인12·의이인9·통초6 (습열서비)"),
+    ("WB_JW068", "WB_JW065", "-인삼·석고 +복령16.9·황기8.5·감초 (피수통양)"),
+
+    # 7) 정기산(1~5가감)·방향화습 계보
+    ("WB_JW078", "WB_JW070", "+곽향1.3 (불환금정기산)"),
+    ("WB_JW070", "WB_JW069", "-창출 +복령·대복피·반하·백출·길경·소엽·백지 (곽향정기원방)"),
+    ("WB_JW069", "WB_TB096", "표발산약 거제 +행인·인진·신곡·맥아 (1가감정기산)"),
+    ("WB_TB096", "WB_TB097", "-행인·인진·신곡·산사 +방기·의이인·대두황권·통초 (2가감정기산)"),
+    ("WB_TB097", "WB_TB098", "-방기·의이인·황권·통초 +활석15·행인9 (3가감정기산)"),
+    ("WB_TB098", "WB_TB099", "-활석·행인 +산사15·신곡6·초과3 (4가감정기산)"),
+    ("WB_TB099", "WB_TB100", "-신곡·초과 +창출6·대복피4.5 (5가감정기산)"),
+    ("WB_JW015", "WB_JW014", "+백편두9 (서습겸열 사미향유음)"),
+    ("WB_JW014", "WB_TB020", "-황련 +금은화9·연교6 (신가향유음)"),
+    ("WB_JW015", "WB_JW016", "-황련 +백편두9·복령9·감초3 (오물향유음)"),
+    ("WB_JW016", "WB_JW071", "+인삼·곽향·반하·행인·목과·생강·대조 (육화탕)"),
+    ("WB_TB023", "WB_TB024", "+감초·길경·행인·맥동·지모 (서상폐위기음)"),
+    ("WB_TB023", "WB_TB027", "+행인·의이인·활석 (서온협습)"),
+    ("WB_TB023", "WB_JW006", "+노근·동과자·비파엽·패란·곽향·박하 (설씨오엽노근탕)"),
+    ("WB_JW018", "WB_TB179", "+천련자·소회향·고량강·파두 (한체산통)"),
+
+    # 8) 감로소독·설씨습열·분소이수 계보
+    ("WB_JW056", "WB_JW017", "+청대(판람근)3 (벽옥산 청서이습)"),
+    ("WB_JW056", "WB_JW084", "+인진호·황금·석창포·목통·곽향·연교·박하·백두구·패모 (감로소독단)"),
+    ("WB_JW084", "WB_JW002", "황련·후박·석창포·반하·향시·치자·노근 (왕씨련박음)"),
+    ("WB_JW084", "WB_JW009", "활석·복령·백편두·창출·곽향·하엽·통초·길경 (설씨양습기육)"),
+    ("WB_JW009", "WB_JW008", "곽향·창출·향유·강활·우방자·박하 (설씨음습상표)"),
+    ("WB_JW009", "WB_JW012", "+울금·행인·후박·반하·패란·지각·백두구 (설씨중초습복)"),
+    ("WB_JW009", "WB_JW013", "활석·복령·저령·택사·비해·통초 (설씨하초분리)"),
+    ("WB_JW009", "WB_JW010", "활석·사과락·비해·독활·자초·지룡·황련 (설씨습열입락)"),
+    ("WB_JW002", "WB_JW007", "황련3·소엽2 경청화습 (설씨천련소엽탕)"),
+    ("WB_TB070", "WB_TB109", "-치자·대황 +오령산 5미 (습중열경 발황)"),
+    ("WB_TB070", "WB_TB081", "-치자·대황 +초과·복령·저령·택사·후박·대복피·진피 (한습발황)"),
+    ("WB_TB070", "WB_TB111", "치자 +연교·적소두·목통·천화분·향시"),
+    ("WB_TB070", "WB_TB188", "인진호 +백지·진피·복령·황백·곽향"),
+    ("WB_TB079", "WB_TB088", "+방기9·의이인15, 계지4.7→9 (곽란전근)"),
+    ("WB_TB079", "WB_TB129", "+한수석12 (습온하리탈항)"),
+    ("WB_TB079", "WB_JW079", "+평위산 합방 (위령탕)"),
+    ("WB_TB079", "WB_JW019", "-창출·계지 +활석·아교 (음허수열 저령탕)"),
+    ("WB_TB079", "WB_TB078", "-계지 +후박9·진피(물푸레)6"),
+    ("WB_TB079", "WB_TB080", "-계지 +반하·목과·후박·초과"),
+    ("WB_TB079", "WB_TB125", "-계지 +백작약·황금·후박·진피·목향"),
+    ("WB_TB079", "WB_JW063", "복령36·계지30 핵심2미 (계령환)"),
+
+    # 9) 한습온양·화위강역 계보
+    ("WB_TB086", "WB_JW046", "백출22.5·건강22.5 환제 배량"),
+    ("WB_TB086", "WB_TB084", "-감초 +부자·후박·진피 (양명한습)"),
+    ("WB_TB086", "WB_TB131", "-인삼·감초 +부자6·복령9·후박6 (태음자리아만)"),
+    ("WB_TB086", "WB_TB087", "-백출 +포부자1, 감초·건강 증량 (곽란궐역)"),
+    ("WB_TB087", "WB_TB082", "-인삼 +인진호18 (음황사지궐)"),
+    ("WB_TB087", "WB_TB083", "-인삼·감초 +촉초·총백·저담즙 (초부백통탕)"),
+    ("WB_TB087", "WB_TB132", "+갱미15 (태음자리애역)"),
+    ("WB_TB086", "WB_JW047", "-건강 +복령6·생강·대조 (사군자탕)"),
+    ("WB_JW047", "WB_TB183", "+진피·당귀·계지 (가미이공탕)"),
+    ("WB_JW047", "WB_TB191", "+백편두·의이인·사인·길경·건강·육두구 (가미삼령백출산)"),
+    ("WB_JW047", "WB_JW075", "+반하·진피·담남성·포부자 (성부육군탕)"),
+    ("WB_JW047", "WB_JW082", "-생강·대조 +산약9·백편두9 (육신탕)"),
+    ("WB_JW047", "WB_TB120", "+황기·당귀·진피·승마·시호 (보중익기탕)"),
+    ("WB_TB120", "WB_TB135", "-백출·시호·생강·대조 +백작약9·방풍1.5 (기허하함)"),
+    ("WB_TB085", "WB_TB172", "-생강·계지 +포부자9·건강9 (출부강령탕)"),
+    ("WB_TB172", "WB_TB182", "-복령 +인삼6·후박9·진피9 (출부탕)"),
+    ("WB_TB085", "WB_TB038", "-복령·생강 +건강9·부자9 (계지강부탕)"),
+    ("WB_TB172", "WB_TB170", "-백출·건강 +녹용15·토사자9·초과3 (녹부탕)"),
+    ("WB_TB170", "WB_TB171", "-초과 +창출6·소회향6, 토사자30 (안신탕)"),
+    ("WB_TB170", "WB_TB186", "-복령·토사자·초과 +인삼·당귀·계지·촉칠 (부양탕)"),
+    ("WB_TB102", "WB_TB025", "+후박9·행인9 (습체상중초)"),
+    ("WB_TB102", "WB_TB077", "-생강 +목통24·후박9·황련3 (반령탕)"),
+    ("WB_TB102", "WB_JW085", "-생강 +진피·죽여·지실·감초 (온담탕)"),
+    ("WB_JW085", "WB_TB095", "진피·죽여 +시체(녹두)14·생강4.5 (신제귤피죽여탕)"),
+    ("WB_JW085", "WB_JW076", "-복령·지실·감초 +황련4.5"),
+    ("WB_TB118", "WB_TB119", "+반하·초과·진피·청피 (가미로강음)"),
+    ("WB_TB122", "WB_TB123", "+건강6·진피6 (학질겸한습)"),
+    ("WB_TB122", "WB_TB133", "-반하·생강·대조·감초 +백작약·당귀·목단피·산사"),
+    ("WB_TB151", "WB_TB152", "-건강 +인삼9·감초9 (도화죽)"),
+
+    # 10) 청영·개규삼보·서각량혈 계보
+    ("WB_TB026", "WB_TB013", "-생지황·단삼·황련·은화 +연자심 (청궁탕)"),
+    ("WB_TB013", "WB_TB075", "+금은화9·지모6·죽력6 (가미청궁탕)"),
+    ("WB_TB013", "WB_TB033", "-연자심·맥문동 +금은화6·적소두피9"),
+    ("WB_TB013", "WB_TB014", "우황·사향·빙편·수우각·황련·황금·치자·울금·주사·진주 (안궁우황환)"),
+    ("WB_JW042", "WB_TB014", "+수우각·진주·빙편·사향 (개규성신 강화)"),
+    ("WB_TB013", "WB_TB015", "석고·한수석·활석·자석·수우각·영양각·현삼·망초·사향 (자설단)"),
+    ("WB_TB016", "WB_JW043", "+침향6·빙편6 (지보단 화탁개규)"),
+    ("WB_TB013", "WB_TB016", "수우각·대모/영양각·호박·주사·우황·사향 (국방지보단)"),
+    ("WB_TB026", "WB_JW004", "+판람근·황금·석창포·향시·천화분·자초 (신서단)"),
+    ("WB_TB026", "WB_TB148", "생지황30·수우각9 +백작약9·목단피9 (서각지황탕)"),
+    ("WB_TB148", "WB_TB011", "-작약·목단피 +석고30·지모·현삼·갱미·감초 (화반탕)"),
+    ("WB_TB011", "WB_JW005", "+황련·황금·치자·연교·적작약·목단피·길경·죽엽 (청온패독음)"),
+    ("WB_JW045", "WB_JW093", "-목통 +당귀6·황련1.5·주사 (주사안신환)"),
+
+    # 11) 복맥(일·이·삼갑)·정풍주·청호별갑 계보
+    ("WB_JW022", "WB_TB138", "-인삼·계지·생강·대조 +백작약18 (가감복맥탕)"),
+    ("WB_TB138", "WB_TB159", "+인삼9 (가감복맥탕잉용삼)"),
+    ("WB_TB138", "WB_TB139", "-마자인 +용골12·모려24 (구역탕)"),
+    ("WB_TB140", "WB_TB141", "+가감복맥탕(거마인) 자음기질 결합"),
+    ("WB_TB138", "WB_TB141", "-마자인 +모려30 (일갑복맥탕)"),
+    ("WB_TB141", "WB_TB144", "+별갑24·마자인9, 모려15 (이갑복맥탕)"),
+    ("WB_TB144", "WB_TB145", "+귀판30 (삼갑복맥탕)"),
+    ("WB_TB145", "WB_TB147", "+계자황1.5·오미자2.3 (대정풍주)"),
+    ("WB_TB145", "WB_TB146", "귀판18·아교15·계자황3 정련 (소정풍주)"),
+    ("WB_TB147", "WB_TB192", "+숙지황·인삼·복령·구기자·봉밀 (전흡대생고)"),
+    ("WB_TB145", "WB_JW089", "귀판·별갑·모려 +백강잠·선퇴·지충·당귀 (삼갑산)"),
+    ("WB_TB138", "WB_TB158", "-아교·마자인 +인삼6 (호양화음탕)"),
+    ("WB_TB138", "WB_TB143", "생지황12 +별갑15·청호6·지모6·목단피9 (청호별갑탕)"),
+    ("WB_TB143", "WB_TB121", "-생지황 +상엽6·천화분6 (중초청호별갑탕)"),
+    ("WB_TB142", "WB_TB134", "-계자황 +생지황12·감초4.5, 백작약15"),
+    ("WB_TB142", "WB_TB164", "-황금·작약·계자황 +오매9·맥문동9·생지황9 (연매탕)"),
+    ("WB_TB164", "WB_TB165", "+촉초·건강·인삼·반하·황금·백작약·지실 (초매탕)"),
+    ("WB_TB165", "WB_TB187", "-인삼·황금·지실 +계지·복령 (감미오매환법)"),
+    ("WB_JW030", "WB_JW029", "-계자황 +지모36 (한후백합병)"),
+    ("WB_JW030", "WB_JW032", "-계자황 +생지황21 (불경토하 백합원방)"),
+    ("WB_JW033", "WB_JW031", "+대자석3 (하후백합병)"),
+    ("WB_TB161", "WB_TB162", "+계지탕 5미 합방 (반하계지탕)"),
+
+    # 12) 온역막원(달원음)·승강산(치온15방) 계보
+    ("WB_YL01", "WB_YL02", "+대황6·갈근6·강활4·시호4 (표리삼소)"),
+    ("WB_YL01", "WB_JW011", "+활석·시호·곽향·창출·반하·석창포 (설씨막원습조)"),
+    ("WB_YL01", "WB_YL10", "반하·곽향·복령·진피·백출·건강·감초"),
+    ("WB_YL01", "WB_YL15", "+당귀·황련·대황·목향 -지모·초과 (오씨작약탕)"),
+    ("WB_YL13", "WB_YL08", "-생강·대조 +지모6·천화분8 (시호청조탕)"),
+    ("WB_YL08", "WB_YL05", "+생지황10·당귀6·백작약6 (시호양영탕)"),
+    ("WB_YL04", "WB_YL05", "+시호6·황금5 (여열미진 양영)"),
+    ("WB_YL04", "WB_YL06", "-천화분·진피·감초 +대황6·지실4·후박4 (승기양영탕)"),
+    ("WB_YL04", "WB_YL07", "-생지황·감초 +과루실9·패모6·소자6 (루패양영탕)"),
+    ("WB_YL04", "WB_YL09", "-지모·천화분·진피·감초 +인삼6·건강5·포부자4 (삼부양영탕)"),
+    ("WB_YL04", "WB_YL12", "-천화분 +인삼6·맥문동6·오미자6 (인삼양영탕)"),
+    ("WB_YL01", "WB_YLS01", "백강잠6·선퇴3·강황9·대황12 (승청강탁 총방)"),
+    ("WB_YLS01", "WB_YLS02", "+금은화·연교·생지황·지모·황금·황련 (청화탕)"),
+    ("WB_YLS01", "WB_YLS03", "+석고18·현삼9·지모·황금·황련·치자·목단피 (방향음)"),
+    ("WB_YLS01", "WB_YLS05", "+생지황·황금·치자·연교·감초 (소청량산)"),
+    ("WB_YLS05", "WB_YLS04", "-연교 +맥문동9·황련5·황백5 (대청량산)"),
+    ("WB_YLS01", "WB_YLS06", "+황금·황련·현삼·판람근·연교·우방자·길경·박하·마발 (증손보제소독음)"),
+    ("WB_TB017", "WB_YLS06", "+승강산 4미·황금·황련"),
+    ("WB_YLS01", "WB_YLS07", "+석고·활석·백작약·황금·연교·형개·박하·감초 (증손쌍해산)"),
+    ("WB_YLS01", "WB_YLS08", "+연교·치자·황금·망초·죽엽·박하·감초 (가미량격산)"),
+    ("WB_YLS01", "WB_YLS09", "+석고20·황금·황련·황백·치자·향시 (증손삼황석고탕)"),
+    ("WB_YLS01", "WB_YLS10", "+시호·황금·반하·지실·백작약 (증손대시호탕)"),
+    ("WB_YLS01", "WB_YLS11", "+활석15·망초·지실·후박·시호·황금·감초 (가감육일순기탕)"),
+    ("WB_YLS11", "WB_YLS12", "-시호·황금·감초 +현삼9·황련5·치자6 (가미육일순기탕)"),
+    ("WB_YLS01", "WB_YLS13", "+망초·지실·후박·황금·황련·황백·치자 (해독승기탕)"),
+    ("WB_YLS01", "WB_YLS14", "+생지황·당귀·마자인·도인·지실·망초 (윤조승기탕)"),
+    ("WB_YLS01", "WB_YLS15", "+생지황·인삼·당귀·후박·지실·망초·감초 (양씨가미황룡탕)"),
+    ("WB_JW092", "WB_TB126", "+인삼5.1 (활인패독산)"),
+
+    # --- 현대 전문임상 10인 전집 내부 진화 계보 (무순환 정방향 계보) ---
     ("GD01_WangQi_08_Tebing_Guominkang", "GD01_WangQi_09_Tuomin_Tang", "+목단피·생지황·적작약 (혈열풍조 탈민)"),
     ("GD01_WangQi_08_Tebing_Guominkang", "GD01_WangQi_10_Tuomin_Zhiti", "+백지·세신 (알레르기 비염 통규)"),
-    ("GD04_XiaGuicheng_02_Jinghou_Ziyin", "GD04_XiaGuicheng_03_Jinghou_Culuan", "+토사자·파극천 (음중구양 촉난포)"),
-    ("GD04_XiaGuicheng_03_Jinghou_Culuan", "GD04_XiaGuicheng_04_Jingjian_Pailuan", "+단삼·적작약·익모초·홍화 (보신활혈 촉배란)"),
-    ("GD04_XiaGuicheng_04_Jingjian_Pailuan", "GD04_XiaGuicheng_05_Jingqian_Zhuyang", "+당삼·백출·음양곽 (경전 황체조양)"),
-    ("GD04_XiaGuicheng_05_Jingqian_Zhuyang", "GD04_XiaGuicheng_06_Jingqian_Qingxin", "시호·단피·치자·황련·조구등 (심간울열 조율)"),
+    ("GD01_WangQi_08_Tebing_Guominkang", "GD01_WangQi_14_Tuomin_Pingchuan", "+마황·행인 (알레르기 천식 평천)"),
+    ("GD01_WangQi_08_Tebing_Guominkang", "GD01_WangQi_15_Tuomin_Xiaofeng", "+계지·백작약 (만성 두드러기 조영위)"),
+    ("GD01_WangQi_03_Qixu_Tiaoti", "GD01_WangQi_24_Yupingfeng_Qixu_Fang", "+계지·백작약·대조 (기허고표)"),
+    ("GD01_WangQi_01_Yangxu_Tiaoti", "GD01_WangQi_16_Shengjing_Zanyu", "+구기자·단삼·오미자 (보신생정)"),
     ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_02_Nizhuan_Changhua", "+삼릉·현호색·지룡·인삼 (장상피화생 역전)"),
+    ("GD02_LiDiangui_02_Nizhuan_Changhua", "GD02_LiDiangui_14_Yixian_Jiedu", "+황기18·전갈3 (중증 이형증생 파어)"),
     ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_03_Huazhuo_Baowei", "+북사삼·석곡·백합·백작약 (위음휴손 보위)"),
-    ("GD07_ZhouZhongying_01_Xiaoai_Jiedu", "GD07_ZhouZhongying_07_Sanqi_Kangliu", "+백출·북사삼·삼칠 (부정화담소류)"),
+    ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_04_Huazhuo_Xiaoji", "+와릉자·반하·패모·삼릉 (위용종 소적)"),
+    ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_08_Banxia_Xiexin_Huazhuo", "+당삼·반하·건강 (한열착잡 심하비)"),
+    ("GD02_LiDiangui_01_Huazhuo_Jiedu", "GD02_LiDiangui_11_Shashi_Youmen", "+과루실·백작약 (헬리코박터 청유)"),
+    ("GD03_LvRenhe_03_Zhixiao_Pingtang", "GD03_LvRenhe_02_Zhixiao_Baoshen", "+황기·여정자·호장근·산수유 (신락보호)"),
     ("GD03_LvRenhe_02_Zhixiao_Baoshen", "GD03_LvRenhe_01_Zhixiao_Tongmai", "+수질·지룡·익모초·현삼 (신락미형징가 파어)"),
     ("GD03_LvRenhe_01_Zhixiao_Tongmai", "GD03_LvRenhe_07_Zhixiao_Xiezhuo", "+대황·토복령·반하 (신부전 설탁배독)"),
-    ("GD06_ZhangDaning_01_Bushen_Huoxue", "GD06_ZhangDaning_02_Shenshuai_Paidu", "+대황·토복령·동충하초 (만성신부전 배독)"),
+    ("GD03_LvRenhe_02_Zhixiao_Baoshen", "GD03_LvRenhe_05_Zhixiao_Mingmu", "+구기자·국화·하고초·포황 (당뇨망막)"),
+    ("GD03_LvRenhe_01_Zhixiao_Tongmai", "GD03_LvRenhe_06_Zhixiao_Huoluo", "+백작약·현호색·모과·계지 (당뇨신경병증)"),
+    ("GD04_XiaGuicheng_01_Jingqi_Huoxue", "GD04_XiaGuicheng_02_Jinghou_Ziyin", "행경기→경후초기 자음양혈 전환"),
+    ("GD04_XiaGuicheng_02_Jinghou_Ziyin", "GD04_XiaGuicheng_08_Jinghou_Zhongqi", "+토사자·단삼 (경후중기 음중겸양)"),
+    ("GD04_XiaGuicheng_08_Jinghou_Zhongqi", "GD04_XiaGuicheng_03_Jinghou_Culuan", "+파극천·여정자 (경후말기 촉난포)"),
+    ("GD04_XiaGuicheng_03_Jinghou_Culuan", "GD04_XiaGuicheng_04_Jingjian_Pailuan", "+단삼·적작약·익모초·홍화·계지 (보신활혈 촉배란)"),
+    ("GD04_XiaGuicheng_04_Jingjian_Pailuan", "GD04_XiaGuicheng_05_Jingqian_Zhuyang", "+당삼·백출·음양곽·산약 (경전전반 조양)"),
+    ("GD04_XiaGuicheng_05_Jingqian_Zhuyang", "GD04_XiaGuicheng_06_Jingqian_Qingxin", "조구등·시호·단피·치자·황련 (경전후반 청심소간)"),
     ("GD05_LiuJiaxiang_01_Yifei_Jinfukang", "GD05_LiuJiaxiang_02_Ziyin_Shengjin", "+백합·석곡·생지황·상엽 (방사선 폐음복구)"),
     ("GD05_LiuJiaxiang_01_Yifei_Jinfukang", "GD05_LiuJiaxiang_03_Wenyang_Kangai", "+토사자·파극천·당삼·영지 (비신양허 항암)"),
+    ("GD05_LiuJiaxiang_01_Yifei_Jinfukang", "GD05_LiuJiaxiang_05_Qingre_Sanjie", "+동충하초·과루실·황금·패모 (담열폐암)"),
+    ("GD05_LiuJiaxiang_01_Yifei_Jinfukang", "GD05_LiuJiaxiang_07_Fangzhuanyi", "+영지·삼칠근 (항전이 면역감시)"),
+    ("GD06_ZhangDaning_01_Bushen_Huoxue", "GD06_ZhangDaning_02_Shenshuai_Paidu", "+대황·토복령·동충하초 (만성신부전 배독)"),
+    ("GD06_ZhangDaning_01_Bushen_Huoxue", "GD06_ZhangDaning_03_Tangshen_Kang", "+당삼·익모초·여정자·삼칠 (당뇨신병)"),
+    ("GD06_ZhangDaning_01_Bushen_Huoxue", "GD06_ZhangDaning_06_Bushen_Shexue", "+백모근·선학초·포황·단피 (혈뇨단백뇨)"),
+    ("GD06_ZhangDaning_02_Shenshuai_Paidu", "GD06_ZhangDaning_20_Guanchang_Paidu", "+모려30·황금9 (장신축 배독)"),
+    ("GD07_ZhouZhongying_01_Xiaoai_Jiedu", "GD07_ZhouZhongying_07_Sanqi_Kangliu", "+백출·북사삼·삼칠 (부정화담소류)"),
+    ("GD07_ZhouZhongying_01_Xiaoai_Jiedu", "GD07_ZhouZhongying_13_Feiai_Aidu", "+북사삼·패모·행인 (폐암암독)"),
+    ("GD07_ZhouZhongying_01_Xiaoai_Jiedu", "GD07_ZhouZhongying_14_Ganai_Aidu", "+별갑·단삼·울금·시호 (간암암독)"),
+    ("GD07_ZhouZhongying_02_Liangxue_Sanyu", "GD07_ZhouZhongying_09_Yure_Huang_Tuuhuang", "+인진호24·울금·치자 (어열퇴황)"),
+    ("GD07_ZhouZhongying_02_Liangxue_Sanyu", "GD07_ZhouZhongying_12_Chuxuere_Qingwen", "+석고30·황금·황련 (출혈열 기혈양청)"),
     ("GD08_DengTietao_04_Wuzhi_Jianpi", "GD08_DengTietao_01_Qiangji_Jianli", "오지모도30·황기30 +승마·시호 (중증근무력증)"),
+    ("GD08_DengTietao_01_Qiangji_Jianli", "GD08_DengTietao_11_Weixiang_Qiangji", "황기45·인삼12 배량 (근무력 위기 구급)"),
     ("GD08_DengTietao_04_Wuzhi_Jianpi", "GD08_DengTietao_03_Jianpi_Yangxin", "+인삼·계지·단삼·맥동·오미자 (심비양허 심부전)"),
+    ("GD08_DengTietao_04_Wuzhi_Jianpi", "GD08_DengTietao_05_Wuzang_Qiangjin", "+숙지황·산약·파극천·음양곽 (운동신경원)"),
+    ("GD09_ZhuLiangchun_01_Yishen_Juanbi", "GD09_ZhuLiangchun_09_Qiangzhi_Jizhu", "+녹용6·전갈3·천궁 (강직성척추염 장독)"),
     ("GD09_ZhuLiangchun_01_Yishen_Juanbi", "GD09_ZhuLiangchun_02_Tongfeng_Xiezhuo", "토복령30·의이인20·차전자·황백 (통풍설탁)"),
+    ("GD09_ZhuLiangchun_01_Yishen_Juanbi", "GD09_ZhuLiangchun_03_Fufang_Xianlingpi", "+황기·여정자·토사자 -충류약 (온신면역 유지)"),
+    ("GD10_ZhangXuewen_01_Naoqiaotong", "GD10_ZhangXuewen_07_Naogeng_Jixing", "+천마10·대황6 (급성뇌경색 수어통부)"),
     ("GD10_ZhangXuewen_01_Naoqiaotong", "GD10_ZhangXuewen_02_Qingnao_Tongluo", "+천마·조구등·하고초·차전자 (간열풍양 로뇌수어)"),
     ("GD10_ZhangXuewen_01_Naoqiaotong", "GD10_ZhangXuewen_03_Xiaozhongfeng", "+황기20·삼칠·천마·반하 (TIA 익기활혈)"),
-
+    ("GD10_ZhangXuewen_03_Xiaozhongfeng", "GD10_ZhangXuewen_09_Zhongfeng_Huifu", "황기30 +당귀·우슬·모과 (회복기 신경가소성)"),
 ]
 
 
 # ==============================================================================
-# 3. Family Sector Layout Definitions (2400 x 1720 Canvas)
+# 3. Spacious Non-Overlapping Family Sector Layout Definitions (4 Lineages)
 # ==============================================================================
+CANVAS_BY_TRADITION: Dict[str, Tuple[int, int]] = {
+    "shanghan": (3760, 2460),
+    "sasang": (2680, 1840),
+    "wenbing": (3760, 2480),
+    "modern_clinical": (3920, 1860),
+}
+
 SHANGHAN_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
-    "계지탕 계보": (430.0, 380.0, "#C84B31", "SH001_Gyeji_Tang"),
-    "건중·황기 계보": (950.0, 290.0, "#B85D19", "SH008_Sogeonjung_Tang"),
-    "갈근탕 계보": (240.0, 770.0, "#3C5488", "SH026_Galgeun_Tang"),
-    "마황·청룡·월비 계보": (580.0, 860.0, "#2B6CB0", "SH020_Mahwang_Tang"),
-    "시호탕 계보": (1470.0, 350.0, "#1F7A6E", "SH029_Sosiho_Tang_SH"),
-    "사심·황련·황금 계보": (1980.0, 360.0, "#2A7B88", "SH057_Banha_Sasim_Tang_SH"),
-    "승기·함흉·대황 계보": (1980.0, 840.0, "#9B2C2C", "SH043_Soseunggi_Tang"),
-    "오령·저령·영계 이수 계보": (1440.0, 860.0, "#2F6F9F", "SH068_Oryeong_San_SH"),
-    "이중탕 계보": (1020.0, 820.0, "#8C6D46", "SH084_Ijung_Hwan"),
-    "사역·부자·진무 계보": (560.0, 1360.0, "#7B341E", "SH072_Sayeok_Tang"),
-    "백호·석고·맥문동 계보": (1110.0, 1360.0, "#4A5568", "SH065_Baekho_Tang"),
-    "치자시탕 계보": (1480.0, 1360.0, "#B7791F", "SH035_Chija_Si_Tang"),
-    "반하·귤피·후박 기역 계보": (1840.0, 1360.0, "#5B7FA6", "SJ_P4_Sobanha_Tang"),
-    "활혈·어혈·부인·잡병 계보": (2190.0, 1360.0, "#6B46C1", "SJ_P1_Gyeji_Bokryeong_Hwan"),
+    # Row 1 (y = 430)
+    "계지탕 계보": (420.0, 430.0, "#C84B31", "SH001_Gyeji_Tang"),
+    "건중·황기 계보": (1150.0, 430.0, "#B85D19", "SH008_Sogeonjung_Tang"),
+    "마황·청룡·월비 계보": (1880.0, 430.0, "#2B6CB0", "SH020_Mahwang_Tang"),
+    "시호탕 계보": (2610.0, 430.0, "#1F7A6E", "SH029_Sosiho_Tang_SH"),
+    "사심·황련·황금 계보": (3340.0, 430.0, "#2A7B88", "SH057_Banha_Sasim_Tang_SH"),
+    # Row 2 (y = 1230)
+    "갈근탕 계보": (420.0, 1230.0, "#3C5488", "SH026_Galgeun_Tang"),
+    "이중탕 계보": (1150.0, 1230.0, "#8C6D46", "SH084_Ijung_Hwan"),
+    "오령·저령·영계 이수 계보": (1880.0, 1230.0, "#2F6F9F", "SH068_Oryeong_San_SH"),
+    "승기·함흉·대황 계보": (2610.0, 1230.0, "#9B2C2C", "SH043_Soseunggi_Tang"),
+    "반하·귤피·후박 기역 계보": (3340.0, 1230.0, "#5B7FA6", "SJ_P4_Sobanha_Tang"),
+    # Row 3 (y = 2030)
+    "사역·부자·진무 계보": (580.0, 2030.0, "#7B341E", "SH072_Sayeok_Tang"),
+    "백호·석고·맥문동 계보": (1480.0, 2030.0, "#4A5568", "SH065_Baekho_Tang"),
+    "치자시탕 계보": (2320.0, 2030.0, "#B7791F", "SH035_Chija_Si_Tang"),
+    "활혈·어혈·부인·잡병 계보": (3180.0, 2030.0, "#6B46C1", "SJ_P1_Gyeji_Bokryeong_Hwan"),
 }
 
 SASANG_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
-    "동의수세보원·태양인": (340.0, 340.0, "#B85D19", "SS_TY01_Ogapi_Jangcheok_Tang"),
-    "동의수세보원·소양인": (1080.0, 420.0, "#2B6CB0", "SS_SY04_Hyeongbang_Jihwang_Tang"),
-    "동의수세보원·태음인": (620.0, 1180.0, "#1F7A6E", "SS_TE01_Taeeum_Jowi_Tang"),
-    "동의수세보원·소음인": (1760.0, 1080.0, "#C84B31", "SS_SE03_Seungyang_Ikgi_Tang"),
-    "고전 원류 모방(상한·후세방)": (1780.0, 340.0, "#4A5568", "SH001_Gyeji_Tang"),
+    "동의수세보원·태양인": (380.0, 390.0, "#B85D19", "SS_TY01_Ogapi_Jangcheok_Tang"),
+    "동의수세보원·소양인": (1180.0, 440.0, "#2B6CB0", "SS_SY01_Hyeongbang_Paedok_San"),
+    "고전 원류 모방(상한·후세방)": (2120.0, 410.0, "#4A5568", "SH001_Gyeji_Tang"),
+    "동의수세보원·태음인": (760.0, 1320.0, "#1F7A6E", "SS_TE01_Taeeum_Jowi_Tang"),
+    "동의수세보원·소음인": (1920.0, 1300.0, "#C84B31", "SS_SE04_Hwanggi_Gyeji_Tang"),
 }
 
 WENBING_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
-    "온병전수·상초위분·신량추조": (420.0, 420.0, "#1F7A6E", "WB_TB002"),
-    "온병전수·기분양명·통부사열": (1180.0, 400.0, "#C84B31", "WB_TB004"),
-    "온병전수·습온서습·삼초분소": (1920.0, 520.0, "#2A7B88", "WB_TB032"),
-    "온병전수·영혈분·개규청심": (420.0, 1220.0, "#9B2C2C", "WB_TB026"),
-    "온병전수·하초자음·복맥식풍": (1180.0, 1240.0, "#6B46C1", "WB_TB138"),
-    "온병전수·온역막원·승강해독": (1960.0, 1280.0, "#B85D19", "WB_YL01"),
+    # Row 1 (y = 430): 상초 위분·추조 & 양명 기분·자음통부
+    "온병·은교·상국 신량해표 계보": (490.0, 430.0, "#1F7A6E", "WB_TB002"),
+    "온병·상행·사삼맥동 추조윤폐 계보": (1410.0, 430.0, "#2F6F9F", "WB_TB042"),
+    "온병·백호·청서 기분청열 계보": (2330.0, 430.0, "#C84B31", "WB_TB004"),
+    "온병·승기·증액 자음통부 계보": (3250.0, 430.0, "#9B2C2C", "WB_TB056"),
+    # Row 2 (y = 1240): 중초 고신통강 & 삼초 습온·정기산·감로소독
+    "온병·사심·치자 고신통강 계보": (490.0, 1240.0, "#B7791F", "WB_JW039"),
+    "온병·삼인·선비 삼초습온 계보": (1410.0, 1240.0, "#2A7B88", "WB_TB032"),
+    "온병·정기산(1~5가감)·방향화습 계보": (2330.0, 1240.0, "#3C5488", "WB_JW069"),
+    "온병·감로소독·설씨습열·분소이수 계보": (3250.0, 1240.0, "#2B6CB0", "WB_JW084"),
+    # Row 3 (y = 2050): 한습온양 & 영혈개규·복맥정풍·온역승강
+    "온병·한습온양·화위강역 계보": (490.0, 2050.0, "#8C6D46", "WB_TB086"),
+    "온병·청영·개규삼보·서각량혈 계보": (1410.0, 2050.0, "#A8324A", "WB_TB026"),
+    "온병·복맥(일·이·삼갑)·정풍주·청호별갑 계보": (2330.0, 2050.0, "#6B46C1", "WB_TB138"),
+    "온병·온역막원(달원음)·승강산(치온15방) 계보": (3250.0, 2050.0, "#B85D19", "WB_YL01"),
 }
 
-GUOYI_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
-    "현대전문임상·왕기(체질의학)·하계성(생식조주)": (460.0, 440.0, "#1F7A6E", "GD01_WangQi_08_Tebing_Guominkang"),
-    "현대전문임상·이전규(탁독병기)·주중영(어열암독)": (1320.0, 420.0, "#C84B31", "GD02_LiDiangui_01_Huazhuo_Jiedu"),
-    "현대전문임상·여인화(미형징가)·장대녕(신장혈어)": (2020.0, 520.0, "#2B6CB0", "GD06_ZhangDaning_01_Bushen_Huoxue"),
-    "현대전문임상·유가상(종양면역)·등철도(오장신경근)": (680.0, 1220.0, "#8C6D46", "GD05_LiuJiaxiang_01_Yifei_Jinfukang"),
-    "현대전문임상·주양춘(통락설탁)·장학문(뇌혈관수어)": (1660.0, 1220.0, "#6B46C1", "GD09_ZhuLiangchun_01_Yishen_Juanbi"),
+MODERN_CLINICAL_FAMILY_SECTORS: Dict[str, Tuple[float, float, str, str]] = {
+    # Row 1 (y = 460): GD01 ~ GD05
+    "현대임상·왕기 (9종체질·탈민·남과 24방)": (420.0, 460.0, "#1F7A6E", "GD01_WangQi_08_Tebing_Guominkang"),
+    "현대임상·이전규 (화탁해독·장화역전 22방)": (1190.0, 460.0, "#C84B31", "GD02_LiDiangui_01_Huazhuo_Jiedu"),
+    "현대임상·여인화 (당뇨신병·미형징가 22방)": (1960.0, 460.0, "#2B6CB0", "GD03_LvRenhe_02_Zhixiao_Baoshen"),
+    "현대임상·하계성 (생식조주·심신자궁 22방)": (2730.0, 460.0, "#A8324A", "GD04_XiaGuicheng_02_Jinghou_Ziyin"),
+    "현대임상·유가상 (부정치암·종양면역 20방)": (3500.0, 460.0, "#8C6D46", "GD05_LiuJiaxiang_01_Yifei_Jinfukang"),
+    # Row 2 (y = 1390): GD06 ~ GD10
+    "현대임상·장대녕 (신허혈어·신쇠배독 20방)": (420.0, 1390.0, "#2F6F9F", "GD06_ZhangDaning_01_Bushen_Huoxue"),
+    "현대임상·주중영 (어열암독·복합병기 22방)": (1190.0, 1390.0, "#9B2C2C", "GD07_ZhouZhongying_01_Xiaoai_Jiedu"),
+    "현대임상·등철도 (오장상관·중증근무력 20방)": (1960.0, 1390.0, "#B85D19", "GD08_DengTietao_04_Wuzhi_Jianpi"),
+    "현대임상·주양춘 (충류통락·완비설탁 22방)": (2730.0, 1390.0, "#3C5488", "GD09_ZhuLiangchun_01_Yishen_Juanbi"),
+    "현대임상·장학문 (뇌혈관수어·청뇌통락 20방)": (3500.0, 1390.0, "#6B46C1", "GD10_ZhangXuewen_01_Naoqiaotong"),
 }
+GUOYI_FAMILY_SECTORS = MODERN_CLINICAL_FAMILY_SECTORS
+
+
+_WENBING_EXPLICIT_SECTOR_MAP: Dict[str, str] = {
+    # 1. 은교·상국 신량해표
+    **{s: "온병·은교·상국 신량해표 계보" for s in (
+        "WB_TB001", "WB_TB002", "WB_TB003", "WB_TB012", "WB_TB028", "WB_TB029", "WB_TB030",
+        "WB_TB034", "WB_TB036", "WB_TB040", "WB_TB041", "WB_TB044", "WB_TB058",
+        "WB_JW023", "WB_JW051", "WB_JW053", "WB_JW054",
+    )},
+    # 2. 상행·사삼맥동 추조윤폐
+    **{s: "온병·상행·사삼맥동 추조윤폐 계보" for s in (
+        "WB_TB007", "WB_TB008", "WB_TB022", "WB_TB031", "WB_TB042", "WB_TB043", "WB_TB045",
+        "WB_TB046", "WB_TB057", "WB_TB137", "WB_TB153", "WB_TB154", "WB_TB155", "WB_TB156",
+        "WB_TB167", "WB_JW095",
+    )},
+    # 3. 백호·청서 기분청열
+    **{s: "온병·백호·청서 기분청열 계보" for s in (
+        "WB_TB004", "WB_TB005", "WB_TB019", "WB_TB021", "WB_TB039", "WB_TB052", "WB_TB074",
+        "WB_TB110", "WB_TB113", "WB_TB174", "WB_TB175", "WB_TB176",
+        "WB_JW001", "WB_JW024", "WB_JW025", "WB_JW044", "WB_JW052", "WB_JW055", "WB_JW057",
+        "WB_JW059", "WB_JW086",
+    )},
+    # 4. 승기·증액 자음통부
+    **{s: "온병·승기·증액 자음통부 계보" for s in (
+        "WB_TB006", "WB_TB051", "WB_TB053", "WB_TB054", "WB_TB055", "WB_TB056", "WB_TB059",
+        "WB_TB060", "WB_TB061", "WB_TB062", "WB_TB063", "WB_TB064", "WB_TB065", "WB_TB071",
+        "WB_TB116", "WB_TB149", "WB_TB150", "WB_TB157", "WB_TB160", "WB_TB178",
+        "WB_JW048", "WB_JW080", "WB_YL11",
+    )},
+    # 5. 사심·치자 고신통강
+    **{s: "온병·사심·치자 고신통강 계보" for s in (
+        "WB_TB009", "WB_TB010", "WB_TB018", "WB_TB037", "WB_TB066", "WB_TB067", "WB_TB068",
+        "WB_TB069", "WB_TB072", "WB_TB073", "WB_TB092", "WB_TB103", "WB_TB115", "WB_TB117",
+        "WB_TB127", "WB_TB136",
+        "WB_JW020", "WB_JW021", "WB_JW026", "WB_JW035", "WB_JW038", "WB_JW039", "WB_JW040",
+        "WB_JW041", "WB_JW083", "WB_JW087",
+    )},
+    # 6. 삼인·선비 삼초습온
+    **{s: "온병·삼인·선비 삼초습온 계보" for s in (
+        "WB_TB032", "WB_TB035", "WB_TB076", "WB_TB093", "WB_TB094", "WB_TB101", "WB_TB104",
+        "WB_TB105", "WB_TB106", "WB_TB107", "WB_TB108", "WB_TB114", "WB_TB124", "WB_TB128",
+        "WB_TB166", "WB_TB168", "WB_TB169", "WB_TB180", "WB_TB181",
+        "WB_JW003", "WB_JW037", "WB_JW060", "WB_JW061", "WB_JW062", "WB_JW065", "WB_JW068",
+    )},
+    # 7. 정기산(1~5가감)·방향화습
+    **{s: "온병·정기산(1~5가감)·방향화습 계보" for s in (
+        "WB_TB020", "WB_TB023", "WB_TB024", "WB_TB027", "WB_TB047", "WB_TB050", "WB_TB089",
+        "WB_TB091", "WB_TB096", "WB_TB097", "WB_TB098", "WB_TB099", "WB_TB100", "WB_TB112",
+        "WB_TB122", "WB_TB123", "WB_TB133", "WB_TB177", "WB_TB179",
+        "WB_JW006", "WB_JW014", "WB_JW015", "WB_JW016", "WB_JW018", "WB_JW064", "WB_JW069",
+        "WB_JW070", "WB_JW071", "WB_JW072", "WB_JW077", "WB_JW078", "WB_JW088",
+    )},
+    # 8. 감로소독·설씨습열·분소이수
+    **{s: "온병·감로소독·설씨습열·분소이수 계보" for s in (
+        "WB_TB070", "WB_TB078", "WB_TB079", "WB_TB080", "WB_TB081", "WB_TB088", "WB_TB109",
+        "WB_TB111", "WB_TB125", "WB_TB129", "WB_TB188", "WB_TB190",
+        "WB_JW002", "WB_JW007", "WB_JW008", "WB_JW009", "WB_JW010", "WB_JW012", "WB_JW013",
+        "WB_JW017", "WB_JW019", "WB_JW056", "WB_JW058", "WB_JW063", "WB_JW066", "WB_JW067",
+        "WB_JW079", "WB_JW084",
+    )},
+    # 10. 청영·개규삼보·서각량혈
+    **{s: "온병·청영·개규삼보·서각량혈 계보" for s in (
+        "WB_TB011", "WB_TB013", "WB_TB014", "WB_TB015", "WB_TB016", "WB_TB026", "WB_TB033",
+        "WB_TB075", "WB_TB148",
+        "WB_JW004", "WB_JW005", "WB_JW042", "WB_JW043", "WB_JW045", "WB_JW093",
+    )},
+    # 11. 복맥(일·이·삼갑)·정풍주·청호별갑
+    **{s: "온병·복맥(일·이·삼갑)·정풍주·청호별갑 계보" for s in (
+        "WB_TB048", "WB_TB049", "WB_TB121", "WB_TB134", "WB_TB138", "WB_TB139", "WB_TB140",
+        "WB_TB141", "WB_TB142", "WB_TB143", "WB_TB144", "WB_TB145", "WB_TB146", "WB_TB147",
+        "WB_TB158", "WB_TB159", "WB_TB161", "WB_TB162", "WB_TB163", "WB_TB164", "WB_TB165",
+        "WB_TB184", "WB_TB187", "WB_TB189", "WB_TB192",
+        "WB_JW022", "WB_JW027", "WB_JW028", "WB_JW029", "WB_JW030", "WB_JW031", "WB_JW032",
+        "WB_JW033", "WB_JW034", "WB_JW036", "WB_JW049", "WB_JW050", "WB_JW089", "WB_JW094",
+    )},
+    # 12. 온역막원(달원음)·승강산(치온15방)
+    **{s: "온병·온역막원(달원음)·승강산(치온15방) 계보" for s in (
+        "WB_TB017", "WB_TB126", "WB_JW011", "WB_JW092",
+        "WB_YL01", "WB_YL02", "WB_YL03", "WB_YL04", "WB_YL05", "WB_YL06", "WB_YL07",
+        "WB_YL08", "WB_YL09", "WB_YL10", "WB_YL12", "WB_YL13", "WB_YL14", "WB_YL15",
+        "WB_YLS01", "WB_YLS02", "WB_YLS03", "WB_YLS04", "WB_YLS05", "WB_YLS06", "WB_YLS07",
+        "WB_YLS08", "WB_YLS09", "WB_YLS10", "WB_YLS11", "WB_YLS12", "WB_YLS13", "WB_YLS14",
+        "WB_YLS15",
+    )},
+}
+
+
+_MODERN_CLINICIAN_SECTOR_BY_PREFIX: Dict[str, str] = {
+    "GD01_": "현대임상·왕기 (9종체질·탈민·남과 24방)",
+    "GD02_": "현대임상·이전규 (화탁해독·장화역전 22방)",
+    "GD03_": "현대임상·여인화 (당뇨신병·미형징가 22방)",
+    "GD04_": "현대임상·하계성 (생식조주·심신자궁 22방)",
+    "GD05_": "현대임상·유가상 (부정치암·종양면역 20방)",
+    "GD06_": "현대임상·장대녕 (신허혈어·신쇠배독 20방)",
+    "GD07_": "현대임상·주중영 (어열암독·복합병기 22방)",
+    "GD08_": "현대임상·등철도 (오장상관·중증근무력 20방)",
+    "GD09_": "현대임상·주양춘 (충류통락·완비설탁 22방)",
+    "GD10_": "현대임상·장학문 (뇌혈관수어·청뇌통락 20방)",
+}
+
+
+def _resolve_atlas_family(slug: str, cat: str, tradition: str) -> str:
+    if tradition == "shanghan":
+        return cat.replace("상한금궤·", "") if cat.startswith("상한금궤·") else "활혈·어혈·부인·잡병 계보"
+    if tradition == "sasang":
+        return cat if cat.startswith("동의수세보원") else "고전 원류 모방(상한·후세방)"
+    if tradition == "wenbing":
+        if slug in _WENBING_EXPLICIT_SECTOR_MAP:
+            return _WENBING_EXPLICIT_SECTOR_MAP[slug]
+        if slug.startswith(("WB_YL", "WB_YLS")):
+            return "온병·온역막원(달원음)·승강산(치온15방) 계보"
+        return "온병·한습온양·화위강역 계보"
+    if tradition == "modern_clinical":
+        for pref, sec_name in _MODERN_CLINICIAN_SECTOR_BY_PREFIX.items():
+            if slug.startswith(pref):
+                return sec_name
+        return "현대임상·왕기 (9종체질·탈민·남과 24방)"
+    return "고전 원류 모방(상한·후세방)"
 
 
 def _short_formula_label(title_ko: str, slug: str) -> str:
@@ -702,11 +1179,7 @@ def _load_all_formulas_from_duckdb(db_path: Path) -> Tuple[Dict[str, Dict[str, A
                 )
             )
         )
-        family = (
-            cat.replace("상한금궤·", "")
-            if cat.startswith("상한금궤·")
-            else (cat if cat.startswith(("동의수세보원", "온병", "현대전문임상")) else "고전 원류 모방(상한·후세방)")
-        )
+        family = _resolve_atlas_family(slug, cat, tradition)
         bm = book_meta.get(slug, {})
         formulas[slug] = {
             "formula_id": str(r["formula_id"]),
@@ -768,41 +1241,76 @@ def _summarize_edge_badge(f_src: Dict[str, Any], f_dst: Dict[str, Any]) -> Tuple
     return (" ".join(parts) if parts else "동일구성·약칭"), etype
 
 
+def _can_reach(adj: Dict[str, List[str]], start: str, goal: str) -> bool:
+    if start == goal:
+        return True
+    seen: Set[str] = {start}
+    dq: deque[str] = deque([start])
+    while dq:
+        cur = dq.popleft()
+        for nxt in adj.get(cur, ()):
+            if nxt == goal:
+                return True
+            if nxt not in seen:
+                seen.add(nxt)
+                dq.append(nxt)
+    return False
+
+
 def build_formula_atlas_graph(
     db_path: Path,
     tradition: str = "shanghan",
     completed_slugs: Optional[Set[str]] = None,
 ) -> Dict[str, Any]:
     """
-    Builds a complete, 100%-connected, collision-avoiding 2D Formula Lineage Atlas JSON payload
-    for `tradition` in `{"shanghan", "sasang"}`.
+    Builds a complete, 100%-DAG (cycle-free), 0-orphan, parent-angle-aligned, collision-free
+    2D Formula Lineage Atlas JSON payload for `tradition` in
+    `{"shanghan", "sasang", "wenbing", "modern_clinical"}`.
     """
+    norm_trad = "modern_clinical" if tradition == "guoyi" else tradition
+    if norm_trad not in ("shanghan", "sasang", "wenbing", "modern_clinical"):
+        norm_trad = "shanghan"
+
     formulas, _ = _load_all_formulas_from_duckdb(db_path)
     completed = completed_slugs or set()
 
-    if tradition == "sasang":
-        Sasang_Anchors = {"SH001_Gyeji_Tang", "SH084_Ijung_Hwan", "SH072_Sayeok_Tang", "SH065_Baekho_Tang", "Yukmi_Jihwang_Tang", "Bojung_Ikgi_Tang"}
+    sasang_anchors = {
+        "SH001_Gyeji_Tang",
+        "SH084_Ijung_Hwan",
+        "SH072_Sayeok_Tang",
+        "SH065_Baekho_Tang",
+        "Yukmi_Jihwang_Tang",
+        "Bojung_Ikgi_Tang",
+    }
+    if norm_trad == "sasang":
         active_slugs = {
             s for s, f in formulas.items()
-            if f["tradition"] == "sasang" or s in Sasang_Anchors
+            if f["tradition"] == "sasang" or s in sasang_anchors
         }
         sectors = SASANG_FAMILY_SECTORS
-    elif tradition == "wenbing":
+    elif norm_trad == "wenbing":
         active_slugs = {s for s, f in formulas.items() if f["tradition"] == "wenbing"}
         sectors = WENBING_FAMILY_SECTORS
-    elif tradition in ("modern_clinical", "guoyi"):
+    elif norm_trad == "modern_clinical":
         active_slugs = {s for s, f in formulas.items() if f["tradition"] == "modern_clinical"}
-        sectors = GUOYI_FAMILY_SECTORS
+        sectors = MODERN_CLINICAL_FAMILY_SECTORS
     else:
         active_slugs = {s for s, f in formulas.items() if f["tradition"] == "shanghan"}
         sectors = SHANGHAN_FAMILY_SECTORS
 
+    canvas_w, canvas_h = CANVAS_BY_TRADITION[norm_trad]
+
     edges: List[Dict[str, Any]] = []
     connected_in: Set[str] = set()
     edge_pairs: Set[Tuple[str, str]] = set()
+    adj_all: Dict[str, List[str]] = defaultdict(list)
+    curated_out: Dict[str, int] = defaultdict(int)
+    curated_in: Dict[str, int] = defaultdict(int)
 
     for src, dst, custom_label in CURATED_LINEAGE_EDGES:
-        if src in active_slugs and dst in active_slugs and (src, dst) not in edge_pairs:
+        if src in active_slugs and dst in active_slugs and src != dst and (src, dst) not in edge_pairs:
+            if _can_reach(adj_all, dst, src):
+                continue
             auto_badge, etype = _summarize_edge_badge(formulas[src], formulas[dst])
             edges.append({
                 "source": src,
@@ -813,46 +1321,88 @@ def build_formula_atlas_graph(
                 "curated": True,
             })
             edge_pairs.add((src, dst))
+            adj_all[src].append(dst)
             connected_in.add(dst)
+            curated_out[src] += 1
+            curated_in[dst] += 1
 
-    # Identify roots of each family sector
+    # Protected roots & curated sub-roots: never attach backwards incoming auto-edges to founding roots!
     sector_roots = {root_slug for _, _, _, root_slug in sectors.values() if root_slug in active_slugs}
+    curated_subroots = {s for s in active_slugs if curated_out[s] > 0 and curated_in[s] == 0}
+    protected_roots: Set[str] = set(sector_roots) | curated_subroots
+    if norm_trad == "sasang":
+        protected_roots |= (sasang_anchors & active_slugs)
 
-    # Auto-connect any remaining prescription in active_slugs to its closest compositional parent in the same family (or tradition)
-    for slug in sorted(active_slugs):
-        if slug in connected_in or slug in sector_roots:
-            continue
-        # Check if slug already has outgoing curated edges (it may be a sub-root like 방기황기탕, 백두옹탕, 인진호탕)
+    # Auto-connect remaining prescriptions in increasing order of herb count (base -> modified direction)
+    unconnected = sorted(
+        [s for s in active_slugs if s not in connected_in and s not in protected_roots],
+        key=lambda s: (len(formulas[s]["herb_map"]), s),
+    )
+
+    for slug in unconnected:
         f_cur = formulas[slug]
         set_cur = set(f_cur["herb_map"].keys())
-        if not set_cur:
-            continue
+        n_cur = len(set_cur)
 
-        best_parent = None
-        best_score = -1.0
-        # Prefer candidates in same family with fewer or similar herbs
-        for cand in active_slugs:
-            if cand == slug or (slug, cand) in edge_pairs:
-                continue
-            f_cand = formulas[cand]
-            set_cand = set(f_cand["herb_map"].keys())
-            if not set_cand:
-                continue
-            inter = len(set_cur & set_cand)
-            if inter == 0:
-                continue
-            union = len(set_cur | set_cand)
-            jacc = inter / union
-            same_fam_bonus = 0.28 if f_cand["family"] == f_cur["family"] else 0.0
-            root_bonus = 0.12 if cand in sector_roots or cand in connected_in else 0.0
-            size_pref = 0.08 if len(set_cand) <= len(set_cur) else 0.0
-            score = jacc + same_fam_bonus + root_bonus + size_pref
-            if score > best_score:
-                best_score = score
-                best_parent = cand
+        def _pick_parent(same_family_only: bool, max_extra_herbs: int) -> Tuple[Optional[str], float]:
+            b_parent: Optional[str] = None
+            b_score = -1.0
+            for cand in active_slugs:
+                if cand == slug or (cand, slug) in edge_pairs or (slug, cand) in edge_pairs:
+                    continue
+                f_cand = formulas[cand]
+                if same_family_only and f_cand["family"] != f_cur["family"]:
+                    continue
+                set_cand = set(f_cand["herb_map"].keys())
+                if not set_cand:
+                    continue
+                if len(set_cand) > n_cur + max_extra_herbs:
+                    continue
+                if _can_reach(adj_all, slug, cand):
+                    continue
+                inter = len(set_cur & set_cand)
+                if inter == 0:
+                    continue
+                union = len(set_cur | set_cand)
+                jacc = inter / union
+                contain = inter / max(1, min(n_cur, len(set_cand)))
+                same_fam_bonus = 0.35 if f_cand["family"] == f_cur["family"] else 0.0
+                tree_bonus = 0.16 if (cand in protected_roots or cand in connected_in) else 0.0
+                simplicity_bonus = (
+                    0.18 if len(set_cand) <= n_cur
+                    else (0.04 if len(set_cand) == n_cur + 1 else -0.14)
+                )
+                score = 0.65 * jacc + 0.35 * contain + same_fam_bonus + tree_bonus + simplicity_bonus
+                if score > b_score:
+                    b_score = score
+                    b_parent = cand
+            return b_parent, b_score
 
-        if best_parent and best_score >= 0.32:
+        # Tier 1: Same family, parent has <= n_cur + 2 herbs
+        best_parent, best_score = _pick_parent(same_family_only=True, max_extra_herbs=2)
+        # Tier 2: Same family, relax herb count difference if 1-2 herb specialty formula shares herb with larger anchor
+        if best_parent is None:
+            best_parent, _ = _pick_parent(same_family_only=True, max_extra_herbs=4)
+            # Prefer sector root directly over an arbitrary large formula when cur is tiny (<=2 herbs)
+            sec_tuple = sectors.get(f_cur["family"])
+            if sec_tuple and n_cur <= 2 and sec_tuple[3] in active_slugs and not _can_reach(adj_all, slug, sec_tuple[3]):
+                best_parent = sec_tuple[3]
+        # Tier 3: Cross-family only when zero same-family overlap exists (forbidden in 10-clinician modern_clinical)
+        if best_parent is None and norm_trad != "modern_clinical":
+            best_parent, best_score = _pick_parent(same_family_only=False, max_extra_herbs=2)
+            if best_score < 0.30:
+                best_parent = None
+        # Tier 4: Deterministic sector-root anchor fallback so zero isolated nodes ever occur
+        if best_parent is None:
+            sec_tuple = sectors.get(f_cur["family"])
+            cand_root = sec_tuple[3] if sec_tuple else None
+            if cand_root and cand_root in active_slugs and cand_root != slug and not _can_reach(adj_all, slug, cand_root):
+                best_parent = cand_root
+
+        if best_parent:
             auto_badge, etype = _summarize_edge_badge(formulas[best_parent], f_cur)
+            if len(set_cur & set(formulas[best_parent]["herb_map"].keys())) == 0:
+                auto_badge = "동계열 병기 분화"
             edges.append({
                 "source": best_parent,
                 "target": slug,
@@ -862,16 +1412,39 @@ def build_formula_atlas_graph(
                 "curated": False,
             })
             edge_pairs.add((best_parent, slug))
+            adj_all[best_parent].append(slug)
             connected_in.add(slug)
 
-    # Deterministic non-overlapping 2D layout grouped by family sector
-    adj: Dict[str, List[str]] = defaultdict(list)
-    indeg: Dict[str, int] = {s: 0 for s in active_slugs}
-    for e in edges:
-        if formulas[e["source"]]["family"] == formulas[e["target"]]["family"]:
-            adj[e["source"]].append(e["target"])
-            indeg[e["target"]] = indeg.get(e["target"], 0) + 1
+    # Tether any intra-sector curated sub-roots (`in_deg == 0` within their sector, excluding the sector's primary root
+    # and classical cross-lineage anchors) to the sector's primary root so every sector forms 1 unified radial tree!
+    for fam_name, (_, _, _, sec_root) in sectors.items():
+        if sec_root not in active_slugs:
+            continue
+        for s_sub in sorted(active_slugs):
+            if s_sub == sec_root or s_sub in connected_in:
+                continue
+            if formulas[s_sub]["family"] != fam_name:
+                continue
+            if norm_trad == "sasang" and fam_name == "고전 원류 모방(상한·후세방)":
+                continue
+            if (sec_root, s_sub) in edge_pairs or (s_sub, sec_root) in edge_pairs:
+                continue
+            if _can_reach(adj_all, s_sub, sec_root):
+                continue
+            auto_badge, _ = _summarize_edge_badge(formulas[sec_root], formulas[s_sub])
+            edges.append({
+                "source": sec_root,
+                "target": s_sub,
+                "label": "동계열 병렬 원방",
+                "auto_diff": auto_badge,
+                "edge_type": "sublineage",
+                "curated": False,
+            })
+            edge_pairs.add((sec_root, s_sub))
+            adj_all[sec_root].append(s_sub)
+            connected_in.add(s_sub)
 
+    # Group nodes by sector and build intra-sector DAG forest for parent-angle-aligned radial placement
     by_family: Dict[str, List[str]] = defaultdict(list)
     for s in sorted(active_slugs):
         fam = formulas[s]["family"]
@@ -879,77 +1452,239 @@ def build_formula_atlas_graph(
             fam = next(iter(sectors.keys()))
         by_family[fam].append(s)
 
-    nodes_out: List[Dict[str, Any]] = []
+    sec_adj: Dict[str, List[str]] = defaultdict(list)
+    sec_parents: Dict[str, List[str]] = defaultdict(list)
+    for e in edges:
+        u, v = e["source"], e["target"]
+        if formulas[u]["family"] == formulas[v]["family"]:
+            sec_adj[u].append(v)
+            sec_parents[v].append(u)
+
+    # Compute spacing envelope around each sector center (half-distance to nearest neighbor sector)
+    sec_keys = list(sectors.keys())
+    sec_bounds: Dict[str, Tuple[float, float]] = {}
+    for k1 in sec_keys:
+        cx1, cy1, _, _ = sectors[k1]
+        max_rx = min(cx1 - 72.0, canvas_w - cx1 - 72.0, 440.0)
+        max_ry = min(cy1 - 58.0, canvas_h - cy1 - 58.0, 385.0)
+        for k2 in sec_keys:
+            if k1 == k2:
+                continue
+            cx2, cy2, _, _ = sectors[k2]
+            ddx, ddy = abs(cx1 - cx2), abs(cy1 - cy2)
+            if ddy < 260.0 and ddx > 10.0:
+                max_rx = min(max_rx, ddx * 0.465)
+            if ddx < 320.0 and ddy > 10.0:
+                max_ry = min(max_ry, ddy * 0.465)
+        sec_bounds[k1] = (max(170.0, max_rx), max(155.0, max_ry))
+
+    placed_coords: Dict[str, List[float]] = {}
+    node_meta_list: List[Tuple[str, str, bool]] = []
     sector_halos: List[Dict[str, Any]] = []
 
-    for fam, (cx, cy, color, root_slug) in sectors.items():
+    for sec_idx, (fam, (cx, cy, color, root_slug)) in enumerate(sectors.items()):
         members = by_family.get(fam, [])
         if not members:
             continue
-        # BFS depth from family root
+        member_set = set(members)
+        lim_rx, lim_ry = sec_bounds[fam]
+
+        # Build spanning tree inside sector rooted at `root_slug` (with sub-roots as depth-1 children of virtual hub)
         depths: Dict[str, int] = {}
+        tree_parent: Dict[str, str] = {}
+        tree_children: Dict[str, List[str]] = defaultdict(list)
         q: deque[str] = deque()
-        if root_slug in members:
-            depths[root_slug] = 0
-            q.append(root_slug)
-        for m in sorted(members, key=lambda x: (indeg.get(x, 0), len(formulas[x]["herbs"]))):
+
+        actual_root = root_slug if root_slug in member_set else sorted(
+            members, key=lambda x: (len(sec_parents[x]), len(formulas[x]["herbs"]), x)
+        )[0]
+        depths[actual_root] = 0
+        q.append(actual_root)
+
+        def _drain_bfs() -> None:
+            while q:
+                u = q.popleft()
+                for v in sorted(sec_adj.get(u, []), key=lambda x: (-len(sec_adj.get(x, [])), formulas[x]["short_name"])):
+                    if v in member_set and v not in depths:
+                        depths[v] = min(4, depths[u] + 1)
+                        tree_parent[v] = u
+                        tree_children[u].append(v)
+                        q.append(v)
+
+        _drain_bfs()
+        for m in sorted(members, key=lambda x: (len(sec_parents[x]), -len(sec_adj.get(x, [])), len(formulas[x]["herbs"]), x)):
             if m not in depths:
-                depths[m] = 1 if root_slug in members else 0
+                p_cands = [p for p in sec_parents.get(m, []) if p in depths]
+                if p_cands:
+                    p0 = p_cands[0]
+                    depths[m] = min(4, depths[p0] + 1)
+                    tree_parent[m] = p0
+                    tree_children[p0].append(m)
+                else:
+                    depths[m] = 1
+                    tree_parent[m] = actual_root
+                    tree_children[actual_root].append(m)
                 q.append(m)
-                while q:
-                    u = q.popleft()
-                    for v in adj.get(u, []):
-                        if v in members and v not in depths:
-                            depths[v] = min(3, depths[u] + 1)
-                            q.append(v)
-        while q:
-            u = q.popleft()
-            for v in adj.get(u, []):
-                if v in members and v not in depths:
-                    depths[v] = min(3, depths[u] + 1)
-                    q.append(v)
+                _drain_bfs()
 
-        rings: Dict[int, List[str]] = defaultdict(list)
-        for m in members:
-            rings[depths.get(m, 1)].append(m)
+        # Subtree weight for proportional angular wedge allocation (eliminates intra-sector edge crossings!)
+        sub_weight: Dict[str, float] = {}
 
-        base_r = 78.0 if tradition == "shanghan" else 96.0
-        max_r_used = 95.0
-        for ring_idx in sorted(rings.keys()):
-            ring_nodes = sorted(rings[ring_idx], key=lambda s: formulas[s]["short_name"])
-            if ring_idx == 0 and len(ring_nodes) == 1:
-                s0 = ring_nodes[0]
-                f0 = formulas[s0]
-                nodes_out.append(_format_atlas_node(f0, cx, cy, color, True, s0 in completed))
-                continue
+        def _calc_weight(u: str) -> float:
+            ch = tree_children.get(u, [])
+            if not ch:
+                sub_weight[u] = 1.0
+            else:
+                sub_weight[u] = max(1.0, 0.35 + sum(_calc_weight(c) for c in ch))
+            return sub_weight[u]
 
-            # Split dense rings (>14 nodes) into two concentric sub-rings so labels never collide
-            chunk_size = 13 if ring_idx == 1 else 18
-            sub_chunks = [ring_nodes[i : i + chunk_size] for i in range(0, len(ring_nodes), chunk_size)]
-            for sub_i, chunk in enumerate(sub_chunks):
-                r = base_r * max(1, ring_idx) + sub_i * 54.0
-                max_r_used = max(max_r_used, r + 42.0)
-                n_c = len(chunk)
-                angle_offset = (ring_idx * 0.37) + (sub_i * 0.24)
-                for k, s_node in enumerate(chunk):
-                    theta = angle_offset + (2.0 * math.pi * k / max(1, n_c))
-                    nx = round(cx + r * math.cos(theta) * 1.14, 1)
-                    ny = round(cy + r * math.sin(theta) * 0.92, 1)
-                    fn = formulas[s_node]
-                    nodes_out.append(_format_atlas_node(fn, nx, ny, color, s_node == root_slug, s_node in completed))
+        _calc_weight(actual_root)
 
+        node_angles: Dict[str, float] = {actual_root: 0.0}
+        start_rot = (sec_idx % 5) * 0.21
+
+        def _assign_wedges(u: str, a0: float, a1: float) -> None:
+            ch = tree_children.get(u, [])
+            if not ch:
+                return
+            tot_w = sum(sub_weight.get(c, 1.0) for c in ch)
+            cur_a = a0
+            for c in ch:
+                span = (a1 - a0) * (sub_weight.get(c, 1.0) / max(0.01, tot_w))
+                mid_a = cur_a + 0.5 * span
+                node_angles[c] = mid_a
+                _assign_wedges(c, cur_a, cur_a + span)
+                cur_a += span
+
+        _assign_wedges(actual_root, start_rot, start_rot + 2.0 * math.pi)
+
+        placed_coords[actual_root] = [cx, cy]
+        node_meta_list.append((actual_root, color, True))
+
+        # Place depth >= 1 rings ordered strictly by node_angles (parent-aligned radial order!)
+        non_roots = sorted([m for m in members if m != actual_root], key=lambda s: (depths[s], node_angles.get(s, 0.0)))
+        by_depth: Dict[int, List[str]] = defaultdict(list)
+        for m in non_roots:
+            by_depth[depths[m]].append(m)
+
+        n_mem = len(members)
+        r_step = 76.0 if n_mem > 28 else (84.0 if n_mem > 16 else 92.0)
+        cur_r = 88.0 if n_mem <= 24 else 82.0
+
+        for d_lvl in sorted(by_depth.keys()):
+            d_nodes = sorted(by_depth[d_lvl], key=lambda s: node_angles.get(s, 0.0))
+            n_d = len(d_nodes)
+            # If a single depth has many nodes, split into staggered concentric sub-bands while preserving parent angle!
+            cap = max(8, int((2.0 * math.pi * cur_r) / 78.0))
+            n_bands = max(1, math.ceil(n_d / cap))
+            for idx_in_d, s_node in enumerate(d_nodes):
+                band = idx_in_d % n_bands
+                r_here = min(cur_r + band * 52.0, min(lim_rx / 1.06, lim_ry / 0.96) - 24.0)
+                theta = node_angles.get(s_node, 2.0 * math.pi * idx_in_d / max(1, n_d))
+                # If all children in a sparse ring cluster in one tiny wedge, blend 72% parent wedge + 28% uniform spread
+                theta_uni = start_rot + 2.0 * math.pi * (idx_in_d + 0.5) / max(1, n_d)
+                dx_b = 0.72 * math.cos(theta) + 0.28 * math.cos(theta_uni)
+                dy_b = 0.72 * math.sin(theta) + 0.28 * math.sin(theta_uni)
+                ang = math.atan2(dy_b, dx_b)
+                nx = cx + r_here * math.cos(ang) * 1.06
+                ny = cy + r_here * math.sin(ang) * 0.94
+                placed_coords[s_node] = [nx, ny]
+                node_meta_list.append((s_node, color, s_node in protected_roots and s_node == root_slug))
+            cur_r += r_step + max(0, n_bands - 1) * 44.0
+
+        # Intra-sector anisotropic label-box relaxation (zero label overlaps & strictly inside sector boundary!)
+        box_w = {
+            m: max(76.0, min(152.0, len(formulas[m]["short_name"]) * 9.8 + 18.0))
+            for m in members
+        }
+        pad_x, pad_y = lim_rx - 44.0, lim_ry - 34.0
+        for _ in range(64):
+            moved = False
+            for i in range(len(members)):
+                si = members[i]
+                xi, yi = placed_coords[si]
+                for j in range(i + 1, len(members)):
+                    sj = members[j]
+                    xj, yj = placed_coords[sj]
+                    dx = xj - xi
+                    dy = yj - yi
+                    req_x = 0.52 * (box_w[si] + box_w[sj])
+                    req_y = 29.0
+                    dist = math.hypot(dx, dy)
+                    if (abs(dx) < req_x and abs(dy) < req_y) or dist < 34.0:
+                        moved = True
+                        if abs(dx) < 0.5 and abs(dy) < 0.5:
+                            dx, dy = 1.0, 0.7
+                        ov_x = max(0.0, req_x - abs(dx))
+                        ov_y = max(0.0, req_y - abs(dy))
+                        # Push primarily along vertical axis when horizontally close (tall text rows stack cleanly)
+                        if ov_y <= ov_x * 0.65:
+                            push_x = (0.14 * ov_x + 0.6) * (1.0 if dx >= 0 else -1.0)
+                            push_y = (0.54 * ov_y + 1.4) * (1.0 if dy >= 0 else -1.0)
+                        else:
+                            push_x = (0.48 * ov_x + 1.2) * (1.0 if dx >= 0 else -1.0)
+                            push_y = (0.34 * ov_y + 0.9) * (1.0 if dy >= 0 else -1.0)
+                        wi = 0.0 if si == actual_root else 0.5
+                        wj = 0.0 if sj == actual_root else (1.0 - wi)
+                        if si == actual_root:
+                            wj = 1.0
+                        elif sj == actual_root:
+                            wi = 1.0
+                        placed_coords[si][0] -= push_x * wi
+                        placed_coords[si][1] -= push_y * wi
+                        placed_coords[sj][0] += push_x * wj
+                        placed_coords[sj][1] += push_y * wj
+                        xi, yi = placed_coords[si]
+            # Clamp inside sector elliptical territory and canvas safe margin
+            for m in members:
+                if m == actual_root:
+                    placed_coords[m][0], placed_coords[m][1] = cx, cy
+                    continue
+                px, py = placed_coords[m]
+                rel_x = (px - cx) / max(1.0, pad_x)
+                rel_y = (py - cy) / max(1.0, pad_y)
+                norm_e = math.hypot(rel_x, rel_y)
+                if norm_e > 1.0:
+                    px = cx + (px - cx) / norm_e
+                    py = cy + (py - cy) / norm_e
+                px = min(canvas_w - 88.0, max(88.0, px))
+                py = min(canvas_h - 56.0, max(56.0, py))
+                placed_coords[m][0], placed_coords[m][1] = px, py
+            if not moved:
+                break
+
+        # Compute non-overlapping sector halo fitted around placed nodes (capped to `lim_rx - 8`, `lim_ry - 8`)
+        used_rx = max([95.0] + [abs(placed_coords[m][0] - cx) + 46.0 for m in members])
+        used_ry = max([82.0] + [abs(placed_coords[m][1] - cy) + 36.0 for m in members])
+        halo_rx = round(min(lim_rx - 8.0, used_rx), 1)
+        halo_ry = round(min(lim_ry - 8.0, used_ry), 1)
         sector_halos.append({
             "family": fam,
             "cx": cx,
             "cy": cy,
-            "rx": round(max_r_used * 1.18, 1),
-            "ry": round(max_r_used * 0.96, 1),
+            "rx": halo_rx,
+            "ry": halo_ry,
             "color": color,
             "count": len(members),
-            "root_slug": root_slug,
+            "root_slug": actual_root,
         })
 
-    if tradition == "sasang":
+    nodes_out: List[Dict[str, Any]] = []
+    for s_node, col, is_rt in node_meta_list:
+        px, py = placed_coords[s_node]
+        fn = formulas[s_node]
+        nodes_out.append(
+            _format_atlas_node(
+                fn,
+                round(px, 1),
+                round(py, 1),
+                col,
+                is_rt or (s_node in curated_subroots),
+                s_node in completed,
+            )
+        )
+
+    if norm_trad == "sasang":
         featured_pairs = [
             {"base": "SS_TE13_Galgeun_Haegi_Tang", "target": "SS_TE04_Yeolda_Hanso_Tang", "title": "갈근해기탕 vs 열다한소탕 (+나복자·길경)"},
             {"base": "SS_TE04_Yeolda_Hanso_Tang", "target": "SS_TE25_Cheongpye_Sagan_Tang", "title": "열다한소탕 vs 청폐사간탕 (+대황4)"},
@@ -960,18 +1695,19 @@ def build_formula_atlas_graph(
             {"base": "SS_SE04_Hwanggi_Gyeji_Tang", "target": "SS_SE01_Hwanggi_Gyeji_Buja_Tang", "title": "황기계지탕 vs 황기계지부자탕 (+부자6)"},
             {"base": "Bojung_Ikgi_Tang", "target": "SS_SE14_Soeumin_Bojung_Ikgi_Tang", "title": "보중익기탕 vs 소음인 보중익기탕 (시호·승마→곽향·소엽)"},
         ]
-    elif tradition == "wenbing":
+    elif norm_trad == "wenbing":
         featured_pairs = [
             {"base": "WB_TB002", "target": "WB_TB003", "title": "은교산 vs 상국음 (풍온투표 vs 청폐지해)"},
             {"base": "WB_TB056", "target": "WB_TB065", "title": "증액탕 vs 증액승기탕 (+대황·망초 증수행주)"},
-            {"base": "WB_TB065", "target": "WB_TB061", "title": "증액승기탕 vs 신가황룡탕 (+인삼·당귀 정허사실)"},
+            {"base": "WB_TB138", "target": "WB_TB145", "title": "가감복맥탕 vs 삼갑복맥탕 (+모려·별갑·귀판 3갑)"},
+            {"base": "WB_TB145", "target": "WB_TB147", "title": "삼갑복맥탕 vs 대정풍주 (+계자황·오미자 식풍)"},
             {"base": "WB_TB026", "target": "WB_TB148", "title": "청영탕 vs 서각지황탕 (투열전기 vs 량혈산어)"},
-            {"base": "WB_TB032", "target": "WB_JW003", "title": "삼인탕 vs 곽박하령탕 (습온삼초 vs 표습해표)"},
-            {"base": "WB_TB138", "target": "WB_TB147", "title": "가감복맥탕 vs 대정풍주 (+삼갑·계자황 허풍식풍)"},
+            {"base": "WB_JW069", "target": "WB_TB096", "title": "곽향정기산 vs 일가감정기산 (오국통 정기산 가감)"},
+            {"base": "WB_TB032", "target": "WB_JW003", "title": "삼인탕 vs 곽박하령탕 (삼초습온 vs 표습해표)"},
             {"base": "WB_YL01", "target": "WB_YLS01", "title": "달원음 vs 승강산 (막원개달 vs 승청강탁)"},
             {"base": "WB_TB011", "target": "WB_JW005", "title": "화반탕 vs 청온패독음 (기혈양번 12경 설화)"},
         ]
-    elif tradition == "guoyi":
+    elif norm_trad == "modern_clinical":
         featured_pairs = [
             {"base": "GD01_WangQi_08_Tebing_Guominkang", "target": "GD01_WangQi_09_Tuomin_Tang", "title": "[왕기] 특품질 과민강방 vs 탈민탕"},
             {"base": "GD02_LiDiangui_01_Huazhuo_Jiedu", "target": "GD02_LiDiangui_02_Nizhuan_Changhua", "title": "[이전규] 화탁해독기본방 vs 역전장화방(IM역전)"},
@@ -979,7 +1715,9 @@ def build_formula_atlas_graph(
             {"base": "GD04_XiaGuicheng_03_Jinghou_Culuan", "target": "GD04_XiaGuicheng_04_Jingjian_Pailuan", "title": "[하계성] 경후말기 촉난포탕 vs 경간기 촉배란탕"},
             {"base": "GD05_LiuJiaxiang_01_Yifei_Jinfukang", "target": "GD05_LiuJiaxiang_03_Wenyang_Kangai", "title": "[유가상] 익폐소적탕(금복강) vs 온양보신항암방"},
             {"base": "GD06_ZhangDaning_01_Bushen_Huoxue", "target": "GD06_ZhangDaning_02_Shenshuai_Paidu", "title": "[장대녕] 보신활혈기본방 vs 신쇠배독탕(CKD)"},
+            {"base": "GD07_ZhouZhongying_01_Xiaoai_Jiedu", "target": "GD07_ZhouZhongying_07_Sanqi_Kangliu", "title": "[주중영] 소암해독방 vs 부정한화소류방"},
             {"base": "GD08_DengTietao_04_Wuzhi_Jianpi", "target": "GD08_DengTietao_01_Qiangji_Jianli", "title": "[등철도] 오지모도건비방 vs 강기건력음(MG)"},
+            {"base": "GD09_ZhuLiangchun_01_Yishen_Juanbi", "target": "GD09_ZhuLiangchun_02_Tongfeng_Xiezhuo", "title": "[주양춘] 익신견비탕 vs 통풍설탁화어탕"},
             {"base": "GD10_ZhangXuewen_01_Naoqiaotong", "target": "GD10_ZhangXuewen_02_Qingnao_Tongluo", "title": "[장학문] 뇌규통활혈이수탕 vs 청뇌통락평간방"},
         ]
     else:
@@ -995,8 +1733,8 @@ def build_formula_atlas_graph(
         ]
 
     return {
-        "tradition": tradition,
-        "canvas": {"width": 2440, "height": 1720},
+        "tradition": norm_trad,
+        "canvas": {"width": canvas_w, "height": canvas_h},
         "node_count": len(nodes_out),
         "edge_count": len(edges),
         "sectors": sector_halos,
@@ -1480,7 +2218,12 @@ def get_formula_neighborhood_comparisons(db_path: Path, focus_slug: str, max_nei
             focus_slug = upgrade_map[focus_slug]
 
     f_focus = formulas[focus_slug]
-    tradition = "sasang" if f_focus["tradition"] == "sasang" or focus_slug in ("Yukmi_Jihwang_Tang", "Bojung_Ikgi_Tang") else "shanghan"
+    if f_focus["tradition"] in ("shanghan", "sasang", "wenbing", "modern_clinical"):
+        tradition = f_focus["tradition"]
+    elif focus_slug in ("Yukmi_Jihwang_Tang", "Bojung_Ikgi_Tang"):
+        tradition = "sasang"
+    else:
+        tradition = "shanghan"
     atlas = build_formula_atlas_graph(db_path, tradition=tradition)
 
     neighbor_edges = []
