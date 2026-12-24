@@ -29,8 +29,107 @@ from np_knowledgebase_catalog import (
     MASI_INTERACTIONS_EXTRA_V2,
 )
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
-logger = logging.getLogger("np_duckdb_resolver")
+logger = logging.getLogger(__name__)
+
+_BOLUS_BATCH_SUFFIX_RE = ("환", "단", "원", "고")
+
+
+def classify_formula_dosage_regime(
+    formula_slug: str,
+    korean_name: str,
+    disease_context: str,
+    raw_herbs: List[Any],
+) -> Dict[str, Any]:
+    """
+    Harmonizes cross-country East Asian prescription dosage units onto the unified
+    **Korean Clinical 1-Cheop Equivalent (`한국 임상 1첩 등가 용량`, 0.5-day unit assuming 2 cheop/day)**:
+      1. `kr_1cheop_standard` (`κ_dose = 1.00`):
+         Korean *Shanghan-Jingui* (`1兩 = 2g` clinical 1-cheop standard, median 34g/첩),
+         *Donguisusebowon* Sasang (`1錢 ≈ 3.75–4g` 1-cheop standard, median 46g/첩), and Core 1-cheop formulas.
+      2. `cn_modern_1ji_daily` (`κ_dose = 0.50`):
+         Modern Mainland Chinese TCM clinical monographs (`一日一劑` = full 1-day total dose decocted twice,
+         median 94.0g/제, per-herb median 11.65g) -> divided by 2 cheop/day (`× 0.50` -> 47.0g/첩, 5.83g/미).
+      3. `cn_wenbing_1ji_classical` (`κ_dose = 0.72` when >42g or >7.8g/herb):
+         Qing-dynasty *Wenbing* `一日一劑` decoctions (`1錢 ≈ 3g`, mean 50.2g/제) -> scaled to Korean 1-cheop (`~36.2g/첩`).
+      4. `batch_bolus_pill_or_powder` (`κ_dose = min(0.85, 32.0 / raw_tot_g)`):
+         Multi-serving manufacturing batch recipes (`丸·丹·元·膏` with >52g total or >=14 herbs, e.g. 31-herb `화징회생단`).
+    """
+    slug = str(formula_slug or "")
+    ko_n = str(korean_name or "")
+    cat = str(disease_context or "")
+    grams_list = [max(0.1, float(g)) for g in raw_herbs] if raw_herbs else [6.0]
+    n_h = max(1, len(grams_list))
+    raw_tot_g = round(float(sum(grams_list)), 2)
+    avg_g = raw_tot_g / n_h
+
+    tradition = (
+        "shanghan"
+        if cat.startswith("상한") or slug.startswith(("SH", "SJ_"))
+        else (
+            "sasang"
+            if cat.startswith("동의수세보원") or slug.startswith("SS_")
+            else (
+                "wenbing"
+                if cat.startswith("온병") or slug.startswith("WB_")
+                else ("modern_clinical" if cat.startswith(("현대전문임상", "현대임상")) or slug.startswith("GD") else "classic")
+            )
+        )
+    )
+
+    # Extract Korean base title before parenthetical Hanja, stripping leading '[계열] ' tag
+    base_ko = ko_n.split("]")[-1].split("(")[0].strip()
+    ends_bolus = any(base_ko.endswith(sfx) for sfx in _BOLUS_BATCH_SUFFIX_RE)
+    is_batch_bolus = bool(n_h >= 14 or (ends_bolus and (raw_tot_g > 52.0 or n_h >= 11)))
+
+    if is_batch_bolus:
+        kappa = round(min(0.85, 32.0 / max(raw_tot_g, 32.0)), 4)
+        eq_tot = round(raw_tot_g * kappa, 1)
+        return {
+            "regime_id": "batch_bolus_pill_or_powder",
+            "tradition": tradition,
+            "is_batch_bolus": True,
+            "kappa_dose": kappa,
+            "raw_total_grams": raw_tot_g,
+            "korean_1cheop_total_grams": eq_tot,
+            "badge_ko": f"제제총량 {raw_tot_g:g}g({n_h}미) → 1첩등가 {eq_tot:g}g",
+        }
+
+    if tradition == "modern_clinical":
+        kappa = 0.50
+        eq_tot = round(raw_tot_g * kappa, 1)
+        return {
+            "regime_id": "cn_modern_1ji_daily",
+            "tradition": tradition,
+            "is_batch_bolus": False,
+            "kappa_dose": kappa,
+            "raw_total_grams": raw_tot_g,
+            "korean_1cheop_total_grams": eq_tot,
+            "badge_ko": f"중국 1일1제 {raw_tot_g:g}g → 한국 1첩 환산 {eq_tot:g}g (×0.50)",
+        }
+
+    if tradition == "wenbing" and (raw_tot_g > 42.0 or avg_g > 7.8):
+        kappa = 0.72
+        eq_tot = round(raw_tot_g * kappa, 1)
+        return {
+            "regime_id": "cn_wenbing_1ji_classical",
+            "tradition": tradition,
+            "is_batch_bolus": False,
+            "kappa_dose": kappa,
+            "raw_total_grams": raw_tot_g,
+            "korean_1cheop_total_grams": eq_tot,
+            "badge_ko": f"온병 1일1제 {raw_tot_g:g}g → 한국 1첩 환산 {eq_tot:g}g (×0.72)",
+        }
+
+    return {
+        "regime_id": "kr_1cheop_standard",
+        "tradition": tradition,
+        "is_batch_bolus": False,
+        "kappa_dose": 1.00,
+        "raw_total_grams": raw_tot_g,
+        "korean_1cheop_total_grams": round(raw_tot_g, 1),
+        "badge_ko": f"한국 1첩 기준 {raw_tot_g:g}g (1일2첩={round(raw_tot_g * 2.0, 1):g}g)",
+    }
+
 
 
 HERBS_SEED = [
@@ -1044,7 +1143,19 @@ def resolve_prescription(
                         f"경구 전용 동물성 원약재({', '.join(bad_names)})는 이종 고분자 단백 아나필락시스 및 용혈 위험 때문에 비경구 주사제로 투여할 수 없습니다. 정제 펩타이드·가수분해·한외여과 분획(H221~H227, H232)을 선택하십시오."
                     )
 
-        # Normalize gram weights relative to standard 6g reference unit so effective_mg_g scales realistically
+        # Harmonize cross-country dosage units onto Korean clinical 1-cheop equivalent (6g reference herb unit)
+        dosage_regime_meta: Optional[Dict[str, Any]] = None
+        kappa_formula = 1.0
+        if route_mode == "oral" and not herb_queries and not matched_herbs.empty:
+            f_ctx = str(frow.iloc[0]["disease_context"]) if "frow" in locals() and not frow.empty else ""
+            dosage_regime_meta = classify_formula_dosage_regime(
+                slug,
+                title_ko,
+                f_ctx,
+                [float(r["weight_ratio"]) for _, r in matched_herbs.iterrows()],
+            )
+            kappa_formula = float(dosage_regime_meta["kappa_dose"])
+
         for _, hrow in matched_herbs.iterrows():
             proc = str(hrow["processing_method"] or "raw").lower()
             mult_col = {
@@ -1052,7 +1163,9 @@ def resolve_prescription(
                 "wine_fried": "wine_fried_multiplier",
                 "charred": "charred_multiplier",
             }.get(proc, "raw_multiplier")
-            gram_factor = max(0.1, float(hrow["weight_ratio"]) / 6.0)
+            raw_g_val = float(hrow["weight_ratio"])
+            eff_cheop_g = raw_g_val * kappa_formula
+            gram_factor = max(0.1, eff_cheop_g / 6.0)
 
             cdf = con.execute(
                 f"""
@@ -1242,6 +1355,8 @@ def resolve_prescription(
         "n_unique_compounds": int(comp_df["compound_name"].nunique()) if not comp_df.empty else 0,
         "compounds_csv": str(comp_csv),
     }
+    if dosage_regime_meta is not None:
+        manifest["dosage_regime"] = dosage_regime_meta
     if route_mode == "injectable" and pcfg is not None:
         manifest["parenteral_config"] = pcfg
         manifest["extraction_audit_summary"] = extraction_audit_summary

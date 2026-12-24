@@ -6128,8 +6128,8 @@ function renderZhengsuInferenceResult() {
     <div class="surface-card">
       <div class="card-header">
         <div>
-          <h2 id="caption-zs-oral" class="card-title">Step 2A · [경구 탕제] 890처방 통합 사후확률 순위 (LPF Endotype 정합 &times; Stage 1~9 전사체 역전 &times; 체질·약징)</h2>
-          <div class="text-[12px] text-muted">열 제목 버튼을 클릭하면 사후확률(<code>P%</code>), LPF 정합도, 전사체 역전(<code>TRS</code>), 영분포 특이도(<code>Z_spec</code>) 순으로 정렬됩니다.</div>
+          <h2 id="caption-zs-oral" class="card-title">Step 2A · [경구 탕제] 890처방 통합 사후확률 순위 (한국 1첩 등가 용량 표준화 &times; LPF 정합 &times; Stage 1~9 전사체 역전)</h2>
+          <div class="text-[12px] text-muted">한·중 용량 단위 차이(한국 <code>1첩[0.5일분]</code> vs 중국 현대 <code>1일1제[×0.50 환산]</code>·온병 <code>1일1제[×0.72 환산]</code>·대환제 <code>1첩 등가</code>) 및 약재 수·성분 밀도를 직교 보정한 공정 비교 순위입니다.</div>
         </div>
       </div>
       <div tabindex="0" role="region" aria-labelledby="caption-zs-oral" class="table-wrapper">
@@ -6151,6 +6151,7 @@ function renderZhengsuInferenceResult() {
                 <th scope="row" class="text-[12px]">
                   <div class="font-bold text-ink">#${r.rank} ${escHtml(r.korean_name)}</div>
                   <div class="text-[11px] text-muted">${escHtml(r.category)} · ${escHtml(r.confidence_grade)}</div>
+                  ${r.dosage_basis_badge_ko ? `<div class="mt-0.5"><span class="font-mono-num text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${escHtml(r.dosage_basis_badge_ko)} · 1첩 ${Number(r.korean_1cheop_total_grams || 0).toFixed(1)}g${(r.dosage_kappa && Number(r.dosage_kappa) < 0.99) ? ` (원전 1제 ${Number(r.raw_total_grams || 0).toFixed(1)}g)` : ''}</span></div>` : ''}
                   ${(r.organoid_evidence_badges || []).length ? `<div class="flex flex-wrap gap-1 mt-1">${r.organoid_evidence_badges.map(b => `<span class="font-mono-num text-[10px] px-1.5 py-0.5 rounded bg-[#0F766E]/12 text-gut font-semibold">Organoid ${escHtml(b)}</span>`).join('')}</div>` : ''}
                 </th>
                 <td data-label="사후확률" class="font-mono-num font-bold text-gut text-[13px]">${Number(r.posterior_prob_pct).toFixed(2)}%</td>

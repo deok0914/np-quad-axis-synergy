@@ -208,3 +208,102 @@ def test_webapp_intake_inference_presets_and_v53_native_rebranding() -> None:
     assert "H221" not in bio_ids_iv
     assert "H233" not in bio_ids_iv
     assert "H234" not in bio_ids_iv
+
+
+def test_china_1ji_vs_korea_1cheop_dosage_harmonization_and_4lineage_step2a_balance(tmp_path: Path) -> None:
+    from np_duckdb_resolver import classify_formula_dosage_regime, resolve_prescription
+    from zhengsu_quad_axis_engine import _build_or_load_mechanistic_index, run_zhengsu_quad_axis_inference
+
+    # 1) Unit classification invariants across Korea 1-cheop, China modern 1-ji, Wenbing 1-ji, and batch bolus pills
+    kr_sh = classify_formula_dosage_regime("SH001_Gyeji_Tang", "[상한금궤] 계지탕 (桂枝湯)", "상한론·태양병", [8, 6, 6, 6, 4])
+    assert kr_sh["regime_id"] == "kr_1cheop_standard"
+    assert kr_sh["kappa_dose"] == 1.0
+    assert kr_sh["korean_1cheop_total_grams"] == 30.0
+
+    kr_ss = classify_formula_dosage_regime("SS_TE04_Yeolda_Hanso_Tang", "[동의수세보원·태음인] 열다한소탕", "동의수세보원·태음인", [16, 8, 4, 4, 4, 4, 4])
+    assert kr_ss["regime_id"] == "kr_1cheop_standard"
+    assert kr_ss["kappa_dose"] == 1.0
+    assert kr_ss["korean_1cheop_total_grams"] == 44.0
+
+    cn_mod = classify_formula_dosage_regime(
+        "GD01_WangQi_11_Qianlie_An",
+        "[현대임상·왕기·남과학] 전렬안방 (前列安方)",
+        "현대전문임상·왕기(체질의학)",
+        [15, 15, 12, 10, 10, 10, 8, 5],
+    )
+    assert cn_mod["regime_id"] == "cn_modern_1ji_daily"
+    assert cn_mod["kappa_dose"] == 0.50
+    assert cn_mod["raw_total_grams"] == 85.0
+    assert cn_mod["korean_1cheop_total_grams"] == 42.5
+
+    cn_wb = classify_formula_dosage_regime(
+        "WB_TB026",
+        "[온병조변·상초편] 청영탕 (清營湯)",
+        "온병학·온병조변·상초편",
+        [15, 9, 9, 9, 6, 6, 6, 6, 4.5],
+    )
+    assert cn_wb["regime_id"] == "cn_wenbing_1ji_classical"
+    assert cn_wb["kappa_dose"] == 0.72
+
+    wb_bolus = classify_formula_dosage_regime(
+        "WB_TB099_Huazheng_Huisheng_Dan",
+        "[온병조변·중초편] 화징회생단 (化癥回生丹)",
+        "온병학·온병조변·중초편",
+        [6.0] * 31,
+    )
+    assert wb_bolus["regime_id"] == "batch_bolus_pill_or_powder"
+    assert wb_bolus["is_batch_bolus"] is True
+    assert wb_bolus["korean_1cheop_total_grams"] <= 32.0
+
+    # 2) Verify resolve_prescription applies kappa_dose=0.50 to modern_clinical oral prescriptions while keeping DuckDB intact
+    idx = _build_or_load_mechanistic_index(PROJECT_ROOT)
+    mod_sample = next(f for f in idx["formulas"] if f["tradition"] == "modern_clinical")
+    assert mod_sample["dosage_kappa"] == 0.50
+    assert abs(mod_sample["korean_1cheop_total_grams"] - round(mod_sample["raw_total_grams"] * 0.50, 1)) <= 0.2
+
+    manifest = resolve_prescription(
+        PROJECT_ROOT,
+        formula_slug=mod_sample["slug"],
+        out_slug=f"Test_{mod_sample['slug']}_{tmp_path.name}",
+    )
+    try:
+        assert manifest["dosage_regime"]["regime_id"] == "cn_modern_1ji_daily"
+        assert manifest["dosage_regime"]["kappa_dose"] == 0.50
+    finally:
+        import shutil
+        if manifest.get("compounds_csv"):
+            shutil.rmtree(Path(manifest["compounds_csv"]).parent, ignore_errors=True)
+
+    # 3) Verify 4-lineage Step 2A fairness & Sasang constitutional exclusivity across all 8 intake presets
+    lineage_counts: Dict[str, int] = {}
+    for p in CLINICAL_INTAKE_PRESETS:
+        res = run_zhengsu_quad_axis_inference(
+            PROJECT_ROOT,
+            [],
+            constitution_id="auto",
+            intake_payload={"answers": p["answers"], "header": p.get("header", {})},
+            top_n=15,
+        )
+        top15 = res["oral_ranked_prescriptions"]
+        assert len(top15) == 15
+        for row in top15:
+            tr = row["tradition"]
+            lineage_counts[tr] = lineage_counts.get(tr, 0) + 1
+            assert "dosage_regime" in row and "korean_1cheop_total_grams" in row
+            assert FORBIDDEN_RE.search(json.dumps(row, ensure_ascii=False)) is None
+
+        if p["preset_id"] == "intake_soeum_fluid_dyspepsia_vertigo":
+            # 100% Soeumin must never receive Taeeumin or Soyangin exclusive Sasang formulas in Top-15
+            assert not any("동의수세보원·태음인" in r["category"] or "동의수세보원·소양인" in r["category"] for r in top15)
+        elif p["preset_id"] == "intake_taeeum_metabolic_liver_apnea":
+            # 100% Taeeumin must surface matched Taeeumin Sasang formulas and zero Soeumin/Soyangin Sasang formulas
+            assert any("동의수세보원·태음인" in r["category"] for r in top15)
+            assert not any("동의수세보원·소음인" in r["category"] or "동의수세보원·소양인" in r["category"] for r in top15)
+
+    total_slots = sum(lineage_counts.values())
+    assert total_slots == 120
+    # Ensure modern_clinical no longer monopolizes Step 2A (<45% pooled share, vs 64.2% prior to harmonization)
+    assert lineage_counts.get("modern_clinical", 0) <= 52
+    assert lineage_counts.get("shanghan", 0) >= 20
+    assert lineage_counts.get("wenbing", 0) >= 18
+    assert lineage_counts.get("sasang", 0) >= 5

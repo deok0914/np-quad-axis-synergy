@@ -27,5 +27,6 @@ Manages the unified DuckDB pharmacopoeia covering **890** classical, Warm-Diseas
      - `modern_clinical`: 214 complete monograph prescriptions across 10 overlapping clinician sectors (`GD01..GD10`; accepts `"guoyi"` only as a backward-compatible API alias).
 3. **14-DB Live & Drop-In Federation (`external_db_federation.py` + `animal_venom_cell_db.py`)**:
    - Live REST resolvers (`LOTUS`, `KNApSAcK`, `PubChem/ChEMBL`, `UniProt Tox-Prot` via `query_uniprot_toxprot_live()`) + bulk drop-in `InChIKey-14` ETL (`data/external_imports/`).
-4. **Concurrency-Safe DuckDB Seeding (`np_duckdb_resolver.py`)**:
-   - `init_and_seed_duckdb(project_root, force_reseed=False)` verifies `formulas >= 890`, `herbs >= 232`, `compounds >= 151` in `read_only=True` mode first.
+4. **Concurrency-Safe DuckDB Seeding & Cross-Country Korean 1-Cheop Dosage Harmonization (`np_duckdb_resolver.py`)**:
+   - `init_and_seed_duckdb(project_root, force_reseed=False)` verifies `formulas >= 890`, `herbs >= 234`, `compounds >= 151` in `read_only=True` mode first.
+   - `classify_formula_dosage_regime(...)` harmonizes China `一日一劑` (`κ_dose = 0.50` for `modern_clinical`, `κ_dose = 0.72` for heavy `wenbing`) and multi-dose bolus batches (`κ_dose = min(0.85, 32g / raw_tot_g)`) onto Korean `1첩` (`κ_dose = 1.00`, `0.5-day`) equivalence while preserving verbatim book weights in `formula_herbs.weight_ratio`.

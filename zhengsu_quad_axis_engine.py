@@ -994,7 +994,7 @@ def _build_or_load_mechanistic_index(project_root: Path) -> Dict[str, Any]:
         init_and_seed_duckdb(root, force_reseed=False)
 
     h = hashlib.sha256()
-    h.update(b"zhengsu_v49_index_v1")
+    h.update(b"zhengsu_v53_kr1cheop_calibrated_v2")
     h.update(str(db_path.stat().st_size).encode("utf-8"))
     h.update(str(int(db_path.stat().st_mtime)).encode("utf-8"))
     fp_hash = h.hexdigest()
@@ -1002,7 +1002,7 @@ def _build_or_load_mechanistic_index(project_root: Path) -> Dict[str, Any]:
     if _ENGINE_MEM_CACHE.get("fp_hash") == fp_hash:
         return _ENGINE_MEM_CACHE["data"]
 
-    cache_file = root / "data/resolved/zhengsu_quad_axis_index_v49.json"
+    cache_file = root / "data/resolved/zhengsu_quad_axis_index_v53.json"
     if cache_file.is_file():
         try:
             loaded = json.loads(cache_file.read_text(encoding="utf-8"))
@@ -1247,15 +1247,25 @@ def _build_or_load_mechanistic_index(project_root: Path) -> Dict[str, Any]:
             "charred": float(r["mult_charred"]),
         })
 
-    def eval_composition(comp_items: List[Tuple[str, float, str]]) -> Dict[str, Any]:
-        tot_g = sum(max(0.5, float(g)) for _, g, _ in comp_items) or 1.0
+    from np_duckdb_resolver import classify_formula_dosage_regime
+
+    def _round_cheop_grams(g_val: float) -> float:
+        if g_val < 2.0:
+            return round(max(0.2, g_val), 2)
+        return round(g_val * 2.0) / 2.0
+
+    def eval_composition(comp_items: List[Tuple[str, float, str]], kappa_dose: float = 1.0) -> Dict[str, Any]:
         n_h = max(1, len(comp_items))
+        # Unified Korean 1-cheop equivalent molar dose scaling (6.5g single-herb 1-cheop reference)
+        # with realistic co-decoction solvent saturation for large multi-herb broths
+        co_decoction_atten = 1.0 / math.sqrt(1.0 + 0.085 * max(0, n_h - 5))
         comp_eff_mg: Dict[str, float] = {}
         for hid, g, proc in comp_items:
-            dose_ratio = (float(g) / tot_g) * n_h
+            g_eq = max(0.25, float(g) * float(kappa_dose))
+            abs_cheop_unit = g_eq / 6.5
             for hrow in herb_comp_map.get(hid, []):
                 mult = float(hrow.get(proc, hrow["raw"]))
-                eff = hrow["base_mg"] * mult * (dose_ratio ** 0.65)
+                eff = hrow["base_mg"] * mult * (abs_cheop_unit ** 0.62) * co_decoction_atten
                 cid = hrow["compound_id"]
                 comp_eff_mg[cid] = comp_eff_mg.get(cid, 0.0) + eff
 
@@ -1397,7 +1407,7 @@ def _build_or_load_mechanistic_index(project_root: Path) -> Dict[str, Any]:
         ko_n = str(hr["korean_name"])
         p_cls = str(hr["pharmacopoeial_class"])
         d_proc = str(hr["default_processing"])
-        vec = eval_composition([(hid, 9.0, d_proc)])
+        vec = eval_composition([(hid, 6.5, d_proc)], kappa_dose=1.0)
         yj = get_yakjing_for_herb(ko_n)
         herbs_index[hid] = {
             "herb_id": hid,
@@ -1433,22 +1443,14 @@ def _build_or_load_mechanistic_index(project_root: Path) -> Dict[str, Any]:
         comp = fh_grouped.get(fid, [])
         if not comp:
             continue
-        vec = eval_composition(comp)
+        dosage_info = classify_formula_dosage_regime(
+            slug, ko_n, cat, [g for _, g, _ in comp]
+        )
+        kappa_d = float(dosage_info["kappa_dose"])
+        tradition = str(dosage_info["tradition"])
+        vec = eval_composition(comp, kappa_dose=kappa_d)
         tot_g = sum(g for _, g, _ in comp) or 1.0
         therm = sum((g / tot_g) * herbs_index[h]["thermal_valence"] for h, g, _ in comp if h in herbs_index)
-        tradition = (
-            "shanghan"
-            if cat.startswith("상한금궤") or slug.startswith(("SH", "SJ_"))
-            else (
-                "sasang"
-                if cat.startswith("동의수세보원") or slug.startswith("SS_")
-                else (
-                    "wenbing"
-                    if cat.startswith("온병") or slug.startswith("WB_")
-                    else ("modern_clinical" if cat.startswith(("현대전문임상", "현대임상")) or slug.startswith("GD") else "classic")
-                )
-            )
-        )
         formulas_index.append({
             "formula_id": fid,
             "slug": slug,
@@ -1457,8 +1459,20 @@ def _build_or_load_mechanistic_index(project_root: Path) -> Dict[str, Any]:
             "indication": str(fr["indication"]),
             "category": cat,
             "tradition": tradition,
+            "dosage_regime": dosage_info["regime_id"],
+            "dosage_kappa": kappa_d,
+            "raw_total_grams": dosage_info["raw_total_grams"],
+            "korean_1cheop_total_grams": dosage_info["korean_1cheop_total_grams"],
+            "dosage_basis_badge_ko": dosage_info["badge_ko"],
+            "is_batch_bolus": bool(dosage_info["is_batch_bolus"]),
             "herbs": [
-                {"herb_id": h, "herb_name": herbs_index[h]["korean_name"], "grams": g, "processing": p}
+                {
+                    "herb_id": h,
+                    "herb_name": herbs_index[h]["korean_name"],
+                    "grams": _round_cheop_grams(g * kappa_d),
+                    "raw_grams": round(float(g), 2),
+                    "processing": p,
+                }
                 for h, g, p in comp
                 if h in herbs_index
             ],
@@ -1506,8 +1520,8 @@ def _eval_arbitrary_herb_list_fast(
         if not h:
             continue
         w_share = float(g) / tot_g
-        # Hill dose-occupancy factor relative to 9g reference
-        phi = min(1.22, max(0.48, 0.62 + 0.56 * ((g ** 0.75) / ((g ** 0.75) + (8.0 ** 0.75)))))
+        # Hill dose-occupancy factor relative to Korean 1-cheop 6.5g single-herb reference (phi(6.5g) == 1.00)
+        phi = min(1.24, max(0.48, 0.68 + 0.64 * ((g ** 0.75) / ((g ** 0.75) + (6.5 ** 0.75)))))
         if proc == "charred":
             phi *= 0.92
         elif proc == "wine_fried":
@@ -1708,11 +1722,14 @@ def estimate_constitution_from_cpv(
     ccmq_ranked = _softmax_dict(ccmq_logits)
     top_s = sasang_ranked[0]
     top_c = ccmq_ranked[0]
-    rec_id = (
-        top_c["constitution_id"]
-        if (top_c["constitution_id"] != "neutral" and top_c["probability_pct"] >= top_s["probability_pct"] + 6.0)
-        else (top_s["constitution_id"] if top_s["probability_pct"] >= 34.0 else "neutral")
-    )
+    # Prioritize Korean Sasang 4-constitution diagnosis when Sasang probability is meaningful (>=34%),
+    # preventing Chinese 9-type CCMQ tags from systematically overriding Sasang intake cues.
+    if top_s["probability_pct"] >= 34.0 and top_c["probability_pct"] < top_s["probability_pct"] + 18.0:
+        rec_id = top_s["constitution_id"]
+    elif top_c["constitution_id"] != "neutral" and top_c["probability_pct"] >= 34.0:
+        rec_id = top_c["constitution_id"]
+    else:
+        rec_id = "neutral"
     return {
         "recommended_constitution_id": rec_id,
         "recommended_label_ko": CONSTITUTION_CATALOG[rec_id]["label_ko"],
@@ -2026,23 +2043,162 @@ def _score_organ_alignment(organ_scores: Dict[str, float], organ_demand: Dict[st
     return round(float((u @ v) / (nu * nv)), 4)
 
 
+# Multilingual / Multi-Lineage Synonym Expansion (Classical Wenbing Hanja + Shanghan-Jingui + Sasang Terminology)
+LPF_MULTILINEAGE_LEXICON: Dict[str, List[str]] = {
+    "ZS01": ["神昏", "譫語", "失眠", "不寐", "驚悸", "煩躁", "心煩", "癲狂", "뇌수", "건망", "예민", "천면", "불안", "불면", "번경", "장조", "희비", "욕곡", "정서", "산조인", "백합", "중풍", "뇌경색"],
+    "ZS02": ["心悸", "怔忡", "胸痛", "心痛", "脈結代", "復脈", "심하계", "동계", "자감초", "교태", "심계", "번경", "경계"],
+    "ZS03": ["咳嗽", "喘", "哮", "咽痛", "鼻塞", "痰涎", "肺", "청폐", "선폐", "해역", "호산지기", "폐원"],
+    "ZS04": ["脾", "食少", "便溏", "泄瀉", "腹滿", "太陰", "태음병", "비수한", "위완", "이중", "건중", "소화불량", "무력", "관중", "양위", "군자"],
+    "ZS05": ["肝", "脅", "眩暈", "鬱", "간열", "간수열", "흉협", "구련", "시호", "열다한소", "청폐사간", "해기", "소요", "억간", "기울"],
+    "ZS06": ["腎", "腰膝", "水腫", "小便", "신음", "신양", "소복불인", "망음", "팔미", "지황", "신기", "진무", "소갈", "하소", "당뇨신", "사구체"],
+    "ZS07": ["胃", "嘔", "吐", "心下痞", "嘈雜", "陽明", "양명", "위수열", "위완수한", "열격", "반위", "사심", "속쓰림", "조위", "양위"],
+    "ZS08": ["口苦", "黃疸", "膽", "胸脅苦滿", "寒熱往來", "소양병", "소시호", "대시호", "온담"],
+    "ZS09": ["小腸", "導赤", "分清", "소변적삽", "복중뇌명"],
+    "ZS10": ["便秘", "燥屎", "下利", "痢", "裏急後重", "承氣", "大腸", "승기", "대변", "열리", "장풍"],
+    "ZS11": ["小便不利", "淋", "尿", "膀胱", "五苓", "猪苓", "수역", "방광", "배뇨"],
+    "ZS12": ["經", "崩漏", "帶下", "産後", "胞宮", "婦人", "산후", "부인", "임신", "열입혈실", "온경"],
+    "ZS14": ["胸滿", "胸痹", "胸中", "結胸", "懊憹", "上焦", "흉격열", "흉만", "과루해백", "치자시", "매핵기", "인중", "이물감", "양격"],
+    "ZS15": ["少腹", "下焦", "蓄血", "疝", "소복급결", "소복경만", "저당"],
+    "ZS16": ["惡寒", "惡風", "發熱", "無汗", "汗出", "太陽", "衛分", "解表", "태양병", "표한", "표병", "영위", "계지탕", "마황탕", "은교", "상국"],
+    "ZS17": ["寒熱往來", "少陽", "膜原", "胸脅", "소양", "화해", "달원"],
+    "ZS18": ["斑", "疹", "瘙癢", "瘡", "黃汗", "발반", "양독", "풍진", "두드러기"],
+    "ZS19": ["麻木", "不仁", "血痺", "通絡", "痙", "혈비", "신체불인", "저림", "방사통", "말초신경", "당뇨신경"],
+    "ZS20": ["關節", "痹", "肢節煩痛", "身體疼痛", "拘攣", "지절번통", "신체동통", "요통", "슬통", "강척"],
+    "ZS21": ["風溫", "風寒", "風熱", "惡風", "噴嚏", "풍사", "유한오풍", "형방"],
+    "ZS22": ["惡寒", "厥冷", "寒", "溫中", "散寒", "한궐", "음한", "냉통", "표한", "수한"],
+    "ZS23": ["手足厥寒", "血寒", "溫經", "당귀사역", "한응"],
+    "ZS24": ["壯熱", "發熱", "大熱", "口渴", "清熱", "氣分", "瀉火", "白虎", "리열", "대열", "흉격열", "간열", "위열", "번열"],
+    "ZS25": ["營分", "血分", "發斑", "舌絳", "涼血", "清營", "犀角", "양독", "출혈", "청영"],
+    "ZS26": ["暑", "清暑", "향유", "익원산", "청서"],
+    "ZS27": ["燥", "乾咳", "潤燥", "秋燥", "폐조", "인조", "마자인"],
+    "ZS28": ["濕", "苔膩", "身重", "三仁", "甘露", "藿香", "습열", "수습", "화습", "이습", "대사비만", "지방간"],
+    "ZS29": ["痰", "涎", "溫膽", "半夏", "栝樓", "한담", "담연", "매핵기"],
+    "ZS30": ["飲", "水氣", "振水音", "痰飲", "支飲", "苓桂", "小青龍", "진수음", "수음", "위내정수", "수역", "위완정수"],
+    "ZS31": ["水腫", "小便不利", "水逆", "利水", "五苓", "真武", "수독", "이수", "부종"],
+    "ZS32": ["氣滯", "脹", "鬱", "四逆散", "厚朴", "枳實", "기울", "울체", "상충", "분돈", "매핵기", "이물감", "자련육", "반하후박", "향부자", "향사"],
+    "ZS33": ["神昏", "閉", "開竅", "安宮", "至寶", "紫雪", "졸중풍", "심신혼미"],
+    "ZS34": ["瘀", "蓄血", "癥", "桃仁", "牡丹", "抵當", "桂枝茯苓", "축혈", "징병", "혈괴"],
+    "ZS35": ["膿", "癰", "排膿", "장옹", "폐옹", "화농"],
+    "ZS37": ["食積", "宿食", "消食", "식체", "불소화", "한체"],
+    "ZS38": ["肝陽", "頭脹", "眩暈", "상충", "두통안통"],
+    "ZS39": ["氣虛", "益氣", "補中", "乏力", "허로", "기허하함", "보중익기", "승양익기", "군자"],
+    "ZS40": ["下陷", "升陽", "補中益氣", "승양익기", "위하수", "탈항"],
+    "ZS41": ["自汗", "不固", "亡陽", "울광", "자한오풍", "고표"],
+    "ZS42": ["欲脫", "生脈", "脈微欲絕", "망양중증"],
+    "ZS43": ["血虛", "養血", "補血", "建中", "혈허구련", "보혈", "당귀건중", "사물"],
+    "ZS44": ["陽虛", "四逆", "真武", "附子", "理中", "망양", "소음병", "회양", "온양"],
+    "ZS45": ["亡陽", "四逆", "厥逆", "한출지냉", "맥미"],
+    "ZS46": ["戴陽", "格陽", "龍骨", "牡蠣", "음성격양", "통맥사역", "복부동계"],
+    "ZS47": ["陰虛", "滋陰", "養陰", "盜汗", "五心煩熱", "夜熱早涼", "復脈", "망음", "음허열", "삼소", "신음보익"],
+    "ZS48": ["津虧", "生津", "增液", "口渴", "口乾", "진액고갈", "대갈", "생진"],
+    "ZS49": ["亡陰", "救逆", "真陰", "망음증"],
+    "ZS50": ["精虧", "補腎", "원기허손", "공진", "녹용대보"],
+    "ZS51": ["動風", "熄風", "痙", "瘛瘲", "경련", "진전", "중풍"],
+    "ZS52": ["吐血", "衄血", "便血", "崩漏", "止血", "장풍하혈", "혈뇨", "교애"],
+    "ZS53": ["毒", "瘟", "疫", "解毒", "열독", "패독", "소독"],
+}
+
+# Canonical Pharmacological Efficacy Tags for Core/Classical Herbs (eliminates H01..H150 vs H151..H220 category asymmetry)
+CORE_HERB_FUNCTIONAL_TAGS: Dict[str, str] = {
+    "황금": "청열 조습 사화 해독", "황련": "청열 조습 사화 해독", "황백": "청열 조습 사화 자음",
+    "치자": "청열 사화 량혈 해독", "석고": "청열 사화 생진", "지모": "청열 사화 자음 윤조 생진",
+    "생지황": "청열 량혈 양음 생진", "현삼": "청열 량혈 자음 해독", "목단피": "청열 량혈 활혈 화어",
+    "적작약": "청열 량혈 활혈 화어", "금은화": "청열 해독 청열해독", "연교": "청열 해독 청열해독 소종",
+    "인진호": "청열 이습 퇴황", "고삼": "청열 조습 이뇨", "백두옹": "청열 해독 청열해독 량혈",
+    "인삼": "보익 익기 보중익기 생진", "황기": "보익 익기 보중익기 고표 수삽 이수", "당삼": "보익 익기 보중익기 생진",
+    "백출": "보익 익기 건비 조습 이수", "창출": "조습 화습 건비 해표", "복령": "이수 이습 건비 안신",
+    "저령": "이수 이습 이뇨", "택사": "이수 이습 이뇨 설열", "활석": "이수 이뇨 청서 청열",
+    "차전자": "이수 이뇨 이습 청간", "의이인": "이수 이습 건비 화습", "방기": "이수 거풍습 진통",
+    "감초": "보익 익기 완급 화해 해독", "대조": "보익 건비 양혈 안신", "교이": "보익 온중 완급",
+    "계지": "해표 산한 온경 온양 통양", "마황": "해표 산한 선폐 평천 이수", "갈근": "해표 해기 생진 승양",
+    "시호": "해표 화해 소간 승양", "생강": "해표 산한 온중 지구 온폐", "총백": "해표 산한 통양",
+    "세신": "해표 산한 온폐 활담 진통", "강활": "해표 산한 거풍습 진통", "독활": "해표 산한 거풍습 진통",
+    "방풍": "해표 거풍 승습 지경", "형개": "해표 거풍 투진 지혈", "박하": "해표 소간 청열 이인",
+    "길경": "선폐 화담 배농 이인", "행인": "지해 평천 화담 윤조", "전호": "강기 화담 선폐",
+    "반하": "화담 소담 조습 강역 지구", "진피": "이기 행기 건비 조습 화담", "후박": "행기 이기 조습 평천",
+    "지실": "파기 행기 화담 소식", "곽향": "화습 방향화탁 지구 해표", "소엽": "해표 산한 행기 화위",
+    "향부자": "소간 행기 이기 조경 진통", "사인": "화습 행기 온중", "나복자": "소식 하기 화담",
+    "건강": "온중 산한 회양 온폐활담", "부자": "온양 회양 보신조양 산한 진통", "오두": "온양 산한 거풍습 진통",
+    "오수유": "온중 산한 소간 강역 진통", "육계": "보신조양 온양 온중 산한 온경", "촉초": "온중 산한 진통 구충",
+    "대황": "사하 청열 해독 활혈 화어", "망초": "사하 연견 청열", "마자인": "윤조 통변",
+    "당귀": "보혈 양혈 활혈 조경 윤조", "천궁": "활혈 행기 거풍 진통", "백작약": "보혈 양혈 유간 완급 수렴",
+    "숙지황": "보혈 자음 보익 익정 자보간신", "산수유": "자보간신 보익 수삽 고정", "산약": "보익 건비 익폐 고정 수삽",
+    "맥문동": "양음 윤폐 익위 생진 청심", "천문동": "양음 윤조 청폐 생진", "아교": "보혈 자음 윤조 지혈",
+    "오미자": "수삽 생진 보익 영심 안신", "산조인": "양혈 안신 수삽", "원지": "안신 화담 개규",
+    "석창포": "개규 화습 화담 성신", "용골": "진경 안신 평간 잠양 수삽", "모려": "평간 잠양 연견 수삽",
+    "도인": "활혈 화어 파혈 윤조", "홍화": "활혈 화어 통경", "단삼": "활혈 화어 량혈 양심 안신",
+    "우슬": "활혈 화어 보간신 강근골", "오가피": "거풍습 보간신 강근골", "모과": "서근 활락 화습",
+    "백하수오": "보익 건비 양혈 익정", "녹용": "보신조양 익정 보혈 강근골", "사향": "개규 성신 활혈 통락",
+}
+
+
+def _get_enriched_herb_category_text(ko_name: str, raw_category: str) -> str:
+    base_k = ko_name.split("(")[0].strip()
+    extra = CORE_HERB_FUNCTIONAL_TAGS.get(base_k, "")
+    if not extra:
+        for k_prefix, tags in CORE_HERB_FUNCTIONAL_TAGS.items():
+            if k_prefix in ko_name:
+                extra = tags
+                break
+    return f"{raw_category} {extra}".strip()
+
+
 def _score_constitutional_compatibility(
     comp_herbs: List[Dict[str, Any]],
     category: str,
+    tradition: str,
     const_meta: Dict[str, Any],
+    const_assessment: Dict[str, Any],
     yakjing_direct_herbs: Dict[str, float],
+    axis_coverage: Dict[str, int],
 ) -> Tuple[float, List[str]]:
     tot_g = sum(float(x["grams"]) for x in comp_herbs) or 1.0
     fav = set(const_meta.get("favored_herbs", []))
     caut = set(const_meta.get("caution_herbs", []))
     notes: List[str] = []
 
+    # Also blend top Sasang caution/favored safety when Sasang posterior >= 38% even if neutral/CCMQ selected
+    sasang_probs = const_assessment.get("sasang_probabilities") or []
+    if sasang_probs and float(sasang_probs[0].get("probability_pct", 0.0)) >= 38.0:
+        s_top_id = sasang_probs[0]["constitution_id"]
+        if const_meta.get("system") != "sasang" and s_top_id in CONSTITUTION_CATALOG:
+            s_cat = CONSTITUTION_CATALOG[s_top_id]
+            caut = caut | set(s_cat.get("caution_herbs", []))
+            fav = fav | set(s_cat.get("favored_herbs", []))
+
     fav_share = sum(float(x["grams"]) / tot_g for x in comp_herbs if x["herb_id"] in fav)
     caut_share = sum(float(x["grams"]) / tot_g for x in comp_herbs if x["herb_id"] in caut)
-    yak_share = sum((float(x["grams"]) / tot_g) * yakjing_direct_herbs.get(x["herb_id"], 0.0) for x in comp_herbs)
+    yak_share = sum((float(x["grams"]) / tot_g) * min(1.8, yakjing_direct_herbs.get(x["herb_id"], 0.0)) for x in comp_herbs)
 
-    trad_boost = float(const_meta.get("tradition_boost", {}).get(category, 0.0))
-    score = 0.72 + 0.24 * fav_share - 0.48 * caut_share + 0.14 * min(1.0, yak_share) + trad_boost
+    # Gentle tie-breaking lineage congruence + Sasang Constitutional Exclusivity (사상 처방의 체질 전속성)
+    raw_trad_boost = float(const_meta.get("tradition_boost", {}).get(category, 0.0))
+    trad_boost = min(0.055, raw_trad_boost * 0.36)
+    sasang_mismatch_pen = 0.0
+    if tradition == "sasang":
+        form_sasang_id = (
+            "sasang_taeyang" if "태양인" in category else
+            "sasang_soyang" if "소양인" in category else
+            "sasang_taeeum" if "태음인" in category else
+            "sasang_soeum" if "소음인" in category else ""
+        )
+        dom_sasang_id = const_meta.get("id", "") if const_meta.get("system") == "sasang" else ""
+        dom_sasang_pct = 100.0 if dom_sasang_id else 0.0
+        if not dom_sasang_id and sasang_probs:
+            dom_sasang_id = str(sasang_probs[0].get("constitution_id", ""))
+            dom_sasang_pct = float(sasang_probs[0].get("probability_pct", 0.0))
+        if form_sasang_id and dom_sasang_id and dom_sasang_pct >= 52.0:
+            if form_sasang_id == dom_sasang_id:
+                trad_boost = max(trad_boost, 0.095 * min(1.0, dom_sasang_pct / 85.0))
+                notes.append("사상 전속 처방 일치")
+            else:
+                sasang_mismatch_pen = 0.38 * min(1.0, dom_sasang_pct / 80.0)
+                notes.append("타 사상체질 전속 처방 감점")
+    elif tradition == "shanghan" and yak_share >= 0.18:
+        trad_boost = max(trad_boost, 0.045)
+    elif tradition == "wenbing" and axis_coverage.get("axis_wenbing_mucosal", 0) >= 2 and axis_coverage.get("axis_modern_organ_neuro", 0) <= 2:
+        trad_boost = max(trad_boost, 0.035)
+
+    score = 0.72 + 0.24 * fav_share - 0.50 * caut_share + 0.15 * min(1.0, yak_share) + trad_boost - sasang_mismatch_pen
 
     if fav_share >= 0.18:
         notes.append(f"체질 적합 본초({fav_share * 100:.0f}%)")
@@ -2057,33 +2213,83 @@ def _score_constitutional_compatibility(
 def _score_clinical_zhengsu_alignment(
     indication_text: str,
     title_ko: str,
+    category_text: str,
     comp_herbs: List[Dict[str, Any]],
     formula_thermal: float,
     z_diff: Dict[str, Any],
     herbs_index: Dict[str, Dict[str, Any]],
 ) -> Tuple[float, List[str]]:
-    full_txt = f"{title_ko} {indication_text}"
+    full_txt = f"{title_ko} {category_text} {indication_text}"
     active_all = z_diff["active_locations"] + z_diff["active_natures"]
     if not active_all:
         return 0.5, []
 
     tot_w = sum(max(10.0, x["score"]) for x in active_all) or 1.0
+    tot_g = sum(max(0.2, float(x["grams"])) for x in comp_herbs) or 1.0
+    herb_enriched = [
+        (
+            max(0.2, float(x["grams"])) / tot_g,
+            _get_enriched_herb_category_text(
+                herbs_index[x["herb_id"]]["korean_name"],
+                herbs_index[x["herb_id"]]["category"],
+            ),
+        )
+        for x in comp_herbs
+        if x["herb_id"] in herbs_index
+    ]
+
     hit_w = 0.0
     matched_zs: List[str] = []
-
-    herb_cats_joined = " ".join(herbs_index[x["herb_id"]]["category"] for x in comp_herbs if x["herb_id"] in herbs_index)
+    relevant_herb_mass = 0.0
+    all_needed_cats: Set[str] = set()
+    primary_loc = z_diff["active_locations"][0] if z_diff.get("active_locations") else None
+    primary_loc_matched = False
 
     for x in active_all:
-        zm = ZHENGSU_53_CATALOG[x["id"]]
+        zid = x["id"]
+        zm = ZHENGSU_53_CATALOG[zid]
         w = max(10.0, x["score"])
-        kw_hits = sum(1 for kw in zm.get("ind_keywords", []) if kw in full_txt)
-        cat_hits = sum(1 for hc in zm.get("herb_cats", []) if hc in herb_cats_joined)
-        sub_s = min(1.0, 0.48 * kw_hits + 0.30 * cat_hits)
+        kws = list(dict.fromkeys(list(zm.get("ind_keywords", [])) + LPF_MULTILINEAGE_LEXICON.get(zid, [])))
+        kw_hits = sum(1 for kw in kws if kw and kw in full_txt)
+        hcats = zm.get("herb_cats", [])
+        if not hcats:
+            # Anatomical Location LPFs (ZS01..ZS20) carry no herb_cats, so normalize text match onto full [0, 0.96] range
+            sub_s = 0.0 if kw_hits == 0 else min(0.96, 0.68 + 0.14 * (kw_hits - 1))
+            if primary_loc and zid == primary_loc["id"] and kw_hits > 0:
+                primary_loc_matched = True
+        else:
+            # Pathophysiological Nature LPFs (ZS21..ZS53): saturation-calibrated text + 1-cheop mass-weighted herb functional match
+            txt_s = 0.0 if kw_hits == 0 else min(0.74, 0.52 + 0.12 * (kw_hits - 1))
+            for hc in hcats:
+                all_needed_cats.add(hc)
+            h_mass_match = sum(
+                w_sh for w_sh, h_txt in herb_enriched if any(hc in h_txt for hc in hcats)
+            )
+            cat_s = min(0.46, 0.95 * h_mass_match)
+            sub_s = min(1.0, txt_s + cat_s)
+
         if sub_s >= 0.28:
             matched_zs.append(x["short_ko"])
         hit_w += w * sub_s
 
     recall = hit_w / tot_w
+    # Primary anatomical compartment specificity: prevent CNS/stroke-rehab formulas from displacing renal/hepatic/GI formulas when CNS is inactive
+    active_loc_ids = {x["id"] for x in z_diff.get("active_locations", [])}
+    loc_spec_adj = 0.0
+    if primary_loc and float(primary_loc["score"]) >= 280.0:
+        loc_spec_adj += 0.038 if primary_loc_matched else -0.024
+    if ("중풍" in full_txt or "뇌경색" in full_txt or "반신불수" in full_txt) and not (active_loc_ids & {"ZS01"}):
+        loc_spec_adj -= 0.075
+
+    # Precision / parsimony: fraction of formula's 1-cheop herb mass dedicated to patient's active LPF categories
+    if all_needed_cats and herb_enriched:
+        relevant_herb_mass = sum(
+            w_sh for w_sh, h_txt in herb_enriched if any(hc in h_txt for hc in all_needed_cats)
+        )
+    else:
+        relevant_herb_mass = 0.5
+    n_h = len(comp_herbs)
+    parsimony_adj = 0.08 * (relevant_herb_mass - 0.45) - 0.012 * max(0, n_h - 8) + loc_spec_adj
 
     # Thermal opposition check: patient_heat_index > 0 needs cooling formula (formula_thermal < 0)
     p_heat = float(z_diff["patient_heat_index"])
@@ -2093,12 +2299,11 @@ def _score_clinical_zhengsu_alignment(
         if therm_prod >= 0:
             therm_bonus = min(0.22, 0.32 * therm_prod)
         else:
-            # Strong penalty for thermal contradiction (e.g. Aconite/Ginger in acute heat, or Gypsum/Rhubarb in Yang-deficiency cold!)
             therm_bonus = max(-0.42, 0.65 * therm_prod)
     else:
         therm_bonus = 0.04
 
-    score = max(0.05, min(0.99, 0.30 + 0.62 * recall + therm_bonus))
+    score = max(0.05, min(0.99, 0.28 + 0.62 * recall + parsimony_adj + therm_bonus))
     return round(score, 4), matched_zs
 
 
@@ -2108,54 +2313,102 @@ def rank_oral_prescriptions(
     tradition_filter: str = "all",
     top_n: int = 15,
 ) -> List[Dict[str, Any]]:
-    """Scores and ranks all 750 prescriptions with k-matched empirical TRS standardization."""
+    """
+    Scores and ranks all 890 prescriptions on the unified Korean 1-cheop equivalent dosage scale
+    with 2D (herb-count k × active-compound-breadth m) OLS orthogonal null standardization.
+    """
     formulas = mech_index["formulas"]
     herbs_idx = mech_index["herbs"]
     v_pat = z_diff["v_patient_signature"]
     gamma_gut = float(z_diff["gamma_gut_patient"])
     org_dem = z_diff["organ_demand"]
     const_meta = z_diff["constitution"]
+    const_assess = z_diff.get("constitutional_assessment") or {}
+    axis_cov = z_diff.get("axis_coverage") or {}
     yak_herbs = z_diff["yakjing_direct_herbs"]
+    active_lpf_ids = {x["id"] for x in (z_diff.get("active_locations", []) + z_diff.get("active_natures", []))}
+    allow_heavy_bolus = bool(active_lpf_ids & {"ZS33", "ZS53"})
 
-    # First pass: compute raw TRS across all 750 formulas grouped by herb-count bucket to get exact empirical Z_spec!
-    trs_by_k: Dict[int, List[float]] = {}
+    # First pass: compute raw TRS and raw Wing-Organ score across all 890 formulas, then deconfound
+    # against (ln(1 + n_herbs), ln(1 + n_active_compounds)) via exact OLS residual standardization!
+    n_f = len(formulas)
     pre_trs: List[Tuple[float, List[str]]] = []
-    for f in formulas:
+    raw_wing_arr = np.zeros(n_f, dtype=np.float64)
+    trs_arr = np.zeros(n_f, dtype=np.float64)
+    design_X = np.ones((n_f, 3), dtype=np.float64)
+
+    for idx_f, f in enumerate(formulas):
         trs_val, rev_g = _score_transcriptomic_reversal(f["s_sys"], f["s_gut"], v_pat, gamma_gut)
         pre_trs.append((trs_val, rev_g))
-        k_b = min(12, max(1, len(f["herbs"])))
-        trs_by_k.setdefault(k_b, []).append(trs_val)
+        trs_arr[idx_f] = trs_val
 
-    k_stats: Dict[int, Tuple[float, float]] = {}
-    all_trs_flat = [x[0] for x in pre_trs] or [0.0]
-    g_mu, g_sd = float(np.mean(all_trs_flat)), max(0.04, float(np.std(all_trs_flat)))
-    for k_b, vals in trs_by_k.items():
-        if len(vals) >= 8:
-            k_stats[k_b] = (float(np.mean(vals)), max(0.035, float(np.std(vals))))
-        else:
-            k_stats[k_b] = (g_mu, g_sd)
+        s_org = _score_organ_alignment(f["organ_scores"], org_dem)
+        raw_wing_arr[idx_f] = (
+            0.60 * s_org
+            + 0.20 * float(f["dual_convergence"])
+            + 0.20 * float(f["clean_admet_fraction"])
+        )
+        design_X[idx_f, 1] = math.log1p(max(1, len(f["herbs"])))
+        design_X[idx_f, 2] = math.log1p(max(1, int(f.get("n_active_compounds", 6))))
+
+    if n_f >= 12:
+        beta_trs, _, _, _ = np.linalg.lstsq(design_X, trs_arr, rcond=None)
+        trs_resid = trs_arr - (design_X @ beta_trs)
+        sd_trs = max(0.035, float(np.std(trs_resid)))
+        z_trs_all = trs_resid / sd_trs
+
+        beta_wing, _, _, _ = np.linalg.lstsq(design_X, raw_wing_arr, rcond=None)
+        wing_resid = raw_wing_arr - (design_X @ beta_wing)
+        sd_wing = max(0.025, float(np.std(wing_resid)))
+        z_wing_all = wing_resid / sd_wing
+    else:
+        z_trs_all = np.zeros(n_f, dtype=np.float64)
+        z_wing_all = np.zeros(n_f, dtype=np.float64)
 
     norm_filter = "modern_clinical" if tradition_filter == "guoyi" else tradition_filter
     scored: List[Dict[str, Any]] = []
-    for f, (trs_val, rev_g) in zip(formulas, pre_trs):
+    for idx_f, (f, (trs_val, rev_g)) in enumerate(zip(formulas, pre_trs)):
         if norm_filter not in ("all", "", None) and f["tradition"] != norm_filter:
             continue
-        k_b = min(12, max(1, len(f["herbs"])))
-        mu_k, sd_k = k_stats[k_b]
-        z_spec = (trs_val - mu_k) / sd_k
-        s_trs_norm = 1.0 / (1.0 + math.exp(-0.95 * (z_spec - 0.15)))
+        z_spec = float(z_trs_all[idx_f])
+        s_trs_norm = 1.0 / (1.0 + math.exp(-0.95 * (z_spec - 0.10)))
         if trs_val <= 0:
             s_trs_norm *= 0.35
 
         s_zs, matched_zs = _score_clinical_zhengsu_alignment(
-            f["indication"], f["korean_name"], f["herbs"], float(f["thermal_valence"]), z_diff, herbs_idx
+            f["indication"],
+            f["korean_name"],
+            f["category"],
+            f["herbs"],
+            float(f["thermal_valence"]),
+            z_diff,
+            herbs_idx,
         )
-        s_org = _score_organ_alignment(f["organ_scores"], org_dem)
-        s_wing_org = min(0.99, 0.58 * s_org + 0.22 * float(f["dual_convergence"]) + 0.20 * float(f["clean_admet_fraction"]))
-        s_const, const_notes = _score_constitutional_compatibility(f["herbs"], f["category"], const_meta, yak_herbs)
+        # Blend raw organ alignment (55%) with complexity-deconfounded specificity (45%) so polypharmacy gets zero unfair boost
+        z_wing = float(z_wing_all[idx_f])
+        s_wing_deconf = 1.0 / (1.0 + math.exp(-0.85 * z_wing))
+        s_wing_org = min(0.99, max(0.12, 0.55 * float(raw_wing_arr[idx_f]) + 0.45 * s_wing_deconf))
 
-        # Calibrated 4-layer composite score -> softmax/logistic posterior probability
-        composite = 0.38 * s_zs + 0.32 * s_trs_norm + 0.16 * s_wing_org + 0.14 * s_const
+        s_const, const_notes = _score_constitutional_compatibility(
+            f["herbs"], f["category"], f["tradition"], const_meta, const_assess, yak_herbs, axis_cov
+        )
+
+        bolus_pen = 0.055 if (f.get("is_batch_bolus") and not allow_heavy_bolus) else 0.0
+        # Guard acute resuscitation/emetic/drastic-cathartic/suppository formulas in routine oral decoction ranking unless acute/icteric LPF active
+        ko_nm = f["korean_name"]
+        if any(tok in ko_nm for tok in ("과체산", "파두단", "감수천일환", "사향산", "밀전도방", "저담즙방", "우황청심원", "자설", "지보단")) and not (active_lpf_ids & {"ZS33", "ZS45", "ZS49", "ZS51"}):
+            bolus_pen += 0.085
+        elif "웅담산" in ko_nm and not (active_lpf_ids & {"ZS08", "ZS33"}):
+            bolus_pen += 0.070
+        if "타 사상체질 전속 처방 감점" in const_notes:
+            bolus_pen += 0.065
+
+        composite = max(0.05, 0.38 * s_zs + 0.32 * s_trs_norm + 0.16 * s_wing_org + 0.14 * s_const - bolus_pen)
+
+        d_badge = f.get("dosage_basis_badge_ko", "")
+        herb_part = " · ".join(f"{h['herb_name']} {h['grams']:g}g" for h in f["herbs"][:8]) + (" …" if len(f["herbs"]) > 8 else "")
+        herb_summary = f"{herb_part} [{d_badge}]" if d_badge else herb_part
+
         scored.append({
             "formula_id": f["formula_id"],
             "slug": f["slug"],
@@ -2164,7 +2417,12 @@ def rank_oral_prescriptions(
             "category": f["category"],
             "indication": f["indication"],
             "herbs": f["herbs"],
-            "herb_summary_ko": " · ".join(f"{h['herb_name']} {h['grams']:g}g" for h in f["herbs"][:8]) + (" …" if len(f["herbs"]) > 8 else ""),
+            "dosage_regime": f.get("dosage_regime", "kr_1cheop_standard"),
+            "dosage_kappa": f.get("dosage_kappa", 1.0),
+            "raw_total_grams": f.get("raw_total_grams", 0.0),
+            "korean_1cheop_total_grams": f.get("korean_1cheop_total_grams", 0.0),
+            "dosage_basis_badge_ko": d_badge,
+            "herb_summary_ko": herb_summary,
             "composite_score": round(composite, 4),
             "s_zhengsu": round(s_zs, 4),
             "trs_patient": round(trs_val, 4),
@@ -2254,8 +2512,8 @@ def optimize_within_formula_modifications(
             continue
         if p_heat < -0.35 and h_meta["thermal_valence"] < -0.45:
             continue
-        # Quick pre-filter on unreversed or high-demand genes
-        cand_comp = base_comp + [(hid, 9.0, h_meta["default_processing"])]
+        # Quick pre-filter on unreversed or high-demand genes (Korean 1-cheop +6.0g standard addition)
+        cand_comp = base_comp + [(hid, 6.0, h_meta["default_processing"])]
         c_vec = _eval_arbitrary_herb_list_fast(cand_comp, herbs_idx)
         c_trs, c_rev = _score_transcriptomic_reversal(c_vec["s_sys"], c_vec["s_gut"], v_pat, gamma_gut)
         d_trs = c_trs - base_trs
@@ -2268,11 +2526,11 @@ def optimize_within_formula_modifications(
     best_adds.sort(key=lambda x: x[0], reverse=True)
     for _, hid, c_trs, newly_rev in best_adds[:3]:
         h_meta = herbs_idx[hid]
-        cand_comp = base_comp + [(hid, 9.0, h_meta["default_processing"])]
+        cand_comp = base_comp + [(hid, 6.0, h_meta["default_processing"])]
         rev_note = f"미역전 표적({', '.join(newly_rev[:3])}) 추가 역전" if newly_rev else f"{h_meta['category']} 보강"
         proposals.append({
             "mod_type": "+가미 (Addition)",
-            "action_ko": f"+ {h_meta['korean_name']} 9g ({h_meta['category']})",
+            "action_ko": f"+ {h_meta['korean_name']} 6g ({h_meta['category']})",
             "delta_trs": round(c_trs - base_trs, 4),
             "new_trs": round(c_trs, 4),
             "rationale_ko": f"{rev_note}" + (f" · 《약징》 {h_meta['yakjing_juchi'][:28]}" if h_meta["yakjing_juchi"] else ""),
@@ -2341,11 +2599,11 @@ def synthesize_de_novo_prescription(
     )
 
     role_templates = [
-        ("Primary Driver (주표적 역전 주약)", 15.0),
-        ("Synergistic Co-Driver (보조 경로 확장)", 12.0),
-        ("Compartment Modulator (장기 귀경 보강)", 9.0),
-        ("Dual-Axis Harmonizer (전신·장내미생물 조율)", 8.0),
-        ("PK/ADMET Stabilizer (가용화·안전성 완충)", 5.0),
+        ("Primary Driver (주표적 역전 주약)", 10.0),
+        ("Synergistic Co-Driver (보조 경로 확장)", 8.0),
+        ("Compartment Modulator (장기 귀경 보강)", 6.0),
+        ("Dual-Axis Harmonizer (전신·장내미생물 조율)", 6.0),
+        ("PK/ADMET Stabilizer (가용화·안전성 완충)", 4.0),
     ][: max(3, min(6, target_herb_count))]
 
     chosen: List[Tuple[str, float, str, str]] = []
